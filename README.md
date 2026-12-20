@@ -379,3 +379,16 @@ NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市�
 ![Global to Local progression（非遊戲實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-global-local-progression.svg)
 
 全球職業、等級、裝備精通和 Boss 勝利會解鎖更多本地工作、研究和工坊圖樣；本地每日收益最高 28 Local CRED，每 24 小時一次。Local CRED、裝備和進度不可轉成 World CRED、ICP 或鏈上資產。H28 已新增 Java 規則模型與 JVM tests；global profile 驗證和實際 UI 尚未完成。
+
+
+---
+
+## NEON EDEN H31 最新開發方向
+
+目前唯一開發分支已新增六城視覺方向、六城特色職業、三技能樹、生活技能、跨城偷渡轉職與神機錯亂者肉身接取規則。
+
+- [H31 視覺與六城職業規格](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md)
+- [H31 下一聊天完整提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [H31 進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+
+注意：H31 是視覺與玩法規格階段，概念圖不代表遊戲實機畫面；目前仍需完成雨港 G1-b 可玩垂直切片。
