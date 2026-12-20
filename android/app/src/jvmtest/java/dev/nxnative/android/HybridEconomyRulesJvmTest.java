@@ -1,118 +1,130 @@
 package dev.nxnative.android;
 
-/** JVM tests for capped offline jobs and strict local/online economy separation. */
+import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+
+/** Tests one-tap 24-hour accrual and authenticated local-save encryption. */
 public final class HybridEconomyRulesJvmTest {
     private static void check(boolean value, String message) {
         if (!value) throw new AssertionError(message);
     }
 
-    private static void expectIllegalArgument(Runnable action, String message) {
+    private static void expectSecurityFailure(byte[] envelope, SecretKey key, String message)
+            throws Exception {
         try {
-            action.run();
+            LocalSaveCrypto.decrypt(envelope, key);
             throw new AssertionError(message);
-        } catch (IllegalArgumentException expected) {
-            // Expected.
+        } catch (GeneralSecurityException expected) {
+            // Expected: modified or unauthentic save envelope.
         }
     }
 
-    public static void main(String[] args) {
-        long hour = 60L * 60L * 1000L;
-        LocalIdleEconomy.State firstState = new LocalIdleEconomy.State(
-                1_000L, 1_000L, 0);
+    public static void main(String[] args) throws Exception {
+        long day = LocalIdleEconomy.CYCLE_DURATION_MS;
+        LocalIdleEconomy.State fresh = new LocalIdleEconomy.State();
 
-        LocalIdleEconomy.Result twoJobs = LocalIdleEconomy.claimJobs(
-                firstState,
-                new LocalIdleEconomy.JobType[]{
-                        LocalIdleEconomy.JobType.SALVAGE_RUN,
-                        LocalIdleEconomy.JobType.ROOFTOP_GARDEN
-                },
-                1_000L + 20L * hour);
-        check(twoJobs.getSimulatedHours() == 4L,
-                "offline job accrual is capped at four hours per claim");
-        check(twoJobs.getLocalCredGranted() == 48,
-                "two jobs still share one account-wide local CRED cap");
-        check(twoJobs.getCommonResourceGranted(LocalIdleEconomy.Resource.SCRAP) == 4,
-                "salvage yields common scrap");
-        check(twoJobs.getCommonResourceGranted(LocalIdleEconomy.Resource.HERB) == 4,
-                "garden yields common herbs");
-        check(!twoJobs.isExportable() && !twoJobs.canBeTraded()
-                        && !twoJobs.canBeRedeemedForICP(),
-                "idle output is local-only and non-transferable");
+        LocalIdleEconomy.Result firstTap = LocalIdleEconomy.tap(
+                fresh, LocalIdleEconomy.JobType.SALVAGE_RUN, 1_000L);
+        check(firstTap.isStarted() && !firstTap.isClaimed(),
+                "first daily tap starts one work cycle");
+        check(firstTap.getLocalCredGranted() == 0,
+                "no reward is granted at cycle start");
+        check(firstTap.getRemainingMs() == day,
+                "cycle countdown starts at 24 hours");
 
-        LocalIdleEconomy.Result secondClaim = LocalIdleEconomy.claim(
-                twoJobs.getNextState(), LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
-                1_000L + 21L * hour);
-        check(secondClaim.getLocalCredGranted() == 0,
-                "daily local CRED cap prevents repeated claim inflation");
+        LocalIdleEconomy.Result tooEarly = LocalIdleEconomy.tap(
+                firstTap.getNextState(), LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+                1_000L + day - 1L);
+        check(!tooEarly.isClaimed() && tooEarly.getLocalCredGranted() == 0,
+                "tap before 24 hours grants nothing");
+        check(tooEarly.getNextState().getActiveJob()
+                        == LocalIdleEconomy.JobType.SALVAGE_RUN,
+                "early tap cannot replace selected job");
 
-        LocalIdleEconomy.State halfHourState = new LocalIdleEconomy.State(
-                5_000L, 5_000L, 0);
-        LocalIdleEconomy.Result halfHourOne = LocalIdleEconomy.claim(
-                halfHourState, LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
-                5_000L + 30L * 60L * 1000L);
-        check(halfHourOne.getLocalCredGranted() == 0,
-                "a partial hour does not grant early rewards");
-        check(halfHourOne.getNextState().getFractionalElapsedMs() == 30L * 60L * 1000L,
-                "partial idle time is preserved");
-        LocalIdleEconomy.Result halfHourTwo = LocalIdleEconomy.claim(
-                halfHourOne.getNextState(), LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
-                5_000L + 60L * 60L * 1000L);
-        check(halfHourTwo.getLocalCredGranted() == 12,
-                "two half-hour visits accumulate into one hourly reward");
+        LocalIdleEconomy.Result completed = LocalIdleEconomy.tap(
+                firstTap.getNextState(), LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+                1_000L + day);
+        check(completed.isClaimed() && completed.isStarted(),
+                "tap at 24 hours claims one and starts the next cycle");
+        check(completed.getLocalCredGranted() == LocalIdleEconomy.LOCAL_CRED_PER_CYCLE,
+                "one cycle grants fixed local CRED");
+        check(completed.getResourceGranted() == LocalIdleEconomy.Resource.SCRAP
+                        && completed.getResourceAmount() == 4,
+                "previous job reward is granted, not the newly selected job");
+        check(completed.getNextState().getActiveJob()
+                        == LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+                "selected job is used for the next cycle");
 
-        LocalIdleEconomy.State partialState = new LocalIdleEconomy.State(
-                10_000L, 10_000L, 0);
-        LocalIdleEconomy.Result garden = LocalIdleEconomy.claim(
-                partialState, LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
-                10_000L + 3L * hour);
-        check(garden.getLocalCredGranted() == 18,
-                "garden yields six local CRED per elapsed hour");
-        check(garden.getCommonResourceGranted(LocalIdleEconomy.Resource.HERB) == 3,
-                "garden yields common local herbs only");
+        LocalIdleEconomy.Result missedDays = LocalIdleEconomy.tap(
+                completed.getNextState(), LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
+                1_000L + day + 5L * day);
+        check(missedDays.getLocalCredGranted() == LocalIdleEconomy.LOCAL_CRED_PER_CYCLE,
+                "several missed days never bank multiple rewards");
+        check(missedDays.getResourceGranted() == LocalIdleEconomy.Resource.HERB
+                        && missedDays.getResourceAmount() == 4,
+                "missed days grant only the one stored job cycle");
 
-        LocalIdleEconomy.Result backwardsClock = LocalIdleEconomy.claim(
-                partialState, LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
-                9_000L);
-        check(backwardsClock.isClockMovedBackwards(),
-                "backwards device clock grants no rewards");
-        check(backwardsClock.getLocalCredGranted() == 0,
-                "clock rollback grants zero CRED");
+        LocalIdleEconomy.Result backwards = LocalIdleEconomy.tap(
+                completed.getNextState(), LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
+                500L);
+        check(backwards.isClockMovedBackwards()
+                        && backwards.getLocalCredGranted() == 0,
+                "clock rollback grants nothing");
 
-        check(LocalIdleEconomy.canAssignAnotherJob(0), "first job can be assigned");
-        check(LocalIdleEconomy.canAssignAnotherJob(1), "second job can be assigned");
-        check(!LocalIdleEconomy.canAssignAnotherJob(2), "third job assignment is blocked");
-        expectIllegalArgument(() -> LocalIdleEconomy.claimJobs(
-                firstState,
-                new LocalIdleEconomy.JobType[]{
-                        LocalIdleEconomy.JobType.SALVAGE_RUN,
-                        LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
-                        LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER
-                }, 5_000L), "more than two local jobs must be rejected");
+        check(!completed.isExportable()
+                        && !completed.canBeTraded()
+                        && !completed.canBeRedeemedForICP(),
+                "local idle CRED is never exportable, tradeable or redeemable");
 
         check(HybridWorldBoundary.domainOf(HybridWorldBoundary.DataType.LOCAL_CRED)
                         == HybridWorldBoundary.DataDomain.LOCAL_ONLY,
-                "local CRED is classified local-only");
+                "local CRED is local-only");
         check(HybridWorldBoundary.domainOf(HybridWorldBoundary.DataType.WORLD_CRED)
                         == HybridWorldBoundary.DataDomain.WORLD_CANONICAL,
                 "World CRED is canonical online data");
         check(!HybridWorldBoundary.mayConvertLocalCredToWorldCred(),
-                "local CRED cannot be bridged into World CRED");
+                "local CRED cannot become World CRED");
         check(!HybridWorldBoundary.mayTradeLocalCred(),
                 "local CRED cannot be traded");
         check(!HybridWorldBoundary.mayRedeemLocalCredForICP(),
-                "local CRED cannot be redeemed for ICP");
+                "local CRED cannot become ICP");
         check(!HybridWorldBoundary.mayMintWorldAssetFromLocal(
                         HybridWorldBoundary.DataType.LOCAL_EQUIPMENT),
-                "local gear cannot mint a tradeable world asset");
-        check(HybridWorldBoundary.maySyncFromLocal(
-                        HybridWorldBoundary.DataType.COSMETIC_PREFERENCE),
-                "cosmetic preferences can sync as harmless profile data");
+                "local gear cannot mint world assets");
         check(!HybridWorldBoundary.maySyncFromLocal(
                         HybridWorldBoundary.DataType.LOCAL_CRED),
-                "local CRED cannot sync to account");
+                "local currency cannot sync to account");
         check(!HybridWorldBoundary.maySyncFromLocal(
                         HybridWorldBoundary.DataType.BOSS_REWARD_ASSET),
-                "local save cannot mint a Boss asset");
+                "local save cannot mint Boss rewards");
+        check(HybridWorldBoundary.maySyncFromLocal(
+                        HybridWorldBoundary.DataType.COSMETIC_PREFERENCE),
+                "non-economic cosmetic preference may sync");
+
+        KeyGenerator generator = KeyGenerator.getInstance("AES");
+        generator.init(256);
+        SecretKey key = generator.generateKey();
+        byte[] plaintext = "local-only-character-save".getBytes(StandardCharsets.UTF_8);
+        byte[] envelope = LocalSaveCrypto.encrypt(plaintext, key, 7L);
+        byte[] restored = LocalSaveCrypto.decrypt(envelope, key);
+        check(new String(restored, StandardCharsets.UTF_8).equals(
+                        new String(plaintext, StandardCharsets.UTF_8)),
+                "AES-GCM local save round-trip");
+        check(LocalSaveCrypto.readSequence(envelope) == 7L,
+                "save sequence is authenticated metadata");
+
+        byte[] tampered = envelope.clone();
+        tampered[tampered.length - 1] ^= 0x01;
+        expectSecurityFailure(tampered, key, "tampered ciphertext must fail authentication");
+
+        byte[] wrongKeyEnvelope = LocalSaveCrypto.encrypt(plaintext, key, 8L);
+        KeyGenerator otherGenerator = KeyGenerator.getInstance("AES");
+        otherGenerator.init(256);
+        expectSecurityFailure(wrongKeyEnvelope, otherGenerator.generateKey(),
+                "unknown Keystore key must fail decryption");
+
         System.out.println("ok");
     }
 }
