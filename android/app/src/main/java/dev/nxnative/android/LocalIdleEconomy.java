@@ -1,102 +1,92 @@
 package dev.nxnative.android;
 
 /**
- * Local-only idle job reward calculator.
+ * One-tap 24-hour local work cycle.
  *
- * One account-wide local wallet can run at most two offline jobs. Results are
- * non-transferable LOCAL CRED and common local resources only. They must never
- * mint World CRED, an ICP asset, a tradeable item, NFT or online entitlement.
- *
- * This simulates elapsed job time when the player returns. It does not keep a
- * background worker alive and does not mine cryptocurrency.
+ * First tap starts one selected job. After 24 hours, the next tap claims one
+ * cycle and immediately starts the next one. Missing several days never banks
+ * multiple cycles. Results are local-only and non-transferable.
  */
 public final class LocalIdleEconomy {
-    public static final long MAX_HOURS_PER_CLAIM = 4L;
-    public static final long ROLLING_DAY_MS = 24L * 60L * 60L * 1000L;
-    public static final int MAX_LOCAL_CRED_PER_ROLLING_DAY = 48;
-    public static final int MAX_ACTIVE_LOCAL_JOBS = 2;
+    public static final long CYCLE_DURATION_MS = 24L * 60L * 60L * 1000L;
+    public static final int LOCAL_CRED_PER_CYCLE = 20;
 
     public enum Resource {
-        NONE,
-        SCRAP,
-        HERB
+        NONE, SCRAP, HERB, COURIER_STAMP
     }
 
     public enum JobType {
-        SALVAGE_RUN(9, Resource.SCRAP, 1),
-        ROOFTOP_GARDEN(6, Resource.HERB, 1),
-        NEIGHBORHOOD_COURIER(12, Resource.NONE, 0);
+        SALVAGE_RUN(Resource.SCRAP, 4),
+        ROOFTOP_GARDEN(Resource.HERB, 4),
+        NEIGHBORHOOD_COURIER(Resource.COURIER_STAMP, 2);
 
-        private final int credPerHour;
         private final Resource resource;
-        private final int resourcePerHour;
+        private final int resourcePerCycle;
 
-        JobType(int credPerHour, Resource resource, int resourcePerHour) {
-            this.credPerHour = credPerHour;
+        JobType(Resource resource, int resourcePerCycle) {
             this.resource = resource;
-            this.resourcePerHour = resourcePerHour;
+            this.resourcePerCycle = resourcePerCycle;
         }
     }
 
-    /** One account-level state; do not create one wallet per local character. */
+    /** One account-level local cycle, not one cycle per character. */
     public static final class State {
-        private final long lastClaimEpochMs;
-        private final long rollingWindowStartEpochMs;
-        private final int localCredEarnedInWindow;
-        private final long fractionalElapsedMs;
+        private final boolean active;
+        private final long cycleStartedAtMs;
+        private final JobType activeJob;
 
-        public State(long lastClaimEpochMs, long rollingWindowStartEpochMs,
-                     int localCredEarnedInWindow) {
-            this(lastClaimEpochMs, rollingWindowStartEpochMs, localCredEarnedInWindow, 0L);
+        public State() {
+            this(false, 0L, null);
         }
 
-        public State(long lastClaimEpochMs, long rollingWindowStartEpochMs,
-                     int localCredEarnedInWindow, long fractionalElapsedMs) {
-            if (lastClaimEpochMs < 0L || rollingWindowStartEpochMs < 0L) {
-                throw new IllegalArgumentException("timestamps must not be negative");
+        private State(boolean active, long cycleStartedAtMs, JobType activeJob) {
+            if (cycleStartedAtMs < 0L) {
+                throw new IllegalArgumentException("cycle start must not be negative");
             }
-            if (localCredEarnedInWindow < 0) {
-                throw new IllegalArgumentException("earned CRED must not be negative");
+            if (active && activeJob == null) {
+                throw new IllegalArgumentException("active job is required");
             }
-            if (fractionalElapsedMs < 0L || fractionalElapsedMs >= 60L * 60L * 1000L) {
-                throw new IllegalArgumentException("fractional elapsed time must be under one hour");
-            }
-            this.lastClaimEpochMs = lastClaimEpochMs;
-            this.rollingWindowStartEpochMs = rollingWindowStartEpochMs;
-            this.localCredEarnedInWindow = localCredEarnedInWindow;
-            this.fractionalElapsedMs = fractionalElapsedMs;
+            this.active = active;
+            this.cycleStartedAtMs = cycleStartedAtMs;
+            this.activeJob = activeJob;
         }
 
-        public long getLastClaimEpochMs() { return lastClaimEpochMs; }
-        public long getRollingWindowStartEpochMs() { return rollingWindowStartEpochMs; }
-        public int getLocalCredEarnedInWindow() { return localCredEarnedInWindow; }
-        public long getFractionalElapsedMs() { return fractionalElapsedMs; }
+        public boolean isActive() { return active; }
+        public long getCycleStartedAtMs() { return cycleStartedAtMs; }
+        public JobType getActiveJob() { return activeJob; }
     }
 
     public static final class Result {
         private final State nextState;
-        private final int localCredGranted;
-        private final int[] resourceGranted;
-        private final long simulatedHours;
+        private final boolean started;
+        private final boolean claimed;
         private final boolean clockMovedBackwards;
+        private final long remainingMs;
+        private final int localCredGranted;
+        private final Resource resourceGranted;
+        private final int resourceAmount;
 
-        private Result(State nextState, int localCredGranted, int[] resourceGranted,
-                       long simulatedHours, boolean clockMovedBackwards) {
+        private Result(State nextState, boolean started, boolean claimed,
+                       boolean clockMovedBackwards, long remainingMs,
+                       int localCredGranted, Resource resourceGranted, int resourceAmount) {
             this.nextState = nextState;
-            this.localCredGranted = localCredGranted;
-            this.resourceGranted = resourceGranted.clone();
-            this.simulatedHours = simulatedHours;
+            this.started = started;
+            this.claimed = claimed;
             this.clockMovedBackwards = clockMovedBackwards;
+            this.remainingMs = remainingMs;
+            this.localCredGranted = localCredGranted;
+            this.resourceGranted = resourceGranted;
+            this.resourceAmount = resourceAmount;
         }
 
         public State getNextState() { return nextState; }
-        public int getLocalCredGranted() { return localCredGranted; }
-        public int getCommonResourceGranted(Resource resource) {
-            if (resource == null) throw new IllegalArgumentException("resource is required");
-            return resourceGranted[resource.ordinal()];
-        }
-        public long getSimulatedHours() { return simulatedHours; }
+        public boolean isStarted() { return started; }
+        public boolean isClaimed() { return claimed; }
         public boolean isClockMovedBackwards() { return clockMovedBackwards; }
+        public long getRemainingMs() { return remainingMs; }
+        public int getLocalCredGranted() { return localCredGranted; }
+        public Resource getResourceGranted() { return resourceGranted; }
+        public int getResourceAmount() { return resourceAmount; }
         public boolean isExportable() { return false; }
         public boolean canBeTraded() { return false; }
         public boolean canBeRedeemedForICP() { return false; }
@@ -104,68 +94,47 @@ public final class LocalIdleEconomy {
 
     private LocalIdleEconomy() {}
 
-    public static boolean canAssignAnotherJob(int currentActiveJobs) {
-        if (currentActiveJobs < 0 || currentActiveJobs > MAX_ACTIVE_LOCAL_JOBS) {
-            throw new IllegalArgumentException("active job count is outside valid range");
-        }
-        return currentActiveJobs < MAX_ACTIVE_LOCAL_JOBS;
-    }
-
-    public static Result claim(State state, JobType job, long nowEpochMs) {
-        if (job == null) throw new IllegalArgumentException("job is required");
-        return claimJobs(state, new JobType[]{job}, nowEpochMs);
-    }
-
-    public static Result claimJobs(State state, JobType[] activeJobs, long nowEpochMs) {
-        if (state == null || activeJobs == null || activeJobs.length == 0) {
-            throw new IllegalArgumentException("state and at least one active job are required");
-        }
-        if (activeJobs.length > MAX_ACTIVE_LOCAL_JOBS) {
-            throw new IllegalArgumentException("too many active local jobs");
-        }
-        for (JobType job : activeJobs) {
-            if (job == null) throw new IllegalArgumentException("job entries must not be null");
+    /**
+     * First tap starts the 24-hour cycle. A later tap before completion only
+     * returns the countdown. At/after 24 hours it grants exactly one cycle,
+     * then begins a fresh cycle using selectedJob.
+     */
+    public static Result tap(State state, JobType selectedJob, long nowEpochMs) {
+        if (state == null || selectedJob == null) {
+            throw new IllegalArgumentException("state and selected job are required");
         }
         if (nowEpochMs < 0L) {
-            throw new IllegalArgumentException("nowEpochMs must not be negative");
+            throw new IllegalArgumentException("time must not be negative");
         }
 
-        if (nowEpochMs < state.lastClaimEpochMs) {
-            return new Result(state, 0, new int[Resource.values().length], 0L, true);
+        if (!state.active) {
+            State next = new State(true, nowEpochMs, selectedJob);
+            return result(next, true, false, false, CYCLE_DURATION_MS,
+                    0, Resource.NONE, 0);
         }
 
-        long oneHourMs = 60L * 60L * 1000L;
-        long elapsedMs = nowEpochMs - state.lastClaimEpochMs;
-        long totalElapsedMs = elapsedMs + state.fractionalElapsedMs;
-        long simulatedHours = Math.min(totalElapsedMs / oneHourMs,
-                MAX_HOURS_PER_CLAIM);
-        // Preserve only the sub-hour remainder. Whole hours above the four-hour
-        // per-claim ceiling are deliberately discarded rather than banked.
-
-        boolean rollingWindowExpired =
-                nowEpochMs - state.rollingWindowStartEpochMs >= ROLLING_DAY_MS;
-        long windowStart = rollingWindowExpired
-                ? nowEpochMs : state.rollingWindowStartEpochMs;
-        int earnedSoFar = rollingWindowExpired
-                ? 0 : state.localCredEarnedInWindow;
-
-        int desiredCred = 0;
-        int[] resources = new int[Resource.values().length];
-        for (JobType job : activeJobs) {
-            desiredCred += (int) (simulatedHours * job.credPerHour);
-            if (job.resource != Resource.NONE) {
-                resources[job.resource.ordinal()] +=
-                        (int) (simulatedHours * job.resourcePerHour);
-            }
+        if (nowEpochMs < state.cycleStartedAtMs) {
+            return result(state, false, false, true, CYCLE_DURATION_MS,
+                    0, Resource.NONE, 0);
         }
 
-        int remainingDailyCap = Math.max(0,
-                MAX_LOCAL_CRED_PER_ROLLING_DAY - earnedSoFar);
-        int grantedCred = Math.min(desiredCred, remainingDailyCap);
+        long elapsed = nowEpochMs - state.cycleStartedAtMs;
+        if (elapsed < CYCLE_DURATION_MS) {
+            return result(state, false, false, false,
+                    CYCLE_DURATION_MS - elapsed, 0, Resource.NONE, 0);
+        }
 
-        long fractionalRemainderMs = totalElapsedMs % oneHourMs;
-        State next = new State(nowEpochMs, windowStart,
-                earnedSoFar + grantedCred, fractionalRemainderMs);
-        return new Result(next, grantedCred, resources, simulatedHours, false);
+        // Never bank missed cycles: even after several days, pay only once.
+        JobType completedJob = state.activeJob;
+        State next = new State(true, nowEpochMs, selectedJob);
+        return result(next, true, true, false, CYCLE_DURATION_MS,
+                LOCAL_CRED_PER_CYCLE, completedJob.resource, completedJob.resourcePerCycle);
+    }
+
+    private static Result result(State state, boolean started, boolean claimed,
+                                 boolean clockMovedBackwards, long remaining,
+                                 int cred, Resource resource, int quantity) {
+        return new Result(state, started, claimed, clockMovedBackwards,
+                remaining, cred, resource, quantity);
     }
 }
