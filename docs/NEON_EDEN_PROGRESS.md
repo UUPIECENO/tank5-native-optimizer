@@ -176,3 +176,21 @@
 ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售房屋和角色服務，營運者再以自有資金透過合規服務商取得 ICP；直接 ICP 商品付款需律師書面確認後才開啟；自願無對價 ICP 支持獨立處理。詳見 [ICP 合規營收計畫](NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md)。
 
 **H25 尚未新增遊戲程式／官網／Canister／真實 ICP 付款／APK／實機畫面。** 以上全部是規格和工程決策。
+
+
+---
+
+# H28 最新進度 — Global 成長反哺 Local（部分程式模型已新增）
+
+**產品決策：雙向體驗、單向經濟。** 全球大世界職業／等級／裝備精通／Boss 勝利，解鎖本地世界新生活活動、派工、材料、研究和工坊圖樣；本地任何經濟成果都不能回流全球。
+
+- 每個全球職業解鎖本地專屬活動：Breaker 機械工坊、Signalist 訊號校準、Ghost 遺跡調查、Interface 共生研究、Merchant 商隊、Glitched 異常研究。
+- 全球 Boss 勝利解鎖本地零心記憶研究。
+- 全球裝備精通 tier 1–4 解鎖本地工坊配方／展示圖樣，不複製鏈上原裝備。
+- 本地 24 小時派工收益：Lv.1–9 = 20、Lv.10–24 = 22、Lv.25–49 = 24、Lv.50–79 = 26、Lv.80–100 = 28 Local CRED；普通材料每階段 +1，最高 +4。
+- 派工仍然全帳號一個槽、24 小時點一次；缺席多日最多只領一輪。
+- Local CRED 不可交易／兌 ICP／轉 World CRED；本地裝備、Boss 和故事也不能同步成全球資產。
+- 新增 LocalProgressionBenefits.java、更新 LocalIdleEconomy.java，新增 H28 JVM tests；Full Native CI 已加入該類編譯。
+- 新增 H28 架構文件與圖解。
+
+**實作界線：**目前是 Java domain model 和 JVM tests，尚未接入線上簽章 global profile API、派工 UI、既有 RPG save 或 Canister。Android Keystore／AES-GCM/AtomicFile 仍需 Full APK CI 驗證。
