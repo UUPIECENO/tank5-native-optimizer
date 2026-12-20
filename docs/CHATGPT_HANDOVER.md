@@ -1415,3 +1415,53 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 3. 加 instrumentation screenshot test，擷取雨港、NPC、補給商店、診所支線畫面；標示 emulator／真機。
 4. 補任務完整度、地圖碰撞、inventory、敵人 AI／Boss。
 5. 再實作 CRED-only 城市轉蛋、衣櫃和強化，不引入付費 CRED。
+
+
+---
+
+# H20. 2026-12-20 — 最終一致性核對、run #30 APK 基線與新聊天交接方式
+
+> 這是目前最新交接節點。較早 H16 是 Canvas 初版兩位 NPC 的歷史快照；H19/H20 反映後續加入商店、診所支線、第三位 NPC 和 full-native APK run #30 的最新狀態。請勿把 H16 的當時狀態當成目前狀態。
+
+## 1. 最新可驗證 source
+
+- 最新相關 gameplay source commit：e4be15319f1fb57324ef553c017efd9380914de2。
+- 最新原型範圍：三 NPC、季衡有限庫存補給商店、黎醫師診所補給支線、主線資料終端、簡易巡邏機械、CRED／藥包／彈藥／轉運票、小型 SharedPreferences save。
+- 完整工程清單：docs/NEON_EDEN_ENGINEERING_AUDIT.md。
+- 真實截圖索引：docs/NEON_EDEN_SCREENSHOT_LOG.md。
+
+## 2. Run #30 Full Native APK
+
+- Run：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048，success。
+- Job：156133624825，完整步驟成功。
+- Artifact：17355757397，TANK5-Native-Optimizer-Full-APK。
+- ZIP size：118,999,783 bytes；ZIP SHA-256：53ac425d8b3fb3288e5a66670b59d2c173255e75dcb6eef69cf8be39c3a1051e。
+- APK size：142,093,874 bytes；APK SHA-256：ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
+- Package：dev.nxnative.android.tank5；versionName 0.1.2；versionCode 100200；ABI arm64-v8a。
+- 驗證通過：真實 Prepare engine、pack 資產、16 KB zipalign、apksigner、16 個 ARM64 ELF PT_LOAD alignment 0x4000。
+- Debug APK；尚未 TANK5 真機驗收；無 emulator／TANK5 真實 screenshot PNG artifact。
+
+## 3. 最新使用者確認的遊戲貨幣界線
+
+六城轉蛋、裝備強化、保護材料、城主津貼全部使用正常遊玩取得的 CRED，不是付費項目。永不出售 CRED／抽數／強化／防爆材料，不可用台幣／信用卡／Google Play／ICP／其他 token 或付費禮包／通行證間接取得；CRED 不可兌換 ICP／現金、不上鏈。城主分成是遊戲內 CRED 重分，不是真實收益。開發者 ICP 收益只來自 X 推廣後玩家自願直接轉帳開發者自有錢包，沒有任何遊戲權益回饋。
+
+## 4. 真實圖片狀態
+
+- 原型 source 有 Canvas HUD、NPC、商店和診所支線。
+- 目前沒有 App 執行後的 screenshot PNG artifact，也沒有 TANK5 真機截圖。
+- 進度 SVG 是資訊圖，不能當作遊戲畫面。
+- 下一階段第一項是成功啟動 run #30 APK，擷取 emulator／TANK5 真實畫面，記錄 source commit、APK version、裝置、解析度、測試步驟和 SHA-256。
+
+## 5. 新聊天如何接手
+
+使用者只需在新聊天貼入以下文字即可，不需要重新解釋產品需求：
+
+> 請接手 GitHub 專案 UUPIECENO/tank5-native-optimizer，唯一開發分支 tank5/9400e-g720mc12-foundation，Android package dev.nxnative.android.tank5。先完整讀取 docs/NEXT_CHAT_PROMPT.md、docs/NEON_EDEN_ENGINEERING_AUDIT.md、docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md、docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md、docs/NEON_EDEN_SCREENSHOT_LOG.md 和 docs/CHATGPT_HANDOVER.md 最新 H20。只做 8849 TANK5 Android，不做 PC；保留原 Switch Native／Peanuts Native。
+>
+> 最新 source 已有獨立 NeonEdenActivity／Canvas、雨港手動移動、霧雀／季衡／黎醫師三位 NPC、季衡有限庫存補給商店、黎醫師診所補給支線、CRED／醫療包／彈藥／轉運票和小型本機存檔。對應 Full Native APK run #30 成功（run ID 50600319048，artifact ID 17355757397，source commit e4be15319f1fb57324ef553c017efd9380914de2）。它是 Debug APK，沒有 TANK5 真機驗收，也沒有遊戲實際 screenshot PNG。
+>
+> 第一階段先用 run #30 APK 在 TANK5 真機驗收，再加 emulator instrumentation screenshot tests，擷取雨港、三位 NPC、商店和診所支線真實畫面並上傳 Actions artifact；模擬器和真機分開標示。之後完成 15–25 分鐘主線／多支線／多解法、正式 inventory、地圖碰撞、敵人 AI 和 Boss。
+>
+> 硬性遊戲規則：玩家手動探索、不做自動尋路／掛機；職業經劇情導師與轉職試煉解鎖，含行商師；裝備沒有耐久／修理／折舊／死亡掉落；怪物 Bio-Trace 卡和 Boss 卡稀有；六城公會攻城與城主制度；六城轉蛋和 +1 至 +12 強化只使用遊戲內賺取的 CRED，絕不出售 CRED／抽數／強化次數／保護符，也不接受台幣、Google Play、ICP 或任何間接付費。城主分成只是 CRED 重分，不是真實收益。開發者 ICP 收益只透過 X 推廣後玩家自願直轉開發者自有錢包，無遊戲權益回饋。
+>
+> 每個聊天階段都必須更新 README、Progress、Master Prompt、UI Spec、Worklog、Handover、NEXT_CHAT_PROMPT、Screenshot Log 和資訊圖。只報告真實程式／CI／真機結果；不把概念圖當實機圖，不把 CI success 當真機測試，不把規格當已實作。
