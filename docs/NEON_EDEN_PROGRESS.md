@@ -1,3 +1,19 @@
+# H39.1｜純程式角色像素圖集與自動驗證通過（2026-12-20）
+
+**本輪已提交 GitHub：** `12d7c57dea3725c526ecc5f3115be5e018369c23`
+
+- 新增 `games/neon_eden_steam/scripts/pixel_character_atlas.gd`：玩家、季衡、余姨、黎醫師各有獨立輪廓、服裝色盤及兩張步行／動態影格。
+- 雨港場景已改用角色圖集繪製；玩家移動會切換步行影格，NPC 有輕微待機循環。
+- Smoke test 新增四角色圖集、玩家動畫影格差異、NPC 輪廓差異、未知角色防呆檢查。
+- **Godot Core CI #50627954757：success**；Godot 4.8 專案解析及核心遊戲測試全部成功。
+- **TANK 5 Android validation #50627954753：** 截至本段更新時仍在 Android SDK 後續建置流程，尚未確認 APK build／upload 結果；不要把 Godot CI 當 Android APK 驗證。
+- 美術仍是程式化第一階段：尚未完成四方向動畫、表情／動作影格、碰撞與自由探索街區、室內和正式 runtime 截圖。不可宣稱達成商業級美術驗收。
+- 不使用任何生圖額度。下一步：四方向移動／碰撞／可探索區域，再補動作動畫與 runtime 畫面驗收。
+
+**最新工作入口：** `games/neon_eden_steam/project.godot`；交接先讀 `docs/GPT_START_HERE.md`。
+
+---
+
 # H39 Steam／程式化像素美術／雨港首個可操作場景（2026-12-20）
 
 **給人類看的進度：** NEON EDEN 已新增獨立 Steam／PC Godot 專案。雨港街區開始以程式直接繪製 2D 像素場景和人物，遊戲核心含調查、對話、兩個結局、釣魚、修理、熱湯、經濟與本機存檔。這是第一個垂直切片，不是完整遊戲或最終美術。

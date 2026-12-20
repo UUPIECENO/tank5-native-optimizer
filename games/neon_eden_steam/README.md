@@ -35,3 +35,9 @@
 `games/neon_eden_steam/project.godot`
 
 自動測試由 GitHub Actions 執行；不要求使用者手動操作開發命令。
+
+
+## H39.1 更新（2026-12-20）
+- 已新增 `scripts/pixel_character_atlas.gd`，四名主要角色有獨立像素輪廓、色盤與兩影格動態。
+- `rainport_world.gd` 已整合圖集；Godot Core CI #50627954757 的專案解析與核心測試成功。
+- 尚待四方向／多動作動畫、碰撞與探索空間、實際視窗截圖及使用者美術驗收。
