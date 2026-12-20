@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FF070D19</color>
-    <color name="bn_bg">#FF070D19</color>
-    <color name="bn_card">#FF0D1829</color>
-    <color name="bn_card_stroke">#FF20334A</color>
-    <color name="bn_tint">#FF10273A</color>
-    <color name="bn_banana">#FF22D3EE</color>
-    <color name="bn_banana_deep">#FF0898B6</color>
-    <color name="bn_on_banana">#FF04121E</color>
-    <color name="bn_text">#FFEAF6FF</color>
-    <color name="bn_text_2">#FF9FB8CC</color>
-    <color name="bn_accent">#FFFFB54A</color>
-    <color name="bn_leaf">#FF16415A</color>
-    <color name="bn_on_leaf">#FFEAFBFF</color>
-    <color name="bn_danger">#FFFF947F</color>
-    <color name="bn_danger_tint">#FF3D2024</color>
-    <color name="bn_warn_tint">#FF3B301B</color>
+    <!-- Night mode deepens the same Cyberpunk Forge palette without lowering text contrast. -->
+    <color name="ic_launcher_background">#FF050711</color>
+    <color name="bn_bg">#FF050711</color>
+    <color name="bn_card">#FF0C1223</color>
+    <color name="bn_card_stroke">#FF202D49</color>
+    <color name="bn_tint">#FF121B33</color>
+    <color name="bn_banana">#FF42E9FF</color>
+    <color name="bn_banana_deep">#FF0E92B5</color>
+    <color name="bn_on_banana">#FF020D17</color>
+    <color name="bn_text">#FFF1F8FF</color>
+    <color name="bn_text_2">#FFA6B7D2</color>
+    <color name="bn_accent">#FFFFB45C</color>
+    <color name="bn_leaf">#FF302050</color>
+    <color name="bn_on_leaf">#FFF2EBFF</color>
+    <color name="bn_danger">#FFFF7898</color>
+    <color name="bn_danger_tint">#FF35182E</color>
+    <color name="bn_warn_tint">#FF352516</color>
 </resources>
