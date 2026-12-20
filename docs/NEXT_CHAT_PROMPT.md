@@ -99,7 +99,7 @@
 - 它是 Debug APK，不是正式 Release；CI success 不等於 TANK5 真機驗收，也不表示 RPG 已存在。
 - 此 artifact 的原始建置 source commit 是 zh-TW 第一批程式修改的 commit，不包含本次 RPG 文件變更。
 
-## 6. 下一階段 G1 — 直接動手，不要再只寫企劃
+## 必讀商業化補充\n\n閱讀 `docs/NEON_EDEN_MONETIZATION_PLAN.md`，遵守 Play／Direct 付款渠道隔離、ICP Ledger 核驗、cycles 預算與無收入不得宣稱有收入的原則。收益策略已文件化，但商城、付款、Canister 和實際交易均未實作。G1 可玩內容與玩家測試優先，不能先做真錢包付款。\n\n## 6. 下一階段 G1 — 直接動手，不要再只寫企劃
 
 ### 第一輪：先查工程底層
 1. 讀 `AGENTS.md`、`PEANUTS.md`、`README.md`、本檔、`docs/CHATGPT_HANDOVER.md` 最後一節、RPG direction、progress、UI spec 和最新 WORKLOG。
