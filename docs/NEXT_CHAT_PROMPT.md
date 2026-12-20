@@ -76,7 +76,7 @@
 
 ### RPG 程式狀態
 
-**只有 G0 企劃／規格／圖解文件。G1–G9 未完成。**
+**最新真實狀態：G0 文件完成；G1-a 已有 Android Canvas 互動原型源碼；完整 G1-b 垂直切片、成功的新 source APK、截圖與 TANK5 真機驗收尚未完成。** 若本檔其他歷史段落仍寫 G1 完全未實作，以最新 H16／工程盤點報告為準。
 - RPG Activity／Renderer／真正可玩場景：未實作。
 - 城市地圖、碰撞、角色、戰鬥、槍械、潛行、駭入：未實作。
 - NPC、派系、任務分支、城市後果、公寓、存檔：未實作。
@@ -227,7 +227,7 @@ Google Play 官方政策對 P2P tip 有例外：100% 交付創作者且不提供
 - `docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md`：手動探索、開放城市、主支線、劇情職業轉職、五種初階職業（破陣者、訊網師、幽行者、界面客、**行商師**）、商人跨區域攤位／補給／鑑價／義體校準／寄售／交通與撤離服務、怪物專屬 Bio-Trace 刻印卡、Boss 稀有卡、裝備插槽、拆卡、玩家市場、物品唯一 ID 與防複製規格。
 - `docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md`：目前第一階段收入是 X 推廣後玩家自願直轉 ICP 到開發者本人控制的錢包；不代收、不託管、不代轉、不抽佣、不給遊戲內回饋。候選錢包字串沒有核驗前不可公開。
 - `docs/NEON_EDEN_MONETIZATION_PLAN.md`：收入策略、APK 修改風險、權益保護和市場長期規劃。
-- `docs/NEON_EDEN_SCREENSHOT_LOG.md`：所有真實遊戲截圖的證據登記；目前明確記錄**沒有 RPG 實機截圖**。
+- `docs/NEON_EDEN_SCREENSHOT_LOG.md`：所有真實遊戲截圖的證據登記；目前明確記錄**已有原型 source，但尚無 RPG 實際執行截圖**。
 - `assets/neon-eden-progress-dashboard.svg`：可視化進度資訊圖，不是遊戲畫面。
 
 最新使用者明確要求：
@@ -240,7 +240,7 @@ Google Play 官方政策對 P2P tip 有例外：100% 交付創作者且不提供
 
 ### 真實畫面要求
 
-不能用概念圖冒充實機畫面。G1 實作完成前，首頁應明確標示沒有 NEON EDEN RPG 實機圖片。G1 必須加入 Android instrumentation／UI screenshot 測試，將真實 APK 執行畫面存為 GitHub Actions artifact；每張圖記錄 commit、APK version、裝置（emulator 或 TANK5）、日期、解析度和測試路徑。模擬器圖不得標真機。
+不能用概念圖冒充實機畫面。G1-a 原型 source 已存在，但在成功建置並執行前，首頁仍應明確標示沒有 NEON EDEN RPG 實機圖片。G1 必須加入 Android instrumentation／UI screenshot 測試，將真實 APK 執行畫面存為 GitHub Actions artifact；每張圖記錄 commit、APK version、裝置（emulator 或 TANK5）、日期、解析度和測試路徑。模擬器圖不得標真機。
 
 ### G1 直接執行
 先工程盤點，再建立獨立 RPG Activity／Renderer 和雨港下層 15–25 分鐘垂直切片；保留原 Switch Native 功能。切片需手動探索、碰撞、NPC、主支線、多解法、戰鬥、Boss、存檔與觸控／控制器。職業、行商師、怪物卡和市場在 G1 playable foundation 後逐階段加，不得只繼續寫企劃。
@@ -278,3 +278,32 @@ G1 原生可玩切片優先；六城、公會戰、城主稅收與經濟系統�
 此階段已文件化，尚未實作。G1 原生可玩切片仍是下一個程式里程碑。
 
 > **最新裝備決策補充：行商師不提供玩家裝備修理，遊戲沒有裝備耐久或修理系統。商人服務是補給、販售、鑑價、製作、改造、義體校準、插槽／刻印處理、寄售與物流。**
+
+
+---
+
+# 最新程式狀態校正（2026-12-20）— G1-a 原生原型已存在
+
+本節優先於本文件較早的「只有 G0 文件／G1 尚未開始」敘述。詳細證據見 [docs/NEON_EDEN_ENGINEERING_AUDIT.md](NEON_EDEN_ENGINEERING_AUDIT.md)。
+
+**已存在源碼：**
+- MainActivity.buildHome()：TANK5 首頁已顯示「進入 NEON EDEN」入口。
+- AndroidManifest.xml：已註冊 .NeonEdenActivity。
+- NeonEdenActivity.java：獨立全螢幕 Activity，生命週期會 pause／resume／dispose。
+- NeonEdenCanvas.java：Android Canvas 雨港場景、手動觸控搖桿、D-pad／鍵盤／搖桿軸、兩位固定 NPC、資料終端、簡易任務階段、單一巡邏機械攻擊和小型 SharedPreferences 存檔。
+
+**未完成：** 完整任務、第三位 NPC、對話／支線分支、正式地圖、敵人 AI、Boss、背包與真正掉落、職業、行商商店、裝備與卡片、音樂音效、正式美術、Instrumentation、畫面 artifact、TANK5 真機驗收和 ICP。佔位 Canvas art 不是最終美術。
+
+舊 run #23（50593888676）的 artifact 建置 source 早於 G1-a 原型；不能用來聲稱 prototype 已經成功 build。Run #25（50599797851）被取消。Run #159（50599893340）盤點時正在 build UI／launcher integration APK，下一聊天要查最終結果；若沒有成功 artifact，重新執行 full-native APK workflow。
+
+## G1-b 直接接著做
+
+1. 不要重建／取代現有 Activity 入口；先讀工程盤點報告和 Canvas。
+2. 成功建置最新 G1-a source，記錄 APK／Artifact／hash／package／version／16 KB 檢查。
+3. 加 instrumentation screenshot test 和 Actions artifact，先取得 emulator 真實畫面；TANK5 真機測試另外做。
+4. 補第三位 NPC、正式任務狀態／完成條件、完整街區碰撞和室內入口。
+5. 加 inventory／drops／真正保存的物品與任務狀態。
+6. 加敵人 AI 和真正 Boss 機制；不是只增加敵人 HP。
+7. 之後才接職業／轉職、行商、刻印卡、六城攻城與經濟系統。
+
+每階段必須同步更新首頁、Progress、Master Prompt、UI spec、Worklog、Handover、NEXT_CHAT_PROMPT、Screenshot Log、架構／進度圖；回讀確認後再交接。
