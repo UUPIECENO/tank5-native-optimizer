@@ -56,7 +56,7 @@ Full Native workflow 會編譯／執行：
 - Hybrid economy tests：24 小時單輪、不補發多輪、帳本序列化還原、Local CRED 和素材領取、時鐘倒退不發獎、損壞 payload 拒絕、AES-GCM 密文篡改及錯誤金鑰拒絕。
 - 完整 Android ARM64 Debug APK build、原生 Prepare engine 與原有 package validation（由 Full Native workflow 執行）。
 
-H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不是 H29 新程式的測試證據**。H29 Full Native run #62 已確認 JVM rules validation 與真正 on-device Prepare engine step 成功；完整 Android Gradle APK build 尚待完成，不能當成 APK 成功。
+H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不是 H29 新程式的測試證據**。H29 Full Native run #62 已確認 JVM rules validation 與真正 on-device Prepare engine step 成功，但 Gradle APK compile 因 `resourceDisplayName(Resource)` 未定義而失敗。已修正為 `dispatchResourceName(Resource)`（commit `0ea848ace13dd740631040017ac58488535cdc69`）；新 Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) 已再次通過 JVM rules validation 與 Prepare engine，最後查詢時 Gradle APK build 仍在執行，不能當成 APK 成功。
 
 ## 6. 下一階段
 
@@ -65,3 +65,8 @@ H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不�
 3. 建立權威 global profile snapshot API，使用服務端簽章或 Canister 查詢資料；失效／離線則退回 Starter profile。
 4. 將全球職業、等級、Boss 勝利、裝備精通接到本地工作卡和收益階級。
 5. 後續再建 ICP Canister 與全球大世界；任何本地資料不得變更全球資產。
+
+
+## H29 compile 修正補記
+
+上一輪 Android Java compile 指出 `resourceDisplayName(Resource)` 未定義；現改為該 Canvas 已存在的 `dispatchResourceName(Resource)`。這是單一顯示文字方法名稱修正。Full Native run #63 正在重新執行完整 APK build，結果需以 Actions 最終狀態核對。
