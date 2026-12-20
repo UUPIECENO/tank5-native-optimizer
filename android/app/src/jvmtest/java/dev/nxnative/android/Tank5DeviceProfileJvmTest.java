@@ -25,6 +25,9 @@ public final class Tank5DeviceProfileJvmTest {
         check(Tank5DeviceProfile.isTank5Model("8849", "TANK 5"), "TANK 5 model recognition");
         check(Tank5DeviceProfile.isTank5Model("8849", "8849 TANK 5"), "TANK 5 full model recognition");
         check(!Tank5DeviceProfile.isTank5Model("Samsung", "Galaxy S24"), "do not identify other devices as TANK 5");
+        check(Tank5DeviceProfile.isTank5Device("8849", "TANK 5", ""), "identify TANK5 by model when SoC is hidden");
+        check(Tank5DeviceProfile.isTank5Device("Other", "Unknown", "MT6989T-e"), "identify TANK5 SoC even if model string is hidden");
+        check(!Tank5DeviceProfile.isTank5Device("Xiaomi", "15T Pro", "MT6989"), "do not classify non-TANK5 Dimensity 9300 as TANK5");
         check(!Tank5DeviceProfile.allowAutomaticMaliSx2("8849", "TANK 5", "MT6989T-e", "Immortalis-G720 MC12"),
                 "do not auto-install an unvalidated driver on TANK5");
         check(!Tank5DeviceProfile.allowAutomaticMaliSx2("8849", "TANK 5", "", "Immortalis-G720 MC12"),
