@@ -170,7 +170,7 @@
 
 <badge color="success">G1-a 原生互動原型源碼已存在</badge> <badge color="warning">G1-b 完整垂直切片尚未完成</badge>
 
-**目前不再是只有 G0 文件：G1-a 已有 TANK5 Home 入口、獨立 NeonEdenActivity、NeonEdenCanvas 雨港場景、手動移動、兩位 NPC、資料終端、簡易巡邏機械攻擊／本機存檔。** 但這只是互動原型，不是完整垂直切片；完整主線、支線、第三位 NPC、正式地圖／碰撞、敵人 AI、Boss、背包／掉落、聲畫、職業／行商、刻印卡／市場與 ICP 功能仍未完成。詳見 [G1 原生原型工程盤點](NEON_EDEN_ENGINEERING_AUDIT.md)。
+**目前不再是只有 G0 文件：G1-a 已有 TANK5 Home 入口、獨立 NeonEdenActivity、NeonEdenCanvas 雨港場景、手動移動、三位 NPC、資料終端、簡易巡邏機械攻擊／本機存檔。** 但這只是互動原型，不是完整垂直切片；完整主線、支線、第三位 NPC、正式地圖／碰撞、敵人 AI、Boss、背包／掉落、聲畫、職業／行商、刻印卡／市場與 ICP 功能仍未完成。詳見 [G1 原生原型工程盤點](NEON_EDEN_ENGINEERING_AUDIT.md)。
 
 因此目前**沒有真正 NEON EDEN RPG 實機遊戲截圖**。以下只有概念／架構／進度資訊圖：
 - [城市玩法架構示意圖](../assets/neon-eden-city-rpg-direction.svg) — 非遊戲截圖。
@@ -260,7 +260,7 @@
 
 **已存在程式：** 首頁入口、獨立 Activity、Canvas 雨港街區、手動移動、鏡頭、簡單碰撞、三位固定 NPC（霧雀、季衡、黎醫師）、資料終端、兩段主線線索、巡邏機械攻擊、季衡有限庫存補給商店、黎醫師診所補給支線、CRED／藥包／彈藥／轉運票、SharedPreferences 保存玩家位置／任務、敵人、貨幣與庫存。
 
-**還沒通過驗證：** 本原型的新 source 尚未取得成功 full-native APK artifact；尚無 emulator screenshot artifact；尚未 TANK5 真機驗收。Run #23 的舊 APK 不包含這批原型。run #25 取消；run #159 在盤點時處於 build step，需查終態。
+**還沒通過驗證：** 商人商店／診所支線 source 已由 full-native APK run #30 成功建置；尚無 emulator screenshot artifact；尚未 TANK5 真機驗收。Run #23 的舊 APK 不包含這批原型。run #25 取消；run #159 UI-only debug build success 但 source 較舊；run #30 full-native success for current merchant/clinic source.
 
 ![G1 原生原型進度圖（不是遊戲畫面）](../assets/neon-eden-progress-dashboard.svg)
 
@@ -374,3 +374,26 @@
 - 這個 artifact 的來源 commit 是上述 source commit；後續 README／交接文件提交不會改變這個 APK 內的程式內容。
 
 下載：[GitHub Actions run #30 與 APK artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)。
+
+
+---
+
+## 最新完整原生 APK 與實際商店／支線程式（2026-12-20）
+
+<badge color="success">Full-native APK CI run #30 成功</badge>
+
+- Source commit：e4be15319f1fb57324ef553c017efd9380914de2
+- [GitHub Actions run #30](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
+- Artifact ID：17355757397；ZIP SHA-256：53ac425d8b3fb3288e5a66670b59d2c173255e75dcb6eef69cf8be39c3a1051e
+- APK SHA-256：ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da
+- Package：dev.nxnative.android.tank5；versionName 0.1.2；versionCode 100200；ARM64。
+- 已驗證：real Prepare engine、assets/pack/python.zip／tools.zip／version.txt、zipalign 16KB、apksigner、16 個 ARM64 ELF PT_LOAD 0x4000。
+- 這是 Debug APK，不是 Release；未做 TANK5 真機測試，沒有 App 執行後的 screenshot artifact。
+
+### G1-a 已有互動內容補充
+- 霧雀、季衡、黎醫師三位 NPC。
+- 季衡有限庫存商店：醫療包 35 CRED、彈藥包 25 CRED、轉運票 60 CRED；存量與購買會保存。
+- 黎醫師診所支線：買醫療包後交付，完成可得 55 CRED。
+- 主線資料終端調查報酬 80 CRED；簡易巡邏機械回收報酬 12 CRED。
+- CRED 在本原型是遊戲幣；六城轉蛋／強化未來也只用遊戲內 CRED，永不出售、充值或換 ICP。
+- 商店和支線已寫入原生 Canvas；六城轉蛋／衣櫃／+9 強化尚未實作。
