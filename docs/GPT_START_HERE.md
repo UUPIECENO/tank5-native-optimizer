@@ -1,5 +1,7 @@
 # GPT_START_HERE.md — NEON EDEN 專案接手入口
 
+- **H38.2 驗證狀態校正：** Android validation #601 / `50625317760` 在 Android SDK 安裝階段因後續文件提交造成的 workflow concurrency 而 cancelled，沒有進入 APK 編譯步驟；這不是程式測試失敗。#117 Full Native 與 #568 Android validation 仍是目前可確認的應用程式原始碼建置成功證據。下一個 GPT 必須重新查最新 Actions，不可把 cancelled 當作 pass 或 fail。
+
 > **給下一個 ChatGPT／GPT 工作階段的完整交接入口。先讀完這份，再開始改程式。**
 >
 > 專案不是單純的 Switch 轉檔 App。主體是 NEON EDEN 遊戲；Switch 匯入／Prepare 工具是生活技能的一部分；長期差異化目標是玩家可培養、會自主學習並能跨裝置移動的 AI 夥伴。
