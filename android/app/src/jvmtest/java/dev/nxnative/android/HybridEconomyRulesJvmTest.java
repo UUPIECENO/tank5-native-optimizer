@@ -102,6 +102,12 @@ public final class HybridEconomyRulesJvmTest {
         check(HybridWorldBoundary.maySyncFromLocal(
                         HybridWorldBoundary.DataType.COSMETIC_PREFERENCE),
                 "non-economic cosmetic preference may sync");
+        check(!HybridWorldBoundary.maySyncFromLocal(
+                        HybridWorldBoundary.DataType.NON_TRADEABLE_TITLE),
+                "local saves cannot award account titles");
+        check(!HybridWorldBoundary.maySyncFromLocal(
+                        HybridWorldBoundary.DataType.LOCAL_STORY_DISCOVERY),
+                "local saves cannot award online story discoveries");
 
         KeyGenerator generator = KeyGenerator.getInstance("AES");
         generator.init(256);
