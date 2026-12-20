@@ -307,3 +307,21 @@ NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市�
 - [收入／付款架構圖（設計示意，非已部署系統）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-revenue-architecture.svg)
 - [收益階段與進度](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
 
+
+
+---
+
+# 最新開發交接 H24｜2026-12-20
+
+**最新規格與交接全部位於唯一開發分支：**
+- [下一聊天完整提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [H24 完整交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [H24 進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+- [六城住宅與 ICP 功能規格](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md)
+- [NEON EDEN Nexus 官網與 ICP 付款](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md)
+- [六城敵對陣營、PvP 與零界單件噴裝](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)
+- [ICP 資產帳本防複製](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md)
+
+![六城住宅與 ICP 功能解鎖設計圖（非遊戲實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-housing-districts.svg)
+
+六城各有永久私人住宅，玩家在 NEON EDEN Nexus 登入後可用 ICP 一次購買，解鎖城市生活、收藏與社交功能；不賣戰力、不給 Boss 掉率或 PvP 優勢。首版採逐筆錢包付款、Ledger block 核驗；網站、Canister、房屋 UI 和真實收款目前都尚未實作。
