@@ -13,6 +13,21 @@
 
 </div>
 
+
+## 最新交接入口｜新聊天請先讀這裡
+
+![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-city-rpg-direction.svg)
+
+**下一個 ChatGPT 聊天請先讀獨立完整提示詞：** [NEXT_CHAT_PROMPT.md](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)。裡面包含固定產品範圍、最新 RPG 方向、已完成／未完成、CI 證據、下一階段 G1 任務和每階段強制交接清單，避免新聊天只讀到過期歷史資訊。
+
+- [最新交接提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [最新 H11 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [原創 2D 開放城市 RPG 詳細設計](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
+- [可驗證進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+
+---
+
+
 ---
 
 ## 這是一個什麼工具？
