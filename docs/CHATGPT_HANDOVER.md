@@ -1655,3 +1655,43 @@ H25 完成世界、遊戲規則、收入方案與交接文件更新；沒有新�
 6. 收款前取得台灣律師書面意見並完成消費者契約、退款、稅務、Play／Direct APK 分流。
 
 **H25 結論：中央中立城成為六城以外的 PvP／主線 Boss 核心；神機錯亂者住宅在中央城且不提供安全；ICP 收益改為合法可持續路線，不使用規避監管的包裝。**
+
+
+---
+
+# H28. 2026-12-20 — Global progression 解鎖 Local 生活活動與每日收益
+
+## 使用者最新決策
+全球鏈上大世界的冒險、互動、職業轉職、提升等級和裝備收集，應該使本地世界可做的事情與收益增加。本地派工仍然像 Pi 一樣 24 小時點一次。
+
+## H28 正式規則
+- 採用雙向體驗、單向經濟：Global → Local 解鎖活動和本地收益；Local → Global 永遠不能把本地經濟或角色成長變成全球權益。
+- 全球職業解鎖專屬本地派工：Breaker 機械工坊、Signalist 訊號校準、Ghost 夜間遺跡調查、Interface 共生溫室研究、Merchant 城際商隊、Glitched 異常研究。
+- 全球 Boss 勝利至少一次解鎖本地零心記憶研究。
+- 全球裝備精通 tier 1–4 解鎖本地工坊圖樣、裝備材質研究、住宅展示；不複製鏈上原裝備、asset_id、數值或交易權。
+- 全球角色等級分段提升本地每日派工：Lv.1–9 = 20、Lv.10–24 = 22、Lv.25–49 = 24、Lv.50–79 = 26、Lv.80–100 = 28 Local CRED／24h。普通材料各階段 +1，最高 +4。
+- 每帳號一個派工週期。第一次點擊開始 24 小時；時間到後再次點擊領取上一輪並開始下一輪；缺席多日只領一輪。
+- 本地 CRED 永遠不可交易、兌 ICP、轉 World CRED 或上鏈。本地裝備、卡片、寵物、任務、故事、等級、Boss 結果也不能同步成全球資產。
+- 只有無經濟價值的純外觀偏好可以由本地同步到帳號。
+- LocalProgressionBenefits 必須由已驗證的權威全球 profile snapshot 建立；它本身是規則計算器，不是簽章驗證器。
+
+## H28 程式與測試
+- 新增 android/app/src/main/java/dev/nxnative/android/LocalProgressionBenefits.java。
+- 更新 LocalIdleEconomy.java，加入職業專屬工作和 Boss 記憶研究工作。
+- 更新 HybridEconomyRulesJvmTest.java，測試收益階梯、職業限制、Boss 解鎖及不能鑄造全球資產。
+- 更新 Full Native APK workflow，把 LocalProgressionBenefits 加入 javac/JVM tests。
+- 新增 docs/NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md、docs/NEON_EDEN_LOCAL_SAVE_SECURITY.md、assets/neon-eden-global-local-progression.svg、H28 worklog。
+- 同步更新 NEXT_CHAT_PROMPT、Progress、Master Prompt、Gameplay Systems、UI Spec、Screenshot Log。
+
+## H28 實作邊界
+已新增 Java domain rules 與 JVM tests，尚未接上全球 account snapshot API／簽章驗證、派工 UI、工坊場景、LocalSaveVault 的既有遊戲存檔整合或 ICP Canister。不能把它們稱為完整上線功能。CI 仍須回報實際執行結果。
+
+## 下一步
+1. 查看 Full Native CI 的 JVM 測試和 Gradle APK build；失敗即修正。
+2. 實作權威 global profile snapshot endpoint／簽章驗證；無效或離線時使用 Starter tier，不信任本地填寫的 global level。
+3. 接入本地派工 UI：一個 24 小時按鈕、工作類型、倒數、Local CRED 收益階級和材料回報。
+4. 接入職業生活活動、Boss 記憶研究、裝備精通工坊圖樣與住宅展示。
+5. 把 AndroidLocalSaveVault 接到實際 RPG save flow，保留備份／遷移和安全回復。
+6. 仍未建立 ICP Canister 或全球伺服器，下一步要先建立資料模型與 local replica tests。
+
+**H28 結論：全球冒險越深入，本地生活越豐富；但本地資產永遠不能反向鑄造全球價值。**
