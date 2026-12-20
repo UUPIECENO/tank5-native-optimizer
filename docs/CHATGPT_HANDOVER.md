@@ -342,3 +342,170 @@ Cyberpunk Forge 色彩語言：午夜藍黑、電光青、紫光、琥珀提示�
 6. 每一階段必須 commit GitHub、更新產品頁、UI 規格、交接文件及 WORKLOG，並在回覆末尾給出下一新聊天可直接複製的完整提示詞。
 
 不要詢問已經確定的產品範圍；自行做安全、可回復、可驗證的決策並直接完成。
+
+
+---
+
+# G. 最新交接覆蓋規則（2026-12-20）— XCI／NSP 掌上主機、搖桿不遮擋、多語言與懶人流程
+
+> **本節是目前最新權威交接，優先於本文件較早的歷史段落和舊提示詞。** 專案仍只做 Android 手機端，不得切回 Windows／PC／桌面版。
+
+## G1. 使用者最新確認的產品目標
+
+使用者要求本工具真正成為 **8849 TANK 5 上可以在手機端匯入 XCI／NSP、處理遊戲並遊玩，並具有直覺介面與控制器整合的 Android 掌上主機平台**。以下需求已列入產品規格：
+
+1. 使用者在手機選擇自己合法取得的 XCI／NSP（以及程式支援的 NSZ／XCZ）遊戲備份。
+2. App 自動檢查檔案、所需 keys、儲存空間、遊戲版本、更新與 DLC。
+3. 手機端原生匯入器自動選擇直接讀取或建立 `.nup`，接著執行 Prepare。
+4. Prepare 完成後一鍵啟動遊戲、保存狀態並顯示診斷。
+5. 接上實體搖桿時虛擬按鍵應自動隱藏，不應遮住遊戲畫面。
+6. 支援多國語言；繁體中文與英文優先。
+7. 新手不必懂 Vulkan、NCA、RomFS、ExeFS、shader 或 Title ID，只要依照「現在狀態 → 代表什麼 → 下一步」完成操作。
+8. 採本機優先的 GPT 式智慧診斷：讀取目前狀態、分類問題、白話解釋、提供安全建議、使用者同意後才執行、保留處理結果。不要強制付費 AI API，也不得默默上傳遊戲檔、金鑰或存檔。
+
+這些是產品目標，不得把尚未開發或尚未在 TANK5 真機驗證的功能寫成已完成。
+
+## G2. 原始碼已確認的 XCI／NSP 能力
+
+本分支原始碼已有下列路徑，不是從零開始：
+
+- `android/app/src/main/java/dev/peanuts/importer/Native.java`：原生介面文件記載 NSP／XCI／NSZ／XCZ → `.nup`，使用者自行提供 keys。
+- `android/app/src/main/java/dev/peanuts/build/Importer.java`：將 native importer 串接 Android Build／Prepare。
+- `android/app/src/main/java/dev/peanuts/pack/FirstImport.java`：NSP／XCI Build 可產生遊戲 `.nup`。
+- `android/app/src/main/java/dev/peanuts/build/NspDirect.java`：未壓縮 NSP／XCI direct read／launch 路徑；壓縮 NSZ／XCZ 或 NCZ content 依格式走適當轉換流程。
+- `android/app/src/main/java/dev/nxnative/android/GameActivity.java`：direct NSP／XCI 啟動時會檢查使用者自己的 `prod.keys`。
+
+產品對外說法：原生程式已經有 XCI／NSP 等匯入、direct path 和手機 Prepare 能力；但尚未完成 TANK5 實體手機的完整逐款遊戲測試。不得承諾所有遊戲可玩。啟動、畫面、音訊、輸入、存檔、穩定性必須分開驗收。
+
+安全限制：不捆綁或散佈遊戲備份、prod.keys、firmware、BIOS，也不提供未授權下載來源。使用者必須自行合法取得檔案與 keys。
+
+## G3. 本階段已提交的實體控制器修正
+
+既有程式已包含 Android InputManager／InputDevice 偵測、實體按鍵與搖桿軸輸入、TouchControls Overlay、TouchPage 編輯器、Auto／On／Off，以及每款遊戲控制配置。
+
+原本 Auto 模式是在實體控制器第一次按鍵或移動搖桿時才隱藏觸控按鍵；本階段將它提前到控制器成功被分配給遊戲玩家時立即隱藏。
+
+本階段 code commits：
+- `48ecf05e2a13739957c8042bee57522f7ef3dac1` — `AutoHide.java`：語意改為 `padConnected()`。
+- `1cfa9587995c6aa6e38c38c73b6847e3b4fd0b23` — `TouchControls.java`：切換至 controller assigned 狀態即隱藏。
+- `8b2adfe92e50b235e6fc9dcdbac476811ee679ea` — `GameActivity.java`：`padConnected` 加入玩家時即呼叫 `controls.setGamepad(true)`。
+- `bca577d2eeceb753e694a479e9664cf83875126c` — `AutoHideJvmTest.java`：相應測試改用 `padConnected()`。
+
+最後一支控制器移除後，既有路徑會呼叫 `controls.setGamepad(false)`，讓 Auto 恢復觸控按鍵。Auto／On／Off 仍保留；使用者明確要求觸控與實體搖桿並用的特殊模式也要保留。
+
+**尚未完成：** 本次修改後的新 APK CI 正在進行；USB-C／Bluetooth 實體 TANK5 測試未做。未取得真機證據前不要說已在 TANK5 成功。
+
+## G4. App 多國語言現況
+
+- Android 資源有英文底稿 `values/strings.xml`。
+- 有部分西班牙文 `values-es/strings.xml`。
+- 尚未有完整 zh-TW App UI 資源；仍有很多 Java hard-coded English strings。
+- `GameLanguage.java` 是 Switch 遊戲內的語言選擇，不是 App UI 翻譯。
+
+下一階段先完整 zh-TW／en，再擴充 ja／ko／zh-CN／es／fr／de／pt-BR。App 語言和遊戲內語言必須分開，支援系統語言自動選擇與 App 手動鎖定；缺翻譯時回退英文。要檢查首頁、遊戲庫、匯入、Prepare、錯誤、控制器、診斷、救援、更新及 TalkBack 文案，不能只翻譯設定頁。
+
+## G5. GPT 式懶人流程目標
+
+### 新手路徑
+`辨識 TANK5 → 選擇合法遊戲備份 → 檢查檔案／keys／空間 → 自動選擇 direct 或 .nup → 一鍵 Prepare → 開始遊戲 → 監測 → 必要時救援`
+
+使用者畫面先顯示：
+- 現在狀態。
+- 這代表什麼。
+- 唯一最建議的下一步。
+- 真實的 Prepare 階段、進度、取消、重試。
+- 失敗時保留原始遊戲檔與存檔，提供安全操作。
+
+### 智慧診斷
+本機優先，採已知錯誤分類／log parser／裝置狀態與相容性資料；GPT／AI 文字解釋未來可選用，但不是必要依賴。任何 driver、檔案刪除、shader 清理、存檔還原或設定變更，都必須先說明影響並取得使用者確認。沒有量測就顯示「尚未收集」，不做假 FPS／GPU 溫度／相容率。
+
+## G6. 本階段 GitHub 發布紀錄
+
+- `747b080cc96dcaaf90481a75eedd9b571583ef1f` — 新增 `assets/tank5-console-experience.svg`，說明 XCI／NSP 到遊戲、控制器 Auto Hide、多語言及懶人流程。
+- `c50ec7e101bee9ad4195edbd7989f4daf308ac92` — 更新 `docs/TANK5_CYBERPUNK_UI_SPEC.md`，加入第 10 節完整功能與驗收規格。
+- `da8ad95b55d4e9b014a696c639b0bbd46a04c41d` — 更新 TANK5 開發分支 README，含功能現況總表與圖片。
+- `14e6c9758814a75c06b4966e343fe25b54c98a00` — 更新預設 main README 首頁，使專案首頁看得到這個產品方向與進度。
+- `8c8c3e2d2a568d2e90aa478d6cafc29d0a25c6bb` — 建立本階段 worklog。
+
+重要頁面：
+- 專案首頁：`https://github.com/UUPIECENO/tank5-native-optimizer`
+- TANK5 branch：`https://github.com/UUPIECENO/tank5-native-optimizer/tree/tank5/9400e-g720mc12-foundation`
+- 產品圖：`https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/assets/tank5-console-experience.svg`
+- 詳細規格：`https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/TANK5_CYBERPUNK_UI_SPEC.md`
+- Worklog：`https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/WORKLOG/2026-12-20-console-experience-xci-controls-localization.md`
+
+## G7. Actions 建置狀態
+
+- 修改前最近一次完整 APK CI run #17：`50591993983`，head `a7fe6a271af411e810de6e61d5397b3eb4bc8a8f)，完整 native Prepare、APK build、verify engine、artifact upload 都成功。
+- Artifact ID：`17352770412`。
+- Artifact ZIP digest：`4dd657c8ef13c72c29402b72c1d5bebdbdd41693782baef031c8d51f0d11442e`；此為 ZIP digest，不是 APK 本身 SHA-256。
+- Run #17 在此次 controller connection code patch 前，不含該修改。
+- 本次修改後新的完整 native run #21：`50593002252`，URL `https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252`，head SHA `bca577d2eeceb753e694a479e9664cf83875126c`。本次查核時 status 為 `in_progress`，Job `156110832441` 已通過 setup、checkout、工具安裝和硬體識別，正執行 real Android Prepare engine；Gradle APK build、engine verification、artifact upload 尚未完成。
+- 不要把 run #17 舊 artifact 當作已包含 controller patch 的最新版。
+- 新規格與首頁文件提交後分支 HEAD 為 `8c8c3e2d2a568d2e90aa478d6cafc29d0a25c6bb`；run #21 的 source head 是 code patch commit，文件提交不代表新 APK 包含後續無關文字資產。
+
+## G8. 下一階段明確任務
+
+1. 查詢目前工作分支 HEAD、run #21 最新狀態、jobs／logs／artifact。若成功，下載並核對 APK package、version、signature、zipalign、16 KB ELF LOAD alignment、native Prepare assets 及 APK SHA-256；若失敗，查看 logs 修正並重跑。
+2. 新 APK 必須包含目前 controller AutoHide code；不能只用 run #17。
+3. 完成 TANK5 首頁／首次啟動 wizard：裝置確認 → Vulkan Readiness → 加入合法遊戲 → 檢查 keys／空間／格式 → Prepare → Play。
+4. 完成完整 zh-TW／en UI 字串抽離，不要只是把 README 翻成中文。
+5. 在真實 TANK5 上先測一個合法 XCI／NSP，再測 USB-C／Bluetooth 搖桿隱藏和斷線恢復、觸控、畫面、音訊、存檔、熱狀態與至少 10 分鐘遊戲。
+6. 每一階段更新 main README、開發分支 README、UI spec、worklog、此 handover 與完整下一聊天提示詞。
+
+## G9. 下一聊天可直接貼上的完整接手提示詞（目前最新）
+
+你現在接手 **TANK5 Native Optimizer — 8849 TANK 5 Android-only 掌上主機產品**。先讀最新 GitHub 檔案，再立即查 branch HEAD 和 GitHub Actions，不要要求使用者重複說明或重新上傳大型 ZIP。
+
+### Repository 與範圍
+- Repository：`https://github.com/UUPIECENO/tank5-native-optimizer`
+- 唯一工作分支：`tank5/9400e-g720mc12-foundation`
+- 唯一產品：Android 手機 App，目標 8849 TANK 5／Dimensity 9400e／Immortalis-G720。
+- 禁止開發 Windows／PC／桌面版、Switch Native Studio 或跨平台版本。
+- Package：`dev.nxnative.android.tank5`。
+- 核心為 Valhall Native／Peanuts Native Android 原生遊戲執行、遊戲匯入和 Prepare engine。
+
+### 使用者要的成品
+做出真正可以在 TANK5 手機上選取自己合法取得的 XCI／NSP（以及程式支援的 NSZ／XCZ）、檢查資料與使用者自己的 keys、手機端匯入與 Prepare、遊戲管理與啟動的工具。原始碼已有 native importer、`.nup` 與未壓縮 NSP／XCI direct path；不要把原始碼路徑等同所有遊戲已可玩，必須逐款真機驗證。App 不捆綁遊戲、keys、firmware 或 BIOS。
+
+### 控制器
+- 原始程式已有 USB／Bluetooth Android InputDevice、實體按鍵／搖桿軸、虛擬 TouchControls、TouchPage、版面編輯和 Auto／On／Off。
+- 最新功能修改：
+  - `48ecf05e2a13739957c8042bee57522f7ef3dac1`
+  - `1cfa9587995c6aa6e38c38c73b6847e3b4fd0b23`
+  - `8b2adfe92e50b235e6fc9dcdbac476811ee679ea`
+  - `bca577d2eeceb753e694a479e9664cf83875126c`
+- 需求：實體控制器接入並成功分配玩家後即隱藏虛擬按鍵；最後一支 controller 離線後 Auto 恢復。使用者可選 Auto／On／Off，明確的觸控並用模式要保留。
+- run #21 `50593002252` 是本次 controller patch 的 full-native workflow；先查結果。run #17 `50591993983` 成功但不含 patch。
+
+### 多國語言
+- 目前英文底稿、部分西班牙文，完整 App zh-TW 未完成。
+- `GameLanguage.java` 是遊戲內語言，不是 App UI locale。
+- 先完整繁體中文／英文，再日文、韓文、簡體中文、西班牙文、法文、德文、巴西葡萄牙文。
+- App locale 與遊戲內語言獨立；支援跟隨 Android 系統語言及手動選擇。
+
+### 懶人模式與 GPT 式診斷
+- 操作：辨識 TANK5 → 選擇遊戲檔 → 檢查檔案、keys、儲存空間、版本和 DLC → 自動選擇 direct 或 `.nup` → 一鍵 Prepare → Play → 診斷與救援。
+- 用「現在狀態／代表什麼／下一步」取代新手需要研究技術名詞。
+- Prepare 要顯示真實階段、進度、取消、重試；失敗保留原始遊戲資料。
+- 智慧診斷本機優先，分類錯誤、白話解釋、提供安全步驟，使用者同意才操作；無需強制付費 API。
+- 不擅自換 driver、刪檔、刪存檔或上傳使用者敏感資料。
+
+### 設計與證據標準
+- Cyberpunk Forge：午夜藍黑、電光青、紫光、琥珀、珊瑚危險色；繁體中文可讀，不只做宣傳圖。
+- 首頁／分支 README 已有掌上主機體驗圖：`assets/tank5-console-experience.svg`。
+- 詳細規格在 `docs/TANK5_CYBERPUNK_UI_SPEC.md` 第 10 節。
+- 本階段 worklog：`docs/WORKLOG/2026-12-20-console-experience-xci-controls-localization.md`。
+- 每個有意義階段必須更新首頁、開發 README、UI spec、worklog、handover 和下一聊天提示詞。
+- 不捏造 FPS、GPU 溫度、MC12、相容率、CI 或真機成功。雲端 CI success 不代表 TANK5 真機可玩。
+- System Vulkan 預設；MaliSX2 手動測試；PanVK 不自動啟用。
+
+### 立即開始
+1. 查最新分支 HEAD 與 full-native Actions run #21 狀態。
+2. build 成功後取得 run #21 artifact，核對 package/version/signature/zipalign/16 KB ELF/native Prepare/hash；失敗抓 job logs、修復並重跑。
+3. 繼續首次啟動與加入遊戲 Wizard，做成真實 Android UI。
+4. 完成 zh-TW／en 全 App UI。
+5. TANK5 真機測合法 XCI／NSP 及 USB-C／Bluetooth controller；逐項記錄畫面、音訊、觸控、存檔、熱狀態與長時間穩定性。
+6. 所有工作直接透過 GitHub 讀寫程式與文件，不要求使用者重複描述或手動修改程式。
+
+請直接延續並完成可安全、可驗證的工作，不要再詢問已知產品範圍。
