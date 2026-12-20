@@ -954,3 +954,102 @@ G0 產品企劃、設計研究、ICP 架構、提示詞、圖解和進度看板�
 ## I. 單一權威提示詞入口
 
 新聊天請優先閱讀並完整遵循 [`docs/NEXT_CHAT_PROMPT.md`](NEXT_CHAT_PROMPT.md)。這份文件整合固定產品範圍、最新 RPG 方向、CI 基線、已完成／未完成狀態、下一階段工作和每階段 0 遺漏交接清單。若歷史章節與它衝突，以最新 H11 與 NEXT_CHAT_PROMPT 為準。
+
+
+---
+
+# H12. 2026-12-20 — NEON EDEN 收益模式、ICP 付款與商業化交接
+
+> **此節是最新商業化權威交接。** 只完成商業研究與文件，沒有商城程式、Canister、付款或實際收入。不可把本節規劃寫成已上線。
+
+## A. 本次新增文件與提交
+
+- `docs/NEON_EDEN_MONETIZATION_PLAN.md` — 收益來源、SKU 定價假設、ICP 收款流程、Play／Direct 發行渠道、cycles 成本、收入情境、獲客策略、DFINITY grants 現況和商業里程碑。
+  - Commit：`c61950cbede3ad5e38690f17928e92a22211c54d`
+- `assets/neon-eden-revenue-architecture.svg` — Play／Direct 兩條付款路徑及共用商品權益示意圖，**不是已部署系統圖**。
+  - Commit：`81f380b3a5b8058818ac374e94ff265e32c2dcd1`
+- `docs/NEON_EDEN_ICP_ARCHITECTURE.md` — 加入渠道隔離、ICRC 核驗和 cycles 控制。
+  - Commit：`151a0f1cbca47feb445376c8ed169bbc7a88116e`
+- `docs/NEON_EDEN_PROGRESS.md` — 新增 M0–M6 商業化里程碑，標示目前無收入。
+  - Commit：`24211093ed1e0cad207cddad3093e71f66502cfb`
+- `docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md` — 加入正式商業化固定要求。
+  - Commit：`e71fc635e3d8ca62e1b3a51ab8dd1549e2b41417`
+- `docs/NEXT_CHAT_PROMPT.md` — 加入最新收益決策、渠道政策和商業化下一階段。
+  - Commit：`b0f7141820af97abc3c9db6d6b174b260a622827`
+- `docs/TANK5_CYBERPUNK_UI_SPEC.md` — 加入 City Exchange、購買確認、Purchase Library 和營運後台 UI 規格。
+  - Commit：`72427494cefe0cf340eb3d951c8833b18ab1aed9`
+- `docs/WORKLOG/2026-12-20-neon-eden-monetization.md` — 本階段工作紀錄。
+  - Commit：`712e4d2081406a2363ee80d9539bc89209b3172e`
+- 開發分支 README 更新收益策略入口與摘要。
+  - Commit：`56ccb1146e31b7e70b51edb646452625d59f20ba`
+- 預設 main README 更新收益策略入口與摘要。
+  - Commit：`09879e266be149f65636937ea68be3bdbc30bf96`
+
+## B. 使用者收益目標與我的商業決策
+
+目標是讓 NEON EDEN 產生可驗證的真實營收，逐步支應 GPT 訂閱和必要營運費用。**不保證收入，不把 ICP 價格上漲、空投、玩家提款或 grant 當作收益。**
+
+建議商品順序：
+1. 免費序章／可玩 Demo，先讓玩家感受到遊戲品質。
+2. 一次性 Supporter Pack：原創外觀、基地裝飾、紀念徽章、幕後內容。
+3. 角色／武器／義體外觀、公寓主題。
+4. 完成後的故事章節／街區擴充。
+5. 原創 OST、數位美術設定集、合作內容。
+
+所有價格都是測試假設，非正式定價。首版不賣戰力、不賭博抽卡、不做 FOMO、不 Play-to-Earn、不做遊玩提款、不發遊戲代幣、不做未知內容 NFT 抽箱。首版不做月費，除非未來確實提供持續每月價值。
+
+## C. Google Play／Direct APK 付款隔離（最高優先政策規則）
+
+Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行 App 的遊戲商品／數位內容原則上使用 Google Play Billing；未符合國別／特定方案例外前，不可在 App 內經按鈕、WebView、連結、訊息或帳戶流程導向外部替代付款。
+
+- Google Play 版：數位商品先用 Play Billing。
+- Direct APK 版：只有在台灣法規、錢包整合、商家帳戶控制權、稅務與安全審查後，才採玩家自持 ICP 錢包。
+- 兩種 build 共用 SKU 和權益服務，但付款驗證器分開。
+- 不得在 Play build 內暗藏 ICP 外部付款連結。
+- 如果 App 銷售／發放 tokenized digital assets，需遵守 Google Play Blockchain-based Content 申報與透明度要求；因此第一版不採用 NFT／tokenized asset。
+
+政策來源：
+- https://support.google.com/googleplay/android-developer/answer/18977446
+- https://support.google.com/googleplay/android-developer/answer/13607354
+- https://support.google.com/googleplay/android-developer/answer/112622
+
+## D. ICP 付款與營運架構
+
+- ICP Ledger 支援 ICRC-1／ICRC-2；ICRC-1 帳戶型態為 owner Principal + optional 32-byte subaccount；查詢 ledger fee／decimals，不硬編碼。
+- 每筆 order 有唯一 order id、SKU、金額、期限、memo／reference。
+- 玩家自持錢包簽署轉帳；後端核對 Ledger ID、收款帳戶、金額、memo、時間和唯一 block index，冪等發放商品權益。
+- 一個交易 block 不得重複換取商品；處理少付、超額、過期、重播、退款和中斷。
+- 使用者上一聊天提供的候選 64 位 hex 收款字串沒有放入公開文件。其 32-byte 格式和 checksum 檢查通過，但**checksum 不等於證明擁有帳戶，也不能直接當成 ICRC-1 Principal**；需要用可驗證的商家 Principal／subaccount 或相容的 legacy ledger route 重新核實。
+- Canister compute／storage／messages 由 cycles 支付。官方文件指出 1 GiB 儲存一年約 10T cycles、1T cycles 約 1 XDR（當前文件估算約 US$1.30–1.40）；正式部署需重新估算。線上低 cycles 時降級，不影響離線主線。
+- 即時戰鬥留在 Android 本機，ICP 只負責身份、同步、社群、世界事件、訂單和權益。
+
+官方來源：
+- https://docs.internetcomputer.org/guides/digital-assets/ledgers/
+- https://docs.internetcomputer.org/concepts/cycles/
+
+## E. 收入情境與商業現實
+
+報告用 US$4.99 商品和假設 15% 平台費做敏感度示例：
+- 1,000 MAU × 3% 付費＝30 筆，毛額 US$149.70，扣假設平台費後約 US$127.25。
+- 5,000 MAU × 5%＝250 筆，毛額 US$1,247.50，扣假設平台費後約 US$1,060.38。
+- 10,000 MAU × 5%＝500 筆，毛額 US$2,495.00，扣假設平台費後約 US$2,120.75。
+
+這些不是預測；未扣稅、退款、付款處理、匯兌、cycles、行銷、客服和內容製作。Play 費率依市場和方案變動，15% 是假設情境，正式發售時以 Play Console 當下條款為準。
+
+### DFINITY grants
+截至 2026-09-14，DFINITY Developer Forum 回覆一般 Developer Grants 仍關閉，當時沒有其他可申請的 DeAI／targeted program，亦無候補名單。不可把 grant 當作預算或預期收入；將來重開再申請。
+來源：https://forum.dfinity.org/t/buhdda-icp-development-update-and-grant-program-guidance/75633
+
+## F. 下一階段執行順序
+
+1. 先完成 G1 可玩雨港下層切片，優先驗證玩家是否喜歡、是否回來。
+2. 找 30–50 位封閉測試者驗證完成率、回訪、玩法問題和付費意願。
+3. 定義商品 SKU／Entitlement schema、本機假付款和退款測試，不連真錢包。
+4. 確認 Play build／Direct build 發行和付款政策隔離。
+5. 在 ICP local replica／test ledger 建立 order／entitlement canister，測少付、重複 block、重放、退款、付款中斷。
+6. 確認台灣法規、商家帳戶、稅務、客訴、退款、cycles 監控後，才評估主網付款。
+7. 首次真實收入後才建立月報：gross、fees、refunds、taxes、cycles、GPT、製作成本、net cash / ICP。
+
+## G. 下一聊天商業交接提示
+
+請先讀 `docs/NEXT_CHAT_PROMPT.md` 與 `docs/NEON_EDEN_MONETIZATION_PLAN.md`。最新決策：先 G1 可玩內容與玩家測試，商品 schema／mock payment 次之，ICP test ledger 再後，主網最後。絕不能先做 Play 版內 ICP 付款連結；Play／Direct build 要渠道隔離。所有價格與收入數字都是假設，不能宣稱已賺到錢。每個階段都需更新首頁、Progress、Master Prompt、UI spec、Worklog、Handover、NEXT_CHAT_PROMPT、圖解和下一聊天完整提示詞。
