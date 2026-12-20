@@ -1,3 +1,8 @@
+## H34.1 本次補充
+- 新增 `docs/NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md`，完成「第七分鐘失蹤」第一章關卡規格：三條可選調查、生活技能支線、月台探索、四種結局和可驗收的程式切分。
+- Actions 校正：Full Native #83 仍 in_progress；validation #389 已 completed/cancelled，未完成規則測試。
+- 新任務仍是設計狀態，尚未進入 Android source。
+
 # 2026-12-20 — NEON EDEN H34 極簡 HUD 原始碼實作
 
 ## 目標
