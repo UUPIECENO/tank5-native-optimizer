@@ -41,6 +41,16 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 
 ---
 
+## TANK 5 / Dimensity 9400e development
+
+This fork has a dedicated target lane for the 8849 TANK 5 (Dimensity 9400e / MT6989T-e / Immortalis-G720 MC12). The hardware identity helper distinguishes MT6989T-e from MT6989 (Dimensity 9300) and MT6991 (Dimensity 9400), and deliberately does not infer MC12 from a generic G720 renderer string.
+
+The target is currently in **CI bring-up and hardware-identification validation**. G720 MC7/MC8 community reports are not treated as MC12 measurements. Android system Vulkan remains the safe default; custom MaliSX2 is only eligible, not guaranteed, and experimental PanVK is never forced automatically.
+
+See [TANK 5 engineering and validation notes](docs/TANK5_9400E_G720_MC12.md). The `tank5-android.yml` workflow builds a debug launcher/UI APK with a fake pack engine for CI validation; this artifact is not a playable release until the native packer, real build kits and on-device tests are complete.
+
+---
+
 ## Support & Community / Comunidad y Apoyo
 
 * **Repository & Releases:** https://github.com/NeeKinG-bot/valhall-native
