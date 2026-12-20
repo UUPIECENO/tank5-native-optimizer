@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#19102f"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1600" height="1020" rx="26" fill="url(#bg)"/>
+<text x="800" y="58" text-anchor="middle" fill="#e8f7ff" font-size="34" font-family="sans-serif" font-weight="700">NEON EDEN：六城私人住宅與 ICP 功能解鎖</text>
+<text x="800" y="94" text-anchor="middle" fill="#8caec1" font-size="18" font-family="sans-serif">H24 住宅系統設計圖｜非遊戲實機畫面｜網站與住宅尚未實作</text>
+<g font-family="sans-serif">
+<g transform="translate(65 145)"><rect width="460" height="180" rx="18" fill="#102b40" stroke="#36c9dc" stroke-width="3"/><text x="24" y="42" fill="#66e9f5" font-size="25" font-weight="700">雨港｜海霧浮棧寓</text><text x="24" y="85" fill="#e8f8ff" font-size="19">港灣生活台・船塢收藏・潮汐露台</text><text x="24" y="128" fill="#a8d1df" font-size="16">社交與探索紀錄，不產生可交易資源</text></g>
+<g transform="translate(570 145)"><rect width="460" height="180" rx="18" fill="#2a2119" stroke="#ff9e4e" stroke-width="3"/><text x="24" y="42" fill="#ffb975" font-size="25" font-weight="700">鐵潮｜熔芯工坊宅</text><text x="24" y="85" fill="#fff1e1" font-size="19">機械工坊展間・裝備歷史・外觀預覽</text><text x="24" y="128" fill="#e0c19d" font-size="16">不提高強化率或戰鬥數值</text></g>
+<g transform="translate(1075 145)"><rect width="460" height="180" rx="18" fill="#211d3d" stroke="#b18cff" stroke-width="3"/><text x="24" y="42" fill="#cdb0ff" font-size="25" font-weight="700">冠霧｜鏡面雲廈</text><text x="24" y="85" fill="#f0eaff" font-size="19">全息檔案館・資料展覽・個人名片</text><text x="24" y="128" fill="#c7bae4" font-size="16">不提供未探索區域或敵人座標</text></g>
+<g transform="translate(65 360)"><rect width="460" height="180" rx="18" fill="#142d29" stroke="#70dba5" stroke-width="3"/><text x="24" y="42" fill="#90efb8" font-size="25" font-weight="700">玻璃庭｜共生溫室居所</text><text x="24" y="85" fill="#e8fff0" font-size="19">私人共生花圃・寵物與裝飾生態</text><text x="24" y="128" fill="#b6dfc6" font-size="16">不產出稀有素材或戰鬥藥品</text></g>
+<g transform="translate(570 360)"><rect width="460" height="180" rx="18" fill="#33281a" stroke="#e6c36f" stroke-width="3"/><text x="24" y="42" fill="#ffe09b" font-size="25" font-weight="700">灰潮｜灰潮社區宅</text><text x="24" y="85" fill="#fff5e5" font-size="19">社區生活廳・好友聚會・料理收藏</text><text x="24" y="128" fill="#e6d7b7" font-size="16">不提供付費戰鬥 Buff</text></g>
+<g transform="translate(1075 360)"><rect width="460" height="180" rx="18" fill="#251d38" stroke="#d17dff" stroke-width="3"/><text x="24" y="42" fill="#dfaaff" font-size="25" font-weight="700">失訊｜失訊地下情報室</text><text x="24" y="85" fill="#f7edff" font-size="19">零訊記憶劇場・解謎展間・遺物履歷</text><text x="24" y="128" fill="#d6c1e8" font-size="16">不提供敵人即時位置或 PvP 透視</text></g>
+</g>
+<rect x="145" y="605" width="1310" height="115" rx="22" fill="#101f32" stroke="#55d8d1" stroke-width="2.5"/>
+<g font-family="sans-serif" text-anchor="middle"><text x="800" y="649" fill="#8cf4ec" font-size="25" font-weight="700">NEON EDEN Nexus 官方網站</text><text x="800" y="686" fill="#d9edf2" font-size="18">Internet Identity 登入 → 連接自持 ICP 錢包 → 核准付款 → Ledger 區塊驗證 → 啟用永久住宅權益</text></g>
+<path d="M800 720 V758" stroke="#56e4d0" stroke-width="4" filter="url(#g)"/>
+<rect x="195" y="758" width="1210" height="172" rx="22" fill="#122a37" stroke="#51d6c6" stroke-width="3"/>
+<g font-family="sans-serif" text-anchor="middle"><text x="800" y="805" fill="#8ef4e6" font-size="26" font-weight="700">帳號 Principal 持有永久住宅權益</text><text x="800" y="848" fill="#e6f7fa" font-size="18">角色死亡不失去住宅｜無租金／耐久／維護費｜免費旅舍仍可完整遊玩</text><text x="800" y="887" fill="#a8d9da" font-size="17">不賣戰力、Boss 掉率、CRED 產出或 PvP 優勢｜首版不炒賣房契</text></g>
+<text x="800" y="972" text-anchor="middle" fill="#829bb0" font-size="14" font-family="sans-serif">住宅功能為非戰力生活內容；ICP 付款、官網及 Canister 尚未實作</text>
+</svg>
