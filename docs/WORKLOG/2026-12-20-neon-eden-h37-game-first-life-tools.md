@@ -45,3 +45,13 @@
 - Windows 端點將來只用於 AI 夥伴，不等於把 Switch 原生工具移植至 Windows；既有 TANK5 Switch 核心仍以 Android TANK5 為目標。
 - 此輪完成的是產品規格，Android AI 實際工具操作、Windows Companion Endpoint 和跨裝置同步尚未實作。
 - 已更新首頁、Progress、Next Chat Prompt、Handover、Master Prompt、Screenshot Log、UI Spec 與預設 main README，並讀回核對。
+
+
+## H37 source integration and CI snapshot
+
+- MainActivity source: `dc9758e58d1d6b5248d71f5f9b9013f7ff75f84a`, with follow-up cleanup `cf1b09139e639b6077bec193205e1f20f8bf11ac`.
+- NeonEdenCanvas Life Skills menu: `329504c21fcda36a93cc85e38c92799f7eed99f7`; small landscape layout/hitbox adaptation: `e2bfa078de8471149d989387951a3d0027671a17`.
+- Workflow trigger/update: `89d006c1d0cf7622f6e9c6c62b416aa472c893aa`.
+- Full Native #116 / ID `50622193324`: at the latest check, checkout/cache/Java/.NET passed; Android SDK/NDK installation in progress; app rules/build/package steps not yet started.
+- Android validation #556 / ID `50622193343`: pending at last check.
+- New AI Companion spec added: `docs/NEON_EDEN_PORTABLE_AI_COMPANION.md`; no device-control runtime or sync service implemented yet.
