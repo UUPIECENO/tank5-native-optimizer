@@ -250,8 +250,8 @@ public final class CityLordExileProgression {
             }
             return ExileResult.DUPLICATE_EVENT_IGNORED;
         }
-        if (exiles.containsKey(city)) return ExileResult.CITY_LORD_ALREADY_EXILED;
         requireNewerRevision(eventWorldRevision);
+        if (exiles.containsKey(city)) return ExileResult.CITY_LORD_ALREADY_EXILED;
 
         ExileRecord record = new ExileRecord(city, matchId, guildId, eventWorldRevision);
         exiles.put(city, record);
