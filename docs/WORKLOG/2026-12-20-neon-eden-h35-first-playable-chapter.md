@@ -1,3 +1,19 @@
+# H35.2 最新驗證更新（2026-12-20）
+
+- 最新遊戲程式修正提交：`68818fe08349738a4848cf16c59af51c14c4a558`；本次文件更新後的 branch HEAD 會再往前推進，接手時請重新查。
+- Full Native run **#97 / 50616177424**：硬體身分與 NEON EDEN 世界規則驗證 step 9 **success**；包括 CareerMorphology、CityLordExile、HybridEconomy、EclipseJunction 與 RainportMissingSeven 任務 JVM 測試。現在正在執行 **Build the real Android Prepare engine**（step 10）；APK build／verify／upload 尚未開始。
+- Android validation run #440 / 50616177538：因並行工作流程取消（cancelled），不是測試失敗；目前可用的規則驗證證據以 Full Native #97 的 step 9 success 為準。
+- **目前還沒有新版 APK artifact**；必須等 #97 後續 APK 打包、內容驗證及上傳完成，才能提供下載。
+- 尚無 Emulator 實際遊戲截圖／錄影及 8849 TANK5 真機驗收。
+- 第 09 號月台僅外部入口和四種結局選擇面板；獨立室內探索場景／車廂／環境謎題未完成。
+- Canvas 人物、NPC、建築尚有幾何佔位；正式高精細純 2D sprite／tilemap／動畫未完成。
+
+## H35.2 規則驗證
+- Full Native #97 step 9（Validate TANK5 hardware and NEON EDEN world rules）已成功；Rainport mission test、CareerMorphology、CityLordExile、EclipseJunction 和 HybridEconomy 等測試均在此步驟通過。
+- Native Prepare engine step 10 執行中；APK build／verification／upload 未完成。
+- #440 validation cancelled，因平行 workflow 取消，不作為失敗或成功結果。
+- 沒有新版 APK artifact、Emulator screenshot 或真機驗收。
+
 ## H35.1 驗證修正
 - Run #95 失敗的根因不是新增任務狀態，而是職業測試把「到 Ashenwake 診所」錯誤地用 `beginSmugglingRoute` 模擬；該方法正確阻止 Glitched 角色使用普通職業走私轉職路線。
 - 新增 `CareerMorphologyProgression.travelToCity()` 來代表已驗證的一般旅行事件，只更新目前城市，不給職業、不計入走私階段；更新神經疤痕治療測試並增加「一般旅行無法繞過跨城職業走私要求」回歸測試。
