@@ -891,7 +891,7 @@ G0 產品企劃、設計研究、ICP 架構、提示詞、圖解和進度看板�
 - 最新 job：`156114232480`，13 個主要步驟全部 completed / success。
 - Artifact ID：`17353201880`，名稱 `TANK5-Native-Optimizer-Full-APK`。
 - ZIP 大小：118,988,128 bytes。
-- ZIP digest：`sha256:99bc08ab27bd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9`。
+- ZIP digest：`sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9`。
 - Package：`dev.nxnative.android.tank5`；這是完整原生 Debug APK，不是正式 Release。
 - CI 包含真實 Prepare engine、APK 封裝檢查、zipalign、簽章、16 KB ELF 驗證和 artifact upload。
 - **這不是 RPG 功能驗收，也不是 TANK5 真機驗收。** 尚未證明遊戲畫面、音訊、控制器、XCI／NSP 或長時間遊玩在真機全部成功。
@@ -949,3 +949,8 @@ G0 產品企劃、設計研究、ICP 架構、提示詞、圖解和進度看板�
 不要再只做企劃。先檢查現有 Android 專案和技術結構，再建立獨立 NEON EDEN 模組。G1 要做出雨港下層 15–25 分鐘可玩任務，含連接街道／夜食攤／診所／住宅／屋頂／能源站的街區、3 位 NPC、1 條主線與至少 2 條支線、一個多解法委託、近戰／槍械／駭入、兩種義體、敵人 AI、機制型 Boss、裝備報酬、城市後果、公寓存檔、原創聲畫、觸控與實體控制器。離線主線必須可玩。
 
 執行測試並跑完整 ARM64 APK CI；TANK5 真機驗收另列，不能拿 CI 代替。之後才做 ICP Internet Identity、角色同步、好友、公會、全球事件、Ledger 測試網商城和主網安全審查。收入只是希望逐步支應 GPT 訂閱與營運成本，不保證盈利。每個階段都詳細更新 README、progress、Master Prompt、UI spec、worklog、handover、架構圖和下一聊天提示詞。不詢問已知產品範圍，不捏造功能或測試完成狀態。
+
+
+## I. 單一權威提示詞入口
+
+新聊天請優先閱讀並完整遵循 [`docs/NEXT_CHAT_PROMPT.md`](NEXT_CHAT_PROMPT.md)。這份文件整合固定產品範圍、最新 RPG 方向、CI 基線、已完成／未完成狀態、下一階段工作和每階段 0 遺漏交接清單。若歷史章節與它衝突，以最新 H11 與 NEXT_CHAT_PROMPT 為準。
