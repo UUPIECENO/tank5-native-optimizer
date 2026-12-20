@@ -92,3 +92,18 @@
 - NEON EDEN Nexus 登入、錢包連接、ICP 訂單和 Ledger 區塊核驗狀態。
 
 新增的 assets/neon-eden-housing-districts.svg 是設計資訊圖，不是遊戲截圖；不能標記成 emulator 或 TANK5 device screenshot。
+
+
+---
+
+## H25 新增中央城畫面證據狀態
+
+以下全部是設計規格，尚無 Android UI source、emulator screenshot 或 TANK5 真機 PNG：
+- 交界廢都 Eclipse Junction 世界地圖。
+- 回火廢場唯一動態安全區開啟／關閉狀態。
+- 原初機神・零心 Boss 核心與六城攻伐事件。
+- 失序居留帶神機錯亂專屬住宅街區。
+- 第七份無主委託 Contract Zero 隱藏終端與誓約確認。
+- Nexus 官網合規付款、商品條款和法幣結帳頁。
+
+新增 assets/neon-eden-eclipse-junction-state.svg 是世界架構示意，不是遊戲實機截圖。
