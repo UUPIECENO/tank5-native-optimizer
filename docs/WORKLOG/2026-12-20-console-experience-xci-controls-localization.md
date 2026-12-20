@@ -194,3 +194,7 @@
 - Worklog 初稿：`8c8c3e2d2a568d2e90aa478d6cafc29d0a25c6bb`。
 
 後續必須先重新查 run #21，不得把「正在建置」寫成成功。若完成 success，核對 artifact 與 APK；若失敗，保存 job logs、找到錯誤、修復並重跑。
+
+### CI 進度再查核
+
+Run #21 `50593002252` 再查時已通過「Build the real Android Prepare engine」；正在執行「Build full TANK 5 APK (native pack engine)」。後面的 APK engine verification 與 artifact upload 尚未執行，仍沒有新 artifact。最新 handover G10 已記錄這個進度。
