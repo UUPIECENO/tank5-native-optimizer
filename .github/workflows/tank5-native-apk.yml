@@ -101,9 +101,13 @@ jobs:
             android/app/src/main/java/dev/nxnative/android/EclipseJunctionWorldState.java \
             android/app/src/main/java/dev/nxnative/android/BossChallengeRules.java \
             android/app/src/main/java/dev/nxnative/android/BossRewardDefinition.java \
-            android/app/src/jvmtest/java/dev/nxnative/android/EclipseJunctionWorldRulesJvmTest.java
+            android/app/src/jvmtest/java/dev/nxnative/android/EclipseJunctionWorldRulesJvmTest.java \
+            android/app/src/main/java/dev/nxnative/android/LocalIdleEconomy.java \
+            android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java \
+            android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.Tank5DeviceProfileJvmTest
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.EclipseJunctionWorldRulesJvmTest
+          java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.HybridEconomyRulesJvmTest
 
       - name: Build the real Android Prepare engine
         env:
