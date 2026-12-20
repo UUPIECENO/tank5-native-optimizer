@@ -37,6 +37,9 @@ public final class Tank5DeviceProfileJvmTest {
                 .contains("MC12 core count not exposed"), "do not infer renderer core count");
         check(Tank5DeviceProfile.diagnosticSummary("8849", "TANK 5", "MT6989T-e", "Immortalis-G720 MC12")
                 .contains("MC12 explicitly reported"), "explicit MC12 renderer report");
+        String inferred = Tank5DeviceProfile.diagnosticSummary("8849", "TANK 5", "MT6989T-e", "");
+        check(inferred.contains("Immortalis-G720 family inferred from the 9400e SoC"), "report SoC-inferred GPU family");
+        check(inferred.contains("MC12 specification is not an on-device renderer reading"), "do not misreport MC12 as renderer evidence");
         System.out.println("ok");
     }
 }
