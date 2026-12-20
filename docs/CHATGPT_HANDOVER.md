@@ -1109,3 +1109,82 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 5. 線上經濟、排行榜、社交與世界 Boss 只讀寫後端權威狀態。
 6. 安全測試與付費商品法規確認完成前不啟用真錢付款。
 7. 私人 repo 的變更仍需使用者明確同意；不可擅自修改 visibility。
+
+
+---
+
+# H14. 2026-12-20 — 最新完整遊戲玩法與收益方向整合交接
+
+> **最新權威節點。** 新聊天不要只讀歷史 H11–H13；請優先讀 `docs/NEXT_CHAT_PROMPT.md`、`docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md`、`docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md` 和 `docs/NEON_EDEN_SCREENSHOT_LOG.md`。
+
+## A. 使用者最後確認的完整方向
+
+- 只做 TANK5 Android，package `dev.nxnative.android.tank5`，唯一分支 `tank5/9400e-g720mc12-foundation`。原 Valhall Native／Peanuts Native Switch 匯入、Prepare、執行、Vulkan、控制器和復原功能全部保留。
+- NEON EDEN 是原創 2D 開放城市賽博龐克 RPG；只借鑑 Cyberpunk 2077 的抽象城市沉浸設計，不拆包、不轉換、不複製任何原作素材或具體表達。
+- 玩家自己探索，不做一鍵自動走路、自動尋路跑任務、掛機刷裝。
+- 職業需劇情轉職：玩家從無籍者開始，找導師、做個人委託、收集證據、完成試煉後才轉職。
+- 五種初階職業：破陣者、訊網師、幽行者、界面客、**行商師**；後續能進階和混合專精。
+- 行商師是完整職業：城市攤位、郊區商隊、Boss 區外圍補給艙、高階商會；賣藥水、彈藥、裝備、情報、修理、寄售、已探索站點交通票和撤離用品。
+- 每種怪物有原創特色 Bio-Trace 刻印卡，能插入武器／護甲／義體。Boss 卡珍稀、有專屬流派效果和公開掉落來源。
+- 玩家交易卡片和裝備是長期玩法目標。第一版先做不兌現遊戲內貨幣 mock market；物品有唯一 asset ID、來源、owner、escrow、稽核紀錄，不能讓本機修改複製。
+- 交易市場真實 ICP 佣金暫緩，不沿用舊 5% 草案作現階段商業模式。
+- 第一階段收入已澄清為 X 推廣遊戲，喜歡的人自願用 ICP 錢包直接轉進開發者自己控制的錢包；遊戲不代收、不託管、不代轉、不抽支持款；不提供遊戲內道具、徽章、權益或服務回饋。
+- 收款候選地址在驗證主網格式／控制權／小額交易前不得公開；助記詞、私鑰和 recovery phrase 絕不放 repo／APK／聊天。
+
+## B. 最新新增／整合檔案
+
+- `docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md`：完整玩法系統。
+- `docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md`：X 推廣＋ICP 自願直接支持。
+- `assets/neon-eden-progress-dashboard.svg`：進度資訊圖，不是遊戲畫面。
+- `docs/NEON_EDEN_SCREENSHOT_LOG.md`：真實畫面索引和截圖證據規範。
+- `docs/WORKLOG/2026-12-20-neon-eden-gameplay-economy-handover.md`：這次整合工作紀錄。
+- 已更新 Master Prompt、Next Chat Prompt、UI Spec 和 Progress，之後須同步更新 README 與本交接。
+
+## C. 真正完成 vs 尚未完成
+
+**文件已完成（G0）：** 開放城市、手動探索、主支線、多解法、劇情職業、商人經營、怪物卡、Boss 卡、裝備鑲嵌、mock 市場、創作者支持模式和防修改收益架構已文件化。
+
+**RPG 程式未實作（G1 尚未開始）：**
+- RPG Activity／Renderer、角色移動、鏡頭、碰撞、地圖、NPC、對話。
+- 主線／支線任務狀態、潛行、戰鬥、駭入、Boss。
+- 劇情職業轉職和導師試煉。
+- 行商師攤位／商隊／危險區補給／交通票／撤離物品。
+- Bio-Trace 卡、Boss 卡、裝備插槽和拆卡。
+- 玩家市場、escrow、所有權轉移。
+- ICP 身份／Canister／全球同步／支持資訊頁。
+- X 推廣內容、收款地址核驗、實際入帳。
+- **目前沒有真正 NEON EDEN RPG 實機截圖。** 目前 SVG 是設計或進度資訊圖，不可冒充 App screenshot。
+
+## D. 真實截圖強制流程
+
+- G1 需加入 Android instrumentation／UI tests，擷取真實 App screenshot。
+- CI 保存 screenshot PNG 作為 Actions artifact；記錄 build commit、APK version、emulator／真機、日期、解析度和對應功能。
+- 模擬器圖片不稱作 TANK5 真機圖。
+- 首頁每次功能更新都展示真實圖；尚無圖時明確標示尚未有實機畫面。
+- 不得由 ImageGen／SVG 生成圖偽稱實機畫面。
+
+## E. 下一階段 G1
+
+1. 檢查 Activity／Gradle／renderer／assets／input／controller／storage／test。
+2. 新增獨立 NEON EDEN Android 2D Activity／Renderer，不影響 Switch Native。
+3. 手動探索雨港下層 15–25 分鐘垂直切片：街道、夜食攤、診所、住宅、屋頂、能源站。
+4. 3 位以上 NPC、主線「第七分鐘失蹤」、至少兩條支線、一個多解法任務和可見後果。
+5. 玩家移動／碰撞／鏡頭／互動、近戰／槍械／駭入、敵人 AI、機制 Boss、本機存檔。
+6. 觸控／實體控制器完整操作，離線可玩。
+7. 建 instrumentation screenshot tests，CI artifact 保存實際畫面；後續 TANK5 真機驗收另做。
+8. 每階段回寫首頁／Progress／Master Prompt／UI Spec／Worklog／Handover／Next Chat Prompt／Screenshot Log。
+
+## F. 收益方向不要搞混
+
+第一階段是「創作者自願支持」：X 推廣 → 玩家看到實際遊戲 → 玩家自己錢包直接轉 ICP 至開發者地址。無遊戲權益回饋、無代收／託管／代轉、無抽佣。Google Play 官方政策對 100% 給創作者且無任何數位內容／服務回饋的 tip 有 P2P 例外；若提供徽章、裝備、服務或數位內容就不符合該條件，需要重新依政策確認。
+官方：https://support.google.com/googleplay/android-developer/answer/10281818
+
+目前 GitHub repo visibility 最近查核仍是 Public。若使用者希望保護原始碼，可在得到明確同意後再改 Private；改 Private 不能收回已被 fork 或下載的副本。未經同意不要改設定。
+
+## G. 下一聊天完整提示詞
+
+請先讀 `docs/NEXT_CHAT_PROMPT.md`、`docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md`、`docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md`、`docs/NEON_EDEN_SCREENSHOT_LOG.md`。固定只做 `UUPIECENO/tank5-native-optimizer` 唯一分支 `tank5/9400e-g720mc12-foundation` Android package `dev.nxnative.android.tank5`；不做 PC 版、不破壞原 Switch Native。
+
+最新使用者決策：手動探索、劇情轉職、含行商師商人職業、每種怪物特色刻印卡／Boss 稀有卡、裝備插槽、未來玩家市場。市場先做 mock 遊戲內貨幣，不先收 ICP 佣金。第一階段收入是 X 推廣後玩家自願直接轉 ICP 到開發者自有錢包，無遊戲內回饋、無遊戲代收／託管／抽佣。地址未核驗不能公開。
+
+目前 RPG 只有設計文件；G1 Activity／Renderer／可玩場景／戰鬥／任務／職業／交易都未實作，沒有實機截圖。不要將概念 SVG 或生成圖當遊戲實機畫面。直接做 G1 工程盤點與雨港下層 15–25 分鐘原生可玩切片；加 instrumentation screenshot artifact。每個階段詳細更新所有交接文件和專案首頁；回讀確認後再回報完成。
