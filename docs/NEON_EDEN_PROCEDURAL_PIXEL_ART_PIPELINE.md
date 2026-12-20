@@ -1,3 +1,12 @@
+## H40.2 runtime 驗收與繁體字型修正（2026-12-20）
+
+- Godot Core CI #16 成功，已產生真實 runtime screenshot artifact #17368105294（320×180，SHA-256 `38de0d3c5c48397f2edfc5129491f44152b77ae48df476e4f7fc49ca13a661d7`）。
+- 截圖捕獲的是實際 `rainport_world.tscn`，由 Xvfb + OpenGL 運行；CI 工件可在 GitHub Actions 下載。
+- 修正 `ThemeDB.fallback_font` 缺 CJK glyph：改用 `SystemFont` 候選 Microsoft JhengHei、Noto Sans CJK TC、PingFang TC、Microsoft YaHei 等；CI 安裝 `fonts-noto-cjk`。
+- 跨裝置仍須注意系統字型可能不同；若追求所有 PC／Steam Deck 一致排版，後續需採開放授權可再散布的字型資產及 fallback 測試。
+- 截圖可證明程序地形、堆疊精靈、法線水窪與 PointLight2D 能在遊戲執行；**不代表完成商業美術**。角色方向原畫、建築細節、地表材質、室內和遊戲內容還要持續精修。
+
+
 # H40.1｜Dual-Grid、Sprite Stacking、法線光照與 Y-Sort 已接入雨港原始碼
 更新：2026-12-20
 
