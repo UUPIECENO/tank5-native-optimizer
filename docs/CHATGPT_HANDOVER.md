@@ -1327,3 +1327,22 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 
 ## G. 新聊天必讀提示
 下一個聊天先讀 docs/NEXT_CHAT_PROMPT.md、docs/NEON_EDEN_ENGINEERING_AUDIT.md、本 H16 和 docs/NEON_EDEN_SCREENSHOT_LOG.md。不要重寫已存在的 NeonEdenActivity／NeonEdenCanvas 入口；沿用並改善現有 prototype。第一優先是成功建置目前 source、加 emulator screenshot test 和把雨港下層第一個任務做完整。不要拿 run #23 的舊 artifact 當成包含原型的 build；要用新 source 成功 run 的 artifact。不要宣稱真機測試，除非有 TANK5 的實際測試證據。
+
+
+---
+
+# H18. 2026-12-20 — 城市轉蛋是純遊戲幣玩法，不是付費項目
+
+使用者明確更正：六城各城市商城的轉蛋機，只消耗玩家正常遊玩取得的 CRED，**不是付費項目**。此節優先於舊交接中任何含糊的機率揭露／付費轉蛋描述。
+
+硬規則：
+- CRED 僅透過主線、支線、探索、打怪、Boss、職業任務、城市／公會活動及遊戲內經營取得。
+- 不出售 CRED、抽數、轉蛋券或任何可換抽數的商品。
+- 不允許 ICP／現金／信用卡／Google Play Billing／付費會員／付費通行證／付費禮包／商品贈券或其他直接間接付費換取 CRED、抽數、轉蛋券。
+- 不因付費提高抽率、加速保底或增加抽數。
+- 轉蛋只出外觀，不出戰力；城主分成是不可兌現 CRED，不是真實收入。
+- 自願公開完整獎池、機率、保底、重複品兌換和抽取紀錄，作為玩家公平承諾。
+- 數位發展部官方規範第六點針對付費取得機會型商品；主管機關處理注意事項指出非付費取得者得不揭露該項機率。官方來源：https://law.moda.gov.tw/LawContent.aspx?id=GL000018 、 https://www.gamerating.org.tw/Message/MessageView?GroupName=%E6%94%BF%E4%BB%A4%E5%AE%A3%E5%B0%8E&itemid=2530&mid=6&page=0
+- 目前六城轉蛋程式未實作；本節為固定設計規則。
+
+新聊天先讀 `docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md` 最新章節，再依 G1 原型狀態往下開發。
