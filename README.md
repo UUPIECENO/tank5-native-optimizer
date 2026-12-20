@@ -163,3 +163,16 @@ Android System Vulkan 為預設；MaliSX2 僅手動測試；PanVK 為實驗性�
 既有 TANK5 原生 App 完整 APK run #23 已成功（Artifact ID \`17353201880\`），但這不是 RPG 或 ICP 功能驗收，也不代表 TANK5 真機遊戲已測試。
 
 完整內容請看 [TANK5 開發分支首頁與交接文件](https://github.com/UUPIECENO/tank5-native-optimizer/tree/tank5/9400e-g720mc12-foundation)，其中有完整主提示詞、Steam 研究、ICP 架構、進度看板與下一聊天 G1 指令。
+
+
+---
+
+## NEON EDEN 最新遊戲方向（2026-12-20）
+
+NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市沉浸感的原創 Android 2D 賽博龐克 RPG**，原創城市 Vesper 霧環城。不是 Cyberpunk 2077 移植版，不拆包、不複製原作程式、角色、城市、任務、台詞、音樂、美術或 UI。
+
+玩法包含城市自由探索、任務多解法、槍械／近戰、潛行、駭入、義體自由構築、派系／警戒、NPC 日常與記憶、公寓生活和選擇後果。離線本機主線先完成，ICP／DFINITY 全球同步、好友、公會、全球事件和自願付費內容後續加入。
+
+詳細設計、進度和交接入口請看 [唯一 Android 開發分支](https://github.com/UUPIECENO/tank5-native-optimizer/tree/tank5/9400e-g720mc12-foundation)，尤其是 `docs/NEON_EDEN_CITY_RPG_DIRECTION.md`、`docs/NEON_EDEN_PROGRESS.md`、`docs/CHATGPT_HANDOVER.md`。
+
+**每個階段必須詳細更新首頁、進度、Master Prompt、UI spec、Worklog、Handover、圖解與下一聊天完整提示詞。** G1 原生 RPG 可玩內容目前尚未實作；設計文件不等於遊戲已完成。
