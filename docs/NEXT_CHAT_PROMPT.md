@@ -1,6 +1,6 @@
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
-<badge>Godot CI #79：SUCCESS</badge>
+**Godot CI #79：SUCCESS**
 
 - CI run：[`50635445182`](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182)
 - 驗證的程式 commit：`b8775f7683522510d72c2160b11487b1a17643be`
@@ -41,7 +41,7 @@ CI 所有步驟均成功：Godot 4.8 import、核心 smoke tests、Rainport runt
 - H42.3 最新完整成功基準：Godot CI #70 / `50634981683` success；戰鬥 artifact #`17369925782`，含 640×360 原圖和 1280×720 預覽。
 - H42.4 程式變更：修正神機錯亂重複反轉、精準閃避預告區判定、敵人擊退方向、R 重置冷卻狀態；Smoke test 真正加入戰鬥場景並檢查兩種敵人與精準閃避；CI 不再忽略 smoke test failure。
 - 角色矩陣改為 24×48（ImageTexture 48×96），戰鬥與 Rainport 角色 ImageTexture 開始套用八色 Palette Lock。
-- CI #78 / `50635414432` 只驗證較早 commit `0c319c6...`，不是 HEAD；先查是否已有 HEAD 的新 run，不能把 #78 當成最新程式驗證。
+- CI #79 / `50635445182`：**success**，正確驗證 H42.4 程式 commit `b8775f7683522510d72c2160b11487b1a17643be`；戰鬥 artifact #17369758097。CI #78 已取消。
 
 ## 使用者最新 Palette Lock（不可違反）
 - #0B0E17 午夜藍黑；#151B2B 深瀝青灰；#232D42 冷鐵灰。
