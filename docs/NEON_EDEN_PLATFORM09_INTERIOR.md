@@ -1,8 +1,10 @@
-> **最新 CI（2026-12-20）：** Full Native #110 / ID `50618158235` 的第 9 步世界規則驗證已成功，第 10 步原生 Prepare 引擎仍在執行；完整 APK 尚未打包、驗證或上傳。Android validation #476 因 SDK 安裝階段並行取消，不算測試失敗或通過。尚無 Emulator／TANK 5 實機畫面證據。
+> **最新 CI（2026-12-20）：** Full Native #110 / ID `50618158235` 已完整 success；APK artifact #17362907938（App 0.1.2）已上傳，`Platform09InteriorPuzzleJvmTest` PASS、APK v2 簽章有效，16 個 ARM64 函式庫均符合 16 KB 對齊。Android validation #476 因並行取消，不算失敗或通過。尚無 Emulator／TANK 5 實機畫面證據。
 
 # 第 09 號月台：失蹤的七分鐘
 
 ## NEON EDEN：AFTERLIGHT — 關卡玩法與設計紀錄
+
+美術依 [使用者指定的主視覺方向](NEON_EDEN_ART_DIRECTION_REFERENCE.md) 製作，關卡功能畫面仍為幾何佔位原型。
 
 > 本文件描述目前已寫入遊戲程式的關卡邏輯。它不是遊戲截圖，也不代表已完成 Android 模擬器或 TANK 5 真機驗收。
 
