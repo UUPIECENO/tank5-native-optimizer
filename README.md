@@ -5,113 +5,136 @@
 # TANK5 原生最佳化器
 ### TANK5 Native Optimizer · Cyberpunk Forge
 
-**專為 8849 TANK 5／Dimensity 9400e／Immortalis-G720 打造的 Android 手機端原生遊戲平台**
+**專為 8849 TANK 5／Dimensity 9400e／Immortalis-G720 打造的 Android 手機端 Switch 原生遊戲平台**
 
-[產品規格](docs/TANK5_CYBERPUNK_UI_SPEC.md) · [開發交接](docs/CHATGPT_HANDOVER.md) · [完整 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)
+[完整產品規格](docs/TANK5_CYBERPUNK_UI_SPEC.md) · [開發交接與最新提示詞](docs/CHATGPT_HANDOVER.md) · [完整 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)
 
 </div>
 
 ---
 
-## 這是一個什麼工具？
+![TANK5 掌上主機體驗流程](assets/tank5-console-experience.svg)
 
-這不是一般手機清理器，也不是只有漂亮外殼的控制面板。
+## 這到底是什麼工具？
 
-TANK5 Native Optimizer 以 **Valhall Native／Peanuts Native 原生 Android 引擎**為基礎，為 8849 TANK 5 加入專屬硬體識別、Vulkan 診斷、遊戲 Prepare、遊戲管理、GPU 驅動安全策略與真實效能分析。
+這是一套讓 **8849 TANK 5 在 Android 手機上匯入、準備、管理並執行自己合法取得的 Nintendo Switch 遊戲備份**的原生遊戲平台。
 
-我們的目標是讓使用者只拿起手機，就能完成：
+它不是一般手機清理器，也不是只改 XCI／NSP 副檔名的轉檔工具。核心使用 Valhall Native／Peanuts Native 原生 Android 遊戲執行環境，搭配手機端原生匯入器與 Prepare engine。
 
-**辨識手機 → 檢查圖形環境 → 加入遊戲 → 手機端原生 Prepare → 啟動 → 監測 → 診斷 → 安全回復。**
+### XCI／NSP 到手機遊玩的流程
 
-專案只開發 **Android 手機 App**。不開發 Windows 工作台、PC 版 Switch Native Studio 或桌面端 XCI 轉 EXE 工具。
+程式原始碼已具備以下原生路徑：
 
-## 專為 TANK 5 設計
+1. **遊戲來源**：支援處理 NSP／XCI；原生匯入介面亦列有 NSZ／XCZ 壓縮格式。
+2. **資料處理**：可將 NSP／XCI／NSZ／XCZ 原生匯入成專案使用的 `.nup` 封裝；未壓縮 NSP／XCI 亦有 direct read 路徑。
+3. **必要資料**：使用者自行提供合法取得的遊戲檔案與所需 `prod.keys`。App 不內附遊戲、金鑰、韌體或 BIOS。
+4. **Prepare**：手機端原生 Prepare engine 處理遊戲 pack、相容資料與相關工作。
+5. **啟動**：遊戲進入原生 Android 執行環境，後續以每款遊戲的版本與實測結果建立相容 profile。
 
-| 硬體項目 | 目標 |
+**重要：原始碼與雲端 APK 建置具備這些路徑，不代表每款遊戲都已在 TANK 5 真機測試成功。** 遊戲是否能啟動、畫面／音訊／操作是否正常、能否存檔與長時間穩定，必須逐款驗證。
+
+## 你要求的功能與真實狀態
+
+| 功能 | 目前狀態 | 下一步 |
+|---|---|---|
+| 手機端 XCI／NSP 匯入與處理 | <badge>原生程式已有</badge> | TANK5 真機匯入與遊玩驗證 |
+| NSZ／XCZ 壓縮格式 | <badge>原生程式已有</badge> | 真機檔案與 Prepare 測試 |
+| 手機端 Prepare／遊戲庫 | <badge>原生流程已有</badge> | 完整新手流程與逐款驗證 |
+| USB-C／Bluetooth 實體搖桿 | <badge>原生程式已有</badge> | TANK5 真機相容性測試 |
+| 接上實體搖桿自動隱藏虛擬按鍵 | <badge color="success">已修改程式</badge> | 最新 CI 與真機測試 |
+| 虛擬搖桿版面、透明度、大小與每款遊戲設定 | <badge>原生程式已有</badge> | Cyberpunk Forge 介面整合 |
+| App 多國語言 | <badge color="warning">尚未完成</badge> | zh-TW／en 完整在地化，再擴充 |
+| 遊戲內語言 | <badge>已有獨立處理</badge> | 依遊戲語言支援測試 |
+| 懶人匯入、一鍵 Prepare、白話救援 | <badge color="warning">開發中</badge> | 加入遊戲精靈與狀態卡片 |
+
+### 虛擬搖桿：接上實體控制器就不擋畫面
+
+目前原生控制器介面有三種顯示模式：
+
+- **Auto**：支援的實體控制器接入並成功分配給遊戲玩家後，自動隱藏虛擬按鍵；最後一支控制器離線後恢復。
+- **On**：即使接著實體控制器，也保留虛擬按鍵。
+- **Off**：不顯示虛擬按鍵。
+
+本階段已將 Auto 隱藏時機從「第一次按下按鍵」提前為「控制器成功接入並分配玩家」。仍保留使用者明確選擇同時使用觸控與實體控制器的特殊模式。此修改尚未由本階段最新 APK CI 與 TANK 5 真機測試驗收。
+
+## 多國語言：不能把遊戲語言當成 App 翻譯
+
+目前可確認 Android 資源有英文底稿與部分西班牙文；App 尚未完成繁體中文全介面。程式中的 `GameLanguage` 是設定 Switch 遊戲內語言，並非 App UI 的翻譯。
+
+語言開發順序：**繁體中文 zh-TW → English → 日本語 → 한국어 → 简体中文 → Español／Français／Deutsch／Português (Brasil)**。App 語言與遊戲語言分開設定，預設跟隨手機語言，也能手動切換；缺少翻譯時回退英文。
+
+## 懶人模式：不用懂技術也能玩
+
+設計成一條清楚的流程：
+
+**辨識 TANK5 → 選取自己的 XCI／NSP → 自動檢查檔案／金鑰／儲存空間 → 一鍵 Prepare → 開始遊戲 → 監測 → 必要時安全救援。**
+
+首頁只呈現三件事：**目前狀態、代表什麼、下一步做什麼**。大型檔案會有處理階段、進度、取消與重試；錯誤先講人話，再提供一個最安全的建議。Vulkan、driver、title ID 等技術細節可展開，不強迫新手閱讀。
+
+未來智慧診斷採「本機收集 → 分類問題 → 白話解釋 → 提供安全步驟 → 使用者同意後執行 → 記錄結果」。不要求付費 API，也不會預設上傳遊戲檔、金鑰、存檔或私人資料。
+
+## TANK5 專屬硬體
+
+| 項目 | 目標 |
 |---|---|
 | 裝置 | 8849 TANK 5 |
 | SoC | MediaTek Dimensity 9400e |
-| SoC 識別 | MT6989T-e／MT6989T |
+| 韌體識別 | MT6989T-e／MT6989T |
 | GPU 家族 | Arm Immortalis-G720 |
-| 核心數 | MC12 僅在 renderer／driver 明確回報時確認 |
+| GPU 核心數 | MC12 僅在 renderer／driver 明確回報時確認 |
 | Android ABI | arm64-v8a |
+| Package | `dev.nxnative.android.tank5` |
 
-程式會把「系統實際回報」和「由 SoC 規格推定」分開顯示。若驅動沒有回報 MC12，介面就會說明「核心數尚未由 renderer 確認」，不會把規格推測冒充真機讀值。
+系統讀值、規格推定與真機尚未測試的資訊會分開顯示，不製造 GPU 溫度、FPS 或相容率。
 
-## Cyberpunk Forge 介面
+## Cyberpunk Forge 介面方向
 
-設計方向採午夜藍黑底、電光青主操作、紫光輔助層與琥珀警示色。視覺有科技感，但診斷文字、溫度、FPS、版本與錯誤訊息仍以清楚易讀為先。
+午夜藍黑、電光青、紫光、琥珀提示與珊瑚紅危險狀態。視覺必須服務操作，不為了霓虹犧牲可讀性。
 
-- **首頁控制台**：手機辨識、硬體摘要、目前狀態與下一步指引。
-- **遊戲庫**：封面、搜尋、遊戲狀態、Prepare 進度與遊戲專屬設定。
-- **TANK5 控制中心**：SoC／GPU／RAM、目前 driver、Vulkan readiness、Android thermal 狀態與電池資訊。
-- **Vulkan Lab**：逐項檢查圖形 API、driver 與功能可用性。
-- **Driver Safety Center**：System、MaliSX2、PanVK 的風險說明與回復策略。
-- **效能面板**：原生 FPS、frame time、1% low、RAM、電池功率及熱狀態；只顯示實際取得的資料。
-- **Recovery Desk**：診斷報告、錯誤分類、log 與安全還原入口。
+主要畫面：Home Command Deck、Game Library、TANK5 Control Center、Vulkan Lab、Driver Safety Center、Per-game Tuning、Performance Telemetry、Recovery Desk、Update Center。
 
-完整介面流程、卡片內容、按鈕文案、使用者旅程與未來規劃，請看 [Cyberpunk Forge 手機介面規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)。
+## 已驗證建置與目前限制
 
-## 已實作與開發中
+### 最近一次成功的完整原生 APK CI
 
-### 已有程式與流程
-- TANK5 專屬 package：`dev.nxnative.android.tank5`
-- MT6989T-e／MT6989T 識別，避免與 MT6989（Dimensity 9300）及 MT6991（Dimensity 9400）混淆。
-- GPU renderer 證據與 SoC 推論分開。
-- TANK5 Control Center。
-- Vulkan Readiness 與 Graphics Self-Test。
-- 完整診斷報告複製／分享。
-- 手機端原生 Prepare engine 建置流程。
-- TANK5 System Vulkan 安全預設。
-- Cyberpunk Forge TANK5 色盤與新手友善控制中心文案已提交；新一輪完整 APK CI 正在驗證。
+- [GitHub Actions run #17 — Full Prepare engine](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50591993983)
+- Run ID：`50591993983`
+- 建置來源 commit：`a7fe6a271af411e810de6e61d5397b3eb4bc8a8f`
+- Job：完整 ARM64 APK、原生 Prepare engine、驗證 APK 內含真正 Prepare engine、上傳 artifact，全部成功。
+- Artifact：`TANK5-Native-Optimizer-Full-APK`，ID `17352770412`，有效期限至 2027-01-19。
+- Artifact ZIP SHA-256：`4dd657c8ef13c72c29402b72c1d5bebdbdd41693782baef031c8d51f0d11442e`（這是 artifact ZIP digest，不是 APK 本體 SHA-256）。
 
-### 尚待 TANK5 真機測試
-- 實際安裝與首次啟動。
-- Vulkan renderer、driver、extension 與 MC12 證據。
-- 遊戲 Prepare、畫面輸出、音訊、觸控／搖桿與存檔。
-- 至少 10 分鐘長時間效能、熱狀態與穩定性。
-- 依照同一遊戲版本與裝置 fingerprint 建立 TANK5 專屬 profile。
+**建置版本界線：** run #17 是本次控制器接入隱藏修改之前的成功建置。新的控制器接入修改已提交，但必須等新一輪 Actions 完整成功後，才能把新 APK 標為已建置。這不是正式 GitHub Release，也尚未完成 TANK5 真機遊戲驗證。
 
-## 安全策略
+### 驅動安全規則
 
-- **Android System Vulkan：** TANK 5 的預設安全選擇。
-- **MaliSX2：** 只提供手動測試；完成 TANK5 真機驗證前不自動強制選用。
-- **PanVK：** 實驗性驅動，不會自動啟用。
-- 使用者手動設定優先於自動調校。
-- 不以補幀數字冒充原生 FPS。
-- Android thermal status／電池溫度不會被稱為 GPU die 溫度。
-- App 不包含遊戲本體、韌體、BIOS 或金鑰；使用者必須自行提供合法取得的檔案。
+- Android System Vulkan 是 TANK5 預設安全選擇。
+- MaliSX2 僅供手動測試；PanVK 是實驗性，不自動啟用。
+- 使用者手動設定優先於 AutoTune。
+- 不用補幀數字冒充原生 FPS；電池溫度不是 GPU die 溫度。
+- 不自動刪除遊戲資料或存檔；危險操作需清楚說明並確認。
 
-## 目前版本與下載狀態
+## 目前開發階段
 
-**0.1.2 完整原生 ARM64 APK** 已於 2026-12-20 通過 GitHub Actions 完整建置，包括 Prepare engine、APK 簽章、zipalign、必要原生函式庫與 ARM64 ELF 16 KB LOAD 對齊檢查。
+- **P0 原生基礎**：NSP／XCI 匯入、Prepare、direct path、遊戲執行與控制器底層已有程式路徑。
+- **P1 控制器不遮擋**：已提交「成功分配實體控制器就 Auto 隱藏」修改；待新 CI 與真機驗收。
+- **P2 懶人匯入與繁中引導**：正在規格化，尚未完成 UI。
+- **P3 多語言**：尚未完成 App zh-TW 字串抽離及翻譯。
+- **P4 TANK5 實機遊戲驗證**：尚未完成。
+- **P5 GPT 式本機診斷**：規劃中。
 
-- 已成功的完整 APK workflow：[#12 — Full Prepare engine](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50589406224)
-- 基準 APK SHA-256：`da23a706cff97b76180a08cb56dfb188269793d66849c4669a28ff61a425fd3c`
-- 注意：這是先前 0.1.2 建置的基準 APK。後續 Cyberpunk UI 與控制中心修改正在新一輪 CI 驗證，尚未被宣稱為已發布的新 APK。
-- 目前沒有把未經 TANK5 真機驗證的版本標記成正式 Release。
+## 專案文件與開發紀錄
 
-查看 [完整原生 APK 建置工作流程](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)。
+- [掌上主機體驗流程圖](assets/tank5-console-experience.svg)
+- [Cyberpunk Forge 手機端完整 UI 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
+- [最新開發工作紀錄](docs/WORKLOG/2026-12-20-console-experience-xci-controls-localization.md)
+- [跨聊天接手紀錄與完整新聊天提示詞](docs/CHATGPT_HANDOVER.md)
+- [TANK5 硬體與 G720 證據規則](docs/TANK5_9400E_G720_MC12.md)
+- [完整 APK CI 工作流程](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)
 
-## 開發方向
+每個有意義階段都要同步更新這個首頁、UI 規格、工作紀錄與接手提示詞。使用者不需要重新描述需求或手動改程式。
 
-1. 完成 Cyberpunk Forge 新手引導與診斷介面。
-2. 完成 zh-TW 核心遊戲流程。
-3. 驗證遊戲匯入與原生 Prepare。
-4. 在實體 TANK 5 進行 Vulkan／遊戲／存檔／長時間測試。
-5. 建立可追溯的每款遊戲效能設定。
-6. 完成固定正式簽章、升級與回退測試，再考慮正式發佈。
+---
 
-每一個有意義的開發階段都會在 GitHub 記錄修改檔案、commit、CI 結果、未完成事項與下一個聊天可直接使用的完整提示詞。
+**產品範圍固定：只開發 8849 TANK 5 的 Android 手機端 App，不開發 Windows／PC 桌面版。**
 
-## 開發文件
-
-- [Cyberpunk Forge 手機產品與 UI 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
-- [跨聊天持續開發交接紀錄與完整提示詞](docs/CHATGPT_HANDOVER.md)
-- [TANK5 Dimensity 9400e／G720 工程驗證說明](docs/TANK5_9400E_G720_MC12.md)
-- [0.1.2 版本說明](docs/RELEASE_NOTES_TANK5_0.1.2.md)
-- [完整原生 APK 建置規格](docs/TANK5_FULL_APK_BUILD.md)
-
-## 授權與上游
-
-本專案基於 Valhall Native／Peanuts Native 上游，主體採 GPL-3.0；第三方元件授權依各元件原始授權與 `android/NOTICE.md`、`dm/third_party/README.md` 為準。請保留上游作者與第三方授權聲明。
