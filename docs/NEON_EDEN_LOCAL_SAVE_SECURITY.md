@@ -1,0 +1,37 @@
+# NEON EDEN — 本地存檔加密、雙世界帳本與跨進度安全
+
+> H28 技術狀態｜2026-12-20
+
+## 已新增程式
+- LocalIdleEconomy.java：單一 24 小時週期，完成才領取一次；缺席不累積。
+- LocalProgressionBenefits.java：根據經 canonical online account 驗證的全球 profile，解鎖本地活動、工作收益和圖樣 tier。
+- HybridWorldBoundary.java：Local-to-Global 僅允許純外觀偏好；Local CRED、材料、裝備、故事、稱號和 Boss 結果不許同步。
+- LocalSaveCrypto.java：AES/GCM/NoPadding、128-bit authentication tag。
+- AndroidLocalSaveKeyStore.java：Android Keystore AES-256 non-exportable key，支援 StrongBox 時優先。
+- AndroidLocalSaveVault.java：noBackupFilesDir、AtomicFile，限制 64 MiB。
+- HybridEconomyRulesJvmTest.java：測試派工、跨進度解鎖、本地收益上限、帳本隔離和 AES-GCM。
+
+## Global → Local 規則
+- 全球職業解鎖其專屬本地派工。
+- 全球等級 10／25／50／80 時，本地每日派工收入從 20 提高到 22／24／26／28 Local CRED。
+- 普通材料每一級提高一個單位，最高 +4。
+- 全球 Boss 勝利至少一次，解鎖本地 Boss 記憶研究。
+- 全球裝備精通 tier 1–4 解鎖本地圖樣和展示內容；不複製鏈上裝備或 asset_id。
+- 角色等級和活動只影響 Local World，不增加全球戰鬥力、Boss 掉率或 World CRED。
+
+## Local → Global 限制
+本地貨幣、材料、裝備、卡片、寵物、等級、技能、任務、探索紀錄、稱號、Boss 擊殺和掛機結果不能上鏈或同步成全球權益。只有純外觀偏好可以同步。
+
+## 加密限制
+AES-GCM 能偵測普通存檔修改，Android Keystore 降低金鑰被直接取出的風險，noBackupFilesDir 排除一般雲端備份，AtomicFile 防止寫入中斷。這不能保證 Root 裝置無法 hook、改時間、記憶體修改或重播舊存檔；這些影響只能留在 Local World，不能改變全球資產。
+
+## 驗收
+- Global Lv.1 派工 20 Local CRED；Lv.10 22；Lv.25 24；Lv.50 26；Lv.80 28。
+- 各職業可用正確工作，不能使用其他職業鎖定工作。
+- Boss 勝利解鎖零心記憶研究。
+- 每 24 小時只領一輪，缺席數天也不累積。
+- Local CRED、裝備、稱號、探索和 Boss 進度不能成為全球資料。
+- 修改 AES-GCM 存檔密文或使用錯誤金鑰必須驗證失敗。
+
+## 邊界
+LocalProgressionBenefits 是規則計算器，不是登入簽章驗證器；只有後端／ICP 端完成驗證的 global snapshot 才可作為來源。任何以本地值自己填入的 global level 均不得在正式環境信任。
