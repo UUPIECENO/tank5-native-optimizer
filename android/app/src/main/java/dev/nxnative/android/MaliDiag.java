@@ -30,7 +30,7 @@ public final class MaliDiag {
     public static String buildReport(Context c) {
         SocAutoTune.ChipInfo chip = SocAutoTune.detect(c);
         StringBuilder sb = new StringBuilder();
-        sb.append("=== ").append(AppBrand.title()).append(" Diagnostics ===\\n");
+        sb.append("=== ").append(AppBrand.title()).append(" Diagnostics ===\n");
         sb.append("App: ").append(BuildConfig.NX_PEANUTS_ID.isEmpty() ? BuildConfig.VERSION_NAME : BuildConfig.NX_PEANUTS_ID)
                 .append(" (").append(BuildConfig.APPLICATION_ID).append(" v").append(BuildConfig.VERSION_CODE).append(")\n");
         sb.append("Device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
