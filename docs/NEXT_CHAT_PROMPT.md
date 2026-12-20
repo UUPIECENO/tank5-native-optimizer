@@ -1,3 +1,21 @@
+# H40.2 接手更新｜Godot runtime PNG 已成功產生
+
+上一輪完成：
+- Godot Core CI #16 / `50629777868` success；專案 import、smoke tests 和 runtime 截圖上傳全部通過。
+- 實際雨港 PNG 工件 #17368105294（320×180），繁體中文字型改用 SystemFont 候選；CI 安裝 fonts-noto-cjk。
+- 程式已接入 Dual-Grid 16 pattern、Stacking 兩層厚度、水窪 normal CanvasTexture、三個 PointLight2D、Y-sort painter order。
+- **原型畫面仍未達最終美術品質。** 角色仍為小型兩影格、只有單一原畫方向；建築、道具和可探索空間仍要大幅加細節。
+
+下一步不要回頭重做已通過的管線，直接做美術／遊戲品質：
+1. 下載並檢視最新 runtime artifact；用 4× nearest-neighbor 觀察像素細節。
+2. 擴充玩家與 NPC 真正四／八方向 silhouette、idle／walk／talk／interact／fishing／combat 動畫；不要旋轉正面圖假裝方向美術。
+3. 把雨港建築改成可重用的模組化立面／立體切片，補屋簷、側牆、窗框、招牌、管線、雨棚、門窗光與材質層。
+4. 擴充 TileSet／Dual-Grid 材質，不只道路；讓排水溝、磚、金屬格柵、潮濕水泥、積水與邊界有明確材質差異。
+5. 增加碰撞與完整可探索街區、室內／巷弄、NPC 遮擋和交互。
+6. 每輪保持 Godot Core CI 和 runtime PNG；更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、PROGRESS、HANDOVER、SCREENSHOT_LOG、工作紀錄。
+
+仍禁止宣稱已完成完整 Steam 遊戲或商業美術驗收。Android/TANK5 是獨立工作流程；不能用 Android build 代替 Godot 遊戲驗證。
+
 # 下一聊天交接｜H40.1 後續任務
 
 請先讀 `docs/GPT_START_HERE.md`、`docs/NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE.md` 及最新工作紀錄，查最新分支 HEAD 和 GitHub Actions。不要要求使用者重述決策或手動編輯程式；不使用任何生圖額度。
