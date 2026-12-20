@@ -48,9 +48,9 @@ func _capture_rainport() -> void:
 		quit(1)
 		return
 
-	var preview_path := output_path.get_basename() + "-4x.png"
+	var preview_path := output_path.get_basename() + "-2x.png"
 	var enlarged := image.duplicate()
-	enlarged.resize(image.get_width() * 4, image.get_height() * 4, Image.INTERPOLATE_NEAREST)
+	enlarged.resize(image.get_width() * 2, image.get_height() * 2, Image.INTERPOLATE_NEAREST)
 	var preview_error := enlarged.save_png(preview_path)
 	if preview_error != OK:
 		push_error("Could not save 4x preview: %s" % error_string(preview_error))
@@ -61,7 +61,7 @@ func _capture_rainport() -> void:
 	print("RAINPORT_SCREENSHOT_OK: %d x %d -> %s" % [
 		image.get_width(), image.get_height(), output_path
 	])
-	print("RAINPORT_SCREENSHOT_4X_OK: %d x %d -> %s" % [
+	print("RAINPORT_SCREENSHOT_2X_OK: %d x %d -> %s" % [
 		enlarged.get_width(), enlarged.get_height(), preview_path
 	])
 	world.queue_free()
