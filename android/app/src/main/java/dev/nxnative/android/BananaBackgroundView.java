@@ -25,6 +25,7 @@ public final class BananaBackgroundView extends View implements Choreographer.Fr
     private static final long MIN_FRAME_NS = 15_000_000L;          // at most ~60 redraws a second on 90 / 120 Hz panels
 
     private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+    private final Paint circuit = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float density;
     private final int baseAlpha;
     private Bitmap banana;
@@ -41,6 +42,9 @@ public final class BananaBackgroundView extends View implements Choreographer.Fr
         boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         baseAlpha = night ? 40 : 72;   // low contrast: text and buttons stay readable
         paint.setAlpha(baseAlpha);
+        circuit.setStyle(Paint.Style.STROKE);
+        circuit.setStrokeWidth(Math.max(1f, density));
+        circuit.setStrokeCap(Paint.Cap.ROUND);
         shard.setColor(getContext().getColor(R.color.bn_banana_deep));
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
@@ -120,6 +124,7 @@ public final class BananaBackgroundView extends View implements Choreographer.Fr
      * @return true when a banana was popped
      */
     public boolean popAt(float x, float y) {
+        if (AppBrand.isTank5()) return false;   // TANK5 uses a clean circuit backdrop, not the upstream banana easter egg.
         if (!dev.peanuts.ui.Backdrop.taps(this, x, y)) return false;   // PEANUTS: only Classic's peanuts crack, Winter's snow puffs (dev.peanuts.ui.Backdrop)
         double wx = phase * BananaGrid.SPEED_X_DP * density, wy = phase * BananaGrid.SPEED_Y_DP * density;
         double[] flow = dev.peanuts.ui.BackgroundFlow.drift(this, BananaGrid.GRID_DEG, BananaGrid.SPEED_X_DP, BananaGrid.SPEED_Y_DP); if (flow != null) { wx = flow[0]; wy = flow[1]; }   // PEANUTS: the tap finds the banana where the shared background drew it
@@ -174,6 +179,30 @@ public final class BananaBackgroundView extends View implements Choreographer.Fr
     }
 
     @Override protected void onDraw(Canvas canvas) {
+        if (AppBrand.isTank5()) {
+            // Low-contrast circuit traces tailored to the TANK5 navy/cyan/amber palette.
+            int w = getWidth(), h = getHeight();
+            if (w <= 0 || h <= 0) return;
+            float step = 34f * density;
+            float offset = (float) ((phase * 3.0 * density) % step);
+            circuit.setColor(0xFF22D3EE);
+            circuit.setAlpha(15);
+            for (float x = -step + offset; x < w + step; x += step) {
+                canvas.drawLine(x, 0, x, h, circuit);
+            }
+            for (float y = -step + offset; y < h + step; y += step) {
+                canvas.drawLine(0, y, w, y, circuit);
+            }
+            circuit.setColor(0xFFFFB54A);
+            circuit.setAlpha(17);
+            float radius = 3.5f * density;
+            for (float x = step / 2; x < w; x += step * 3) {
+                for (float y = step / 2; y < h; y += step * 3) {
+                    canvas.drawCircle(x, y, radius, circuit);
+                }
+            }
+            return;
+        }
         if (dev.peanuts.ui.Backdrop.draw(this, canvas)) return;   // PEANUTS: the chosen theme's background (dev.peanuts.ui.Backdrop); Classic draws on here
         int w = getWidth(), h = getHeight();
         if (w == 0 || h == 0) return;
