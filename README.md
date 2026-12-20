@@ -202,3 +202,39 @@
 - [跨聊天接手紀錄](CHATGPT_HANDOVER.md)
 
 **下一個真正的程式里程碑：G1 本機可玩切片。** 先做一段能移動、探索、戰鬥、掉裝備、升級、打 Boss 並保存進度的短流程，再擴張城市、生活與 ICP 線上世界。
+
+
+---
+
+# 最新遊戲方向更新｜NEON EDEN：AFTERLIGHT
+
+![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](assets/neon-eden-city-rpg-direction.svg)
+
+**這款 RPG 已由一般刷怪型規劃升級為「開放城市沉浸感」的原創 Android 2D 賽博龐克 RPG。** 以成熟開放城市 RPG 的體驗深度為品質標竿，但不是 Cyberpunk 2077 移植版；不拆包、不轉換、不複製原作角色、城市、任務、台詞、音樂、美術、UI 或程式。
+
+玩家生活在原創主城 **Vesper 霧環城**。遊戲核心包含：
+- 連接街區自由探索，能進入商店、住宅、屋頂、地下交通與工業設施。
+- 任務有潛行、駭入、交涉／交易、槍械／近戰等多解法，選擇會改變 NPC、派系、商店和街區。
+- 無固定職業；自由配置體能、反射、技術、神經、交涉、義體、武器和技能。
+- 即時戰鬥、掩體、視線、裝填、彈藥、駭入、警戒和有反制機制的 Boss。
+- NPC 日程與關係、街區事件、公寓／工作間、電台、收藏和義體改裝。
+- 原創聲畫、動畫、視差雨城和霓虹環境；橫向手機優先，支援觸控與實體控制器。
+
+ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩定後逐步加入；離線主線不依賴錢包。收益以自願明碼購買外觀和內容擴充為主，不能保證收入。
+
+### 詳細文件
+- [原創開放城市 RPG 詳細設計](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
+- [完整 Master Prompt／跨聊天主提示詞](docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md)
+- [實際進度與 G1 驗收看板](docs/NEON_EDEN_PROGRESS.md)
+- [RPG UI 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
+- [本次方向調整工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-open-city-rpg-pivot.md)
+- [最新交接與下一聊天完整提示詞](docs/CHATGPT_HANDOVER.md)
+
+### 目前進度（務必如實）
+- G0：原創 2D 開放城市 RPG 設計文件與概念圖已建立。
+- G1：Android RPG 程式、可玩場景、戰鬥、任務、NPC、存檔尚未實作。
+- ICP：Canister、Internet Identity、社交、商城、收款和收入尚未實作。
+- TANK5 RPG 真機驗收：尚未執行。
+
+### 每階段透明交接
+每個開發階段結束或暫停，都必須更新專案首頁、進度看板、Master Prompt、UI 規格、Worklog、Handover、圖解和下一聊天可直接執行的完整提示詞；附 commit、CI、artifact 和真機證據。不能只在聊天口頭總結。
