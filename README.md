@@ -1,231 +1,476 @@
-# TANK5 × NEON EDEN — 可驗證進度看板（H29）
+<div align="center">
 
-> 更新日期：2026-12-20。這是本次交接校對後的權威進度快照。若舊章節另有較早狀態，以本頁 H29 為準；每項都區分設計、原始碼、測試、CI、真機、線上部署與收入。
+![TANK5 Cyberpunk Forge](assets/tank5-cyberpunk-overview.svg)
 
-## 一眼看懂目前進度
+# TANK5 原生最佳化器
+### TANK5 Native Optimizer · Cyberpunk Forge
 
-**目前狀態：G1-a 原生互動原型源碼存在；G1-b 完整可玩章節尚未完成；Android 運行截圖與 TANK5 真機驗收尚無。**
+**專為 8849 TANK 5／Dimensity 9400e／Immortalis-G720 打造的 Android 手機端 Switch 原生遊戲平台**
 
-| 項目 | 目前狀態 | 可核對證據 |
+[完整產品規格](docs/TANK5_CYBERPUNK_UI_SPEC.md) · [開發交接與最新提示詞](docs/CHATGPT_HANDOVER.md) · [完整 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)
+
+</div>
+
+---
+
+# 最新交接快照 H29｜2026-12-20
+
+**新聊天請先讀：[唯一完整接手提示詞 H29](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H29](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板 H29](docs/NEON_EDEN_PROGRESS.md) · [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)**
+
+- **產品方向：**將成熟開放城市賽博龐克 RPG 的沉浸、任務自由和生活感重新創作成原創 2D 斜俯視／等角 2.5D Android 遊戲；以《Cyberpunk 2077》作高層次體驗標竿，不複製其受版權保護內容。
+- **實際程式：**G1-a 已有獨立 NeonEdenActivity／Canvas、雨港手動探索、霧雀／季衡／黎醫師、資料終端、補給商店、診所支線及本機存檔。畫面仍是幾何佔位美術，G1-b 完整章節未完成。
+- **最新 APK CI：**[Full Native run #30 成功](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)，source e4be15319f1fb57324ef553c017efd9380914de2，artifact 17355757397，APK 0.1.2 Debug，SHA-256 ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
+- **H29 實作：**雨港 Canvas 已接入本地 24H 派工 UI，含三種 Starter 工作、倒數、到期領取、本地 CRED／素材餘額；派工帳本與雨港故事存檔使用 Android Keystore AES-GCM slot。
+- **存檔限制：**Root／Hook／程式修改與離線時間前推仍可能影響 Local-only 資料；本地 CRED 不可交易、兌 ICP 或上鏈。
+- **真實畫面：**仍沒有 H29 Android PNG 或 8849 TANK 5 真機截圖／驗收；SVG 是派工面板設計示意，不能代替實機畫面。
+- **經濟硬規則：**六城轉蛋、強化、保護材料只使用正常遊玩取得的 CRED，絕不直接或間接付費；裝備不修理、不耗耐久、不折舊、不死亡掉落。+9 以上強化可能爆裂單件，已登錄外觀保留，成功後出現薄型發光膜。
+- **收益方向：**現階段以 X 推廣後玩家自願直轉 ICP 到開發者自有錢包為優先；不經遊戲代收、不抽佣、不提供遊戲權益回饋。尚無已驗證收款地址或實際 ICP 收入。
+
+![H29 本地派工面板設計示意（非遊戲實機截圖）](assets/neon-eden-local-dispatch-panel.svg)
+
+
+
+
+---
+
+# 最新大型玩法：六城領主戰、公會攻城與反通膨經濟
+
+![NEON EDEN 六城領主戰、六座城市 Boss、城主稅收與經濟平衡設計示意圖（非實機截圖）](assets/neon-eden-six-city-siege-economy.svg)
+
+**最新規格已整理：** 六座城市各有獨特商業、Boss、Boss 刻印與攻城地形；公會以三階段攻城爭奪 7 天城市治理權，城主可從 NPC 商店服務稅取得遊戲內稅收分配。城主所得不是 ICP，不可兌現。
+
+**經濟規則：**
+- 裝備沒有耐久、修理費、折舊或死亡掉落，玩家可以長期珍藏自己的裝備。
+- 稀有／傳奇／神話物品與 Boss 卡低供給、掉落規則公開、有綁定碎片保底；不賣掉率。
+- CRED 由有限任務／事件產生，以製作、鑲嵌、義體校準、消耗品、交通、商隊、城市建設和攻城後勤等真正 Sink 控制通膨。
+- 稅收分配只是轉移，不能冒充貨幣消耗；基金支出到系統服務才是 Sink。
+
+完整規格：[六城攻城與反通膨經濟](docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)。
+
+## 本階段真實進度
+
+- G0：六城、Boss、公會攻城、城主稅收、稀有供給與經濟平衡已完成文件化。
+- G1-a：TANK5 Home 入口、獨立 NeonEdenActivity／Canvas、雨港場景、手動移動、三位 NPC、資料終端、簡易敵人、CRED 商店、診所補給支線與本機存檔已存在原始碼；完整 G1-b 任務尚未完成。
+- APK 證據：Full Native run #30 已成功，Artifact 17355757397；APK SHA-256 ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
+- 畫面證據：仍無 Android App 執行後的 screenshot artifact 或 TANK5 真機驗收；本圖是進度資訊圖，不是遊戲畫面。
+
+
+## 第一階段收入模式｜X 推廣＋ICP 自願直接支持
+
+**目前優先不是玩家市場抽佣，而是開發者在 X 分享真實遊戲進度，喜歡作品的玩家自願用自己的 ICP 錢包直接支持開發者自有錢包。** 不由遊戲代收、不託管、不代轉、不抽佣、不提供遊戲內商品／徽章／裝備回饋。收款地址需先核驗主網、格式和控制權，並完成小額測試才可公開；目前尚未有已驗證收款地址或入帳數據。
+
+玩家裝備交易、怪物卡與 Boss 卡市場仍是長期遊戲玩法；第一版先用不兌現 CRED mock market，真實 ICP 交易及平台佣金暫緩。
+
+
+
+## 六城轉蛋與裝備強化：純遊戲幣，不是付費項目
+
+**CRED 只由玩家正常遊玩取得。** 六城轉蛋、+1 至 +12 裝備強化、保護材料和城主分成都只能使用遊戲內 CRED；不出售 CRED／抽數／強化次數，不接受台幣、信用卡、Google Play、ICP 或其他代幣，也不允許付費禮包／通行證間接贈送。CRED 不可提領、換 ICP 或上鏈。
+
+- 六城轉蛋只抽當地限定外觀，不抽戰力。
+- 城主分成只是玩家已消耗 CRED 的遊戲內重新分配，不是真實收益。
+- 裝備可登錄永久衣櫃；+9 以上自願強化有爆裂風險，已登錄外觀保留；成功可產生薄型發光膜。
+- 開發者 ICP 收益仍獨立來自 X 推廣後玩家自願直轉錢包，不與遊戲權益掛鉤。
+
+[六城轉蛋／衣櫃／強化完整規格](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
+
+## G1-a 最新實際原型與完整 APK
+
+![目前 G1-a 進度資訊圖（非遊戲截圖）](assets/neon-eden-progress-dashboard.svg)
+
+已寫入原生 Canvas 原型：霧雀主線、季衡有限庫存補給攤、黎醫師診所補給支線、CRED、醫療包、彈藥、轉運票和本機存檔。完整 ARM64 APK CI run #30 已成功；**目前尚無 TANK5 真機截圖或真機驗收**。
+
+- [工程盤點報告](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
+- [run #30 完整原生 APK CI](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
+- [六城玩法總規格](docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md)
+- [最新下一聊天提示詞](docs/NEXT_CHAT_PROMPT.md)
+
+## 最新交接入口｜新聊天請先讀這裡
+
+![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](assets/neon-eden-city-rpg-direction.svg)
+
+**下一個 ChatGPT 聊天請先讀 [NEXT_CHAT_PROMPT.md](docs/NEXT_CHAT_PROMPT.md)。** 這份文件整理固定平台、唯一分支、完整 RPG 方向、真實開發狀態、最新 APK CI 證據、下一階段 G1 任務及每階段強制交接清單，避免只讀到過期歷史章節。
+
+- [最新完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [收益策略與 ICP 商業化完整報告](docs/NEON_EDEN_MONETIZATION_PLAN.md)
+- [最新交接紀錄 H20](docs/CHATGPT_HANDOVER.md)
+- [原創開放城市 RPG 設計規格](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
+- [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md)
+
+- [完整玩法系統：職業、行商、怪物卡、六城攻城](docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md)
+- [六城領主戰、城主稅收與反通膨規格](docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
+- [真實遊戲圖片／截圖證據紀錄](docs/NEON_EDEN_SCREENSHOT_LOG.md)
+- [最新六城經濟階段工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-six-city-siege-economy.md)
+- [本階段工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-open-city-rpg-pivot.md)
+
+
+---
+
+![TANK5 掌上主機體驗流程](assets/tank5-console-experience.svg)
+
+## 這到底是什麼工具？
+
+這是一套讓 **8849 TANK 5 在 Android 手機上匯入、準備、管理並執行自己合法取得的 Nintendo Switch 遊戲備份**的原生遊戲平台。
+
+它不是一般手機清理器，也不是只改 XCI／NSP 副檔名的轉檔工具。核心使用 Valhall Native／Peanuts Native 原生 Android 遊戲執行環境，搭配手機端原生匯入器與 Prepare engine。
+
+### XCI／NSP 到手機遊玩的流程
+
+程式原始碼已具備以下原生路徑：
+
+1. **遊戲來源**：原生匯入 API 支援 NSP／XCI／NSZ／XCZ；目前首頁選檔流程可處理資料夾、.nup 與 .nsp，單一 .xci 檔案的完整 UI 匯入流程尚待補齊。
+2. **資料處理**：可將 NSP／XCI／NSZ／XCZ 原生匯入成專案使用的 `.nup` 封裝；未壓縮 NSP／XCI 亦有 direct read 路徑。
+3. **必要資料**：使用者自行提供合法取得的遊戲檔案與所需 `prod.keys`。App 不內附遊戲、金鑰、韌體或 BIOS。
+4. **Prepare**：手機端原生 Prepare engine 處理遊戲 pack、相容資料與相關工作。
+5. **啟動**：遊戲進入原生 Android 執行環境，後續以每款遊戲的版本與實測結果建立相容 profile。
+
+**重要：原始碼與雲端 APK 建置具備這些路徑，不代表每款遊戲都已在 TANK 5 真機測試成功。** 遊戲是否能啟動、畫面／音訊／操作是否正常、能否存檔與長時間穩定，必須逐款驗證。
+
+## 你要求的功能與真實狀態
+
+| 功能 | 目前狀態 | 下一步 |
 |---|---|---|
-| 原生 Switch 核心 | 原始碼既有，應保留 | MainActivity、GameActivity、Peanuts Native、JNI |
-| NEON EDEN Android 入口 | 已寫入原始碼 | MainActivity、Manifest、NeonEdenActivity |
-| 雨港 Canvas 原型 | 已寫入原始碼 | NeonEdenCanvas |
-| 手動移動、鏡頭、簡單建築阻擋 | 已寫入原始碼 | NeonEdenCanvas |
-| 三位 NPC、終端、主線線索 | 已寫入原始碼 | 霧雀、季衡、黎醫師、資料終端 |
-| 補給商店、診所支線 | 已寫入原始碼 | 限量庫存、CRED 扣款／獎勵 |
-| 雨港劇情與本地派工存檔 | H29 已接 Android Keystore AES-GCM + AtomicFile slot | story_world／daily_dispatch |
-| 本地 24 小時派工 UI | H29 已接入 NeonEdenCanvas source | HUD 入口、三張工作卡、倒數、到期領取、Local CRED／素材餘額 |
-| 本地派工帳本 | H29 Java source 已新增 | LocalDispatchLedger；JVM tests 已寫，H29 Actions 待完成 |
-| Global → Local 真正線上 profile | 尚未實作 | 無 Internet Identity／Canister canonical profile；現在 Starter-only |
-| 正式 2D 美術／sprite／動畫 | 尚未完成 | 現有 Canvas 為幾何佔位畫法 |
-| 完整主支線、多解法和城市後果 | 尚未完成 | 只有早期原型線索和一條短支線 |
-| 正式敵人 AI／Boss | 尚未完成 | 目前為簡易巡邏機械原型 |
-| 正式物品 ID／背包資料庫 | 尚未完成 | 目前是簡易 CRED／物資數量 |
-| 六城／Boss／攻城／城主財政 | 只有設計規格 | 未接入遊戲 |
-| Bio-Trace 怪物卡／Boss 卡 | 只有設計規格 | 未接入裝備系統 |
-| 行商師完整職業／劇情轉職 | 只有設計規格 | 季衡目前是簡易補給 NPC |
-| 六城 CRED 轉蛋／衣櫃／+1～+12 強化 | 只有設計規格 | 未接入 Canvas |
-| ICP Internet Identity／Canister／好友／公會 | 尚未實作 | 只有架構文件 |
-| ICP Ledger／真實商城／交易佣金 | 尚未實作 | 無交易、無入帳、無收益 |
-| X 自願 ICP 支持 | 模式已規劃，未驗證收款 | 尚未公開已驗證收款資訊，無入帳證據 |
+| NSP／NSZ／XCZ 匯入介面與處理路徑 | <badge>原生程式已有</badge> | TANK5 真機匯入與遊玩驗證 |
+| 單一 XCI 檔案從首頁直接匯入 | <badge color="warning">介面流程未完成</badge> | 加入 XCI 選檔、權限／空間檢查與原生處理流程 |
+| NSZ／XCZ 壓縮格式 | <badge>原生程式已有</badge> | 真機檔案與 Prepare 測試 |
+| 手機端 Prepare／遊戲庫 | <badge>原生流程已有</badge> | 完整新手流程與逐款驗證 |
+| USB-C／Bluetooth 實體搖桿 | <badge>原生程式已有</badge> | TANK5 真機相容性測試 |
+| 接上實體搖桿自動隱藏虛擬按鍵 | <badge color="success">修改版 APK CI 成功</badge> | TANK5 真機測試 |
+| 虛擬搖桿版面、透明度、大小與每款遊戲設定 | <badge>原生程式已有</badge> | Cyberpunk Forge 介面整合 |
+| App 多國語言 | <badge color="warning">尚未完成</badge> | zh-TW／en 完整在地化，再擴充 |
+| 遊戲內語言 | <badge>已有獨立處理</badge> | 依遊戲語言支援測試 |
+| 懶人匯入、一鍵 Prepare、白話救援 | <badge color="warning">開發中</badge> | 加入遊戲精靈與狀態卡片 |
 
-## 最新遊戲方向（不可改回早期刷怪 RPG）
+### 虛擬搖桿：接上實體控制器就不擋畫面
 
-**NEON EDEN：AFTERLIGHT** 是將成熟賽博龐克開放城市 RPG 的沉浸感、街區生活、任務自由度、角色構築、槍械／近戰、潛行、駭入與義體等高層次體驗，重新創作成 TANK5 Android 原生 2D 斜俯視／等角 2.5D 遊戲。
+目前原生控制器介面有三種顯示模式：
 
-不是 Cyberpunk 2077 的官方移植或原作轉檔。不可拆包或複製原作角色、城市、派系、任務、台詞、音樂、音效、模型、UI、商標、程式碼。所有實際內容必須原創或獲得授權。
+- **Auto**：支援的實體控制器接入並成功分配給遊戲玩家後，自動隱藏虛擬按鍵；最後一支控制器離線後恢復。
+- **On**：即使接著實體控制器，也保留虛擬按鍵。
+- **Off**：不顯示虛擬按鍵。
 
-- 主城：Vesper 霧環城。
-- 六區：雨港下層、冠環商務層、灰潮住宅帶、鐵潮工業區、玻璃穹頂區、失訊地下網。
-- 手動探索，沒有一鍵自動走路、任務自動導航或掛機。
-- 任務有潛行／駭入／交涉／交易／戰鬥等不同解法和實際後果。
-- 職業透過導師委託與試煉取得；包含行商師及跨區域補給。
-- 每種怪物有特色 Bio-Trace 卡，Boss 卡稀有；可鑲嵌及未來交易。
-- 六城公會戰、城主治理、城市商店服務稅與各城 Boss。
-- 裝備永久保留：不設耐久、修理、折舊、死亡掉落。
-- 六城外觀轉蛋與強化只用遊戲內 CRED，不能付費購買或間接取得。
+本階段已將 Auto 隱藏時機從「第一次按下按鍵」提前為「控制器成功接入並分配玩家」。仍保留使用者明確選擇同時使用觸控與實體控制器的特殊模式。控制器修改版 run #21 已完整建置成功；仍待 TANK 5 真機確認 USB-C／Bluetooth 接入、玩家分配、Overlay 隱藏與斷線恢復。
 
-[原創開放城市 RPG 設計](NEON_EDEN_CITY_RPG_DIRECTION.md) · [完整玩法系統](NEON_EDEN_GAMEPLAY_SYSTEMS.md) · [Steam 設計研究](NEON_EDEN_STEAM_DESIGN_RESEARCH.md)
+## 多國語言：不能把遊戲語言當成 App 翻譯
 
-## 已驗證的 G1-a 原型內容
+目前可確認 Android 資源有英文底稿與部分西班牙文；App 尚未完成繁體中文全介面。程式中的 `GameLanguage` 是設定 Switch 遊戲內語言，並非 App UI 的翻譯。
 
-主要 source commit：e4be15319f1fb57324ef553c017efd9380914de2。
+語言開發順序：**繁體中文 zh-TW → English → 日本語 → 한국어 → 简体中文 → Español／Français／Deutsch／Português (Brasil)**。App 語言與遊戲語言分開設定，預設跟隨手機語言，也能手動切換；缺少翻譯時回退英文。
 
-- MainActivity 有 NEON EDEN 入口，使用獨立 NeonEdenActivity。
-- NeonEdenActivity 有獨立全螢幕 lifecycle，不重用 Switch GameActivity。
-- NeonEdenCanvas 建立約 4200×1800 的雨港下層虛擬世界，手動移動、跟隨鏡頭、簡易建築阻擋與 HUD。
-- NPC 霧雀提供主線線索；季衡是有限庫存補給攤；黎醫師有診所補給支線。
-- 資料終端可推進主線線索；簡易巡邏機械可被攻擊。
-- 商店原型：醫療包 35 CRED、彈藥包 25 CRED、街區轉運票 60 CRED。
-- 診所支線：交付醫療包完成後取得 55 CRED；主線終端調查原型報酬 80 CRED；巡邏機械原型回收報酬 12 CRED。
-- 生命、急救包、彈藥、轉運票、CRED、任務、位置和商店庫存以 SharedPreferences 保存。
-- 目前是 Canvas 程式繪製的幾何佔位美術；不是最終美術品質。
+## 懶人模式：不用懂技術也能玩
 
-工程明細：[NEON EDEN G1 工程盤點](NEON_EDEN_ENGINEERING_AUDIT.md)。
+設計成一條清楚的流程：
 
-## 最新 Full Native APK 建置證據
+**辨識 TANK5 → 選取自己的 XCI／NSP → 自動檢查檔案／金鑰／儲存空間 → 一鍵 Prepare → 開始遊戲 → 監測 → 必要時安全救援。**
 
-**Run #30：CI 成功（完整 ARM64 Debug APK 建置）。**
+首頁只呈現三件事：**目前狀態、代表什麼、下一步做什麼**。大型檔案會有處理階段、進度、取消與重試；錯誤先講人話，再提供一個最安全的建議。Vulkan、driver、title ID 等技術細節可展開，不強迫新手閱讀。
 
-- Workflow：[TANK5 Native APK run #30](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
-- Run ID：50600319048；Job ID：156133624825；狀態 success。
-- Source commit：e4be15319f1fb57324ef553c017efd9380914de2。
-- Artifact：17355757397，TANK5-Native-Optimizer-Full-APK。
-- ZIP：118,999,783 bytes；SHA-256：53ac425d8b3fb3288e5a66670b59d2c173255e75dcb6eef69cf8be39c3a1051e。
-- APK：142,093,874 bytes；SHA-256：ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
-- Package：dev.nxnative.android.tank5；versionName 0.1.2；versionCode 100200；ARM64。
-- CI 驗證：實際 Prepare engine 和 assets、16 KB zipalign、apksigner、16 個 ARM64 ELF PT_LOAD 的 16 KB alignment。
-- 產物為 Debug APK，不是 Release。
+未來智慧診斷採「本機收集 → 分類問題 → 白話解釋 → 提供安全步驟 → 使用者同意後執行 → 記錄結果」。不要求付費 API，也不會預設上傳遊戲檔、金鑰、存檔或私人資料。
 
-**重要區分：** Run #30 只證明該 source 可以成功建立完整原生 APK，不代表 TANK5 真機安裝、RPG 執行、商店操作、控制器、音訊或長時間穩定性已驗收。
+## TANK5 專屬硬體
 
-## 畫面與裝置驗收狀態
+| 項目 | 目標 |
+|---|---|
+| 裝置 | 8849 TANK 5 |
+| SoC | MediaTek Dimensity 9400e |
+| 韌體識別 | MT6989T-e／MT6989T |
+| GPU 家族 | Arm Immortalis-G720 |
+| GPU 核心數 | MC12 僅在 renderer／driver 明確回報時確認 |
+| Android ABI | arm64-v8a |
+| Package | `dev.nxnative.android.tank5` |
 
-- NEON EDEN Android App 實際執行後的 screenshot PNG：尚無。
-- GitHub Actions emulator screenshot artifact：尚無。
-- TANK5 真機截圖與操作驗收：尚無。
-- SVG 進度圖及架構圖是資訊圖／概念圖，不是遊戲畫面。
-- Screenshot Log：[實際遊戲畫面證據紀錄](NEON_EDEN_SCREENSHOT_LOG.md)。
+系統讀值、規格推定與真機尚未測試的資訊會分開顯示，不製造 GPU 溫度、FPS 或相容率。
 
-下一步先建立 emulator instrumentation／UI 測試，保存入口、雨港、NPC 對話、商店、診所支線畫面；模擬器與 TANK5 真機證據分開記錄。
+## Cyberpunk Forge 介面方向
 
-## 使用者最新硬性玩法決策
+午夜藍黑、電光青、紫光、琥珀提示與珊瑚紅危險狀態。視覺必須服務操作，不為了霓虹犧牲可讀性。
 
-### CRED 與城市轉蛋
-- CRED 是純遊戲內賺取貨幣。不可用台幣、信用卡、Google Play、ICP、其他 token 或任何間接付費方式購買 CRED／抽數／強化／保護符。
-- 六城轉蛋只抽當地特色外觀，不抽戰力；公開獎池、機率、保底和重複品兌換。
-- 城主轉蛋分配初案：40% 城市基金、25% 公會城庫、20% 城主綁定津貼、15% 系統移除；只能分配已花掉的 CRED，不得增發。
-- 裝備外觀可登錄永久衣櫃，登錄不消耗裝備；+9 以上臨界強化可能爆裂單件裝備，但已登錄外觀保留，成功後出現薄型發光膜。
-- 城主 CRED 是遊戲內資源，不是 ICP 收益。
+主要畫面：Home Command Deck、Game Library、TANK5 Control Center、Vulkan Lab、Driver Safety Center、Per-game Tuning、Performance Telemetry、Recovery Desk、Update Center。
 
-### 城市、攻城及通膨
-- 六城各有主題、商業、Boss、Boss 卡與攻城地形；公會透過多階段攻城競逐城市治理權。
-- 城主另有 NPC 商店服務稅分配初案：2%–4% 可調、測試值 3%，分配城市基金／公會城庫／城主綁定津貼。此服務稅與轉蛋分成是兩種分開的經濟流。
-- 以有限 Faucet 和真實 Sink 控制通膨；稅收轉移不是 Sink。
-- 稀有裝備與 Boss 卡供給要低且透明，不得容易掉落。
-- 不設裝備耐久、修理、折舊或死亡掉落。
+## 已驗證建置與目前限制
 
-### 職業、轉職及探索
-- 以導師、個人劇情任務、證據、試煉完成轉職，不一鍵選職。
-- 行商師能在城市、郊區、Boss 區外圍、高階區域經營補給和商隊；提供藥水、彈藥、裝備、情報、交通及撤離用品。
-- 玩家自行找路和探索，不做自動走路、自動尋路或掛機。
+### 最近一次成功的完整原生 APK CI
 
-## ICP 收益目前狀態
+<badge color="success">run #21 完整成功</badge>
 
-使用者目前偏好的收入方式是：在 X 推廣遊戲，有人喜歡就自願將 ICP 直接轉到開發者自有錢包。不由遊戲代收、託管、代轉或抽佣；不提供遊戲權益回饋。收款地址尚未核驗，不能放入公開首頁。尚無 Canister、Ledger 商城或實際 ICP 收入。
+- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)：Controller AutoHide 舊版完整 APK 成功。\n- [GitHub Actions run #23](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：zh-TW 第一階段完整原生 APK 已成功建置；Artifact ID `17353201880`，ZIP digest `sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9`。
+- 完整 ARM64 APK、真實 Android Prepare engine、APK 內含 Prepare assets 驗證、zipalign、APK v2 簽章、16 KB ELF 檢查及 artifact upload 全部成功。
+- Artifact ID：`17352433479`；ZIP digest：`783067b2243d595554b1515d9e9332e95f2c1b519c068d58e7df1eef6549e98a`。
+- APK package：`dev.nxnative.android.tank5`；version：`0.1.2`；APK 大小：142,077,466 bytes。
+- APK SHA-256：`728afb3cf98462d871ae63d82d69588f4297029d29d38bf22cc6fa95e0135733`。
+- 16 個 ARM64 原生函式庫全部 `PT_LOAD 0x4000`（16 KB）；原生 Prepare assets 均存在。
+- [開啟 run #21 並下載 artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)
 
-長期玩家裝備市場先以 CRED mock market 開始；真實 ICP 市場／佣金尚未實作且暫緩。收入能否支付 GPT 費用須看實際自願支持和成本，不能保證。
+**限制：** 這是 debug APK，不是正式 Release；仍未在 TANK5 真機驗證遊戲啟動、音訊、畫面、存檔及 USB-C／Bluetooth 控制器行為。\n\n[從 GitHub Actions 下載 APK Artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252/artifacts/17352433479)
 
-## 下一階段工作順序
+### 驅動安全規則
 
-1. 讀 [唯一下一聊天提示詞](NEXT_CHAT_PROMPT.md) 與 [最新 H21 handover](CHATGPT_HANDOVER.md)。
-2. 檢查目前工作分支 HEAD、Gradle、Activity、Canvas、input、assets、save、tests、workflow。
-3. 建立真實 emulator screenshot/instrumentation 證據。
-4. 記錄 renderer 技術選型，將幾何 Canvas 原型提升成可擴充的 2D 開放街區實作。
-5. 完成 15–25 分鐘主線／支線、多解法、敵人 AI／Boss、正式物品與存檔。
-6. 再做劇情職業、行商師、怪物卡與 CRED mock market。
-7. 再做六城攻城、城主財政、外觀轉蛋／衣櫃／強化。
-8. 最後才加入 ICP 身分、全球社群、世界事件及付款。
+- Android System Vulkan 是 TANK5 預設安全選擇。
+- MaliSX2 僅供手動測試；PanVK 是實驗性，不自動啟用。
+- 使用者手動設定優先於 AutoTune。
+- 不用補幀數字冒充原生 FPS；電池溫度不是 GPU die 溫度。
+- 不自動刪除遊戲資料或存檔；危險操作需清楚說明並確認。
 
-## 每階段交接清單
+## 目前開發階段
 
-- [ ] README 首頁更新。
-- [ ] Progress 狀態及證據更新。
-- [ ] Master Prompt 更新。
-- [ ] NEXT_CHAT_PROMPT 更新成獨立完整提示詞。
-- [ ] Handover 追加新節點及下聊天完整提示詞。
-- [ ] Worklog 記錄本階段修改、測試和未完成事項。
-- [ ] UI Spec／架構圖更新。
-- [ ] Screenshot Log 更新；真機圖／模擬器圖／概念圖明確區分。
-- [ ] APK run、artifact、hash、版本與驗證結果記錄。
-- [ ] 從 GitHub 回讀所有更新，檢查檔案、連結與狀態一致。
+- **P0 原生基礎**：NSP／XCI 匯入、Prepare、direct path、遊戲執行與控制器底層已有程式路徑。
+- **P1 控制器不遮擋**：成功分配實體控制器就 Auto 隱藏的修改版 APK CI 已成功；待 TANK5 USB-C／Bluetooth 真機驗收。
+- **P2 懶人匯入與繁中引導**：首頁空遊戲卡與加入遊戲類型選擇已提交第一批 zh-TW 程式修改；run #23 完整原生 APK 建置成功；Artifact ID `17353201880`；TANK5 真機驗收仍待執行。
+- [Cyberpunk Forge 手機端完整 UI 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
+- [最新開發工作紀錄](docs/WORKLOG/2026-12-20-console-experience-xci-controls-localization.md)
+- [跨聊天接手紀錄與完整新聊天提示詞](docs/CHATGPT_HANDOVER.md)
+- [TANK5 硬體與 G720 證據規則](docs/TANK5_9400E_G720_MC12.md)
+- [完整 APK CI 工作流程](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)
+
+每個有意義階段都要同步更新這個首頁、UI 規格、工作紀錄與接手提示詞。使用者不需要重新描述需求或手動改程式。
+
+---
+
+**產品範圍固定：只開發 8849 TANK 5 的 Android 手機端 App，不開發 Windows／PC 桌面版。**
+
+
+
+### XCI 匯入介面缺口（已列為下一個 P2 任務）
+
+原生 JNI 匯入器的註解列出 NSP／XCI／NSZ／XCZ → .nup，並提供 extractExefs 給 direct NSP／XCI 路徑；但目前 MainActivity 的「加入遊戲」選項仍是資料夾、.nup 或 NSP Box 的 .nsp，Nup.extOf 亦只辨識 .nup／.nsp。因此不能把單一 .xci 手機選檔匯入說成已完成。
+
+下一步需實作 SAF XCI 選檔、檔案可讀性與空間檢查、必要時安全複製／暫存、keys 檢查、原生匯入或 direct extraction、可取消進度、失敗清理與重試；不可默默複製大型檔案或刪除原檔。
+
+
+### 最新 XCI／NSP 入口說明
+
+原生 JNI 已有 NSP／XCI／NSZ／XCZ probe、writeNup、extractExefs，LibraryScanner 也支援掃描這些副檔名；但 MainActivity 首頁 Add game 尚未接上單一 XCI 選檔匯入。現有 .nsp 檔案入口主要讀取 NSP Box plaintext NSP，不能宣稱任意加密 NSP 或單一 XCI 已可從首頁直接匯入。
+
+### 最新 zh-TW 程式修改
+
+- I18n.java：2519b587590cfbd532774355427dc2a60540003b。
+- MainActivity.java：1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d。
+- [完整原生 APK run #23](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：已成功建置；Artifact ID `17353201880`。仍未完成 TANK5 真機驗收。
+- [最新交接提示詞](docs/CHATGPT_HANDOVER.md) 已加入 XCI SAF Wizard 下一階段任務。
 
 
 ---
 
-# H22–H24 最新新增設計（尚未實作）
+# NEON EDEN：AFTERLIGHT｜賽博龐克 RPG × ICP 全球世界
 
-## 六城敵對陣營與 PvP
-六城現在是六個玩家出生陣營，各有安全核心、外圍警戒區、爭奪區和高危遺址；不同出生城市玩家在安全核心外可互相攻擊。每城有一項出生被動和三條起源技能樹，詳見 [六城陣營／PvP／零界行者](NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)。
+![NEON EDEN 系統架構圖](../assets/neon-eden-icp-architecture.svg)
 
-## 零界行者單件噴裝
-使用者已修正死亡規則：不是死亡箱整包噴裝，而是零界行者每次死亡最多隨機噴出一件當時穿戴裝備，直接落在地圖上供玩家爭奪。背包和倉庫不噴；一般職業不掉裝。被噴的是原資產，不得複製。此規則尚未寫入 Android 程式。
+![NEON EDEN 遊戲探索與成長循環](../assets/neon-eden-game-loop.svg)
 
-## ICP 資產帳本防複製
-每件物品使用唯一 canonical asset_id，Canister 管理 owner、裝備狀態、世界掉落、交易託管及 provenance；死亡與拾取使用冪等 update，並發拾取只有一個成功。架構見 [ICP Asset Ledger 防複製規格](NEON_EDEN_ASSET_LEDGER_SECURITY.md)。尚未建立 Canister 或部署測試網。
+**這個專案新增一款規劃內建於同一支 TANK5 Android App 的原創 2D 賽博龐克動作 RPG。** 目標不是陽春打怪，而是一座可以生活、探索、交友、解謎、戰鬥、收集和長期成長的霓虹城市。
 
-## 六城 ICP 永久住宅
-新增 [六城住宅與 ICP 功能解鎖規格](NEON_EDEN_HOUSING_DISTRICTS_ICP.md)。六城各一套主要住宅系列，付費購買後永久解鎖該城生活功能；功能非戰力，不影響 PvP、Boss 掉率或 CRED 產出。免費旅舍仍能完整支援主線。住宅尚未接入遊戲程式或收款。
+### 世界與玩法
+- 探索雨夜下城、玻璃花園、赤紅列車、記憶教堂與虛空核心。
+- 有自己的房間、家具、收藏、夥伴與城市景觀。
+- NPC 有個性、作息、關係、任務和記憶；玩家選擇會改變部分街區、商店、路線與劇情。
+- 主線有多章節與不同結局方向；支線包含懸疑調查、人物故事、街區治理、機械寵物、秘密廣播與製作社群。
+- 即時 2D 戰鬥、職業、閃避反擊、技能、怪物圖鑑、多階段 Boss、裝備詞綴、套裝與製作。
+- 角色會進化外觀、技能、職業和夥伴；TANK5 原生遊戲使用的共鳴獎勵有限、使用者自願、不可提款。
 
-## NEON EDEN Nexus 官網
-新增 [官網、ICP 付款與角色復歸規格](NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md)。首版先逐筆自持錢包付款、Ledger block 核驗；個人 ICP 預存 subaccount 延後至法律與保管風險審查後。Internet Identity 與錢包簽署分開，網站與 Android 的 Principal 一致性必須驗證。官網尚未建立。
+### 高評價作品研究整合
+研究 Baldur's Gate 3、Disco Elysium、Stardew Valley、Outer Wilds、Hollow Knight、Hades、Cyberpunk 2077 的玩家評價與設計長處。只借鑑多解法任務、探索發現、生活節奏、角色關係和 Boss 讀招，不複製原作內容。
 
-## 實作狀態
-本階段新增玩法、資產安全、住宅和營收規格；**沒有新增 Android gameplay source、Canister、網站、真實付款、APK、模擬器截圖或 TANK5 真機測試。** G1-a 原型與 Run #30 APK 基線維持 H21 記錄，不能將新規格說成已完成。
+### ICP／DFINITY 全球共用世界與收入目標
+先完成離線本機 RPG，再以 Internet Identity 和 ICP Canister 加入角色同步、好友、公會、全球非同步 Boss、排行榜與賽季。免費本體，收入以明碼標價外觀、基地裝飾、夥伴、賽季和劇情章節為主；玩家自持錢包自願付款，後端核驗 Ledger 後才交付。
 
+**商業目標是逐步讓收入足以支應 GPT 訂閱及必要營運費用，不保證盈利。** 不賣付費戰力、不賭博抽卡、不承諾空投或遊玩提款。任何私密錢包資料不進公開 repo。
 
----
+### 目前真實進度（2026-12-20）
+| 項目 | 狀態 |
+|---|---|
+| G0 世界觀、主線／支線藍圖、生活系統、UI、ICP 收益架構、Steam 研究、完整提示詞與圖解 | 文件已建立 |
+| G1-a 原生 Canvas 原型（入口／雨港／移動／三位 NPC／商店／診所支線／簡易敵人／存檔） | source 已存在；完整 ARM64 APK run #30 成功；TANK5 真機待驗 |\n| G1-b 完整任務、敵人 AI、背包、掉落、Boss、聲畫與 screenshot tests | 尚未完成 |
+| G2 NPC、主支線、秘密探索與區域後果 | 尚未實作 |
+| G3 生活、房間、夥伴、製作、進化 | 尚未實作 |
+| G4 正式原創美術、動畫、音樂與音效／TANK5 真機 | 尚未實作／實測 |
+| G5–G6 ICP 身分、同步、好友、公會、全球 Boss | 尚未實作 |
+| G7–G8 ICP 測試網商城、主網營運與收入 | 尚未實作；目前沒有 ICP 收入 |
 
-# H25 最新進度：交界廢都與合規營收（尚未實作）
+### 可直接接手的完整文件
+- [完整 RPG 產品企劃＋下一聊天開發主提示詞](NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md)
+- [下一個聊天的獨立完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [Steam 高評價作品設計研究與任務藍圖](NEON_EDEN_STEAM_DESIGN_RESEARCH.md)
+- [ICP／DFINITY 全球共用世界與收益架構](NEON_EDEN_ICP_ARCHITECTURE.md)
+- [實際完成／未完成進度看板與 G1 驗收](NEON_EDEN_PROGRESS.md)
+- [TANK5 Cyberpunk UI 規格](TANK5_CYBERPUNK_UI_SPEC.md)
+- [跨聊天接手紀錄](CHATGPT_HANDOVER.md)
 
-- **交界廢都 Eclipse Junction**：六城之間的中立城，不屬於任何六城。
-- **回火廢場**：唯一動態安全區。Boss 重組／重生週期啟用安全；Boss 被六城擊殺後安全解除、整個中央城全面 PvP；下一輪重組重新啟動。
-- **神機錯亂者失序居留帶**：設於中央城，不屬六城領土；房屋是帳號 ICP 權益但不是安全區，也不提供免戰、防噴裝或戰力。
-- **Contract Zero**：新角色從六城出生地保持未轉職，親自手動闖到主線大 Boss 核心找無標記任務「第七份無主委託」，完成試煉後自願解鎖神機錯亂者。
-- 官方職業名稱採用「神機錯亂者」；舊文件「零界行者」為暫名。
-- Boss 原創暫名：原初機神・零心 The First Engine: ZEROHEART。
-
-ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售房屋和角色服務，營運者再以自有資金透過合規服務商取得 ICP；直接 ICP 商品付款需律師書面確認後才開啟；自願無對價 ICP 支持獨立處理。詳見 [ICP 合規營收計畫](NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md)。
-
-**H25 尚未新增遊戲程式／官網／Canister／真實 ICP 付款／APK／實機畫面。** 以上全部是規格和工程決策。
-
-
----
-
-# H28 最新進度 — Global 成長反哺 Local（部分程式模型已新增）
-
-**產品決策：雙向體驗、單向經濟。** 全球大世界職業／等級／裝備精通／Boss 勝利，解鎖本地世界新生活活動、派工、材料、研究和工坊圖樣；本地任何經濟成果都不能回流全球。
-
-- 每個全球職業解鎖本地專屬活動：Breaker 機械工坊、Signalist 訊號校準、Ghost 遺跡調查、Interface 共生研究、Merchant 商隊、Glitched 異常研究。
-- 全球 Boss 勝利解鎖本地零心記憶研究。
-- 全球裝備精通 tier 1–4 解鎖本地工坊配方／展示圖樣，不複製鏈上原裝備。
-- 本地 24 小時派工收益：Lv.1–9 = 20、Lv.10–24 = 22、Lv.25–49 = 24、Lv.50–79 = 26、Lv.80–100 = 28 Local CRED；普通材料每階段 +1，最高 +4。
-- 派工仍然全帳號一個槽、24 小時點一次；缺席多日最多只領一輪。
-- Local CRED 不可交易／兌 ICP／轉 World CRED；本地裝備、Boss 和故事也不能同步成全球資產。
-- 新增 LocalProgressionBenefits.java、更新 LocalIdleEconomy.java，新增 H28 JVM tests；Full Native CI 已加入該類編譯。
-- 新增 H28 架構文件與圖解。
-
-**實作界線：**目前是 Java domain model 和 JVM tests，尚未接入線上簽章 global profile API、派工 UI、既有 RPG save 或 Canister。Android Keystore／AES-GCM/AtomicFile 仍需 Full APK CI 驗證。
+**下一個真正的程式里程碑：G1-b 完成可玩垂直切片。** G1-a 已有雨港手動探索、三位 NPC、有限庫存補給商店、診所支線和小型 CRED 經濟；run #30 完整原生 APK CI 成功。下一步先在 TANK5 真機驗收並加入真實截圖測試，再補完整任務、Inventory、敵人 AI 和 Boss。
 
 
 ---
 
-# H29 最新進度 — 本地 24 小時派工已接入雨港 Canvas（CI 待驗證）
+# 最新遊戲方向更新｜NEON EDEN：AFTERLIGHT
 
-**H29 真正新增：**本地生活台已出現在 NeonEdenCanvas HUD，支援觸控入口、手把 Start／Menu、三種基礎工作、24 小時倒數、到期一次領取並自動開始下一輪、Local CRED 和本地素材餘額顯示。
+![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](assets/neon-eden-city-rpg-direction.svg)
 
-- 初階工作：拆解回收（每輪 4 廢料）、屋頂共生菜園（每輪 4 共生草藥）、街區補給跑腿（每輪 2 補給印記）。
-- 初始收益：20 Local CRED／24 小時；這是 Local World 本地貨幣，不可交易、兌 ICP 或轉 World CRED。
-- 缺席多日最多只領一輪；沒有背景常駐掛機，也不要求 App 保持開啟。
-- 新增 LocalDispatchLedger.java，儲存派工時間、工作、Local CRED、材料與 revision；新增 AndroidLocalSaveVault slot，將派工帳本保存到 daily_dispatch。
-- NeonEdenCanvas 原有雨港劇情存檔從 SharedPreferences 遷移到 story_world 加密 slot；只在加密寫入成功後才清除舊明文偏好資料。
-- Android Keystore AES-GCM + AtomicFile + noBackupFilesDir 只能提高一般本地修改門檻，不保證抵抗 Root、Hook、程式修改或本地時間前推。
+**這款 RPG 已由一般刷怪型規劃升級為「開放城市沉浸感」的原創 Android 2D 賽博龐克 RPG。** 以成熟開放城市 RPG 的體驗深度為品質標竿，但不是 Cyberpunk 2077 移植版；不拆包、不轉換、不複製原作角色、城市、任務、台詞、音樂、美術、UI 或程式。
 
-## H29 尚未完成
+玩家生活在原創主城 **Vesper 霧環城**。遊戲核心包含：
+- 連接街區自由探索，能進入商店、住宅、屋頂、地下交通與工業設施。
+- 任務有潛行、駭入、交涉／交易、槍械／近戰等多解法，選擇會改變 NPC、派系、商店和街區。
+- 無固定職業；自由配置體能、反射、技術、神經、交涉、義體、武器和技能。
+- 即時戰鬥、掩體、視線、裝填、彈藥、駭入、警戒和有反制機制的 Boss。
+- NPC 日程與關係、街區事件、公寓／工作間、電台、收藏和義體改裝。
+- 原創聲畫、動畫、視差雨城和霓虹環境；橫向手機優先，支援觸控與實體控制器。
 
-- 全球 Principal／Internet Identity／Canister 尚未建立，Global profile API 未接入；因此 H29 UI 現在只開放 Starter 三種工作，不能說全球等級已經提高當前收益。
-- 新 H29 Java 測試與完整 APK CI 尚待新提交的 GitHub Actions 結果。
-- 沒有 H29 Android Emulator 執行截圖，也沒有 TANK5 真機截圖或測試。
-- Canvas 正式美術、完整 G1-b 章節、六城／中央城完整地圖、Boss AI、多人伺服器仍未完成。
+ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩定後逐步加入；離線主線不依賴錢包。收益以自願明碼購買外觀和內容擴充為主，不能保證收入。
 
-[H29 本地派工實作說明](NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md) · [H29 工作紀錄](WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md) · [派工面板設計示意（非實機截圖）](../assets/neon-eden-local-dispatch-panel.svg)
+### 詳細文件
+- [原創開放城市 RPG 詳細設計](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
+- [完整 Master Prompt／跨聊天主提示詞](docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md)
+- [實際進度與 G1 驗收看板](docs/NEON_EDEN_PROGRESS.md)
+- [RPG UI 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
+- [本次方向調整工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-open-city-rpg-pivot.md)
+- [最新交接與下一聊天完整提示詞](docs/CHATGPT_HANDOVER.md)
+
+### 目前進度（務必如實）
+- G0：原創 2D 開放城市 RPG 設計文件與概念圖已建立。
+- G1-a：Android 入口、Canvas 雨港場景、手動移動、三位 NPC、季衡有限庫存補給攤、黎醫師診所補給支線、簡易攻擊、CRED／藥包／彈藥／轉運票與本機保存已存在；完整任務、敵人 AI、背包、Boss 和正式聲畫仍未完成。
+- ICP：Canister、Internet Identity、社交、商城、收款和收入尚未實作。
+- TANK5 RPG 真機驗收：尚未執行。
+
+### 每階段透明交接
+每個開發階段結束或暫停，都必須更新專案首頁、進度看板、Master Prompt、UI 規格、Worklog、Handover、圖解和下一聊天可直接執行的完整提示詞；附 commit、CI、artifact 和真機證據。不能只在聊天口頭總結。
 
 
-## H29 CI 即時狀態（2026-12-20）
+---
 
-- Full Native run [#62](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50607879802)，source commit `689bfab2be71772e8cc836acfb5b48bb70474140`。
-- 已成功步驟：Android SDK／NDK、原生建置工具、fontTools、**Validate TANK 5 hardware and NEON EDEN world rules**（包含 `HybridEconomyRulesJvmTest` 派工／加密存檔測試）。
-- **on-device Prepare engine 已成功建置。**
-- **完整 Android Gradle APK build 仍在執行中**；package validation 和 artifact upload 尚未開始。此時不能說 H29 完整 APK 成功。
-- Quick validation #318–#320 因同分支後續提交而取消；quick #321 另行執行但不是 Full Native APK 證據。
+
+
+
+## G1-a：已存在的 Android 原生互動原型
+
+![NEON EDEN G1-a 進度資訊圖（非遊戲截圖）](assets/neon-eden-progress-dashboard.svg)
+
+**這不是只有企劃：原始碼裡已經有第一版可操作原型。** TANK5 首頁有 NEON EDEN 入口，獨立 Activity 會顯示雨港下層 Canvas 畫面，玩家可以手動移動、跟 NPC 對話、調查資料終端和攻擊一台簡化巡邏機械；有小型本機進度保存。
+
+- [工程盤點：目前程式真正能做什麼、限制在哪裡](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
+- [MainActivity 首頁入口原始碼](android/app/src/main/java/dev/nxnative/android/MainActivity.java)
+- [NeonEdenActivity 原始碼](android/app/src/main/java/dev/nxnative/android/NeonEdenActivity.java)
+- [NeonEdenCanvas 原始碼](android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java)
+- [最新可驗證進度](docs/NEON_EDEN_PROGRESS.md)
+- [六城轉蛋／衣櫃／強化規格（純 CRED，不是付費項目）](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
+
+**目前限制：** 美術仍是 Canvas 幾何佔位圖，三位 NPC 和一條診所補給支線屬早期原型；完整主線結局、多解法、NPC 日程、Boss AI、背包物件 ID、裝備／刻印卡、商人職業／商隊、玩家市場、音樂音效均未完成。對應商店／支線 source 已通過完整原生 APK run #30；但仍沒有 App 執行截圖或 TANK5 真機驗收，不能把資訊圖當實機圖。
+
+## NEON EDEN 如何產生收益
+
+![NEON EDEN 收益與 ICP 付款架構（設計示意，非已部署系統）](assets/neon-eden-revenue-architecture.svg)
+
+**商業策略：免費序章／Demo 建立玩家，再以一次性支持者包、角色與武器外觀、公寓裝飾、完成後的故事章節、原創 OST／數位美術集取得收入。** 不賣戰力、不賭博抽卡、不做 Play-to-Earn、不宣稱玩家能靠遊戲提款。
+
+### 付款分流
+- Google Play 版本：依 Google Play 規定，數位商品原則上使用 Play Billing。
+- Direct APK 版本：完成法規與安全審查後，才評估玩家自持 ICP 錢包付款。
+- 兩種版本共用商品權益資料，但付款驗證器分開；不能在 Play 版內暗中導流外部 ICP 付款。
+
+### 真實進度
+收益策略、價格假設、付款架構與成本報告已完成文件化；商品目錄、商城 UI、Canister、錢包、Ledger 付款、退款、主網和實際收入均尚未實作。目標是逐步支應 GPT 與營運成本，不保證獲利。
+
+
+- [收益策略與 ICP 商業化完整報告](docs/NEON_EDEN_MONETIZATION_PLAN.md)
+- [收入／付款架構圖（設計示意，非已部署系統）](assets/neon-eden-revenue-architecture.svg)
+- [收益階段與進度](docs/NEON_EDEN_PROGRESS.md)
+
+
+
+
+## 六城轉蛋的最新澄清｜純遊戲幣，不是付費項目
+
+**每座城市的轉蛋機只消耗玩家正常遊玩取得的 CRED。** CRED 不出售、不用 ICP／現金購買、不賣抽券或抽數，也不以付費會員、通行證、付費禮包或商品贈券間接增加抽數。轉蛋只提供外觀；城主取得的分成是綁定遊戲內 CRED，並非真實收入。
+
+即使不是付費項目，我們仍會公開獎池、機率、保底及重複品兌換規則，作為公平承諾。
+
+
+## 城市轉蛋規則｜純遊戲幣，不是付費項目
+
+每座城市的轉蛋機只消耗玩家透過正常遊戲賺取的 CRED。**不出售 CRED、抽數或轉蛋券，不可用 ICP／現金／付費會員／付費通行證／付費禮包間接取得抽數。**轉蛋只提供外觀；城主分成也是不可兌現的遊戲內 CRED。即使是非付費玩法，仍會主動公開獎池、機率與保底，作為公平承諾。
+
+完整規格：[六城轉蛋、外觀衣櫃與臨界強化](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
+
+### 最新工程交接入口
+- [G1 原生原型工程盤點](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
+- [下一聊天完整接手提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [最新完整交接紀錄 H20](docs/CHATGPT_HANDOVER.md)
+- [六城轉蛋、外觀衣櫃與臨界強化完整規格](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
+- [六城攻城與遊戲經濟](docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
+- [本次「純遊戲幣轉蛋」澄清工作紀錄](docs/WORKLOG/2026-12-20-earned-currency-gacha-correction.md)
+
+
+---
+
+# 最新交接快照 H24｜2026-12-20
+
+**下一個 ChatGPT 聊天必須先讀：**
+- [H21–H24 唯一下一聊天提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [H24 完整交接紀錄](docs/CHATGPT_HANDOVER.md)
+- [H24 可驗證進度](docs/NEON_EDEN_PROGRESS.md)
+- [H24 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h24-housing-icp-design.md)
+
+## 六城住宅與 ICP 收益方向
+
+![六城私人住宅與 ICP 功能解鎖設計圖（非遊戲實機畫面）](assets/neon-eden-housing-districts.svg)
+
+六城各有永久私人住宅：雨港港灣生活台、鐵潮機械工坊展間、冠霧全息檔案館、玻璃庭共生花圃、灰潮社區生活廳、失訊零訊記憶劇場。玩家透過 NEON EDEN Nexus 官網登入，以 ICP 一次性購買，永久解鎖該城生活、收藏與社交功能。**房屋不提供戰力、Boss 掉率、稀有裝備、CRED 產出或 PvP 優勢；不買房仍可完整遊戲。**
+
+- [完整六城住宅與 ICP 權益規格](docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md)
+- [NEON EDEN Nexus 官網與角色復歸規格](docs/NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md)
+- [ICP 唯一 asset ledger 防複製](docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md)
+- [六城陣營／PvP／零界單件噴裝](docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)
+
+## 收款實作策略
+首版採玩家自持錢包逐筆簽署 ICP 付款，後端核驗 ICP Ledger 實際 block 後啟用房屋權益；個人 ICP 預存餘額延後到法律與資金保管審查後。Internet Identity 登入與錢包付款分開處理；網站與 Android 的 Principal 一致性必須實測。**官網、ICP 付款與住宅目前都尚未實作，沒有真實 ICP 收入。**
+
+## 玩法重要修訂
+零界行者每次死亡最多隨機噴出一件當時穿戴的合格裝備，直接落在地圖上供人爭奪；背包和倉庫不噴。這取代舊版「死亡箱整包掉落」設計。普通職業仍不噴裝。原資產以 ICP 唯一 asset_id 移轉，不能複製。
+
+
+---
+
+# 最新交接 H25｜交界廢都與 ICP 合規收益
+
+- [H25 下一聊天完整提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [H25 完整交接紀錄](docs/CHATGPT_HANDOVER.md)
+- [H25 可驗證進度](docs/NEON_EDEN_PROGRESS.md)
+- [交界廢都、Boss 動態安全區與 Contract Zero](docs/NEON_EDEN_ECLIPSE_JUNCTION_NEUTRAL_CITY.md)
+- [ICP 合規營收計畫](docs/NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md)
+- [神機錯亂者、六城 PvP 與單件噴裝](docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)
+- [中央城住宅與六城住宅](docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md)
+- [ICP 唯一裝備資產帳本](docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md)
+- [H25 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h25-neutral-city-compliance.md)
+
+![交界廢都世界架構示意（非實機截圖）](assets/neon-eden-eclipse-junction-state.svg)
+
+**H25 設計更新：**六城之間新增不屬任何陣營的交界廢都。唯一安全區回火廢場在主線 Boss 重組／重生期間啟動；Boss 被六城擊殺後，安全解除，中央城全面 PvP。神機錯亂者專屬住宅在中央城失序居留帶，不是安全區。隱藏轉職需未轉職新角色親自從出生地闖入 Boss 核心找到「第七份無主委託 Contract Zero」。
+
+**ICP 收益更新：**不規避法律。早期預設以合規法幣支付銷售住宅／角色服務，再由營運者透過合規渠道用自有資金購買 ICP；直接 ICP 商品付款需律師書面分類後才開啟；首版不代管玩家預存 ICP。以上均為設計，官網、Canister 和收款尚未實作。
+
+
+---
+
+# 最新交接 H28｜全球成長反哺本地世界
+
+- [H28 下一聊天完整提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [H28 完整交接紀錄](docs/CHATGPT_HANDOVER.md)
+- [H28 進度看板](docs/NEON_EDEN_PROGRESS.md)
+- [本地＋ICP 全球雙世界架構](docs/NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md)
+- [本地存檔安全與跨世界防篡改](docs/NEON_EDEN_LOCAL_SAVE_SECURITY.md)
+- [H28 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h28-cross-progression.md)
+
+![全球成長解鎖本地生活架構（非遊戲實機截圖）](assets/neon-eden-global-local-progression.svg)
+
+全球職業、等級、Boss 勝利與裝備精通，會解鎖本地職業生活派工、研究活動、工坊圖樣及更高的本地每日收益。每日派工依全球等級從 20 提升至最多 28 Local CRED，但仍是每 24 小時點一次、每帳號一次結算。**本地貨幣、裝備、等級和 Boss 結果不能上鏈，也不能轉成 ICP 或全球資產。**
+
+H28 已新增 LocalProgressionBenefits Java domain model、更新 LocalIdleEconomy、更新 JVM tests 和 Full Native CI 編譯清單；全球 profile 簽章驗證、UI 接線和 Canister 仍未完成。
+
+
+## H29：本地生活台已接入雨港遊戲
+
+- [本地派工實作說明](docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md)
+- [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)
+- [下一聊天完整接手提示詞](docs/NEXT_CHAT_PROMPT.md)
+
+![派工面板設計示意，非 Android 實機截圖](assets/neon-eden-local-dispatch-panel.svg)
+
+首次點擊啟動 24 小時派工，到期回來點一次領取並啟動下一輪。缺席多日不累積；目前開放拆解回收、屋頂共生菜園、街區補給跑腿三種 Starter 工作。全球職業與等級同步尚未接入，現在不會把本機填入的全球資料當成真實進度。H29 CI、APK、Emulator PNG 與 TANK5 真機驗收待 Actions／裝置實測。
