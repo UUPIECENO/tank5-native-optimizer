@@ -76,7 +76,7 @@
 
 ### RPG 程式狀態
 
-**最新真實狀態：G0 文件完成；G1-a 已有 Android Canvas 互動原型源碼；完整 G1-b 垂直切片、成功的新 source APK、截圖與 TANK5 真機驗收尚未完成。** 若本檔其他歷史段落仍寫 G1 完全未實作，以最新 H16／工程盤點報告為準。
+**最新真實狀態：G0 設計文件完成；G1-a 已有三 NPC、CRED 有限庫存商店、診所補給支線和 Android Canvas 互動原型；完整 ARM64 原生 APK run #30 成功。G1-b 完整垂直切片、實際 App screenshot、TANK5 真機驗收尚未完成。** 以最新 H19／Engineering Audit 為準。
 - RPG Activity／Renderer／真正可玩場景：未實作。
 - 城市地圖、碰撞、角色、戰鬥、槍械、潛行、駭入：未實作。
 - NPC、派系、任務分支、城市後果、公寓、存檔：未實作。
@@ -227,7 +227,7 @@ Google Play 官方政策對 P2P tip 有例外：100% 交付創作者且不提供
 - `docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md`：手動探索、開放城市、主支線、劇情職業轉職、五種初階職業（破陣者、訊網師、幽行者、界面客、**行商師**）、商人跨區域攤位／補給／鑑價／義體校準／寄售／交通與撤離服務、怪物專屬 Bio-Trace 刻印卡、Boss 稀有卡、裝備插槽、拆卡、玩家市場、物品唯一 ID 與防複製規格。
 - `docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md`：目前第一階段收入是 X 推廣後玩家自願直轉 ICP 到開發者本人控制的錢包；不代收、不託管、不代轉、不抽佣、不給遊戲內回饋。候選錢包字串沒有核驗前不可公開。
 - `docs/NEON_EDEN_MONETIZATION_PLAN.md`：收入策略、APK 修改風險、權益保護和市場長期規劃。
-- `docs/NEON_EDEN_SCREENSHOT_LOG.md`：所有真實遊戲截圖的證據登記；目前明確記錄**已有原型 source，但尚無 RPG 實際執行截圖**。
+- `docs/NEON_EDEN_SCREENSHOT_LOG.md`：所有真實遊戲截圖的證據登記；目前明確記錄**已有原型 source 和成功 APK，但尚無 RPG 實際執行截圖**。
 - `assets/neon-eden-progress-dashboard.svg`：可視化進度資訊圖，不是遊戲畫面。
 
 最新使用者明確要求：
@@ -403,3 +403,18 @@ G1 原生可玩切片優先；六城、公會戰、城主稅收與經濟系統�
 2. 加 instrumentation screenshot tests，保存雨港、NPC 對話、商店、診所支線 PNG；emulator 與真機標示分開。
 3. 完成主線目標與結局、地圖／碰撞、正式 inventory、敵人 AI 和真正 Boss。
 4. 再逐步實作 CRED-only 城市轉蛋、永久外觀衣櫃、+9 臨界強化和六城城主攻城。
+
+
+---
+
+## Run #30 APK 詳細驗證摘要（最新 baseline）
+
+- Full native run #30：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048
+- Source commit：e4be15319f1fb57324ef553c017efd9380914de2
+- Artifact ID：17355757397；ZIP SHA-256：53ac425d8b3fb3288e5a66670b59d2c173255e75dcb6eef69cf8be39c3a1051e。
+- APK SHA-256：ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
+- APK 142,093,874 bytes；package dev.nxnative.android.tank5；versionName 0.1.2；versionCode 100200；arm64-v8a。
+- CI 已驗證真實 Prepare engine、pack assets、zipalign 16 KB、apksigner、16 個 ARM64 ELF 16 KB alignment。
+- Debug APK；沒有 TANK5 真機測試，也沒有 Android screenshot PNG。
+
+下一聊天第一件工程工作：使用者可安裝 run #30 APK 後提供裝置回饋；同時加入 emulator instrumentation test 取得真實 screenshot artifact。不能稱作真機已驗收。
