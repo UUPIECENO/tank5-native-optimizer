@@ -1,3 +1,16 @@
+## H42.3｜最新純 2D 偽 3D 戰鬥截圖（CI #69）
+
+- CI run #69 / `50634746543`：success。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543
+- Artifact #`17369468160`：`NEON-EDEN-2D-Pseudo3D-Combat-Lab`。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543/artifacts/17369468160
+- 輸出檔：`2d-isometric-combat.png`（640×360），`2d-isometric-combat-2x.png`（1280×720）。
+- 原圖 SHA-256：`61c4a75f5be6a6220548517ca6d42b2fd3d3ef536e376245b7fda0848fa45160`。
+- 2× PNG SHA-256：`ed5874fc007d159ddc035b827ea22c6afcb41b32e184e1d46038af7ac876d96e`。
+- Artifact ZIP SHA-256：`ce98016c4ce06b09ac0bb7d097ee54e9932b449cbc2d4cf83442de647b9b7f61`。
+- Source commit：`4192e0d1398c4ab3408b1d34984f0f682f7779af`。
+- 視覺檢查：左上生命／能量／失控面板，右上戰況提示，底部操作列，中央玩家／兩種敵人與紅色攻擊預告皆可辨識，HUD 不再蓋住中央戰鬥。
+- 戰鬥仍屬開發原型，尚未取得使用者最終美術驗收。
 ## H42.2｜純 2D 偽 3D 戰鬥畫面（2026-12-20）
 
 - Godot Core CI #67 / run `50634444967`：success。  
