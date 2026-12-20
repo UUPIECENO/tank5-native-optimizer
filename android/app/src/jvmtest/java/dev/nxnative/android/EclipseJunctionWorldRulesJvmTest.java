@@ -92,10 +92,10 @@ public final class EclipseJunctionWorldRulesJvmTest {
         check(challenge.getMarkedProvokerIds().isEmpty(), "expired marks are cleared");
 
         BossRewardDefinition weapon = new BossRewardDefinition(
-                "zeroheart-chaos-blade",
-                "零心・裂界長刃",
+                "zeroheart-glitched-blade",
+                "零心・神機錯亂者發光長刃",
                 BossRewardDefinition.RewardType.PROFESSION_WEAPON_APPEARANCE,
-                BossRewardDefinition.Profession.CHAOS_WRAITH,
+                BossRewardDefinition.Profession.GLITCHED,
                 BossRewardDefinition.LifeSkill.CRAFTING,
                 2.0,
                 true,
@@ -105,13 +105,27 @@ public final class EclipseJunctionWorldRulesJvmTest {
         check(weapon.getDefenseBonus() == 0, "cosmetic must not increase defense");
         check(weapon.getHealthBonus() == 0, "cosmetic must not increase health");
         check(weapon.getCombatDamageBonus() == 0, "cosmetic must not increase combat damage");
+        check(weapon.getCombatCriticalBonus() == 0, "cosmetic must not increase critical");
         check(!weapon.canAttackTargets(), "cyber pet / cosmetic cannot attack");
         check(weapon.getLifeSkillBonusPercent() == 2.0, "life skill modifier available");
+        check(BossRewardDefinition.capCombinedLifeSkillBonusPercent(
+                new double[]{2.0, 2.0, 2.0}) == 5.0, "combined life skill bonus is capped");
+
+        BossRewardDefinition pet = new BossRewardDefinition(
+                "zeroheart-lumen-pet",
+                "零心・流光賽博寵物",
+                BossRewardDefinition.RewardType.CYBER_PET,
+                null,
+                BossRewardDefinition.LifeSkill.GATHERING,
+                1.0,
+                true,
+                true);
+        check(!pet.canAttackTargets(), "cyber pet is a life-skill companion, not a combat pet");
 
         expectIllegalArgument(() -> new BossRewardDefinition(
                 "over-cap", "invalid", BossRewardDefinition.RewardType.CYBER_PET,
                 null, BossRewardDefinition.LifeSkill.GATHERING, 9.0, true, true),
-                "life skill bonus is bounded");
+                "single life skill bonus is bounded");
 
         try {
             challenge.recordBossDamage("late-attacker", EclipseJunctionWorldState.BossPhase.DEFEATED);
