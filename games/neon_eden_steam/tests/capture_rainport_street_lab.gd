@@ -23,6 +23,13 @@ func _capture_rainport_street() -> void:
 	for frame_index in range(18):
 		await process_frame
 	await RenderingServer.frame_post_draw
+	var street_status: Dictionary = lab.call("get_demo_status")
+	if not bool(street_status.get("static_background_cached", false)):
+		push_error("Rainport static architecture was not baked to ImageTexture.")
+		lab.queue_free()
+		quit(1)
+		return
+	print("RAINPORT_STATIC_BACKGROUND_CACHE_OK")
 	var texture := root.get_texture()
 	if texture == null:
 		push_error("Rainport street lab viewport has no render texture.")
