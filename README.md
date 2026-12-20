@@ -100,7 +100,7 @@
 
 <badge color="success">run #21 完整成功</badge>
 
-- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)，head `bca577d2eeceb753e694a479e9664cf83875126c`。
+- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)，head `bca577d2eeceb753e694a479e9664cf83875126c`。\n- [GitHub Actions run #22 — zh-TW 加入遊戲流程建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593885433)，目前 queued／pending，尚無新 APK。
 - 完整 ARM64 APK、真實 Android Prepare engine、APK 內含 Prepare assets 驗證、zipalign、APK v2 簽章、16 KB ELF 檢查及 artifact upload 全部成功。
 - Artifact ID：`17352433479`；ZIP digest：`783067b2243d595554b1515d9e9332e95f2c1b519c068d58e7df1eef6549e98a`。
 - APK package：`dev.nxnative.android.tank5`；version：`0.1.2`；APK 大小：142,077,466 bytes。
@@ -122,7 +122,7 @@
 
 - **P0 原生基礎**：NSP／XCI 匯入、Prepare、direct path、遊戲執行與控制器底層已有程式路徑。
 - **P1 控制器不遮擋**：成功分配實體控制器就 Auto 隱藏的修改版 APK CI 已成功；待 TANK5 USB-C／Bluetooth 真機驗收。
-- **P2 懶人匯入與繁中引導**：正在規格化，尚未完成 UI。
+- **P2 懶人匯入與繁中引導**：已開始落地；首頁空遊戲卡與加入遊戲類型選擇已加入第一批 zh-TW 文案，run #22 正在建置驗證。
 - **P3 多語言**：尚未完成 App zh-TW 字串抽離及翻譯。
 - **P4 TANK5 實機遊戲驗證**：尚未完成。
 - **P5 GPT 式本機診斷**：規劃中。
