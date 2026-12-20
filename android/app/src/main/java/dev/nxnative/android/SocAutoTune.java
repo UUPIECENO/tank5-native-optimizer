@@ -116,6 +116,10 @@ public final class SocAutoTune {
 
     private static String friendlySoc(String raw) {
         if (raw == null) return "";
+        // TANK 5 / Dimensity 9400e reports MT6989T-e on some firmware builds.
+        // Keep MT6989 (Dimensity 9300) distinct; do not use a broad MT6989 prefix match.
+        String tank5Soc = Tank5DeviceProfile.friendlySoc(raw);
+        if (!tank5Soc.isEmpty()) return tank5Soc;
         String u = raw.trim().toUpperCase(Locale.ROOT);
         switch (u) {
             case "MT6991": return "Dimensity 9400";
@@ -161,7 +165,10 @@ public final class SocAutoTune {
     }
 
     private static Tier classifyMali(String socKey, String g) {
-        if (socKey.equals("MT6991") || socKey.equals("MT6989") || socKey.equals("MT6985") || socKey.equals("MT6983")
+        // 9400e is a high-tier Mali/Immortalis part. The GPU name is also checked,
+        // so this remains safe when Android hides the MediaTek SoC property.
+        if (Tank5DeviceProfile.isDimensity9400e(socKey)
+                || socKey.equals("MT6991") || socKey.equals("MT6989") || socKey.equals("MT6985") || socKey.equals("MT6983")
                 || socKey.equals("MT6899") || socKey.equals("MT6897") || socKey.equals("MT6896")
                 || socKey.equals("ZUMA") || socKey.equals("ZUMAPRO")
                 || g.contains("IMMORTALIS") || g.contains("G720") || g.contains("G715") || g.contains("G710") || g.contains("G615")) {
@@ -210,6 +217,9 @@ public final class SocAutoTune {
      */
     static boolean isMaliSx2CsfGpu(ChipInfo chip) {
         if (chip == null || !chip.armGpu) return false;
+        // Explicitly document the TANK 5 target. This does not force a driver:
+        // shouldUseBundledMaliSx2 still respects the player's System/custom-driver choice.
+        if (Tank5DeviceProfile.isTank5Target(chip.socRaw, chip.gpuName)) return true;
         String g = chip.gpuName.toUpperCase(Locale.ROOT);
         if (g.contains("G925") || g.contains("G725") || g.contains("G71 ") || g.endsWith("G71")
                 || g.contains("G72 ") || g.endsWith("G72")) {
