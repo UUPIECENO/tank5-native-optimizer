@@ -1,0 +1,66 @@
+name: TANK 5 9400e G720 MC12 validation
+
+on:
+  push:
+    branches:
+      - "tank5/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tank5-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-build:
+    name: Android ARM64 debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Install native build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh ninja-build cmake clang lld python3 python3-pip
+
+      - name: Validate TANK 5 hardware identity
+        run: |
+          mkdir -p "$RUNNER_TEMP/tank5-test"
+          javac -d "$RUNNER_TEMP/tank5-test" android/app/src/main/java/dev/nxnative/android/Tank5DeviceProfile.java android/app/src/jvmtest/java/dev/nxnative/android/Tank5DeviceProfileJvmTest.java
+          java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.Tank5DeviceProfileJvmTest
+
+      - name: Build Android debug APK (UI and launcher integration)
+        working-directory: android/app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 Native Optimizer" -PnxPackEngine=fake -PnxGenericHost=true -PnxVersion=0.1.0
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tank5-native-optimizer-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
