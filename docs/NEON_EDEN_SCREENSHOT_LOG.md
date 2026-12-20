@@ -1,3 +1,17 @@
+## H40.2｜Godot 真實執行畫面 PNG（2026-12-20）
+
+- Godot Core CI #16：`50629777868` success；[查看執行記錄](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50629777868)。
+- Git commit：`43541dd2393f80eaf770f892695750a5c1071e51`。
+- Artifact：[`NEON-EDEN-Rainport-Runtime-Screenshot` #17368105294](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50629777868/artifacts/17368105294)，有效期限 2027-01-19。
+- PNG 尺寸：320×180（Godot 專案邏輯畫布）；SHA-256：`38de0d3c5c48397f2edfc5129491f44152b77ae48df476e4f7fc49ca13a661d7`。
+- ZIP digest：`c32b0f6ab4b84110be47664e5a14c170c5cda870bf594ed07a259d44108f9db8`。
+- 真正由 Godot 4.8 啟動雨港場景、Xvfb + OpenGL 擷取；不是設計圖／概念圖。
+- 第一輪截圖發現繁體中文字型缺字；H40.2 改用 SystemFont 字型候選並在 CI 安裝 `fonts-noto-cjk`，本張可正常顯示繁體中文字。
+- **美術驗收狀態：技術展示通過，最終美術不通過／未驗收。** 角色仍是 16×16 雙影格、方向原畫不足；建築和地面細節、室內、完整可探索空間仍待升級。
+
+---
+
+
 ## H40.1 程序美術技術狀態（2026-12-20）
 
 - 雨港原始碼已接入程序 Dual-Grid、Sprite Stacking、normal-map CanvasTexture、PointLight2D 和 Y-sort。
