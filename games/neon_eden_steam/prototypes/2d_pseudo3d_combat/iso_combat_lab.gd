@@ -379,8 +379,6 @@ func _dodge() -> void:
 	for enemy in _enemies:
 		if String(enemy["state"]) != "windup":
 			continue
-		var enemy_pos: Vector2 = enemy["pos"]
-		var attack_dir: Vector2 = enemy["attack_dir"]
 		if _is_inside_enemy_telegraph(enemy, previous_position) \
 				and not _is_inside_enemy_telegraph(enemy, _player_pos):
 			avoided = true
