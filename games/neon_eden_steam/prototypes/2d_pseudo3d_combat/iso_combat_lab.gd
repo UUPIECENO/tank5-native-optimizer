@@ -5,8 +5,8 @@ extends Node2D
 ## cut-face scenery, procedural normal-lit materials and drawn telegraphs.
 
 const VIEW := Vector2(640.0, 360.0)
-const ISO_X := 25.0
-const ISO_Y := 12.5
+const ISO_X := 32.0 # 64 px wide isometric diamond tile
+const ISO_Y := 16.0 # 32 px tall isometric diamond tile
 const PLAYER_SPEED := 3.35
 const COMBO_WINDOW := 0.78
 const ATTACK_RANGE := 2.25
@@ -190,6 +190,7 @@ func get_demo_status() -> Dictionary:
 		"active_enemies": active,
 		"stack_layers": 3,
 		"depth_sort": "foot_pivot",
+		"tile_size": Vector2i(64, 32),
 		"combat_features": ["combo", "dodge", "precision_dodge", "telegraph", "stagger", "overclock", "berserk"]
 	}
 
@@ -598,26 +599,26 @@ func _draw() -> void:
 
 
 func _draw_backdrop() -> void:
-	draw_rect(Rect2(Vector2.ZERO, VIEW), Color("#080f1d"))
+	draw_rect(Rect2(Vector2.ZERO, VIEW), Color("#0B0E17"))
 	for band in range(5):
 		var band_y := 26.0 + float(band) * 19.0
 		draw_line(Vector2(0.0, band_y), Vector2(640.0, band_y),
-			Color(0.18, 0.42, 0.55, 0.13), 1.0)
+			Color("#0D3B4C", 0.13), 1.0)
 	_draw_iso_building(Vector2(-4.8, -4.1), 2.3, 2.2, 3.8,
-		Color("#203c50"), Color("#1a2a41"), Color("#102136"))
+		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
 	_draw_iso_building(Vector2(4.8, -4.1), 2.4, 2.2, 3.7,
-		Color("#46334f"), Color("#30263d"), Color("#1b2037"))
+		Color("#2A153D"), Color("#151B2B"), Color("#0B0E17"))
 	_draw_iso_building(Vector2(0.0, -5.8), 1.6, 1.4, 3.1,
-		Color("#204254"), Color("#183247"), Color("#111f34"))
+		Color("#0D3B4C"), Color("#151B2B"), Color("#0B0E17"))
 
 
 func _draw_stage() -> void:
-	for x in range(-6, 7):
-		for z in range(-6, 7):
+	for x in range(-5, 6):
+		for z in range(-5, 6):
 			var center := _iso(Vector2(x, z))
-			var tile_color := Color("#192b40") if (x + z) % 2 == 0 else Color("#1d3247")
+			var tile_color := Color("#151B2B") if (x + z) % 2 == 0 else Color("#232D42")
 			if (x * 7 + z * 11) % 11 == 0:
-				tile_color = Color("#244557")
+				tile_color = Color("#0D3B4C")
 			var diamond := PackedVector2Array([
 				center + Vector2(ISO_X, 0.0),
 				center + Vector2(0.0, ISO_Y),
@@ -627,7 +628,7 @@ func _draw_stage() -> void:
 			draw_colored_polygon(diamond, tile_color)
 			draw_polyline(PackedVector2Array([
 				diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]
-			]), Color("#2b5266"), 0.7)
+			]), Color("#0D3B4C"), 0.7)
 			if (x * 3 + z * 5) % 17 == 0:
 				draw_line(center + Vector2(-7.0, 1.0), center + Vector2(7.0, -1.0),
 					Color(0.24, 0.81, 0.82, 0.24), 1.0)
@@ -637,14 +638,14 @@ func _draw_stage() -> void:
 
 func _draw_platform_edges() -> void:
 	var corners := PackedVector2Array([
-		_iso(Vector2(-6.2, -6.2)), _iso(Vector2(6.2, -6.2)),
-		_iso(Vector2(6.2, 6.2)), _iso(Vector2(-6.2, 6.2))
+		_iso(Vector2(-5.0, -5.0)), _iso(Vector2(5.0, -5.0)),
+		_iso(Vector2(5.0, 5.0)), _iso(Vector2(-5.0, 5.0))
 	])
 	draw_polyline(PackedVector2Array([
 		corners[0], corners[1], corners[2], corners[3], corners[0]
-	]), Color("#49d9da"), 2.0)
+	]), Color("#00F0FF"), 2.0)
 	for point in corners:
-		draw_circle(point, 2.7, Color("#a4fff1"))
+		draw_circle(point, 2.7, Color("#00F0FF"))
 
 
 func _draw_wet_surfaces() -> void:
@@ -652,9 +653,9 @@ func _draw_wet_surfaces() -> void:
 		var center := _iso(puddle)
 		var ripple := 0.5 + 0.5 * sin(_time * 2.1 + puddle.x)
 		draw_colored_polygon(_iso_ellipse(center, 0.66, 0.28),
-			Color(0.08, 0.64, 0.78, 0.12 + ripple * 0.08))
+			Color("#0D3B4C", 0.12 + ripple * 0.08))
 		draw_polyline(_iso_ellipse(center, 0.42 + ripple * 0.12, 0.16),
-			Color(0.47, 0.94, 0.92, 0.36), 1.0)
+			Color("#00F0FF", 0.36), 1.0)
 
 
 func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
@@ -673,13 +674,55 @@ func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 	draw_colored_polygon(PackedVector2Array([base[1], base[2], top[2], top[1]]), right_color)
 	draw_colored_polygon(PackedVector2Array([top[0], top[1], top[2], top[3]]), top_color)
 	draw_polyline(PackedVector2Array([top[0], top[1], top[2], top[3], top[0]]),
-		Color("#6ad7cf"), 1.0)
+		Color("#00F0FF"), 1.0)
 	for window_index in range(3):
 		var window_center: Vector2 = top[1].lerp(top[2], 0.22 + float(window_index) * 0.27)
 		draw_rect(Rect2(window_center + Vector2(-2.0, 9.0), Vector2(4.0, 8.0)),
-			Color("#55ccd5"))
+			Color("#0D3B4C"))
 		draw_rect(Rect2(window_center + Vector2(-1.0, 10.0), Vector2(2.0, 6.0)),
-			Color("#b8f6dd"))
+			Color("#00F0FF"))
+	if width > 1.2:
+		_draw_building_modules(base, top, width, depth, height)
+
+
+func _draw_building_modules(base: Array, top: Array[Vector2], width: float,
+		depth: float, height: float) -> void:
+	# Visible front facade: recessed windows, sill lips and individual lit panes.
+	var facade_mid: Vector2 = top[1].lerp(top[2], 0.5)
+	for index in range(3):
+		var t := 0.22 + float(index) * 0.27
+		var pane: Vector2 = top[1].lerp(top[2], t) + Vector2(0.0, height * 5.0)
+		draw_rect(Rect2(pane + Vector2(-4.0, -1.0), Vector2(8.0, 13.0)), Color("#0B0E17"))
+		draw_rect(Rect2(pane + Vector2(-3.0, 1.0), Vector2(6.0, 9.0)),
+			Color("#0D3B4C") if index != 1 else Color("#2A153D"))
+		draw_line(pane + Vector2(-3.0, 10.0), pane + Vector2(3.0, 10.0),
+			Color("#232D42"), 1.0)
+	# Vertical conduit and cable trunk on the left visible edge.
+	var pipe_top := top[0].lerp(top[3], 0.25)
+	var pipe_bottom := base[0].lerp(base[3], 0.25)
+	draw_line(pipe_top + Vector2(5.0, 2.0), pipe_bottom + Vector2(5.0, -2.0),
+		Color("#232D42"), 3.0)
+	draw_line(pipe_top + Vector2(5.0, 2.0), pipe_bottom + Vector2(5.0, -2.0),
+		Color("#0D3B4C"), 1.0)
+	# Rooftop ventilation box, cooling fins and warning stripe.
+	var roof_anchor: Vector2 = top[0].lerp(top[1], 0.58).lerp(top[3].lerp(top[2], 0.58), 0.35)
+	var vent := PackedVector2Array([
+		roof_anchor + Vector2(-8.0, -2.0), roof_anchor + Vector2(0.0, -6.0),
+		roof_anchor + Vector2(8.0, -2.0), roof_anchor + Vector2(0.0, 2.0)
+	])
+	draw_colored_polygon(vent, Color("#151B2B"))
+	draw_polyline(PackedVector2Array([vent[0], vent[1], vent[2], vent[3], vent[0]]),
+		Color("#232D42"), 1.0)
+	for fin in range(3):
+		draw_line(roof_anchor + Vector2(-4.0 + float(fin) * 4.0, -2.0),
+			roof_anchor + Vector2(-4.0 + float(fin) * 4.0, 1.0), Color("#0D3B4C"), 1.0)
+	# Neon sign and a distinct amber safety lamp.
+	var sign_pos := facade_mid + Vector2(0.0, height * 7.0)
+	draw_rect(Rect2(sign_pos + Vector2(-15.0, -4.0), Vector2(30.0, 8.0)), Color("#0B0E17"))
+	draw_rect(Rect2(sign_pos + Vector2(-13.0, -3.0), Vector2(26.0, 6.0)), Color("#2A153D"))
+	draw_line(sign_pos + Vector2(-11.0, 0.0), sign_pos + Vector2(11.0, 0.0),
+		Color("#FF0055"), 1.0)
+	draw_circle(sign_pos + Vector2(18.0, 4.0), 2.0, Color("#FFB800"))
 
 
 func _draw_telegraphs() -> void:
