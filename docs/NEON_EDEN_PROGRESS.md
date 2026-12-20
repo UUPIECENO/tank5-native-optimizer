@@ -45,7 +45,7 @@
 | G0-a | 原始世界觀、生活、主支線、ICP 概念 | 舊版文件已建立；部分玩法方向已由本次決策取代 |
 | G0-b | 開放城市 RPG 方向、原創城市／派系、義體／戰鬥／駭入、任務多解法、G1 範圍 | **本次已完成文件規格** |
 | G0-c | 首頁、Master Prompt、UI 規格、handover、worklog、圖解、獨立新聊天提示詞 | **本次文件更新並回讀確認** |
-| G1 | Android 原生遊戲入口／渲染器／可玩街區／15–25 分鐘任務 | 尚未實作 |
+| G1 | Android 原生入口／Canvas 互動原型／雨港下層可玩垂直切片 | **G1-a 原型源碼已存在；完整 G1-b 切片、CI 成功 build、截圖與真機測試未完成** |
 | G2 | 任務解法、NPC 日程／記憶、派系聲望、警戒與城市後果 | 尚未實作 |
 | G3 | 公寓生活、義體改裝、武器改造、裝備、夥伴、原創內容擴充 | 尚未實作 |
 | G4 | 正式原創 sprite／動畫／環境、戰鬥音樂／音效、效能最佳化 | 尚未實作 |
@@ -168,9 +168,9 @@
 
 ## 實際功能與圖片狀態
 
-<badge color="warning">RPG G1 尚未實作</badge>
+<badge color="success">G1-a 原生互動原型源碼已存在</badge> <badge color="warning">G1-b 完整垂直切片尚未完成</badge>
 
-**目前只有 G0 設計和交接文件；NEON EDEN RPG 的 Activity／Renderer、可玩地圖、玩家控制、NPC、任務、戰鬥、職業、行商、刻印卡、市場及 ICP 功能均尚未實作。**
+**目前不再是只有 G0 文件：G1-a 已有 TANK5 Home 入口、獨立 NeonEdenActivity、NeonEdenCanvas 雨港場景、手動移動、兩位 NPC、資料終端、簡易巡邏機械攻擊／本機存檔。** 但這只是互動原型，不是完整垂直切片；完整主線、支線、第三位 NPC、正式地圖／碰撞、敵人 AI、Boss、背包／掉落、聲畫、職業／行商、刻印卡／市場與 ICP 功能仍未完成。詳見 [G1 原生原型工程盤點](NEON_EDEN_ENGINEERING_AUDIT.md)。
 
 因此目前**沒有真正 NEON EDEN RPG 實機遊戲截圖**。以下只有概念／架構／進度資訊圖：
 - [城市玩法架構示意圖](../assets/neon-eden-city-rpg-direction.svg) — 非遊戲截圖。
@@ -193,9 +193,9 @@
 | 工作紀錄 | [本次整合紀錄](WORKLOG/2026-12-20-neon-eden-gameplay-economy-handover.md) |
 | 全部歷史交接 | [CHATGPT_HANDOVER.md](CHATGPT_HANDOVER.md) |
 
-## G1 下一個要實作的真正遊戲
+## G1-b 下一個要完成的真正遊戲
 
-1. 盤點 Android Activity lifecycle、Gradle、renderer、資產、輸入、觸控、控制器和本機存檔。
+1. 已盤點 Android Activity／Canvas／觸控／控制器與 SharedPreferences；下一步先讓原型 source 通過完整 APK CI，並加 instrumentation screenshot test。
 2. 新增獨立 NEON EDEN Activity／Renderer，完全保護 Switch Native／Prepare。
 3. 建立雨港下層可探索街區，玩家手動移動、碰撞、鏡頭和物件互動。
 4. NPC 對話、主線「第七分鐘失蹤」、至少兩條支線和一個多解法委託。
@@ -246,3 +246,20 @@
 - 掉率不針對個人，不賣掉率、不賣 Boss 卡；公開版本並有綁定保底。
 
 詳細規格：[六城攻城與反通膨經濟](NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)。
+
+
+---
+
+## G1-a 原生互動原型實際程式狀態（2026-12-20）
+
+- [工程盤點報告](NEON_EDEN_ENGINEERING_AUDIT.md)
+- [MainActivity 首頁入口原始碼](../android/app/src/main/java/dev/nxnative/android/MainActivity.java)
+- [獨立 NeonEdenActivity 原始碼](../android/app/src/main/java/dev/nxnative/android/NeonEdenActivity.java)
+- [NeonEdenCanvas 畫面／玩法原始碼](../android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java)
+- [AndroidManifest 註冊](../android/app/src/main/AndroidManifest.xml)
+
+**已存在程式：** 首頁入口、獨立 Activity、Canvas 雨港街區、手動移動、鏡頭、簡單碰撞、兩位固定 NPC、資料終端、簡化任務階段、巡邏機械簡易攻擊、SharedPreferences 保存玩家位置／任務階段／敵人血量。
+
+**還沒通過驗證：** 本原型的新 source 尚未取得成功 full-native APK artifact；尚無 emulator screenshot artifact；尚未 TANK5 真機驗收。Run #23 的舊 APK 不包含這批原型。run #25 取消；run #159 在盤點時處於 build step，需查終態。
+
+![G1 原生原型進度圖（不是遊戲畫面）](../assets/neon-eden-progress-dashboard.svg)
