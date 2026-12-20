@@ -53,7 +53,7 @@ jobs:
         working-directory: android/app
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 Native Optimizer" -PnxPackEngine=fake -PnxGenericHost=true -PnxVersion=0.1.0
+          ./gradlew --no-daemon --stacktrace assembleDebug -PnxGames=01007EF00011E000 -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 Native Optimizer" -PnxPackEngine=fake -PnxGenericHost=true -PnxVersion=0.1.0
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
 
