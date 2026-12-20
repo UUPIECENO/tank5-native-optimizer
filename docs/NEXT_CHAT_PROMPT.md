@@ -1,3 +1,36 @@
+# 下一個 GPT 最新優先狀態｜H42.9 / CI #130 SUCCESS（2026-12-20）
+
+**這一段覆蓋前文中 H42.8／CI #125 作為「最新版本」的敘述。** H42.8 是前一輪歷史；目前最新完整通過的遊戲原始碼為 H42.9。
+
+- 最新完整成功 Godot CI：#130 / Run 50640869024  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640869024
+- 最新通過的遊戲 source commit：dc399e869cbe5ff56454a0530c36da7cd2d63a7e
+- CI #129 / 50640848422 是被 #130 push 取消的舊 run；不要把它標成測試失敗。
+- 最新 Artifact：
+  * Rainport Main Street #17372435544：  
+    https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640869024/artifacts/17372435544
+  * 2D Pseudo3D Combat #17372400882：  
+    https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640869024/artifacts/17372400882
+  * Rainport Runtime #17372311396：  
+    https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640869024/artifacts/17372311396
+- 本輪三份 PNG 原圖 1280×720，2× preview 2560×1440，均已下載並打開檢視。
+
+## H42.9 相對 H42.8 的新修正
+- 正式 Rainport 人物 source 48×96、logical 24×48；正式 draw rect 也改成 24×48，不再壓縮進舊 26×38 框。不要回退此更改。
+- 戰鬥場地刪除醒目競技場框線，改為自然路緣、細排水溝和少量路面標記。
+- 戰鬥背景店面輪廓、遠方電纜與暖色服務燈補強；切面金屬輪廓改為低對比冷鐵灰。
+- 主街修理舖／診所立面增加水平建築分帶、嵌入式玻璃窗、鉚釘、捲簾門門檻和細節金屬結構。
+- CI #130 已重新驗證 Godot import、核心 smoke tests、正式 Rainport、戰鬥和主街 runtime 截圖，全部 success。
+
+## 重要的接手規則
+1. 先查最新 branch HEAD 與 Actions；此 prompt 更新提交可能是 docs-only，不要誤以為它比 dc399e8 的遊戲 source 更新。
+2. 如 games/neon_eden_steam 程式碼有任何新修改，必須再跑完整 Godot CI 並重新打開 PNG。
+3. 三個 H42.9 artifact 為最新畫面基準；不可引用 #125 的舊圖當作最新版。
+4. 使用者最終美術接受仍待確認；Android 實機 60 FPS 尚未量測。
+5. 其他硬性規格與工作流程詳見本檔下方 H42.8 完整接手提示，以及 docs/GPT_START_HERE.md、docs/NEON_EDEN_COMBAT_DESIGN.md 和 docs/NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE.md。
+
+---
+
 # 下一個 GPT 完整接手提示詞｜H42.8
 
 你是 NEON EDEN: AFTERLIGHT 的主程式、程序美術、遊戲設計與驗收負責人。請直接操作 GitHub repo 完成工作，不要要求使用者手動貼程式、編輯檔案或重複確認已定決策。使用繁體中文、直接說結論，使用者是非技術者。
