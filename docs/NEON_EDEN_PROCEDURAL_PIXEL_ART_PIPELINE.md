@@ -1,3 +1,28 @@
+# H43.2｜程序光影與等角建築升級（CI #137 SUCCESS）
+
+## 本輪驗證
+- Source `ae27d8956cf5b123b43330dc3b535d8b96f612bb`；Godot Core CI #137 / Run `50643723373` SUCCESS。
+- 主街 Artifact #17372963432：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50643723373/artifacts/17372963432
+- ZIP SHA-256：`109124f17a58693a12ac9a6d5721b0543e9bd1b2a2afd4d5a619faea6632a3e2`
+- Main street PNG 1280×720：`c29476e2ac7778d96d41cac158893f8cdb1e456e46a103b765b263a3f72475cb`
+- Main street PNG 2560×1440：`3732d6413cbb4ffed3b24c684c7a15d19da37c3a2f21faceb4a59207a6b65434`
+
+## H43.2 管線新增
+- `CanvasModulate` 用 `#3A4666` 作深藍環境底光。
+- 由程式建立 RGBA radial texture（中心不透明、邊緣透明），掛載在多組 PointLight2D：琥珀暖光、青色修理舖／診所／資料終端、洋紅招牌，以及寬範圍藍色環境補光。
+- 建築三面固定值：roof `#2B364E`、lit wall `#1E2638`、shadow wall `#111622`；輪廓與結構轉角使用 `#4A608A` 1px 線。
+- 角色腳下有 contact ellipse shadow；主角和 Kai 的四段飄帶以 sin wave 動態更新。
+- 三層 GPU rain 使用程式生成的斜向 streak texture；另有手繪即時雨絲與雨滴擴張圈。
+- Puddle shader 提高 reflection strength，使用 screen-space sine wave 讓倒影亮度／位置有細微變化。
+- 所有靜態環境仍在載入時烘焙成 RGBAH ImageTexture；雨絲／水花／角色／波紋維持動態。
+
+## 驗證及範圍
+- Godot 4.8 Mobile/Vulkan Import、Smoke Test、正式世界 capture、Combat capture、Rainport street capture 與 artifact uploads 全部成功。
+- 真實截圖已打開檢查；不以 CI 成功取代使用者最終美術驗收。
+- TANK5 Android 真機 FPS 仍未量測。
+
+---
+
 # H43.1｜程序美術管線與最新真實場景（CI #133 SUCCESS）
 
 ## 最新驗證
