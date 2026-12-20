@@ -38,14 +38,12 @@ jobs:
           ./Godot_v4.8-stable_linux.x86_64 --version
 
       - name: Import and parse project
-        env:
         run: |
           export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -iname '*lvp*.json' -print -quit)"
           test -n "$VK_ICD_FILENAMES"
           ./Godot_v4.8-stable_linux.x86_64 --headless --editor --path games/neon_eden_steam --quit
 
       - name: Run core gameplay tests
-        env:
         run: |
           export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -iname '*lvp*.json' -print -quit)"
           test -n "$VK_ICD_FILENAMES"
