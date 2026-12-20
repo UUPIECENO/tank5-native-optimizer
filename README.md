@@ -74,7 +74,6 @@ G1-a 原始碼已有三位 NPC、季衡補給商店（有限庫存醫療包／�
 **下一個 ChatGPT 聊天請先讀獨立完整提示詞：** [NEXT_CHAT_PROMPT.md](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)。裡面包含固定產品範圍、最新 RPG 方向、已完成／未完成、CI 證據、下一階段 G1 任務和每階段強制交接清單，避免新聊天只讀到過期歷史資訊。
 
 - [最新交接提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
-- 
 - [完整遊戲系統規格（職業、行商、刻印、六城）](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md)
 - [六城領主戰、城主稅收與反通膨經濟](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
 - [X＋ICP 自願支持模式](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md)
@@ -226,13 +225,14 @@ Android System Vulkan 為預設；MaliSX2 僅手動測試；PanVK 為實驗性�
 ## ICP／DFINITY 全球共用世界與收益
 先完成離線本機 RPG，再以 Internet Identity 和 ICP Canister 加入角色同步、好友、公會、全球非同步 Boss、排行榜與賽季。免費本體，收入以明碼標價外觀、基地裝飾、夥伴、賽季和劇情章節為主；玩家自持錢包自願付款，後端核驗 Ledger 後才交付。
 
-**商業目標是逐步讓收入足以支應 GPT 訂閱及必要營運費用，不保證盈利。** 不賣付費戰力、不賭博抽卡、不承諾空投或遊玩提款。私密錢包資料不放入公開 repo、APK 或前端。
+**第一階段 ICP 收益模式是 X 推廣後玩家自願直接轉帳至開發者自有錢包，沒有遊戲內回饋。** 城市轉蛋和裝備強化只用遊戲內賺取的 CRED，不出售 CRED／抽數／強化／保護符，也不接受現金或 ICP 充值。目標是逐步支應 GPT 訂閱及必要營運費用，不保證盈利。私密錢包資料不放入公開 repo、APK 或前端。
 
 ## 目前實際進度（2026-12-20）
 | 項目 | 狀態 |
 |---|---|
 | G0 世界觀、主線／支線藍圖、生活系統、UI、Steam 研究、ICP 架構、圖解與接手提示詞 | 文件已建立 |
-| G1-a 雨港原生 Canvas 原型（移動／NPC／商店／診所支線／CRED） | Source 已存在；Full Native APK run #30 成功；真機待驗 |\n| G1-b 完整任務、敵人 AI、背包、Boss、正式聲畫與 screenshot tests | 尚未完成 |
+| G1-a 雨港原生 Canvas 原型（三位 NPC／商店／診所支線／CRED） | Source 已存在；Full Native APK run #30 成功；真機待驗 |
+| G1-b 完整任務、敵人 AI、背包、Boss、正式聲畫與 screenshot tests | 尚未完成 |
 | G2 NPC、主支線、秘密探索與區域後果 | 尚未實作 |
 | G3 生活、房間、夥伴、製作、進化 | 尚未實作 |
 | G4 正式原創美術、動畫、音樂與音效／TANK5 真機 | 尚未實作／實測 |
