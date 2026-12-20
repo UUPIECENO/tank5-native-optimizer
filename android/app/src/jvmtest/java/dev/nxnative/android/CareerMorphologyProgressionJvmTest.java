@@ -111,9 +111,10 @@ public final class CareerMorphologyProgressionJvmTest {
         check(smuggler.getBodyState()
                         == CareerMorphologyProgression.BodyState.PROFESSION_AUGMENTED_HUMAN,
                 "cross-city profession requires the Mechwright prosthesis operation");
+        final long tooLateContractRevision = revision + 1L;
         expectIllegalState(() -> CareerMorphologyProgression.acceptContractZero(
                 smuggler, CareerMorphologyProgression.EncounterSite.ZEROHEART_CORE,
-                true, "no-return-to-pure-flesh", revision + 1L),
+                true, "no-return-to-pure-flesh", tooLateContractRevision),
                 "replacing a prosthesis never restores hidden-class eligibility");
 
         // Pure human can accept Contract Zero only at ZEROHEART core.
@@ -175,9 +176,10 @@ public final class CareerMorphologyProgressionJvmTest {
                 "grounding and elapsed recovery end temporary breakdown");
 
         // Treatment is gameplay/story only and limited to Ashenwake / Glassgarden.
+        final long wrongClinicRevision = next + 1L;
         expectIllegalArgument(() -> CareerMorphologyProgression.treatNeuralScar(
                 glitched, CareerMorphologyProgression.City.RAINPORT,
-                "wrong-clinic", next + 1L),
+                "wrong-clinic", wrongClinicRevision),
                 "ordinary clinics cannot treat hidden-class neural scars");
         CareerMorphologyProgression.SmugglingRoute treatmentRoute =
                 CareerMorphologyProgression.beginSmugglingRoute(glitched, "route-ash-01",
@@ -239,9 +241,10 @@ public final class CareerMorphologyProgressionJvmTest {
                         Arrays.asList("weapon", "body", "arm", "leg"), "body", next++);
         check(replay == glitchedDeath,
                 "same death event cannot duplicate an item drop or progression reset");
+        final long invalidDeathRevision = next + 1L;
         expectIllegalArgument(() -> CareerMorphologyProgression.applyVerifiedDeath(
                 glitched, "death-glitched-02", Arrays.asList("weapon", "arm"),
-                "inventory", next + 1L),
+                "inventory", invalidDeathRevision),
                 "backpack or storage item can never be supplied as a death drop slot");
         CareerMorphologyProgression.applyVerifiedDeath(glitched, "death-glitched-03",
                 Collections.<String>emptyList(), null, next++);
