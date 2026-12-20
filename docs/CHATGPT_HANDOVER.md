@@ -1,3 +1,19 @@
+# H34 實際程式交接（2026-12-20）
+
+NEON EDEN 最新程式已由規格進入第一批 HUD 實作：
+- Source commit：`d8cefea1c10fdd2e0eefd55dafb9aa2ac18ef5b2`。
+- 修改檔：`android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java`。
+- 生命值以小型狀態條顯示；常駐標題、任務卡、資源數字列、24H 派工入口、底部操作說明移除。
+- 觸控控制顯示透明移動盤及 A／B／X 字母按鈕；右上簡單選單圖示開啟派工面板。
+- `hasPhysicalController()` 遍歷 Android InputDevice，排除 virtual device，檢查 SOURCE_GAMEPAD／SOURCE_JOYSTICK；連接後不顯示觸控控制。
+- 觸控 hitbox 隨按鈕位置更新；原有遊戲按鍵／搖桿軸輸入、Shop／dispatch 行為保留。
+- Start／Menu 現在仍開啟派工面板，這只是過渡入口；下一步須建主選單，把派工收進「生活」。
+- 尚未完成任何 emulator／TANK5 真機驗收；CI run #83 in_progress、#389 pending（最近已查到的狀態，接手時必須重查）。
+
+美術的新標準：成熟賽博龐克 2D 數位繪製／手繪 sprite；成人比例、細緻五官、服裝層次與義體結構；場景高完成度等角／斜俯視 2D 分層。禁止 3D／2.5D，也不再用低解析幾何小人當正式美術。所有素材必須原創或有明確授權。
+
+接手先查 CI，後做 emulator，之後才做搖桿真機；再把 Start/Menu 主選單整理好，正式建立 sprite／tilemap pipeline。保留 TANK5 原生 Switch 引擎、G1-a 任務、加密本機存檔與 LocalDispatchLedger。不得把程式已提交說成已通過 CI 或已能在真機運作。
+
 # H33 交接覆蓋：最新畫面與控制器需求（2026-12-20）
 
 使用者最新決策必須優先遵守：
