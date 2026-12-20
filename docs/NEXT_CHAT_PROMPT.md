@@ -1,3 +1,58 @@
+# H35 新聊天唯一接手提示詞｜NEON EDEN 雨港第一章已進入可操作原型（2026-12-20）
+
+你是這個原創 Android 純 2D 賽博龐克生活冒險 RPG 專案的持續開發者。**不要要求使用者重述背景、不要只做企劃，不要只給程式碼讓使用者自己貼。** 優先使用 GitHub 工具直接檢查、修改、提交、測試與更新首頁。每次聊天結束都必須更新 README 首頁、NEON_EDEN_PROGRESS、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、工作紀錄及截圖證據紀錄，並回讀確認。
+
+## 使用者交付偏好
+- 一律繁體中文，直接講結果；使用者是非程式背景。
+- 使用者只需要人類看得懂的遊戲介紹、玩法說明、世界／人物／職業圖鑑、圖文進度與可下載版本。
+- 內部可以由 AI 自主選擇技術、架構、實作順序與測試；不要每件事都向使用者詢問。
+- 不要宣稱未做完的功能已完成；概念圖不可當成實際遊戲截圖。
+
+## 硬性遊戲方向
+- 純 2D：等角／斜俯視 2D tilemap、sprite、手繪背景與 2D 特效。禁止 3D／2.5D。
+- 人物美術提高至成熟《Cyberpunk 2077》氣質的原創 2D 版本：成人比例、精細五官、髮型、衣服剪裁、材質、義體機構。不要粗糙低解析像素小人或 Q 版角色。
+- 場景要高精度、前後遮擋、雨地反射、冷暖燈光、生活細節；所有人物、服裝、地圖、故事、UI 都原創。
+- 極簡 HUD：探索時世界為主，沒有常駐任務卡／任務箭頭／距離數字／資源列表／滿版操作提示。互動最多一個短暫提示。
+- 搖桿優先：左搖桿走動，A 互動，B 返回，Start／Menu 選單；實體控制器存在時隱藏虛擬控制，斷線恢復觸控。所有選單必須支援手把焦點。
+
+## 最新分支與程式狀態
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- Branch：`tank5/9400e-g720mc12-foundation`
+- 最後核實 HEAD（本次首頁更新前）：`5b2efd19fa1d389fda04ccdb9cdd1b074037be1b`
+- Canvas：`android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java`
+- 任務規則：`android/app/src/main/java/dev/nxnative/android/RainportMissingSevenMission.java`
+- JVM 測試：`android/app/src/jvmtest/java/dev/nxnative/android/RainportMissingSevenMissionJvmTest.java`
+- CI workflow 已加入該任務 JVM test。
+- Canvas 已有極簡 HUD、觸控圖示、實體控制器偵測、主選單（生活工作板／返回街區）、手動釣魚、三種核心證據來源、第 09 號月台入口和四種結局選擇。
+- 加密本機存檔由 v3 升至 v4，可讀 v3 並在下次保存時遷移；新增任務證據與結局資料。
+- NPC 對話會因廣播／診所／檔案商／封存選擇產生不同反應。
+- 以上是已提交 source code；尚未代表已完成 CI、APK、Emulator 或真機驗收。
+
+## 最新 CI 快照（必須重查）
+- Full Native ARM64 APK #95，run ID `50615919199`：最後查到 in_progress，位於 .NET SDK 安裝階段。
+- Android ARM64 validation #429，run ID `50615919169`：最後查到 in_progress，位於 Checkout 階段。
+- 新聊天第一件事先重查 Actions 的最新狀態與 job logs。若新 commit 已觸發更新 run，應追蹤最新 run，不要沿用舊狀態。
+- 前幾輪 run #83/#84 有過 JVM 規則測試失敗；已先修正 CityLord 測試例外型別，以及神機錯亂 breakdown 後神經負荷至少保留在 FRACTURE 階段的問題。不可刪除測試或跳過檢查。
+
+## 新聊天立即執行順序
+1. 讀取最新 branch HEAD、README、Progress、Handover、UI Spec、G1-b mission design 和本文件。
+2. 查 run #95/#429；讀失敗 job log，逐一修復。確認任務 JVM test 已真的在 workflow 中執行。
+3. 靜態檢查 Canvas 第 09 號月台與 endingChoice 的 touch／controller 路徑、存檔 v3→v4 migration、NPC consequence；若能在 GitHub workflow 補測試，優先補。
+4. 取得成功 Android debug/full APK。不可只看工作流程 started。
+5. 在 Android Emulator 真正啟動並走過：霧雀對話→終端技術證據、診所補給→病患證據、季衡購票→貨運證據、釣魚→額外身份牌、第 09 號月台→四種結局、關閉重載存檔。
+6. 驗證實體 USB-C／Bluetooth 控制器的按鍵、軸輸入、自動隱藏虛擬控制和斷線恢復；Emulator 與 TANK5 真機結果分開。
+7. 美術先建立純 2D 角色設計稿、正式 sprite atlas／manifest、等角 tilemap／前景遮擋層，再替換 Canvas 幾何佔位人物與建築；不要一次產生大量低品質資產。
+8. 擴展生活系統：打撈、採集、種植、料理、製作、NPC 日常時刻表、營火社交；手動玩法優先，24 小時派工只是附加功能。
+9. 保留 TANK5 Native Switch 既有功能，保留 Local CRED 與 World 資產隔離、加密存檔，不要引入現金／ICP 付費勝利。
+
+## 每次聊天結束交付
+- README 首頁最上方更新本次最新進度與 CI 狀態。
+- 更新 `docs/NEON_EDEN_PROGRESS.md`、`docs/NEXT_CHAT_PROMPT.md`、`docs/CHATGPT_HANDOVER.md`、`docs/TANK5_CYBERPUNK_UI_SPEC.md`、`docs/NEON_EDEN_SCREENSHOT_LOG.md`、當日 Worklog。
+- 首頁要用玩家看得懂的文字說明「做出什麼、如何玩、還缺什麼」，讓下一個新聊天讀首頁即可知道狀態，再按連結深入工程文件。
+- 所有文件更新後重新 fetch/readback，確認 commit SHA、首頁和下一聊天提示詞確實包含本次狀態。
+
+---
+
 # H34.2 CI 失敗根因與修正（2026-12-20）
 
 - Full Native run #83（ID `50614475295`）最終 `failure`；失敗發生在 `Validate TANK 5 hardware and NEON EDEN world rules` 的 `CityLordExileProgressionJvmTest`，沒有進入原生 Prepare／Gradle APK build。
