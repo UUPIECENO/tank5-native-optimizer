@@ -188,7 +188,8 @@ func _run_tests() -> void:
 	var street_instance := street_packed.instantiate() as Node2D
 	assert(street_instance != null, "Rainport street lab must be a Node2D scene")
 	get_root().add_child(street_instance)
-	await process_frame
+	for frame_index in range(6):
+		await process_frame
 	var street_status: Dictionary = street_instance.call("get_demo_status")
 	assert(String(street_status["renderer"]) == "2D", "Rainport street lab is pure 2D")
 	assert(String(street_status["projection"]) == "isometric_2_to_1", "Rainport street uses 2:1 isometric projection")
@@ -198,6 +199,7 @@ func _run_tests() -> void:
 	assert(bool(street_status["hot_soup_stall"]) and bool(street_status["data_terminal"]), "street includes soup stall and data terminal")
 	assert(String(street_status["puddle_noise"]) == "FastNoiseLite" and bool(street_status["reflection_shader"]), "noise puddle mask and reflection shader are created")
 	assert(bool(street_status["world_environment_glow"]), "WorldEnvironment glow is configured")
+	assert(bool(street_status["static_background_cached"]), "static Rainport architecture is baked to a cached ImageTexture")
 	street_instance.queue_free()
 	await process_frame
 	print("SMOKE_RAINPORT_STREET_LAB_PASS")
