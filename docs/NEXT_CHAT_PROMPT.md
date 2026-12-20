@@ -292,16 +292,16 @@ G1 原生可玩切片優先；六城、公會戰、城主稅收與經濟系統�
 - NeonEdenActivity.java：獨立全螢幕 Activity，生命週期會 pause／resume／dispose。
 - NeonEdenCanvas.java：Android Canvas 雨港場景、手動觸控搖桿、D-pad／鍵盤／搖桿軸、三位固定 NPC、資料終端、簡易任務階段、單一巡邏機械攻擊和小型 SharedPreferences 存檔。
 
-**未完成：** 完整任務、第三位 NPC、對話／支線分支、正式地圖、敵人 AI、Boss、背包與真正掉落、職業、行商商店、裝備與卡片、音樂音效、正式美術、Instrumentation、畫面 artifact、TANK5 真機驗收和 ICP。佔位 Canvas art 不是最終美術。
+**未完成：** 完整主線／支線／多解法和結局、NPC 日程／記憶、正式地圖、敵人 AI、Boss、正式背包物件與真正掉落、職業轉職、行商師職業／商隊、裝備與刻印卡、音樂音效、正式美術、Instrumentation screenshot、TANK5 真機驗收和 ICP。現有季衡商店與黎醫師單一補給支線已存在 source。佔位 Canvas art 不是最終美術。
 
-舊 run #23（50593888676）的 artifact 建置 source 早於 G1-a 原型；不能用來聲稱 prototype 已經成功 build。Run #25（50599797851）被取消。Run #159（50599893340）盤點時正在 build UI／launcher integration APK，下一聊天要查最終結果；若沒有成功 artifact，重新執行 full-native APK workflow。
+舊 run #23（50593888676）早於原型。Run #25（50599797851）被取消。run #159（50599893340）是較早 UI-only fake-pack debug build，不含最新商店／診所支線。**Run #30（50600319048）已完整成功建置包含商店／診所支線的 full-native APK**，artifact ID 17355757397；source commit e4be15319f1fb57324ef553c017efd9380914de2。
 
 ## G1-b 直接接著做
 
-1. 不要重建／取代現有 Activity 入口；先讀工程盤點報告和 Canvas。
-2. 成功建置最新 G1-a source，記錄 APK／Artifact／hash／package／version／16 KB 檢查。
+1. 不要重建／取代現有 Activity 入口；沿用三位 NPC／季衡商店／黎醫師支線現有 source。
+2. 先用 run #30 APK 做 TANK5 真機安裝與啟動驗收；記錄 APK／artifact／hash／package／version／16 KB 檢查。
 3. 加 instrumentation screenshot test 和 Actions artifact，先取得 emulator 真實畫面；TANK5 真機測試另外做。
-4. 補第三位 NPC、正式任務狀態／完成條件、完整街區碰撞和室內入口。
+4. 完成主線狀態／結局和更多支線、完整街區碰撞和室內入口；NPC 第三位已存在，不要重複新增。
 5. 加 inventory／drops／真正保存的物品與任務狀態。
 6. 加敵人 AI 和真正 Boss 機制；不是只增加敵人 HP。
 7. 之後才接職業／轉職、行商、刻印卡、六城攻城與經濟系統。
