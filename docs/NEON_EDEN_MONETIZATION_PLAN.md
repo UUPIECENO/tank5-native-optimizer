@@ -1,0 +1,249 @@
+# NEON EDEN：AFTERLIGHT — 收益策略與 ICP 商業化報告
+
+> 更新日期：2026-12-20  
+> 文件定位：商業模式與產品策略，不是收入承諾、投資建議或已上線付款規格。任何預估數字均為假設情境，不能視為實際營收預測。
+
+## 1. 執行摘要：我們怎麼賺錢
+
+**核心策略：先做出真正值得玩的原創 2D 開放城市 RPG，再賣玩家看得見、買得懂、確實有價值的數位內容；ICP 是收款與全球權益基礎設施，不是遊戲的投機賣點。**
+
+收入來源排序：
+1. **劇情章節／新街區擴充**：新區域、主線、支線、NPC、派系、Boss、探索和結局。這是最具長期價值的收入來源。
+2. **角色／武器／義體純外觀**：服裝、髮型、武器造型、入場效果、義體燈效；不得增加戰力。
+3. **公寓／工作間裝飾**：家具、牆面、燈光、音響、展示櫃、夥伴棲位和室內主題。
+4. **支持者典藏包**：原創原聲帶、數位美術設定集、桌布、製作幕後、紀念徽章。
+5. **後期品牌合作／原創創作者合作**：只在已經有穩定玩家社群後評估，不在遊戲主畫面塞大量廣告。
+
+免費本體先讓玩家感受到品質；付費內容是額外選擇，不鎖住主線必要能力、不出售勝利、不製造付費壓力。
+
+## 2. 產品與付費設計
+
+### 免費內容（建立玩家與口碑）
+- 可完整體驗的序章與雨港下層入門任務。
+- 基礎角色構築、槍械／近戰／潛行／駭入玩法。
+- 基礎裝備、義體和公寓功能。
+- 基本存檔與離線主線。
+- 初期基本好友／社群功能（後續網路版完成後）。
+
+免費內容必須真的好玩，不能只是一段刻意卡住玩家、逼迫付款的試玩版。
+
+### 一次性商品（先行收入）
+
+以下是**測試用價格假設**，並非已決定售價。正式價格應按內容量、所在地購買力、平台費率和玩家測試調整。
+
+| SKU | 測試價格假設 | 玩家拿到什麼 | 上線時機 |
+|---|---:|---|---|
+| Afterlight Supporter Pack | US$2.99–4.99 | 原創外觀、基地裝飾、徽章、幕後內容 | 有可玩 Demo 後 |
+| Character Style Pack | US$1.99–3.99 | 服裝、髮型、外觀、動作 | 首區內容穩定後 |
+| Apartment Theme Pack | US$2.99–4.99 | 一套主題家具、燈光與收藏展示 | 公寓系統完成後 |
+| District Story Expansion | US$5.99–9.99 | 新街區、任務、NPC、Boss 和故事 | 完整擴充章節完成後 |
+| Original OST / Artbook | US$4.99–7.99 | 原創音樂、美術設定集與數位收藏 | 素材完成並取得權利後 |
+| Chapter Bundle | US$12.99–19.99 | 多個已完成章節組合 | 至少兩個付費章節後 |
+
+**定價原則：**
+- 玩家購買前看到明確內容清單、價格、付款方式和是否永久解鎖。
+- 商品不能只寫「稀有」或「限時」，必須解釋實際內容。
+- 不做付費抽卡、不賣未知內容箱、不賣戰力、不賣經驗、不收復活費。
+- 不做一開始就沒有持續服務價值的月費訂閱。Google Play 規定訂閱需要持續、反覆提供價值，不能把一次性商品包裝成訂閱。  
+  官方政策：https://support.google.com/googleplay/android-developer/answer/18977446
+
+### 後期可選收入
+- 付費故事擴充季，但必須先完成內容再販售。
+- 玩家自願支持的原聲帶／美術集。
+- 與 ICP 生態專案或獨立創作者合作推出原創內容；合作內容要有授權和分潤契約。
+- 玩家創作市集只在有內容審核、著作權管理、封鎖檢舉、退款及分潤稽核能力後再評估。
+
+## 3. ICP 如何收款並真正交付商品
+
+### 建議架構
+
+```text
+NEON EDEN Android
+  ├─ 商品目錄／價格／內容預覽
+  ├─ Google Play build：Google Play Billing
+  └─ Direct build：玩家自持 ICP 錢包
+                   |
+                   v
+             Order Canister
+       建立唯一訂單、商品、價格、期限
+                   |
+                   v
+              ICP Ledger
+       玩家主動簽署轉帳，資產進入商家帳戶
+                   |
+                   v
+          Ledger / Index 核驗
+       收款方、金額、memo、時間、block index
+                   |
+                   v
+            Entitlement Canister
+       冪等發放商品權益、保留訂單憑證
+                   |
+                   v
+              Android Game
+       解鎖造型／章節／公寓內容
+```
+
+### 直接 ICP 付款流程
+
+1. App 顯示商品名稱、完整內容、最終 ICP 金額和收款方識別。
+2. Order Canister 建立唯一 `order_id`、商品 ID、金額、到期時間、使用者 Principal 和訂單 memo。
+3. 玩家使用自己掌控的 ICP 錢包簽署轉帳；App／Canister 不保管助記詞或私鑰。
+4. 後端查詢 ICP Ledger／Index，核對正確 Ledger、收款帳戶、金額、memo／訂單識別、交易時間和唯一 block index。
+5. 只有核驗成功才發放權益；一個 block index 不得重複兌換。
+6. 處理少付、超額付款、過期訂單、重複 callback、網路中斷、退款和客服查詢。
+7. 每張訂單保留可稽核紀錄；玩家能在帳戶內查到已購買內容。
+
+官方 ICP Ledger 文件指出 ICP Ledger 支援 ICRC-1／ICRC-2，並配有 Index Canister；應在執行時查詢 ledger fee 與 decimals，不要把費用寫死。ICRC-1 交易可用 ledger block index 作為結果識別，需正確處理重複交易。  
+官方文件：https://docs.internetcomputer.org/guides/digital-assets/ledgers/
+
+### 帳戶格式的重要事項
+
+- ICP 舊式 AccountIdentifier 是 32 bytes／64 位十六進位字串。
+- ICRC-1 帳戶是 `owner Principal + optional 32-byte subaccount`，兩種格式不能因外觀相似就混用。
+- 使用者先前提供的候選收款字串沒有寫入本公開文件；雖然其 32-byte 格式與 checksum 檢查通過，仍不能單憑 checksum 證明帳戶由使用者控制，也不能直接當成 ICRC-1 owner Principal。
+- 上主網前應建立／核驗由使用者控制的商家 ICP 帳戶，做小額測試，並在私密營運設定中保存正確的收款 Principal／subaccount 或適用的 Legacy AccountIdentifier。
+- 絕不要求使用者向 App 或 ChatGPT 提供私鑰、助記詞或恢復碼。
+
+### ICP 定價建議
+
+第一版先用清楚、固定的 ICP 標價，顯示完整小數位與費用；營運端定期檢查 ICP 價格波動並更新價格表。若未來改用美元參考價換算 ICP，必須使用可靠價格來源、短效報價期限、失效時停止付款，並在簽署前讓玩家確認最後 ICP 數量。
+
+## 4. Google Play 與 ICP 付款不可混為一談
+
+Google Play 現行政策（有效日期標示為 2026-12-09）規定，Play 發行 App 的數位內容、遊戲內商品和訂閱，原則上必須使用 Google Play Billing；政策也禁止在不符合例外條件時，透過 App 內按鈕、連結、WebView 或其他流程把使用者帶去替代付款。某些國家／地區在註冊相應方案後才有替代帳單或外部優惠例外。  
+官方政策：https://support.google.com/googleplay/android-developer/answer/18977446
+
+因此建議採用**渠道分離**：
+
+| 發行方式 | 付款方式 | 目的 |
+|---|---|---|
+| Google Play 版本 | Google Play Billing | 遵守 Play 數位商品付款要求 |
+| Direct APK 版本 | 完成法規與安全評估後，才使用 ICP Wallet／Ledger | 讓玩家自願用 ICP 購買內容 |
+| Web 公開商品說明 | 只提供一般產品資訊；是否能導流付款需依發行渠道政策確認 | 讓玩家了解商品，不用來規避商店規則 |
+
+兩種 build 共用商品 SKU 和權益系統，但付款驗證器分開；不可在 Play 版內隱藏 ICP 付款連結或用帳號流程暗中導流。
+
+Google Play 對區塊鏈代幣化資產另有要求：若 App 銷售或讓玩家取得 tokenized digital assets，必須在 Play Console 財務功能聲明中申報，產品也要標示 tokenized asset；不得宣傳或美化遊玩／交易可能賺錢。NFT 抽取未知價值、賭注與真實價值獎勵尤其不應採用。  
+官方政策：https://support.google.com/googleplay/android-developer/answer/13607354
+
+**我的決策：第一版不發行遊戲代幣、不做 NFT 抽卡、不做 Play 版鏈上戰利品。** 先用帳號綁定的數位商品權益，降低合規、詐騙和營運複雜度。等真的有玩家與成熟安全方案，再評估選擇性鏈上收藏品。
+
+## 5. ICP Canister 成本與營運
+
+ICP 上的 Canister 不代表免費營運。Canister 以 cycles 支付計算、儲存和訊息成本；使用者 query calls 目前不收費，但 update messages、跨 Canister 呼叫和儲存都會消耗 cycles。1 GiB 儲存一年約 10T cycles；1T cycles 約等於 1 XDR，官方文件換算約 US$1.30–1.40。數字會隨協議費率與 XDR/USD 變化，需在部署時重新核算。  
+官方文件：https://docs.internetcomputer.org/concepts/cycles/
+
+成本控制：
+- 即時戰鬥、碰撞、動畫、遊戲音效與每幀輸入留在手機本機，不送上鏈。
+- Canister 只儲存角色摘要、任務進度、社交關係、商品權益、世界事件和訂單憑證。
+- 大型圖片／音樂先在 Android APK 資產包或適當資產分發方案處理，不把不必要的大型媒體永久存進每個玩家的 Canister。
+- 監控 Canister cycles 低水位、月度更新訊息量、儲存量、凍結門檻和備援。
+- 線上服務 cycles 不足時，降級雲端功能；離線主線仍然可玩。
+- 每月記錄 ICP 收入、退款、Ledger fee、cycles、匯兌／提領成本、平台費、稅務、GPT 訂閱和外包支出。
+
+## 6. 收入情境試算（不是預測）
+
+以下只作敏感度分析。假設每位付費玩家購買一件 US$4.99 商品、且平台費暫以 15% 示範；未扣稅、退款、付款處理費、匯兌成本、營運、客服、行銷、開發和 cycles，不能視為實際淨利。
+
+| 每月活躍玩家（假設） | 付費比例（假設） | 付費人數 | 月營收毛額 | 扣示例 15% 後 |
+|---:|---:|---:|---:|---:|
+| 1,000 | 3% | 30 | US$149.70 | US$127.25 |
+| 5,000 | 5% | 250 | US$1,247.50 | US$1,060.38 |
+| 10,000 | 5% | 500 | US$2,495.00 | US$2,120.75 |
+
+15% 不是任何情況的保證費率。Google Play 官方服務費依交易地區、開發者是否符合／加入方案、產品類型和區域 rollout 而變動；部分符合 15% tier 的開發者，在適用市場年度首 US$1M 收益使用 15%，超過後可能適用 30%。正式發售時以 Play Console 當下條款為準。  
+官方費率：https://support.google.com/googleplay/android-developer/answer/112622
+
+### 損益兩平公式
+
+`每件商品可留存金額 = 售價 × (1 - 平台費率) - 每件付款／退款／匯兌等變動成本`
+
+`損益兩平付費件數 = 向上取整((GPT 費用 + cycles + 其他固定成本) ÷ 每件商品可留存金額)`
+
+示例：US$4.99 商品、假設平台費 15%，扣平台費後約 US$4.24；如果每月需要支應的合計成本假設為 US$30，在還沒扣其他成本前約需 8 筆成交。這只是算式示例，不代表 GPT 訂閱費或本專案實際成本是 US$30。
+
+**我的判斷：少量玩家時，收入不會自然足以支應 GPT。先證明玩家願意付費、控制內容成本、累積回購，再擴大內容產能。**
+
+## 7. 玩家從哪裡來：收入前必須有獲客計畫
+
+1. **先做可玩的短 Demo：** 玩家應在 15–25 分鐘內體驗一個有多解法、有後果的委託，而不是看一堆宣傳畫。
+2. **TANK5／掌機社群：** 用實際 TANK5 遊戲畫面、搖桿操作、城市探索短片展示產品差異。
+3. **ICP 社群：** 分享真正有技術內容的 Canister／Ledger／Internet Identity 整合紀錄；不以代幣投機吸引玩家。
+4. **開發日誌與短影片：** 展示城市變化、駭入解法、角色義體構築、Boss 反制和玩家選擇造成的差異。
+5. **繁中與英文優先：** 首階段完成 zh-TW／en；之後依實際社群來源擴充日文、韓文等語言。
+6. **玩家邀請：** 邀請好友可獲得不具貨幣價值的外觀或徽章；不以 ICP 現金拉人頭。
+7. **回饋循環：** 每個章節結束後收集玩家最喜歡的任務、放棄點、錯誤和購買意願；先修好玩法再增加商品。
+
+不要在遊戲內放大量彈窗廣告。它會傷害沉浸感、降低付費信任，還會把美術與任務設計的價值稀釋。
+
+## 8. 指標與試營運門檻
+
+每週追蹤：
+- 安裝數、首次啟動、教學完成率、首章完成率。
+- D1／D7／D30 回訪、每次遊玩時長、玩家退出位置。
+- 付費轉換率、平均每付費玩家收入（ARPPU）、回購、退款和客服問題。
+- 每位活躍玩家的 Canister cycles／儲存成本。
+- 每月毛收入、平台費、退款、稅務／匯兌、cycles、GPT 與製作費後的實際結餘。
+
+首輪建議找 30–50 位封閉測試者，先觀察玩家能否自己玩懂、願不願意回來、願不願意買支持者包。這是測試樣本規劃，不代表市場規模。未完成可玩 Demo 前不做大量付費廣告，不預售尚未製作的章節。
+
+## 9. DFINITY Grant／資助不能當作短期收入
+
+截至 2026-09-14，DFINITY Developer Forum 上有 DFINITY 相關回覆指出一般 Developer Grants 仍關閉，當時沒有其他可申請的 DeAI／targeted RFP 等方案，也沒有登記候補名單。這是當時可查證的狀態，不代表未來永不重開；但本計畫不能把 grant 當成確定收入。  
+來源：https://forum.dfinity.org/t/buhdda-icp-development-update-and-grant-program-guidance/75633
+
+可以做的事：
+- 追蹤 DFINITY 官方 grant／RFP 公告，真的重新開放再申請。
+- 把 ICP 技術元件做成可展示的開源技術成果，以便將來申請 bounty／合作。
+- 只有收到正式獎助核准與里程碑條款後，才把款項納入預算。
+
+## 10. 我替專案作出的商業決策
+
+### 先做
+- 免費序章＋可玩 Demo。
+- 一次性支持者包、角色外觀、公寓裝飾。
+- 第一個完成的故事章節作為高價值付費擴充。
+- Play build 與 Direct build 分離付款流程；渠道權益統一。
+- ICP Direct checkout 先測試網、後主網；每筆交易可稽核、付款與發貨冪等。
+
+### 暫不做
+- 遊戲代幣、玩家提款、Play-to-Earn、投機空投。
+- NFT 抽卡、賭博、付費戰力、付費復活、能量限制和 FOMO 限時商品。
+- 任何未經審查的 Play 內 ICP 錢包付款或外部結帳導流。
+- 月費訂閱，除非真的有持續每月交付的服務價值。
+- 玩家 UGC 商品市集，直到有授權檢查、內容審核、封鎖、檢舉、退款和分潤流程。
+- 把 DFINITY Grant 當作已確定可取得的資金。
+
+## 11. 收益里程碑
+
+| 階段 | 交付 | 收入狀態 |
+|---|---|---|
+| M0 | 原創世界／玩法企劃、成本模型與合規路線 | 無收入 |
+| M1 | 可玩 Demo、玩家測試、免費序章 | 無收入；驗證需求 |
+| M2 | Supporter Pack／第一批外觀，依法選擇收款渠道 | 首筆可能收入 |
+| M3 | 第一個付費故事章節、公寓裝飾與回購 | 驗證可持續付費 |
+| M4 | ICP Ledger Direct checkout、訂單核驗、權益與退款完成 | 可收取 ICP（限合規渠道） |
+| M5 | 全球同步、好友、公會、社群活動 | 增加留存與內容需求 |
+| M6 | 多章節、原聲帶、合作內容、營運成本核算 | 評估是否能覆蓋 GPT／cycles／營運費 |
+
+每階段都要以數據決定是否擴張，不因為有商城就宣稱商業模式已成立。
+
+## 12. 官方資料與政策來源
+
+- Google Play 數位商品付款政策：https://support.google.com/googleplay/android-developer/answer/18977446
+- Google Play 區塊鏈內容政策：https://support.google.com/googleplay/android-developer/answer/13607354
+- Google Play 服務費：https://support.google.com/googleplay/android-developer/answer/112622
+- ICP Ledger／ICRC-1／ICRC-2：https://docs.internetcomputer.org/guides/digital-assets/ledgers/
+- ICP Canister cycles／儲存／訊息成本：https://docs.internetcomputer.org/concepts/cycles/
+- DFINITY Developer Grants 最新可查證討論：https://forum.dfinity.org/t/buhdda-icp-development-update-and-grant-program-guidance/75633
+
+## 13. 下一階段商業工程任務
+
+1. 先把商品與權益模型寫成資料結構，不急著連真錢包。
+2. 定義 SKU、版本、售價、商品內容、退款政策、地區和付款渠道。
+3. 先用本機 mock ledger 測試訂單、重複交易、少付、超額、過期與重複發貨。
+4. 再用 ICP local replica／測試環境和 test ledger 寫 Canister、Order、Entitlement tests。
+5. 決定 Play 與 Direct build 的渠道隔離方式，正式確認平台政策與台灣相關法規。
+6. 上主網前完成商家帳戶控制權核驗、小額交易、退款／客服流程、稅務確認、安全審查和 cycles 預算。
+7. 任何階段完成都更新首頁、Progress、Master Prompt、UI spec、Worklog、Handover、NEXT_CHAT_PROMPT 和收入報告。
