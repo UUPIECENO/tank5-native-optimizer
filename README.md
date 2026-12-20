@@ -11,6 +11,22 @@
 
 </div>
 
+---
+
+# 最新交接快照 H21｜2026-12-20
+
+**新聊天請先讀：[唯一完整接手提示詞](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H21](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md) · [H21 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h21-handover-verification.md)**
+
+- **產品方向：**將成熟開放城市賽博龐克 RPG 的沉浸、任務自由和生活感重新創作成原創 2D 斜俯視／等角 2.5D Android 遊戲；以《Cyberpunk 2077》作高層次體驗標竿，不複製其受版權保護內容。
+- **實際程式：**G1-a 已有獨立 NeonEdenActivity／Canvas、雨港手動探索、霧雀／季衡／黎醫師、資料終端、補給商店、診所支線及本機存檔。畫面仍是幾何佔位美術，G1-b 完整章節未完成。
+- **最新 APK CI：**[Full Native run #30 成功](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)，source e4be15319f1fb57324ef553c017efd9380914de2，artifact 17355757397，APK 0.1.2 Debug，SHA-256 ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
+- **真實畫面：**仍沒有 Android 運行 screenshot PNG，也沒有 8849 TANK 5 真機截圖／驗收；SVG 只是資訊圖，不能代替遊戲畫面。
+- **經濟硬規則：**六城轉蛋、強化、保護材料只使用正常遊玩取得的 CRED，絕不直接或間接付費；裝備不修理、不耗耐久、不折舊、不死亡掉落。+9 以上強化可能爆裂單件，已登錄外觀保留，成功後出現薄型發光膜。
+- **收益方向：**現階段以 X 推廣後玩家自願直轉 ICP 到開發者自有錢包為優先；不經遊戲代收、不抽佣、不提供遊戲權益回饋。尚無已驗證收款地址或實際 ICP 收入。
+
+![H21 開發進度資訊圖（設計／進度圖，非遊戲實機截圖）](assets/neon-eden-progress-dashboard.svg)
+
+
 
 
 ---
