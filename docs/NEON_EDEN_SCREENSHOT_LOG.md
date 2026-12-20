@@ -1,3 +1,13 @@
+## H40.1 程序美術技術狀態（2026-12-20）
+
+- 雨港原始碼已接入程序 Dual-Grid、Sprite Stacking、normal-map CanvasTexture、PointLight2D 和 Y-sort。
+- **本輪沒有真實 Godot runtime screenshot。** 程序 atlas／normal textures 是執行時資源，不是遊戲畫面 PNG。
+- 待取得 Godot 4.8 實際視窗截圖後再記錄 commit SHA、視窗解析度、測試步驟和 PNG SHA-256。
+- 不得以參考圖、概念圖、程式碼或獨立繪圖代替 runtime screenshot。
+
+---
+
+
 # H39 畫面證據與程式化預覽（2026-12-20）
 
 - **對話預覽（非遊戲執行截圖）：** 本輪使用 Python 程式在 320×180 邏輯畫布上繪製像素風雨港街景，再放大為 1280×720；包含修理舖、余姨夜市、診所、貨櫃、路面反光、雨勢與像素人物。這證明不使用生圖額度也能做出程式化畫面，但該 PNG 尚未存入 repo，也不是 Godot runtime 證據。
