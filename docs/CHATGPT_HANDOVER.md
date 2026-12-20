@@ -1,3 +1,6 @@
+## 完整戰鬥規格
+請先讀 [NEON_EDEN_COMBAT_DESIGN.md](NEON_EDEN_COMBAT_DESIGN.md)，不要只依賴本交接摘要。
+
 # H42.1｜NEON EDEN 戰鬥方向重整：純 2D 偽 3D 等角動作戰鬥（2026-12-20）
 
 ## 這次做了什麼
