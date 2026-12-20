@@ -622,16 +622,15 @@ func _draw_sprite(position_world: Vector2, role: String, animation_phase: float)
 	var texture := frames[frame_index] as Texture2D
 	if texture == null:
 		return
-	var base := Vector2(round(position_world.x) - 13.0 - _camera_x,
-		round(position_world.y) - 38.0)
-	# High-density 52x76 source is rendered at half local size; root transform
-	# maps it to the original world footprint without losing native pixel detail.
-	draw_rect(Rect2(Vector2(base.x + 4.0, base.y + 36.0), Vector2(18.0, 3.0)),
-		Color(0.015, 0.025, 0.04, 0.68))
+	# The source is a 48x96 texture representing a true 24x48 adult sprite.
+	# Keep the logical draw rect at 24x48 instead of compressing it to the old 26x38 box.
+	var base := Vector2(round(position_world.x) - 12.0 - _camera_x,
+		round(position_world.y) - 47.0)
+	draw_rect(Rect2(Vector2(base.x + 4.0, base.y + 45.0), Vector2(16.0, 2.0)),
+		Color("#0B0E17", 0.72))
 	StackedPixelSprite.draw_stacked_texture(self, texture, base, 2,
-		Vector2(0.5, 0.5), Color("#17222b"), 0.5)
-	draw_texture_rect(texture, Rect2(base, Vector2(26.0, 38.0)), false)
-
+		Vector2(0.5, 0.5), Color("#151B2B"), 0.5)
+	draw_texture_rect(texture, Rect2(base, Vector2(24.0, 48.0)), false)
 
 func _draw_ground_dual_grid() -> void:
 	if _dual_grid_texture == null:
