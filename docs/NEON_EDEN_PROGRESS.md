@@ -145,3 +145,77 @@
 
 ### 商業模式狀態修正
 早期的「玩家 ICP 裝備交易、平台收 5% 佣金」改列未來研究，不是目前第一階段方案。玩家市場先用不兌現遊戲內貨幣進行原型測試，避免把直接收款的創作者支持與提供第三方交易服務混為一談。
+
+
+---
+
+# 最新整合進度（2026-12-20）
+
+## G0：企劃與交接文件
+
+<badge color="success">設計文件整合完成</badge>
+
+已整合：
+- 原創 2D 開放城市賽博龐克 RPG，城市生活、主線／支線和多解法任務。
+- 手動探索，不做自動尋路、一鍵跑任務或掛機刷裝。
+- 劇情職業／轉職流程，包含破陣者、訊網師、幽行者、界面客、行商師。
+- 行商師可經營城市攤位、郊區商隊、Boss 外圍補給艙、高階商會，販售藥水、彈藥、裝備、修理、寄售、交通和撤離服務。
+- 怪物特色刻印卡、Boss 稀有卡、裝備插槽、鑲嵌／拆卡。
+- 玩家市場和物品唯一 ID／來源驗證／escrow 的長期設計；第一版先 mock 遊戲內不可兌現貨幣。
+- X 推廣＋玩家自願直接轉 ICP 至開發者自有錢包作第一階段收入；不代收、不託管、不抽支持款、不提供遊戲回饋。
+- 防本機 APK／存檔修改的收益權益安全規則。
+- 真實遊戲截圖登記和 CI 自動截圖要求。
+
+## 實際功能與圖片狀態
+
+<badge color="warning">RPG G1 尚未實作</badge>
+
+**目前只有 G0 設計和交接文件；NEON EDEN RPG 的 Activity／Renderer、可玩地圖、玩家控制、NPC、任務、戰鬥、職業、行商、刻印卡、市場及 ICP 功能均尚未實作。**
+
+因此目前**沒有真正 NEON EDEN RPG 實機遊戲截圖**。以下只有概念／架構／進度資訊圖：
+- [城市玩法架構示意圖](../assets/neon-eden-city-rpg-direction.svg) — 非遊戲截圖。
+- [收益模式示意圖](../assets/neon-eden-revenue-architecture.svg) — 非付款系統截圖。
+- [進度看板資訊圖](../assets/neon-eden-progress-dashboard.svg) — 狀態資訊，不是遊戲畫面。
+
+真實畫面登記：[NEON EDEN SCREENSHOT LOG](NEON_EDEN_SCREENSHOT_LOG.md)。
+
+## 專案文件總覽
+
+| 主題 | 文件 |
+|---|---|
+| 唯一交接入口 | [NEXT_CHAT_PROMPT.md](NEXT_CHAT_PROMPT.md) |
+| 完整玩法規格 | [NEON_EDEN_GAMEPLAY_SYSTEMS.md](NEON_EDEN_GAMEPLAY_SYSTEMS.md) |
+| 城市 RPG 設計 | [NEON_EDEN_CITY_RPG_DIRECTION.md](NEON_EDEN_CITY_RPG_DIRECTION.md) |
+| X＋ICP 自願支持 | [NEON_EDEN_CREATOR_SUPPORT_MODEL.md](NEON_EDEN_CREATOR_SUPPORT_MODEL.md) |
+| 收益與風險報告 | [NEON_EDEN_MONETIZATION_PLAN.md](NEON_EDEN_MONETIZATION_PLAN.md) |
+| 真實截圖證據 | [NEON_EDEN_SCREENSHOT_LOG.md](NEON_EDEN_SCREENSHOT_LOG.md) |
+| UI 介面規格 | [TANK5_CYBERPUNK_UI_SPEC.md](TANK5_CYBERPUNK_UI_SPEC.md) |
+| 工作紀錄 | [本次整合紀錄](WORKLOG/2026-12-20-neon-eden-gameplay-economy-handover.md) |
+| 全部歷史交接 | [CHATGPT_HANDOVER.md](CHATGPT_HANDOVER.md) |
+
+## G1 下一個要實作的真正遊戲
+
+1. 盤點 Android Activity lifecycle、Gradle、renderer、資產、輸入、觸控、控制器和本機存檔。
+2. 新增獨立 NEON EDEN Activity／Renderer，完全保護 Switch Native／Prepare。
+3. 建立雨港下層可探索街區，玩家手動移動、碰撞、鏡頭和物件互動。
+4. NPC 對話、主線「第七分鐘失蹤」、至少兩條支線和一個多解法委託。
+5. 基礎近戰／槍械／駭入、敵人 AI、精英／Boss 和本機存檔。
+6. 加入實際 screenshot instrumentation 測試，CI artifact 能下載真實 UI 圖。
+7. TANK5 真機操作、畫面、音訊、存檔和控制器驗收另列。
+
+職業／行商師先完成 G1 基礎後接入；刻印卡、Boss 卡和 mock market 再逐階段加入；ICP 全球同步與付款不提前阻塞單機內容。
+
+## 第一階段收益狀態
+
+| 項目 | 狀態 |
+|---|---|
+| X 推廣內容與創作者支持模型 | 文件已完成 |
+| ICP 收款地址核驗／小額主網測試 | 尚未完成 |
+| X 支持者／ICP 實際入帳 | 尚無資料 |
+| 遊戲內玩家市場（mock currency） | 尚未實作 |
+| 真實 ICP 玩家市場／佣金 | 暫緩、需法律與平台政策審查 |
+| Canister／Internet Identity | 尚未實作 |
+
+## 下一聊天必須遵守的原則
+
+先讀 `NEXT_CHAT_PROMPT.md` 和 `NEON_EDEN_GAMEPLAY_SYSTEMS.md`，然後直接開始 G1 工程盤點，不重問產品範圍。每一階段交付真實程式、測試和畫面證據；每次也必須更新 README、Progress、Master Prompt、UI spec、Worklog、Handover、NEXT_CHAT_PROMPT、Screenshot Log 和資訊圖。
