@@ -1,3 +1,29 @@
+# H40.1｜Dual-Grid、Sprite Stacking、法線光照與 Y-Sort 已接入雨港原始碼
+更新：2026-12-20
+
+本輪新增的可執行程式：
+- `scripts/dual_grid_terrain.gd`：執行時生成 4×8 atlas；乾燥柏油與積水兩種地表各有 16 個四邊接縫 bitmask（N/E/S/W）。
+- `scripts/stacked_pixel_sprite.gd`：將手工像素矩陣畫成多層偏移切片，增加可見厚度；支援 90°／180°／270° 矩陣旋轉。真正完整的四／八方向角色原畫仍需逐方向繪製。
+- `scripts/procedural_normal_map.gd`：從高度場計算法線貼圖，建立含 diffuse／normal／specular 的 CanvasTexture，供雨港水窪使用。
+- `scripts/world_depth_sort.gd`：角色與可互動物件依腳底 Y 值排序。
+- `rainport_world.gd`：整合地形 atlas、水窪法線、三個 PointLight2D 霓虹／暖色光源及 Y-sort painter order。
+
+## 技術與範圍界線
+- 這是本專案的 16 種 cardinal-edge 過渡系統，不代表完整任意地形編輯器。
+- Sprite Stacking 目前以兩層偏移切片展示厚度；旋轉 helper 已測試，但玩家／NPC 背面、側面與斜向逐格圖仍待製作。
+- 法線圖由 GDScript 執行時生成並放入 CanvasTexture；需以 Godot runtime 檢查實際亮度、效能和材質混色。
+- 新素材不使用任何圖像生成服務，不消耗生圖額度。
+- Smoke tests 只證明 atlas、法線、堆疊、旋轉與排序邏輯可執行；不能替代真實遊戲畫面的美術驗收。
+
+## 後續優先順序
+1. Godot 4.8 headless import／smoke tests。
+2. 修正 parser／runtime errors。
+3. 產生真正 Godot runtime screenshot，檢查地形接縫、水窪法線、動態光和角色遮擋。
+4. 製作角色四／八方向專屬輪廓及 idle／walk／interact／combat 幀。
+5. 擴充可走動街區、碰撞、室內與環境敘事。
+
+---
+
 # NEON EDEN 程式化 2D 像素美術管線
 
 更新：2026-12-20  
