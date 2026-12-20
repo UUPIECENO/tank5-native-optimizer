@@ -541,16 +541,21 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 	draw_circle(antenna + Vector2(0.0, -21.0), 2.0, Color("#FF0055") * (1.35 * pulse))
 
 func _draw_repair_building() -> void:
-	var building := _draw_iso_building(Vector2(-3.9, -0.35), 3.2, 1.5, 86.0,
-		Color("#232D42"), Color("#151B2B"), Color("#151B2B"))
+	var building := _draw_iso_building(Vector2(-3.9, -0.35), 3.35, 1.65, 86.0,
+		Color("#151B2B"), Color("#151B2B"), Color("#0B0E17"))
 	_draw_modular_facade(building, 86.0, Color("#00F0FF"), 42.0)
-	# Small lit work bay and repair warning pixels.
-	draw_rect(Rect2(192.0, 116.0, 44.0, 24.0), Color("#0B0E17"))
-	draw_rect(Rect2(195.0, 119.0, 38.0, 18.0), Color("#0D3B4C", 0.7))
-	for index in range(4):
-		draw_line(Vector2(197.0, 122.0 + index * 4.0),
-			Vector2(230.0, 122.0 + index * 4.0), Color("#232D42"), 1.0)
-
+	# TIDE repair sign and workshop bay: stacked service shutters and workbench lights.
+	draw_rect(Rect2(174.0, 101.0, 68.0, 17.0), Color("#0B0E17"))
+	draw_rect(Rect2(177.0, 103.0, 62.0, 13.0), Color("#151B2B"))
+	for index in range(5):
+		draw_line(Vector2(180.0, 105.0 + float(index) * 2.0),
+			Vector2(236.0, 105.0 + float(index) * 2.0), Color("#232D42"), 1.0)
+	draw_string(ThemeDB.fallback_font, Vector2(183.0, 97.0), "TIDE REPAIR",
+		HORIZONTAL_ALIGNMENT_LEFT, -1.0, 8, Color("#00F0FF") * 1.25)
+	# Wall junction box and exterior cable drops.
+	draw_rect(Rect2(247.0, 91.0, 10.0, 24.0), Color("#0B0E17"))
+	draw_rect(Rect2(249.0, 94.0, 6.0, 18.0), Color("#232D42"))
+	draw_line(Vector2(252.0, 91.0), Vector2(264.0, 82.0), Color("#232D42"), 1.0)
 
 func _draw_hot_soup_stall() -> void:
 	var anchor := _iso(Vector2(0.45, -1.35))
