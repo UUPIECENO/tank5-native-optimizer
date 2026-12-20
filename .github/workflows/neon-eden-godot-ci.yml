@@ -95,3 +95,26 @@ jobs:
           path: artifacts/2d-isometric-combat*.png
           if-no-files-found: error
           retention-days: 30
+
+      - name: Capture standalone Rainport main-street art lab
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          timeout 90s xvfb-run -a ./Godot_v4.8-stable_linux.x86_64 \
+            --path games/neon_eden_steam \
+            --rendering-method gl_compatibility \
+            --rendering-driver opengl3 \
+            --resolution 1280x720 \
+            --script res://tests/capture_rainport_street_lab.gd -- \
+            "$GITHUB_WORKSPACE/artifacts/rainport-street-lab.png"
+          test -s artifacts/rainport-street-lab.png
+          file artifacts/rainport-street-lab.png artifacts/rainport-street-lab-2x.png
+          sha256sum artifacts/rainport-street-lab.png artifacts/rainport-street-lab-2x.png
+
+      - name: Upload standalone Rainport street screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEON-EDEN-Rainport-Main-Street-Art-Lab
+          path: artifacts/rainport-street-lab*.png
+          if-no-files-found: error
+          retention-days: 30
