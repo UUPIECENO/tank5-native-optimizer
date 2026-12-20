@@ -65,3 +65,12 @@
 - 此輪完成的是完整產品／技術規格。主動提問、長期記憶、技能學習引擎、Android／Windows AI 端點、ICP Canister 和跨裝置同步均尚未實作。
 - 技術原則：先用五類記憶、好奇心佇列、檢索、技能卡和客觀評估改善；不宣稱無限制改寫底層模型。主人可查看／更正／刪除記憶、暫停學習；高風險現實操作逐次確認。
 - 下一位 GPT 須先讀 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`，先實作最小可驗證學習循環，不要只做聊天泡泡或虛假的人格面板。
+
+
+## H38.1 最新驗證與 GPT 交接入口
+
+- 新增 `docs/GPT_START_HERE.md`，作為下一個 GPT 的標準接手入口，包含產品定位、必讀文件、使用者需求、最新真實測試狀態、開發優先順序與每次結束的交接清單。
+- 新增 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`：將 AI 夥伴自主學習與共同成長寫成可實作規格。此功能目前尚未實作。
+- Full Native #117 / ID `50622441910` 全流程 success；Android validation #568 / ID `50622675249` success。這只證明 Android build 與自動驗證，不是 Emulator 或 TANK5 真機遊戲體驗驗收。
+- H36.2 使用者實際截圖依然是視覺驗收不合格的證據；不可用任何 CI 綠燈掩蓋美術／內容缺口。
+- DFINITY 提案、收入計畫僅為草案，尚未寄出，沒有資助、採購或收入。
