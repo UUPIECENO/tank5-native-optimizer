@@ -1,3 +1,17 @@
+## H42.2｜純 2D 偽 3D 戰鬥畫面（2026-12-20）
+
+- Godot Core CI #67 / run `50634444967`：success。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634444967
+- Artifact #`17368773720`：`NEON-EDEN-2D-Pseudo3D-Combat-Lab`。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634444967/artifacts/17368773720
+- 原圖 640×360；2× preview 1280×720。
+- 原圖 SHA-256：`161d0a9a82eeafa5344be53982e7475a4d58ab83ec8850d13fa753c5c8fb50ed`。
+- 2× PNG SHA-256：`8c9d2ead0902073387eee561f9906d1ff06a2b8650003c64d8ac6610dfcde90e`。
+- 畫面具有等角菱形地磚、切面建築、三層像素堆疊人物、腳底深度排序、雨水／積水、敵人血量／破防條與紅色蓄力預告。
+- HUD 已移至左上、右上及底部；中央主要戰場不再被訊息框遮擋。
+- 美術狀態：可操作開發原型，使用者最終驗收待確認。不要宣稱正式商業美術完成。
+- 最新 R 重置對齊更新 commit `c7d90e9645fff1cfd9902c44a1752a0226220592` 的 CI #68 待確認；確認後若產生新 artifact，應以更新版本取代本記錄的「最新」。
+ 
 ## H42.1｜純 2D 偽 3D 戰鬥截圖狀態（2026-12-20）
 - 新增截圖入口：`games/neon_eden_steam/tests/capture_2d_combat_screenshot.gd`
 - 預期 artifact 名稱：`NEON-EDEN-2D-Pseudo3D-Combat-Lab`
