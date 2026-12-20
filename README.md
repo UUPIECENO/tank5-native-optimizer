@@ -32,7 +32,7 @@
 ## 本階段真實進度
 
 - G0：六城、Boss、公會攻城、城主稅收、稀有供給與經濟平衡已完成文件化。
-- G1-a：TANK5 Home 入口、獨立 NeonEdenActivity／Canvas、雨港場景、手動移動、兩位 NPC、資料終端、簡易敵人與本機原型存檔已存在原始碼；完整 G1-b 任務尚未完成。
+- G1-a：TANK5 Home 入口、獨立 NeonEdenActivity／Canvas、雨港場景、手動移動、三位 NPC、資料終端、簡易敵人與本機原型存檔已存在原始碼；完整 G1-b 任務尚未完成。
 - 畫面證據：目前有 Canvas 原型源碼，但尚無成功的新 source APK／實際執行截圖或 TANK5 真機驗收；本圖是進度資訊圖，不是遊戲畫面。
 
 
@@ -41,6 +41,30 @@
 **目前優先不是玩家市場抽佣，而是開發者在 X 分享真實遊戲進度，喜歡作品的玩家自願用自己的 ICP 錢包直接支持開發者自有錢包。** 不由遊戲代收、不託管、不代轉、不抽佣、不提供遊戲內商品／徽章／裝備回饋。收款地址需先核驗主網、格式和控制權，並完成小額測試才可公開；目前尚未有已驗證收款地址或入帳數據。
 
 玩家裝備交易、怪物卡與 Boss 卡市場仍是長期遊戲玩法；第一版先用不兌現 CRED mock market，真實 ICP 交易及平台佣金暫緩。
+
+
+
+## 六城轉蛋與裝備強化：純遊戲幣，不是付費項目
+
+**CRED 只由玩家正常遊玩取得。** 六城轉蛋、+1 至 +12 裝備強化、保護材料和城主分成都只能使用遊戲內 CRED；不出售 CRED／抽數／強化次數，不接受台幣、信用卡、Google Play、ICP 或其他代幣，也不允許付費禮包／通行證間接贈送。CRED 不可提領、換 ICP 或上鏈。
+
+- 六城轉蛋只抽當地限定外觀，不抽戰力。
+- 城主分成只是玩家已消耗 CRED 的遊戲內重新分配，不是真實收益。
+- 裝備可登錄永久衣櫃；+9 以上自願強化有爆裂風險，已登錄外觀保留；成功可產生薄型發光膜。
+- 開發者 ICP 收益仍獨立來自 X 推廣後玩家自願直轉錢包，不與遊戲權益掛鉤。
+
+[六城轉蛋／衣櫃／強化完整規格](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
+
+## G1-a 最新實際原型與完整 APK
+
+![目前 G1-a 進度資訊圖（非遊戲截圖）](assets/neon-eden-progress-dashboard.svg)
+
+已寫入原生 Canvas 原型：霧雀主線、季衡有限庫存補給攤、黎醫師診所補給支線、CRED、醫療包、彈藥、轉運票和本機存檔。完整 ARM64 APK CI run #30 已成功；**目前尚無 TANK5 真機截圖或真機驗收**。
+
+- [工程盤點報告](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
+- [run #30 完整原生 APK CI](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
+- [六城玩法總規格](docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md)
+- [最新下一聊天提示詞](docs/NEXT_CHAT_PROMPT.md)
 
 ## 最新交接入口｜新聊天請先讀這裡
 
