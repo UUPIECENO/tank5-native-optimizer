@@ -1563,3 +1563,47 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 ## 7. H21 交接結論
 
 **目前遊戲不是零進度：G1-a 原生互動原型存在，Run #30 完整 APK CI 成功；但完整 G1-b、正式美術、真實遊戲截圖、TANK5 真機驗收、ICP 連線和收益都未完成。** 下一聊天必須從這個事實開始，不可重新回到只有企劃的假設，也不可把早期 prototype 說成成品。
+
+
+---
+
+# H24. 2026-12-20 — 六城住宅、ICP 官網付款與房產功能解鎖
+
+## 使用者最新決策
+每座城市需要有住宅區，玩家可透過官網登入帳號並以 ICP 購買住宅，購買後啟用該城特色功能。此功能要成為遊戲長期收入來源之一。
+
+## H24 設計決策
+- 六城各有永久私人住宅系列，每個 Principal 每城最多持有一套主要房產。
+- 雨港海霧浮棧寓／港灣生活台；鐵潮熔芯工坊宅／機械工坊展間；冠霧鏡面雲廈／全息檔案館；玻璃庭共生溫室居所／私人花圃；灰潮社區宅／社區生活廳；失訊地下情報室／零訊記憶劇場。
+- 住宅購買使用 ICP，一次性永久帳號權益；角色死亡、繼承者重建和零界噴裝都不會失去房屋。
+- 免費公共旅舍仍提供必要基本功能，未購屋玩家可完整遊玩。
+- 住宅只增加生活、收藏、社交、探索紀錄和非戰力互動；不加戰力、Boss 掉率、稀有掉落、CRED 產出、PvP 視野、攻城分數、商隊收益或交易稅率。
+- 房屋不收租金、耐久、修理或強制維護費；首版帳號綁定、不轉售、不鑄 NFT、不做房產炒作。
+- 建立 NEON EDEN Nexus 官網，規劃 II 登入、錢包連接、ICP 付款、Ledger 交易核驗、房屋權益、角色復歸、資產履歷和客服中心。
+- Internet Identity 登入與錢包簽署是不同功能；II 依 app origin 可能產生不同 Principal，官網與 Android 必須有 canonical identity origin 或安全帳號連結並實測。
+- 首版逐筆付款，玩家用自持錢包簽署，Canister／後端核對 ICP Ledger 實際 block 後才啟用權益；個人 ICP 預存 subaccount 延後到資產保管及台灣法律審查後。
+- Google Play 數位商品支付與 Direct APK ICP 網站支付分流，正式上線前核對最新政策。
+- 台灣《虛擬資產服務法》已於 2026-07-22 公布；截至 2026-12-20 官方法規資料庫仍顯示尚未施行、施行日期待行政院另定。真正提供 ICP 儲值、保管、提款或市場服務前需法律意見。
+
+## H24 新增文件
+- docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md
+- docs/NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md
+- docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md
+- docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md
+- assets/neon-eden-housing-districts.svg
+- docs/WORKLOG/2026-12-20-neon-eden-h24-housing-icp-design.md
+
+同步更新：README、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、NEON_EDEN_AFTERLIGHT_MASTER_PROMPT、GAMEPLAY_SYSTEMS、SIX_CITIES_SIEGE_ECONOMY、TANK5_CYBERPUNK_UI_SPEC、SCREENSHOT_LOG。
+
+## 實作狀態
+H24 是規格與交接文件階段。**沒有建立官網、沒有部署 Canister、沒有 Internet Identity／ICP 收款整合、沒有住宅遊戲內 UI、沒有新增 Android gameplay source、沒有新 APK、沒有真實付款或實機截圖。** H21 G1-a 原型和 Run #30 APK 狀態仍是目前可驗證程式基線。
+
+## 下一步
+1. 審查 repository 是否已有 ICP／dfx／Motoko／Rust backend 目錄及 CI。
+2. 建立住宅 entitlement、付款 order、角色復歸和 asset ledger 的型別與狀態機。
+3. 用 local replica／測試 Ledger 驗證逐筆付款、重複 block 防重放和權益單次兌換。
+4. 建立 Nexus 官網視覺原型，驗證 II Principal 在網站與 Android 的一致性。
+5. 建立六城住宅 UI 原型及可互動家園場景，最後才接主網收款。
+6. 真實收 ICP 前確認《虛擬資產服務法》最新施行狀態、台灣網路遊戲契約、消費者退款與 Google Play 分流。
+
+**H24 結論：住宅和 ICP 收入成為正式產品方向，但目前只有設計和文件，沒有真實收款或房屋功能。**
