@@ -331,7 +331,17 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 
 
 
+
+## 六城轉蛋的最新澄清｜純遊戲幣，不是付費項目
+
+**每座城市的轉蛋機只消耗玩家正常遊玩取得的 CRED。** CRED 不出售、不用 ICP／現金購買、不賣抽券或抽數，也不以付費會員、通行證、付費禮包或商品贈券間接增加抽數。轉蛋只提供外觀；城主取得的分成是綁定遊戲內 CRED，並非真實收入。
+
+即使不是付費項目，我們仍會公開獎池、機率、保底及重複品兌換規則，作為公平承諾。
+
 ### 最新工程交接入口
 - [G1 原生原型工程盤點](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
 - [下一聊天完整接手提示詞](docs/NEXT_CHAT_PROMPT.md)
-- [最新交接紀錄 H16](docs/CHATGPT_HANDOVER.md)
+- [最新完整交接紀錄 H18](docs/CHATGPT_HANDOVER.md)
+- [六城轉蛋、外觀衣櫃與臨界強化完整規格](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
+- [六城攻城與遊戲經濟](docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
+- [本次「純遊戲幣轉蛋」澄清工作紀錄](docs/WORKLOG/2026-12-20-earned-currency-gacha-correction.md)
