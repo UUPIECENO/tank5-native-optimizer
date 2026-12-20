@@ -67,3 +67,13 @@ static func _draw_pixel_layer(canvas: CanvasItem, rows: Array, palette: Dictiona
 				color = color.darkened(shade)
 			canvas.draw_rect(Rect2(origin + Vector2(float(column) * pixel_size,
 				float(row_index) * pixel_size), Vector2(pixel_size, pixel_size)), color)
+
+
+static func draw_stacked_texture(canvas: CanvasItem, texture: Texture2D, origin: Vector2,
+		depth: int = 2, pixel_offset: Vector2 = Vector2(1.0, 1.0),
+		side_tint: Color = Color("#17222b")) -> void:
+	if texture == null:
+		return
+	for layer in range(maxi(0, depth), 0, -1):
+		var offset := pixel_offset * float(layer)
+		canvas.draw_texture(texture, origin + offset, side_tint)
