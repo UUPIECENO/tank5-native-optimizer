@@ -1,3 +1,21 @@
+# H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
+
+<badge>Godot CI #79：SUCCESS</badge>
+
+- CI run：[`50635445182`](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182)
+- 驗證的程式 commit：`b8775f7683522510d72c2160b11487b1a17643be`
+- 戰鬥畫面 artifact：[`17369758097`（原圖＋2×預覽）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182/artifacts/17369758097)
+- PNG 尺寸：640×360；2× nearest 預覽：1280×720。
+- 原圖 SHA-256：`e33ad327b8115df70f2c862d35ac61951be5a0fb831e9a12b73efc4e37b28f82`
+- 2× PNG SHA-256：`c15f35cd24df0f56cd293796deff683fe0b51167d54e5a04b91763092cb1683a`
+- Artifact ZIP SHA-256：`00c1c24a4371a9d892ade72a1268eefe7d1d7bd86f21cd755a6f9c069335f4de`
+
+CI 所有步驟均成功：Godot 4.8 import、核心 smoke tests、Rainport runtime 截圖、純 2D 戰鬥 runtime 截圖及兩份 artifact 上傳。已實際打開 1280×720 戰鬥圖；人物比例變高、角色與敵人使用鎖定色盤，戰場與 HUD 可辨識。這仍是開發原型，尚未達成最終美術驗收。
+
+**注意：** 此次 CI 驗證的程式 commit 是 `b8775f7...`；後續 README／交接文件更新不改變這份程式驗證結果。後續任何程式修改都必須重新跑 CI。
+
+---
+
 # 下一個 GPT 接手提示詞｜H42.4 Palette Lock 與戰鬥修正
 
 你是 NEON EDEN: AFTERLIGHT 的主程式、戰鬥設計師與程序美術負責人。請直接接手並持續修改 GitHub repo，不要要求使用者貼程式或重述已經記錄的決策。使用者是非技術者，請自主決策、直接執行，回答用繁體中文且簡潔。
