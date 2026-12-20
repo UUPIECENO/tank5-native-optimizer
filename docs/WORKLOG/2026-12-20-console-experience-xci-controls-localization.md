@@ -231,3 +231,17 @@ Run #21 `50593002252` 再查時已通過「Build the real Android Prepare engine
 2. 真機驗證 USB-C／Bluetooth controller、Auto／On／Off、最後一支斷線恢復。
 3. 測試合法 XCI／NSP 的檔案檢查、Prepare、遊戲啟動、畫面、音訊、輸入及存檔。
 4. 進入首次啟動 Wizard 和完整 zh-TW／en UI 開發。
+
+
+---
+
+# 追加工作紀錄 — 2026-12-20：核實 XCI 單檔匯入 UI 缺口
+
+檢查 MainActivity、Nup、PickedNup、GameCopy、NspDirect 與原生 Native importer 後，確認底層與前端入口存在差距：
+
+- dev.peanuts.importer.Native 的 JNI 介面註明 NSP／XCI／NSZ／XCZ → .nup，並提供 probe、writeNup、extractExefs。
+- NspDirect 描述的是 direct NSP／XCI dump folder，透過 nsp-direct.tsv manifest 讓 host 讀取原始內容。
+- 目前 MainActivity.addGame() 的使用者選項是 dump folder 或 .nup／NSP Box .nsp；Nup.extOf() 只辨識 .nup／.nsp。
+- 因此單一 XCI 檔案從手機首頁選取、檢查、匯入、Prepare 的完整 UI 流程尚未完成。這是產品真實缺口，必須補，不得用「原生 API 已支援」掩蓋。
+
+下一階段要實作 XCI SAF file picker、keys／可用空間／random-access 檢查、原生匯入或 direct extraction、真實進度／取消／重試與暫存回收；任何失敗都保留原始檔。
