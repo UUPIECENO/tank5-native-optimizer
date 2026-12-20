@@ -9,6 +9,7 @@ public final class Tank5DeviceProfileJvmTest {
     public static void main(String[] args) {
         check(Tank5DeviceProfile.isDimensity9400e("MT6989T-e"), "canonical firmware SoC");
         check(Tank5DeviceProfile.isDimensity9400e("mt6989te"), "compact firmware SoC");
+        check(Tank5DeviceProfile.isDimensity9400e("MT6989T"), "shortened MediaTek platform property");
         check(Tank5DeviceProfile.isDimensity9400e("Dimensity 9400e"), "marketing name");
         check(!Tank5DeviceProfile.isDimensity9400e("MT6989"), "do not alias Dimensity 9300");
         check(!Tank5DeviceProfile.isDimensity9400e("MT6991"), "do not alias Dimensity 9400");
