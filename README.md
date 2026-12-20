@@ -1,3 +1,40 @@
+# TANK5 Native Optimizer — NEON EDEN H32 最新交接（2026-12-20）
+
+## 本次聊天完成
+
+NEON EDEN 的畫面方向已明確改為 **純 2D**，不做 3D／2.5D。參考 RO、Tree of Savior 的 2D RPG 角色／場景美術質感，以及 Fallout 2 的等角構圖和廢土環境敘事。HUD 要簡潔，避免免洗手遊式大量常駐按鈕、資源面板與提示。
+
+遊戲核心也加入瑪奇式生活沉浸：玩家可手動移動探索，採集、釣魚、種植、料理、製作、演奏、營火分享料理、照護賽博寵物、攝影、住宅布置、擺攤和跑商隊；NPC 有日常行程、關係與記憶。24 小時派工只是補充，不取代手動生活玩法。
+
+## H32 專案文件
+
+- [完整專案實際盤點與交接](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_H32_PROJECT_AUDIT_AND_HANDOVER.md)
+- [純 2D 美術、極簡 HUD、六城 18 職業](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md)
+- [可移動探索與生活世界系統](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_H32_LIVING_WORLD_LIFE.md)
+- [最新進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+- [下一聊天完整提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [完整聊天交接](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [H32 工作紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/WORKLOG/2026-12-20-neon-eden-h32-2d-living-life.md)
+
+## 目前真實狀態
+
+| 項目 | 狀態 |
+|---|---|
+| Android RPG 入口與雨港 Canvas 原型 | 已有；Canvas 畫面仍為幾何佔位 |
+| H29 24 小時本地派工與加密存檔 | 已有原始碼 |
+| 六城 18 職業、神機錯亂、城主反攻規則 | Java 領域模型與 JVM 測試 |
+| 純 2D 正式 sprite／tilemap／動畫 | 尚未完成 |
+| 精簡 HUD | 尚未完成 |
+| 釣魚、採集、園藝、料理、演奏、營火、商隊等生活實際玩法 | 規格完成，尚未接入 Android |
+| Android Emulator 截圖／TANK5 真機驗收 | 尚未完成 |
+| ICP Canister／Nexus 網站／全球帳號 | 尚未建立 |
+
+## 下一步
+
+先精簡現有 Canvas HUD，再做雨港純 2D tilemap 和角色／NPC sprite，接著實作釣魚、採集、種植、料理、工藝和營火社交，完成可玩的生活街區垂直切片。之後才擴展六城與鏈上多人世界。
+
+---
+
 # 最新開發交接 H29｜本地 24 小時派工已接入 Android 原型
 
 目前唯一工作分支：`tank5/9400e-g720mc12-foundation`。Android 程式與最新 NEON EDEN 進度以開發分支為準，不要把 main 當成最新程式碼分支。
