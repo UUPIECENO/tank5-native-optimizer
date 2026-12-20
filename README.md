@@ -75,7 +75,7 @@
 
 - [最新完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
 - [收益策略與 ICP 商業化完整報告](docs/NEON_EDEN_MONETIZATION_PLAN.md)
-- [最新交接紀錄 H19](docs/CHATGPT_HANDOVER.md)
+- [最新交接紀錄 H20](docs/CHATGPT_HANDOVER.md)
 - [原創開放城市 RPG 設計規格](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
 - [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md)
 
@@ -374,7 +374,7 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 ### 最新工程交接入口
 - [G1 原生原型工程盤點](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
 - [下一聊天完整接手提示詞](docs/NEXT_CHAT_PROMPT.md)
-- [最新完整交接紀錄 H19](docs/CHATGPT_HANDOVER.md)
+- [最新完整交接紀錄 H20](docs/CHATGPT_HANDOVER.md)
 - [六城轉蛋、外觀衣櫃與臨界強化完整規格](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
 - [六城攻城與遊戲經濟](docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
 - [本次「純遊戲幣轉蛋」澄清工作紀錄](docs/WORKLOG/2026-12-20-earned-currency-gacha-correction.md)
