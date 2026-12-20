@@ -548,3 +548,24 @@ TANK5 Native Optimizer 是 **Android 手機端 Switch 原生遊戲執行與管�
 - 能辨識檔案、產生可管理的遊戲項目，且 Prepare／啟動路徑有清楚狀態。
 - 使用者取消或處理失敗時原始 XCI 保持完整；暫存資料有清理策略。
 - 以 TANK5 真機實測至少一個合法 XCI；另行驗證畫面、音訊、控制器、存檔與長時間穩定性。
+
+
+## 12. 加入遊戲流程第一批繁體中文實作（2026-12-20）
+
+本階段將產品規格中的「懶人匯入」開始落到既有 Android launcher，而不是建立另一套假流程。
+
+### 已修改的真實 UI
+- 首頁沒有遊戲時的卡片：標題、檔案選擇說明、三步驟標籤及 Add game 按鈕支援繁體中文。
+- 加入遊戲類型選擇：資料夾（base／updates）、.nup／.nsp 檔案，以及沒有 All files access 時的安全選項均加入繁中。
+- 檔案存取權限說明與部分錯誤提示加入繁中詞條。
+- I18n 仍依 Android 系統 Hant locale 選擇繁體中文；沒有更改遊戲內 GameLanguage 設定。
+
+### 程式檔案
+- android/app/src/main/java/dev/nxnative/android/I18n.java
+- android/app/src/main/java/dev/nxnative/android/MainActivity.java
+
+### 驗收界線
+- 這是第一批 zh-TW 文案與流程接線，尚非全 App 完整翻譯。
+- 保留既有 ACTION_OPEN_DOCUMENT／ACTION_OPEN_DOCUMENT_TREE、PickedNup、GameCopy、gamePicked 等實際流程。
+- CI run #22（50593885433）已觸發，等待完整 ARM64 APK build；尚未有這次修改後的 APK。
+- 需確認短字串、對話框在窄螢幕及大字體下不截斷；目前尚無真機 screenshot／instrumentation 證據。
