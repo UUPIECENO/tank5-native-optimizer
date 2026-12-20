@@ -108,7 +108,7 @@ Android System Vulkan 為預設；MaliSX2 僅手動測試；PanVK 為實驗性�
 
 **範圍固定：只開發 8849 TANK 5 Android 手機 App，不開發 Windows／PC 桌面版本。**
 
-最新進度：控制器自動隱藏修改版完整 APK 已於 run #21 建置成功。首頁新增遊戲流程第一批繁中程式修改已提交；run #23 正在建置驗證。單一 XCI 選檔匯入 UI 尚未完成，已列為下一個重要 P2 任務。
+最新進度：控制器自動隱藏修改版完整 APK 已於 run #21 建置成功。首頁新增遊戲流程第一批繁中程式修改已提交；run #23 完整 APK 已成功建置（Artifact ID `17353201880`）。單一 XCI 選檔匯入 UI 尚未完成，已列為下一個重要 P2 任務。
 
 
 ### XCI 單檔匯入缺口
@@ -116,11 +116,11 @@ Android System Vulkan 為預設；MaliSX2 僅手動測試；PanVK 為實驗性�
 原生匯入器有 XCI API，但 MainActivity 的 Add game UI 目前沒有完整的單一 XCI 選檔與匯入流程。這是已確認的實作缺口，不應宣稱「XCI 已可從首頁直接匯入」。下一階段需完成 SAF 選檔、keys／容量／讀取檢查、原生處理、真實進度／取消／重試，並保留原始檔。
 
 
-### 最新程式階段（run #23 建置中）
+### 最新程式階段（run #23 已成功建置）
 
 - I18n.java：已加入首頁新增遊戲流程第一批繁體中文詞條。
 - MainActivity.java：首頁空遊戲卡與新增遊戲檔案類型選擇接入繁中；原有系統檔案選擇器與 Prepare 流程保留。
-- [run #23 — zh-TW 第一階段 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：目前進行中，尚無新 APK。
+- [run #23 — zh-TW 第一階段完整 APK](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：已成功；Artifact ID `17353201880`；ZIP digest `sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9`。
 - 單一 XCI 檔案尚未有完整首頁選檔匯入流程；下一步需完成 SAF 選檔、keys／容量／讀取檢查、原生處理與可取消進度。
 
 
