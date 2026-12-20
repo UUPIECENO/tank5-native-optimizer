@@ -94,6 +94,7 @@ func _setup_world_environment() -> void:
 	environment.glow_bloom = 0.08
 	environment.glow_hdr_threshold = 1.0
 	environment.glow_hdr_scale = 1.0
+	environment.glow_hdr_luminance_cap = 8.0
 	_world_environment = WorldEnvironment.new()
 	_world_environment.name = "RainportWorldEnvironment2D"
 	_world_environment.environment = environment
@@ -285,8 +286,8 @@ func _draw_harbor_silhouette() -> void:
 	draw_line(Vector2(55.0, 45.0), Vector2(148.0, 45.0), Color("#232D42"), 3.0)
 	draw_line(Vector2(59.0, 48.0), Vector2(133.0, 125.0), Color("#232D42"), 1.5)
 	for beacon_x in [82.0, 151.0, 507.0, 591.0]:
-		var glow_alpha := 0.6 if sin(_time * 3.6 + beacon_x) > 0.0 else 0.12
-		draw_circle(Vector2(beacon_x, 58.0), 2.0, Color("#FF0055", glow_alpha))
+		var glow_alpha := 0.8 if sin(_time * 3.6 + beacon_x) > 0.0 else 0.16
+		draw_circle(Vector2(beacon_x, 58.0), 2.0, Color("#FF0055") * (1.25 * glow_alpha))
 
 
 func _draw_asphalt() -> void:
@@ -435,7 +436,7 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 	draw_rect(Rect2(sign, Vector2(15.0, 40.0)), Color("#0B0E17"))
 	draw_rect(Rect2(sign + Vector2(2.0, 2.0), Vector2(11.0, 36.0)), Color("#151B2B"))
 	for row in range(6):
-		draw_rect(Rect2(sign + Vector2(4.0, 5.0 + row * 5.0), Vector2(7.0, 2.0)), sign_color)
+		draw_rect(Rect2(sign + Vector2(4.0, 5.0 + row * 5.0), Vector2(7.0, 2.0)), sign_color * 1.35)
 	# Roof parapet, antenna and blinking aviation light.
 	draw_line(top[0] + Vector2(0.0, -2.0), top[1] + Vector2(0.0, -2.0),
 		Color("#232D42"), 2.0)
@@ -474,25 +475,25 @@ func _draw_hot_soup_stall() -> void:
 	]), Color("#2A153D"))
 	for panel in range(7):
 		var x := anchor.x - 47.0 + float(panel) * 13.0
-		var canopy_color := Color("#FF0055") if panel % 2 == 0 else Color("#2A153D")
+		var canopy_color := Color("#FF0055") * 1.25 if panel % 2 == 0 else Color("#2A153D")
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(x, anchor.y - 21.0), Vector2(x + 12.0, anchor.y - 21.0),
 			Vector2(x + 12.0, anchor.y - 11.0), Vector2(x + 2.0, anchor.y - 11.0)
 		]), canopy_color)
 		draw_line(Vector2(x + 1.0, anchor.y - 20.0), Vector2(x + 10.0, anchor.y - 20.0),
-			Color("#FFB800"), 1.0)
+			Color("#FFB800") * 1.3, 1.0)
 	# Lanterns are the warm safety focus, not background decoration.
 	for lamp_x in [-35.0, 34.0]:
 		draw_line(anchor + Vector2(lamp_x, -28.0), anchor + Vector2(lamp_x, -16.0),
 			Color("#232D42"), 1.0)
 		draw_rect(Rect2(anchor + Vector2(lamp_x - 4.0, -18.0), Vector2(8.0, 9.0)),
-			Color("#FFB800"))
+			Color("#FFB800") * 1.35)
 		draw_rect(Rect2(anchor + Vector2(lamp_x - 2.0, -16.0), Vector2(4.0, 5.0)),
 			Color(1.0, 0.78, 0.28, 0.65))
 	# Soup pot and pixel steam plume position.
 	draw_rect(Rect2(anchor + Vector2(-9.0, 3.0), Vector2(20.0, 12.0)), Color("#0B0E17"))
 	draw_rect(Rect2(anchor + Vector2(-7.0, 1.0), Vector2(16.0, 4.0)), Color("#232D42"))
-	draw_circle(anchor + Vector2(0.0, 1.0), 6.0, Color("#FFB800", 0.72))
+	draw_circle(anchor + Vector2(0.0, 1.0), 6.0, Color("#FFB800") * 1.3)
 
 
 func _draw_clinic_building() -> void:
@@ -526,7 +527,7 @@ func _draw_props_and_terminal() -> void:
 	draw_rect(Rect2(terminal + Vector2(-5.0, -13.0), Vector2(10.0, 15.0)), Color("#0D3B4C"))
 	for row in range(4):
 		draw_line(terminal + Vector2(-3.0, -10.0 + row * 3.0),
-			terminal + Vector2(3.0, -10.0 + row * 3.0), Color("#00F0FF"), 1.0)
+			terminal + Vector2(3.0, -10.0 + row * 3.0), Color("#00F0FF") * 1.35, 1.0)
 	draw_rect(Rect2(terminal + Vector2(-1.0, 10.0), Vector2(2.0, 5.0)), Color("#232D42"))
 	# Freight iron crate with corner locks and diagonal reinforcement.
 	var crate := _iso(Vector2(-5.0, 1.0))
