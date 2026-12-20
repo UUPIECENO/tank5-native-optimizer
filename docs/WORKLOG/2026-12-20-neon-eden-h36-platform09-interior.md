@@ -74,5 +74,5 @@
 - 程式提交：`723ddd7a38087bc75d7f37ae053c3ca26d2b38b6`。
 - 將 Platform 09 進入出生點從 `(250,780)` 移至 `(400,780)`，超出出口互動半徑，避免玩家第一次按 A 就回到街區。
 - 觸控模式增加 Y 醫療包按鈕，與實體手把 Y 使用醫療包一致；觸控 B 返回、X 攻擊保留。
-- Full Native #111 / ID `50619130863` 正在執行；Android validation #506 / ID `50619130842` 因同組 workflow concurrency 在 SDK 階段被取消（不是測試失敗）。
+- Full Native #111 / ID `50619130863`：第 9 步世界規則驗證 success，第 10 步原生 Prepare 引擎 success，第 11 步完整 APK 打包仍 in_progress。Android validation #506 / ID `50619130842` 因同組 workflow concurrency 在 SDK 階段被取消（不是測試失敗）。
 - H36.1 artifact #17362907938 不包含上述兩項修正；應等 #111 成功後使用新 artifact。H36.1 的 APK 仍保留為先前版本與回退參照。
