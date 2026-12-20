@@ -1,6 +1,6 @@
 # NEON EDEN — 本地存檔加密、雙世界帳本與跨進度安全
 
-> H28 技術狀態｜2026-12-20
+> H29 技術狀態｜2026-12-20
 
 ## 已新增程式
 - LocalIdleEconomy.java：單一 24 小時週期，完成才領取一次；缺席不累積。
@@ -35,3 +35,17 @@ AES-GCM 能偵測普通存檔修改，Android Keystore 降低金鑰被直接取�
 
 ## 邊界
 LocalProgressionBenefits 是規則計算器，不是登入簽章驗證器；只有後端／ICP 端完成驗證的 global snapshot 才可作為來源。任何以本地值自己填入的 global level 均不得在正式環境信任。
+
+
+---
+
+## H29：存檔已接入現有雨港 Canvas（原始碼狀態）
+
+- `AndroidLocalSaveVault` 現在支援 slot：`story_world` 和 `daily_dispatch`，各自保存，避免派工覆蓋劇情進度。
+- `NeonEdenCanvas.loadProgress/saveProgress` 已改接 `story_world` 加密 slot；舊 `SharedPreferences(neon_eden_local_demo)` 只在新 encrypted write 成功後清除。
+- 派工 UI 使用 `LocalDispatchLedger`，透過 `daily_dispatch` slot 保存本地派工週期、工作、Local CRED、普通素材和 revision。
+- 如果已有加密存檔但驗證或解析失敗，遊戲不退回舊明文存檔，採 fail-closed；避免用舊資料覆寫新資料。
+- H29 Full Native workflow 的 JVM 測試已成功（run #62 的 Validate step）；同 run 的 on-device Prepare engine 與 APK 打包仍在執行中，不能稱 APK 成功。
+
+### H29 需要保留的風險說明
+AES-GCM 只可偵測一般檔案篡改，Android Keystore 提高金鑰取得門檻；不能阻止 Root／Frida／App patch／記憶體修改／舊存檔回放，也不能讓離線 wall clock 變成可信時間。所有可交易價值都必須留在全球權威服務端；本地派工貨幣與素材永不轉成 Global assets。
