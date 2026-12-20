@@ -233,40 +233,6 @@ func _build_humanoid_enemy_texture(heavy: bool) -> Texture2D:
 		_pixel_rect(image, 19, 20, 2, 1, Color("#FFB800"))
 	return ImageTexture.create_from_image(image)
 
-func _build_sprite_textures() -> void:
-	for frame_index in range(4):
-		var texture := PixelCharacterAtlas.build_texture(
-			"player", float(frame_index), PLAYER_PALETTE
-		)
-		if texture == null:
-			continue
-		_player_textures.append(texture)
-		var left_image := texture.get_image()
-		left_image.flip_x()
-		_player_left_textures.append(ImageTexture.create_from_image(left_image))
-	_enemy_textures["raider"] = _build_matrix_texture(RAIDER_ROWS, ENEMY_PALETTE, 2)
-	_enemy_textures["sentinel"] = _build_matrix_texture(SENTINEL_ROWS, ENEMY_PALETTE, 2)
-
-
-func _build_matrix_texture(rows: Array, palette: Dictionary, scale_factor: int) -> Texture2D:
-	var width := 0
-	for row in rows:
-		width = maxi(width, String(row).length())
-	var image := Image.create(width * scale_factor, rows.size() * scale_factor,
-		false, Image.FORMAT_RGBA8)
-	image.fill(Color(0, 0, 0, 0))
-	for y in range(rows.size()):
-		var line := String(rows[y])
-		for x in range(line.length()):
-			var symbol := line.substr(x, 1)
-			if palette.has(symbol) and symbol != ".":
-				image.fill_rect(
-					Rect2i(x * scale_factor, y * scale_factor, scale_factor, scale_factor),
-					palette[symbol]
-				)
-	return ImageTexture.create_from_image(image)
-
-
 func _seed_rain() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 49127
