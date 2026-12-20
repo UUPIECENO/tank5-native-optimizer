@@ -4,50 +4,92 @@ extends Node2D
 ## Visual depth is made from isometric projection, stacked sprites, foot-pivot sorting,
 ## cut-face scenery, procedural normal-lit materials and drawn telegraphs.
 
-class HighResolutionCombatHUD extends Control:
-	var hp_ratio := 1.0
-	var energy_ratio := 1.0
-	var enemy_labels: Array[Dictionary] = []
-	var font: Font
+const VIEW := Vector2(640.0, 360.0)
+const ISO_X := 32.0 # 64 px wide isometric diamond tile
+const ISO_Y := 16.0 # 32 px tall isometric diamond tile
+const PLAYER_SPEED := 3.35
+const COMBO_WINDOW := 0.78
+const ATTACK_RANGE := 2.25
+const SKILL_RANGE := 3.7
 
-	func _ready() -> void:
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_build_sprite_textures()
-	_seed_rain()
-	var hud_layer := CanvasLayer.new()
-	hud_layer.name = "HighResolutionHUDLayer"
-	hud_layer.layer = 20
-	add_child(hud_layer)
-	var hud := HighResolutionCombatHUD.new()
-	hud.name = "HighResolutionCombatHUD"
-	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hud_layer.add_child(hud)
-	_hud_overlay = hud
-	_spawn_enemy(Vector2(2.0, 2.1), "raider", 72.0, "街區獵犬")
-	_enemies[0]["state"] = "windup"
-	_enemies[0]["timer"] = 0.92
-	_enemies[0]["cooldown"] = 1.5
-	_enemies[0]["attack_dir"] = Vector2(-1.0, 0.0)
-	_spawn_enemy(Vector2(4.5, -1.8), "sentinel", 116.0, "鎮暴機兵")
-	set_process(true)
-	queue_redraw()
-	_update_high_resolution_hud()
+# Palette lock: every generated sprite pixel uses one of the eight approved colors.
+const PLAYER_PALETTE := {
+	"O": Color("#0B0E17"), "H": Color("#151B2B"), "h": Color("#232D42"),
+	"S": Color("#FFB800"), "s": Color("#151B2B"), "e": Color("#0B0E17"),
+	"N": Color("#232D42"), "C": Color("#0D3B4C"), "c": Color("#0B0E17"),
+	"T": Color("#00F0FF"), "t": Color("#00F0FF"), "P": Color("#151B2B"),
+	"p": Color("#0B0E17"), "B": Color("#0B0E17"), "b": Color("#232D42"),
+	"M": Color("#00F0FF"), "m": Color("#0D3B4C"), "A": Color("#FFB800"),
+	"a": Color("#2A153D"), "V": Color("#2A153D"), "v": Color("#151B2B")
+}
+const ENEMY_PALETTE := {
+	".": Color(0, 0, 0, 0),
+	"o": Color("#0B0E17"), "r": Color("#2A153D"), "R": Color("#FF0055"),
+	"k": Color("#151B2B"), "K": Color("#232D42"), "g": Color("#FF0055"),
+	"G": Color("#FF0055"), "m": Color("#FFB800"), "M": Color("#FFB800"),
+	"c": Color("#0D3B4C"), "C": Color("#00F0FF"), "w": Color("#00F0FF")
+}
+const RAIDER_ROWS := [
+	".....rrrr.....",
+	"...rrRRRRrr...",
+	"..rRKKKKKKRr..",
+	".rRKKGGGGKKRr.",
+	".RRKKGGGGKKRR.",
+	"..RRRKKKKRRR..",
+	".RRRmmmmmmRRR.",
+	".RRmMmmmmMmRR.",
+	".RRmmmmmmmmRR.",
+	"..RmmR..RmmR..",
+	".RRR......RRR.",
+	".RR........RR.",
+	"rr...........rr"
+]
+const SENTINEL_ROWS := [
+	"....rrrrrr....",
+	"..rrRRRRRRrr..",
+	".rRKKKKKKKKRr.",
+	".RRKGGGGGGKRR.",
+	".RRKKKKKKKKRR.",
+	"..RRRRKKRRRR..",
+	".RRRCCCCCCRRR.",
+	".RRCCwwwwCCRRR.",
+	".RRCCCCCCCCRR.",
+	"..RRC....CRR..",
+	".RRR......RRR.",
+	"RRR........RRR",
+	".............."
+]
 
+var _player_pos := Vector2(0.0, 2.4)
+var _facing := Vector2(1.0, -0.2)
+var _player_textures: Array[Texture2D] = []
+var _player_left_textures: Array[Texture2D] = []
+var _enemy_textures: Dictionary = {}
+var _enemies: Array[Dictionary] = []
+var _effects: Array[Dictionary] = []
+var _floaters: Array[Dictionary] = []
+var _rain: Array[Dictionary] = []
+var _font: Font
 
-func _update_high_resolution_hud() -> void:
-	if _hud_overlay == null:
-		return
-	var labels: Array[Dictionary] = []
-	for enemy in _enemies:
-		if bool(enemy["dead"]):
-			continue
-		labels.append({
-			"screen_pos": _iso(Vector2(enemy["pos"])),
-			"title": String(enemy["title"]),
-			"hp_ratio": float(enemy["hp"]) / maxf(1.0, float(enemy["max_hp"])),
-			"stagger_ratio": float(enemy["stagger"]) / 100.0
-		})
-	_hud_overlay.call("set_combat_data", _hp / 100.0, _energy / 100.0, labels)
+var _hp := 100.0
+var _energy := 100.0
+var _instability := 16.0
+var _combo := 0
+var _combo_timer := 0.0
+var _attack_cd := 0.0
+var _dodge_cd := 0.0
+var _invulnerable := 0.0
+var _cleave_cd := 0.0
+var _pulse_cd := 0.0
+var _overclock_time := 0.0
+var _berserk_time := 0.0
+var _berserk_tick := 0.0
+var _kills := 0
+var _time := 0.0
+var _shake := 0.0
+var _message := "敵對單位接近中"
+var _message_time := 2.8
+
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -64,73 +106,14 @@ func _ready() -> void:
 	queue_redraw()
 
 
-func _build_sprite_textures() -> void:
-	for frame_index in range(4):
-		var texture := PixelCharacterAtlas.build_texture("player", float(frame_index), PLAYER_PALETTE)
-		if texture == null:
-			continue
-		_player_textures.append(texture)
-		var left_image := texture.get_image()
-		left_image.flip_x()
-		_player_left_textures.append(ImageTexture.create_from_image(left_image))
-	_enemy_textures["raider"] = _build_humanoid_enemy_texture(false)
-	_enemy_textures["sentinel"] = _build_humanoid_enemy_texture(true)
+func _create_font() -> Font:
+	var system_font := SystemFont.new()
+	system_font.font_names = PackedStringArray([
+		"Microsoft JhengHei", "Noto Sans CJK TC", "PingFang TC",
+		"Microsoft YaHei", "Arial"
+	])
+	return system_font
 
-
-func _pixel_rect(image: Image, x: int, y: int, width: int, height: int, tint: Color) -> void:
-	image.fill_rect(Rect2i(x * 2, y * 2, width * 2, height * 2), tint)
-
-
-func _build_humanoid_enemy_texture(heavy: bool) -> Texture2D:
-	var image := Image.create(48, 96, false, Image.FORMAT_RGBA8)
-	image.fill(Color(0.0, 0.0, 0.0, 0.0))
-	var armor := Color("#232D42") if heavy else Color("#2A153D")
-	var shadow := Color("#0B0E17")
-	var trim := Color("#FF0055") if heavy else Color("#00F0FF")
-	# Human-sized head and narrow neck.
-	_pixel_rect(image, 7, 0, 10, 10, shadow)
-	_pixel_rect(image, 9, 1, 6, 7, armor)
-	_pixel_rect(image, 10, 5, 6, 2, trim)
-	_pixel_rect(image, 10, 9, 4, 3, Color("#151B2B"))
-	# Torso, plated chest and angular shoulder silhouette.
-	_pixel_rect(image, 5, 11, 14, 16, shadow)
-	_pixel_rect(image, 7, 12, 10, 13, armor)
-	_pixel_rect(image, 9, 14, 6, 7, Color("#151B2B"))
-	_pixel_rect(image, 10, 16, 4, 2, trim)
-	# Separate arms, elbow joints and gauntlets.
-	_pixel_rect(image, 2, 12, 5, 13, shadow)
-	_pixel_rect(image, 3, 14, 3, 9, armor)
-	_pixel_rect(image, 1, 23, 4, 8, Color("#151B2B"))
-	_pixel_rect(image, 17, 12, 5, 13, shadow)
-	_pixel_rect(image, 18, 14, 3, 9, armor)
-	_pixel_rect(image, 19, 23, 4, 8, Color("#151B2B"))
-	_pixel_rect(image, 2, 28, 3, 3, trim)
-	_pixel_rect(image, 19, 28, 3, 3, trim)
-	# Long split coat, exposed belt and leg gap.
-	_pixel_rect(image, 6, 24, 5, 14, shadow)
-	_pixel_rect(image, 7, 25, 3, 12, armor)
-	_pixel_rect(image, 13, 24, 5, 14, shadow)
-	_pixel_rect(image, 14, 25, 3, 12, Color("#151B2B"))
-	_pixel_rect(image, 8, 27, 8, 2, Color("#FFB800") if heavy else trim)
-	# Two long armored legs and independent boots.
-	_pixel_rect(image, 7, 35, 5, 9, shadow)
-	_pixel_rect(image, 8, 36, 3, 7, Color("#151B2B"))
-	_pixel_rect(image, 13, 35, 5, 9, shadow)
-	_pixel_rect(image, 14, 36, 3, 7, armor)
-	_pixel_rect(image, 6, 43, 7, 5, shadow)
-	_pixel_rect(image, 7, 44, 5, 3, armor)
-	_pixel_rect(image, 13, 43, 7, 5, shadow)
-	_pixel_rect(image, 14, 44, 5, 3, armor)
-	if heavy:
-		_pixel_rect(image, 2, 11, 6, 5, Color("#232D42"))
-		_pixel_rect(image, 16, 11, 6, 5, Color("#232D42"))
-		_pixel_rect(image, 8, 38, 3, 3, Color("#FF0055"))
-		_pixel_rect(image, 14, 38, 3, 3, Color("#FF0055"))
-	else:
-		_pixel_rect(image, 5, 2, 3, 5, Color("#2A153D"))
-		_pixel_rect(image, 18, 18, 4, 5, Color("#00F0FF"))
-		_pixel_rect(image, 19, 20, 2, 1, Color("#FFB800"))
-	return ImageTexture.create_from_image(image)
 
 func _build_sprite_textures() -> void:
 	for frame_index in range(4):
@@ -247,7 +230,6 @@ func _process(delta: float) -> void:
 			_instability = 58.0
 			_hp = maxf(1.0, _hp - 12.0)
 			_show_message("神機錯亂結束：系統反噬 -12 HP")
-	_update_high_resolution_hud()
 	queue_redraw()
 
 
@@ -613,6 +595,7 @@ func _draw() -> void:
 	_draw_floaters()
 	_draw_rain()
 	draw_set_transform(Vector2.ZERO)
+	_draw_hud()
 
 
 func _draw_backdrop() -> void:
@@ -630,45 +613,50 @@ func _draw_backdrop() -> void:
 
 
 func _draw_stage() -> void:
-	# Rainport asphalt block paving: no glowing VR grid.
-	for x in range(-6, 7):
-		for z in range(-6, 7):
+	for x in range(-5, 6):
+		for z in range(-5, 6):
 			var center := _iso(Vector2(x, z))
-			var tile := PackedVector2Array([
-				center + Vector2(ISO_X, 0.0), center + Vector2(0.0, ISO_Y),
-				center - Vector2(ISO_X, 0.0), center - Vector2(0.0, ISO_Y)
+			var tile_color := Color("#151B2B") if (x + z) % 2 == 0 else Color("#232D42")
+			if (x * 7 + z * 11) % 11 == 0:
+				tile_color = Color("#0D3B4C")
+			var diamond := PackedVector2Array([
+				center + Vector2(ISO_X, 0.0),
+				center + Vector2(0.0, ISO_Y),
+				center - Vector2(ISO_X, 0.0),
+				center - Vector2(0.0, ISO_Y)
 			])
-			var base := Color("#151B2B") if (x + z) % 3 != 0 else Color("#0B0E17")
-			draw_colored_polygon(tile, base)
-			draw_line(tile[0], center + Vector2(0.0, 2.0),
-				Color("#232D42", 0.18), 0.8)
-			if (x * 7 + z * 3) % 5 == 0:
-				draw_line(center + Vector2(-11.0, 2.0), center + Vector2(-4.0, -1.0),
-					Color("#0B0E17", 0.72), 1.0)
+			draw_colored_polygon(diamond, tile_color)
+			draw_polyline(PackedVector2Array([
+				diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]
+			]), Color("#0D3B4C"), 0.7)
+			if (x * 3 + z * 5) % 17 == 0:
+				draw_line(center + Vector2(-7.0, 1.0), center + Vector2(7.0, -1.0),
+					Color(0.24, 0.81, 0.82, 0.24), 1.0)
 	_draw_platform_edges()
 	_draw_wet_surfaces()
-	_draw_street_props()
+
 
 func _draw_platform_edges() -> void:
 	var corners := PackedVector2Array([
 		_iso(Vector2(-5.0, -5.0)), _iso(Vector2(5.0, -5.0)),
 		_iso(Vector2(5.0, 5.0)), _iso(Vector2(-5.0, 5.0))
 	])
-	draw_polyline(corners, Color("#232D42", 0.65), 2.0, true)
+	draw_polyline(PackedVector2Array([
+		corners[0], corners[1], corners[2], corners[3], corners[0]
+	]), Color("#00F0FF"), 2.0)
+	for point in corners:
+		draw_circle(point, 2.7, Color("#00F0FF"))
+
 
 func _draw_wet_surfaces() -> void:
 	for puddle in [Vector2(-2.8, 2.8), Vector2(3.0, 2.8), Vector2(4.2, -3.0)]:
 		var center := _iso(puddle)
 		var ripple := 0.5 + 0.5 * sin(_time * 2.1 + puddle.x)
-		draw_colored_polygon(_iso_ellipse(center, 0.72, 0.32), Color("#0B0E17", 0.96))
-		draw_colored_polygon(_iso_ellipse(center, 0.48, 0.18), Color("#151B2B", 0.92))
-		for stripe in range(3):
-			var width := 9.0 + float((stripe * 3) % 5)
-			var y := center.y - 2.0 + float(stripe * 2)
-			var offset := sin(_time * 1.4 + float(stripe)) * 2.0
-			draw_line(Vector2(center.x - width + offset, y),
-				Vector2(center.x + width + offset, y + 0.4),
-				Color("#00F0FF" if stripe % 2 == 0 else "#FF0055", 0.18 + ripple * 0.18), 1.0)
+		draw_colored_polygon(_iso_ellipse(center, 0.66, 0.28),
+			Color("#0D3B4C", 0.12 + ripple * 0.08))
+		draw_polyline(_iso_ellipse(center, 0.42 + ripple * 0.12, 0.16),
+			Color("#00F0FF", 0.36), 1.0)
+
 
 func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 		top_color: Color, left_color: Color, right_color: Color) -> void:
@@ -735,23 +723,6 @@ func _draw_building_modules(base: Array, top: Array[Vector2], width: float,
 	draw_line(sign_pos + Vector2(-11.0, 0.0), sign_pos + Vector2(11.0, 0.0),
 		Color("#FF0055"), 1.0)
 	draw_circle(sign_pos + Vector2(18.0, 4.0), 2.0, Color("#FFB800"))
-
-
-func _draw_street_props() -> void:
-	var vending := _iso(Vector2(-4.1, 0.5))
-	draw_rect(Rect2(vending + Vector2(-10.0, -35.0), Vector2(20.0, 35.0)), Color("#0B0E17"))
-	draw_rect(Rect2(vending + Vector2(-8.0, -32.0), Vector2(16.0, 29.0)), Color("#151B2B"))
-	draw_rect(Rect2(vending + Vector2(-6.0, -28.0), Vector2(12.0, 10.0)), Color("#0D3B4C"))
-	for row in range(3):
-		draw_rect(Rect2(vending + Vector2(-5.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#00F0FF"))
-		draw_rect(Rect2(vending + Vector2(2.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#FFB800"))
-	_draw_iso_block(Vector2(4.2, 1.2), 0.85, 0.75, 0.65,
-		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
-	var vent := _iso(Vector2(-3.2, -1.6))
-	draw_rect(Rect2(vent + Vector2(-12.0, -4.0), Vector2(24.0, 7.0)), Color("#151B2B"))
-	for fin in range(4):
-		draw_line(vent + Vector2(-9.0 + fin * 6.0, -2.0),
-			vent + Vector2(-9.0 + fin * 6.0, 3.0), Color("#232D42"), 1.0)
 
 
 func _draw_telegraphs() -> void:
@@ -841,40 +812,50 @@ func _draw_player() -> void:
 	if _player_textures.is_empty():
 		return
 	var frame_index := posmod(floori(_time * 10.0), _player_textures.size())
-	var texture: Texture2D = _player_left_textures[frame_index] if _facing.x < -0.25 else _player_textures[frame_index]
+	var texture: Texture2D = _player_left_textures[frame_index] \
+		if _facing.x < -0.25 else _player_textures[frame_index]
 	var center := _iso(_player_pos)
-	var size := Vector2(48.0, 96.0)
-	var base := center - Vector2(size.x * 0.5, size.y - 2.0)
+	var size := Vector2(42.0, 62.0)
+	var base := center - Vector2(size.x * 0.5, size.y - 4.0)
 	draw_colored_polygon(_iso_ellipse(center + Vector2(0.0, 1.0), 0.58, 0.23),
 		Color(0.005, 0.015, 0.025, 0.65))
 	StackedPixelSprite.draw_stacked_texture(
 		self, texture, base - Vector2(1.5, 1.5), 3,
-		Vector2(1.0, 1.0), Color("#151B2B"), 0.80
+		Vector2(1.0, 1.0), Color("#172532"), 0.80
 	)
 	draw_texture_rect(texture, Rect2(base, size), false)
 	if _invulnerable > 0.0:
-		draw_arc(center - Vector2(0.0, 42.0), 31.0, 0.0, TAU, 40,
-			Color("#00F0FF", 0.55), 1.5)
+		draw_arc(center - Vector2(0.0, 28.0), 31.0, 0.0, TAU, 40,
+			Color(0.4, 0.82, 1.0, 0.8), 1.5)
 	if _overclock_time > 0.0:
-		draw_arc(center - Vector2(0.0, 42.0), 34.0, _time * 2.0, _time * 2.0 + 4.8,
-			36, Color("#FFB800"), 2.0)
+		draw_arc(center - Vector2(0.0, 28.0), 34.0, _time * 2.0, _time * 2.0 + 4.8,
+			36, Color("#ffad72"), 2.0)
 	if _berserk_time > 0.0:
-		draw_arc(center - Vector2(0.0, 42.0), 37.0, -_time * 4.0, -_time * 4.0 + 5.2,
-			36, Color("#FF0055"), 3.0)
+		draw_arc(center - Vector2(0.0, 28.0), 37.0, -_time * 4.0, -_time * 4.0 + 5.2,
+			36, Color("#ff4774"), 3.0)
+
 
 func _draw_enemy(index: int) -> void:
 	var enemy: Dictionary = _enemies[index]
-	var texture := _enemy_textures[String(enemy["kind"])] as Texture2D
+	var kind := String(enemy["kind"])
+	var texture := _enemy_textures[kind] as Texture2D
 	var center := _iso(Vector2(enemy["pos"]))
-	var size := Vector2(48.0, 96.0)
+	var size := Vector2(46.0, 48.0) if kind == "raider" else Vector2(50.0, 52.0)
 	var base := center - Vector2(size.x * 0.5, size.y - 2.0)
 	draw_colored_polygon(_iso_ellipse(center + Vector2(0.0, 2.0), 0.66, 0.26),
 		Color(0.005, 0.012, 0.02, 0.72))
-	var tint := Color("#FFB800") if float(enemy["flash"]) > 0.0 else Color("#151B2B")
+	var tint := Color("#fff0f4") if float(enemy["flash"]) > 0.0 else Color("#17212e")
 	StackedPixelSprite.draw_stacked_texture(
 		self, texture, base - Vector2(2.0, 1.0), 3, Vector2(1.0, 1.0), tint, 0.84
 	)
 	draw_texture_rect(texture, Rect2(base, size), false)
+	var title_y := center.y - size.y - 27.0
+	_draw_text(Vector2(center.x - 45.0, title_y), String(enemy["title"]), 10, Color("#ffd6e1"))
+	_draw_bar(Rect2(center.x - 25.0, title_y + 13.0, 50.0, 4.0),
+		float(enemy["hp"]) / float(enemy["max_hp"]), Color("#ff678d"), false)
+	_draw_bar(Rect2(center.x - 25.0, title_y + 19.0, 50.0, 2.5),
+		float(enemy["stagger"]) / 100.0, Color("#65e4d5"), false)
+
 
 func _draw_effects() -> void:
 	for effect in _effects:
@@ -933,15 +914,54 @@ func _draw_rain() -> void:
 
 
 func _draw_hud() -> void:
-	# HUD intentionally lives on the independent CanvasLayer.
-	pass
+	# Compact left status card; it never extends over the central battlefield.
+	draw_rect(Rect2(12.0, 12.0, 214.0, 108.0), Color(0.025, 0.055, 0.09, 0.94))
+	draw_rect(Rect2(12.0, 12.0, 214.0, 108.0), Color("#327d91"), false, 1.2)
+	_draw_text(Vector2(22.0, 30.0), "NEON EDEN  //  戰鬥測試", 12, Color("#b9fff0"))
+	_draw_text(Vector2(22.0, 49.0), "HP", 9, Color("#ffd5df"))
+	_draw_bar(Rect2(48.0, 41.0, 112.0, 8.0), _hp / 100.0, Color("#ff587e"))
+	_draw_text(Vector2(167.0, 49.0), str(int(_hp)) + "/100", 9, Color("#fff0f3"))
+	_draw_text(Vector2(22.0, 68.0), "能量", 9, Color("#ccefff"))
+	_draw_bar(Rect2(48.0, 60.0, 112.0, 8.0), _energy / 100.0, Color("#4abfed"))
+	_draw_text(Vector2(167.0, 68.0), str(int(_energy)), 9, Color("#d7f8ff"))
+	_draw_text(Vector2(22.0, 87.0), "失控", 9, Color("#ffc4a7"))
+	var instability_color := Color("#ff577b") if _instability >= 75.0 else Color("#ffad68")
+	_draw_bar(Rect2(48.0, 79.0, 112.0, 8.0), _instability / 100.0, instability_color)
+	_draw_text(Vector2(167.0, 87.0), str(int(_instability)) + "%", 9, Color("#ffe2d5"))
+	var mode := "神機錯亂" if _berserk_time > 0.0 else ("超頻中" if _overclock_time > 0.0 else "常態")
+	_draw_text(Vector2(22.0, 108.0), "狀態：" + mode + "   擊破 " + str(_kills) + "/2",
+		9, Color("#effff8"))
+
+	# Situation card sits in the upper-right clear zone rather than over actors.
+	draw_rect(Rect2(398.0, 12.0, 230.0, 66.0), Color(0.02, 0.045, 0.075, 0.9))
+	draw_rect(Rect2(398.0, 12.0, 230.0, 66.0), Color("#294e64"), false, 1.0)
+	_draw_text(Vector2(410.0, 29.0), "戰況 / COMBAT FEED", 9, Color("#93e9e0"))
+	_draw_text(Vector2(410.0, 48.0),
+		_message if _message_time > 0.0 else "觀察敵人紅色預告並找出空檔",
+		9, Color("#e9fff9"))
+	_draw_text(Vector2(410.0, 66.0),
+		"連擊 " + str(_combo) + "   閃避 " + ("就緒" if _dodge_cd <= 0.0 else "%.1f秒" % _dodge_cd),
+		9, Color("#a7d9e5"))
+
+	# Controls run along the lower edge only.
+	draw_rect(Rect2(12.0, 326.0, 616.0, 25.0), Color(0.015, 0.035, 0.065, 0.9))
+	_draw_text(Vector2(23.0, 343.0),
+		"WASD移動  SPACE連擊  Q閃避  1斷層  2脈衝  F超頻  R重置",
+		10, Color("#e5f9f7"))
+
 
 func _draw_bar(rect: Rect2, ratio: float, tint: Color, outline: bool = true) -> void:
-	pass
+	draw_rect(rect, Color("#142538"))
+	draw_rect(Rect2(rect.position, Vector2(rect.size.x * clampf(ratio, 0.0, 1.0), rect.size.y)), tint)
+	if outline:
+		draw_rect(rect, Color("#8bbbc4"), false, 1.0)
+
 
 func _draw_text(position: Vector2, value: String, size: int, tint: Color) -> void:
-	# No text is rasterized into the low-resolution world canvas.
-	pass
+	if _font == null:
+		return
+	draw_string(_font, position, value, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, tint)
+
 
 func _iso_ellipse(center: Vector2, radius_x: float, radius_y: float) -> PackedVector2Array:
 	var points := PackedVector2Array()
