@@ -1,3 +1,15 @@
+## H41｜美術驗收退回與新版畫面待驗（2026-12-20）
+
+- 使用者已判定 H40.2 畫面「美術不行」；正式記為視覺驗收不合格，不再當作可接受美術成果展示。
+- H41 新增 26×38 角色圖集、四格走路姿態、Texture2D 堆疊渲染、店面側牆透視與細節材質、精簡 HUD。
+- H41 首次 Godot CI #20 因 rainport_world.gd 迴圈縮排／作用域錯誤失敗；已修正。
+- Godot Core CI #22 / 50630934200：解析與 smoke tests success；runtime 截圖步驟執行中，尚待新 artifact。
+- 新截圖取得後須記錄 artifact、commit、尺寸、SHA-256，並由人眼檢查；測試成功不代表美術 pass。
+- 不使用 ImageGen，不消耗生圖額度。
+
+---
+
+
 ## H40.2｜Godot 真實執行畫面 PNG（2026-12-20）
 
 - Godot Core CI #16：`50629777868` success；[查看執行記錄](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50629777868)。
