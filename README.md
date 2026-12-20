@@ -107,7 +107,7 @@
 - 16 個 ARM64 原生函式庫全部 `PT_LOAD 0x4000`（16 KB）；原生 Prepare assets 均存在。
 - [開啟 run #21 並下載 artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)
 
-**限制：** 這是 debug APK，不是正式 Release；仍未在 TANK5 真機驗證遊戲啟動、音訊、畫面、存檔及 USB-C／Bluetooth 控制器行為。
+**限制：** 這是 debug APK，不是正式 Release；仍未在 TANK5 真機驗證遊戲啟動、音訊、畫面、存檔及 USB-C／Bluetooth 控制器行為。\n\n[從 GitHub Actions 下載 APK Artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252/artifacts/17352433479)
 
 ### 驅動安全規則
 
