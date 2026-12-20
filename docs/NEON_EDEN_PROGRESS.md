@@ -1,3 +1,20 @@
+# H40.2｜雨港真實執行畫面已擷取，繁體中文顯示修正（2026-12-20）
+
+**Godot Core CI 第 16 輪：success**
+- Run: [50629777868](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50629777868)
+- Source commit: `43541dd2393f80eaf770f892695750a5c1071e51`
+- 新增 CJK 系統字型候選：Microsoft JhengHei、Noto Sans CJK TC、PingFang TC、Microsoft YaHei 等；CI 安裝 `fonts-noto-cjk`，繁體中文不再顯示方框。
+- Godot 4.8 專案 import、核心 smoke tests、Xvfb/OpenGL runtime 啟動、PNG 擷取與工件上傳全部成功。
+
+**真實遊戲畫面**
+- Artifact: [NEON-EDEN-Rainport-Runtime-Screenshot #17368105294](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50629777868/artifacts/17368105294)
+- 原始 PNG：320×180 邏輯畫布；SHA-256：`38de0d3c5c48397f2edfc5129491f44152b77ae48df476e4f7fc49ca13a661d7`
+- ZIP digest：`c32b0f6ab4b84110be47664e5a14c170c5cda870bf594ed07a259d44108f9db8`
+- 這是實際 Godot 遊戲場景的執行截圖，不是概念圖；可用 nearest-neighbor 4×放大檢視。
+- **視覺評價仍為原型：** 地面／店面有基本色塊和層次，角色仍是 16×16 像素矩陣與兩影格，完整四／八方向原畫、建築細節、室內、環境粒子與完整美術 polish 尚未完成。不能說已達最終商業品質。
+- H40.2 仍不使用任何圖像生成，不消耗生圖額度。
+
+
 # H40.1｜雨港程序化 2D 光影與地形技術切片（2026-12-20）
 
 - 已新增 Dual-Grid 16 過渡 pattern（乾地／積水兩類），並接入雨港路面。
