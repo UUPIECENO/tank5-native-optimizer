@@ -1,3 +1,29 @@
+# H42.8｜Mobile/HDR2D 真實執行截圖（CI #125）
+
+- CI Run #125 / 50640170514：SUCCESS。
+- Source commit：91b52165321ba75dbbc8221725650ef2ab4d2b07。
+- 主街 artifact #17371104609；ZIP SHA-256：9e2e5e569414f414cceb3895698714e33a9d409545b434da004e74e51805d856。
+- 戰鬥 artifact #17371293846；ZIP SHA-256：9f99065101e59f2bf7df93b48c23ed8795066ac7462e2c9d61e51f7d7722c469。
+- 正式 Rainport artifact #17371244890；ZIP SHA-256：1abf332895f3f2675f98e3807f8f75fdcfba9beec57cc452f6def4a6a92069dd。
+- Artifact links:
+  * 主街：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371104609
+  * 戰鬥：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371293846
+  * Rainport：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371244890
+- 三份皆包含 1280×720 原圖及 2560×1440 nearest 預覽。
+- 主街 runtime log：RAINPORT_STATIC_BACKGROUND_CACHE_OK；RAINPORT_STREET_SCREENSHOT_OK: 1280 x 720；RAINPORT_STREET_PREVIEW_OK: 2560 x 1440。
+
+## 下載後實際 PNG SHA-256
+
+| 場景 | 1280×720 原圖 | 2560×1440 2×預覽 |
+|---|---|---|
+| 主街 | cb9fc5e25001d2670e530788edd58449d98c7ed3a179f9da4a95dea94d47e700 | a2ffff9d573c3f228847db4849fe37a157144d806fae8c530e8e3606c9ee3af5 |
+| 戰鬥 | ebd68ec9bd39a7df78e448f36e8e883c9ff98a06e50e9d10ad8e5b6dcfedb035 | a67ead8d9eb2d141d66d3e473db35685b87251123f6ced4437813f4e136775bc |
+| Rainport | 84e9ab53a7981effd4edd7f55e7aa7dc65bff2f7a72f736937dadc27273577be | 28800dee425ddcaf68d13693619a9e7a5cfdc6a639a96239b4d2c68d45b161b2 |
+
+**驗收界線：** Godot Mobile/Vulkan runtime、CanvasLayer HUD、主街 HDR bake 和截圖皆通過；使用者最終美術驗收及 Android 實機 60 FPS 尚未完成。
+
+---
+
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
 **Godot CI #79：SUCCESS**
