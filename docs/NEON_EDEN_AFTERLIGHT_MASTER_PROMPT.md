@@ -183,3 +183,8 @@ Canister 的運算、儲存和網路由開發者用 cycles 支付，不是玩家
 不要再停在企劃。先檢查 Android Activity、Gradle、renderer、input、assets、storage 與 lifecycle，確認最適合的原生 2D 實作路徑，再新增獨立 NEON EDEN 模組。G1 交付雨港下層 15–25 分鐘可玩任務：連接街道、夜食攤、診所、住宅、屋頂和能源站；至少 3 位有日程／立場的 NPC；主線「第七分鐘失蹤」與至少 2 條支線；同一委託有潛行／駭入／交涉／戰鬥等不同解法和可見後果；近戰／槍械／駭入初始構築、至少兩種義體、敵人 AI、機制型 Boss、報酬、街區變化、公寓存檔與改裝。支援觸控及實體控制器，離線可玩。
 
 先驗證設計和技術方案，再實作真正內容。加測試，跑完整 ARM64 APK CI；真機 TANK5 驗收另外標記。ICP 先在本機玩法穩定後加 Internet Identity、角色同步、好友、公會、全球事件，最後才做 Ledger 測試網商城與主網安全審查。收入目標是逐步支應 GPT 訂閱與營運成本，不承諾收益。每個階段都必須詳細更新首頁、進度、Master Prompt、UI spec、worklog、handover、示意圖和下一聊天提示詞。不詢問已知需求、不捏造完成或測試結果。
+
+
+### 單一權威接手文件
+
+下一個聊天必須先讀 [`docs/NEXT_CHAT_PROMPT.md`](NEXT_CHAT_PROMPT.md)。它是完整獨立提示詞，包含 repo、branch、package、產品範圍、版權、安全、最新進度、G1 任務和每階段交接規則。
