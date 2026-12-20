@@ -215,3 +215,130 @@ GitHub Actions：
 - 不要引入沒有來源的二進位檔、封閉 driver、遊戲資料或金鑰。
 - CI success 只代表雲端建置與自動檢查成功；真機結果必須有真機 log 證明。
 - 先完成可重複、可回退的穩定性工作，再做高風險效能調校。
+
+
+---
+
+# 最新交接覆蓋規則（2026-12-20）— 本節優先於上方舊版歷史提示
+
+## A. 使用者已最終確認的產品範圍
+
+**只做 Android 手機端的 TANK 5 9400e 專屬工具。**
+
+上方歷史對話曾討論 Windows Switch Native Studio、PC 端 XCI 轉 EXE 與 Windows/Android 雙平台，這些都已被使用者明確更正並排除。新聊天不得再提出或開發 PC／Windows 版，不可擴大產品範圍。
+
+正式目標：
+- App 名稱：TANK5 Native Optimizer／TANK5 原生最佳化器。
+- 裝置：8849 TANK 5。
+- SoC：Dimensity 9400e（韌體識別可能 MT6989T-e／MT6989T）。
+- GPU：Immortalis-G720；MC12 需 renderer／driver 明確回報才算確認。
+- Package：`dev.nxnative.android.tank5`。
+- 核心：Valhall Native／Peanuts Native 的 Android 原生 Prepare engine 與遊戲執行能力。
+
+## B. 賽博龐克 UI 是硬性產品規格
+
+Cyberpunk Forge 色彩語言：午夜藍黑、電光青、紫光、琥珀提示、珊瑚紅危險狀態。
+
+必須落實在 App 真正畫面，而不只是 GitHub 宣傳文：
+- 首頁控制台與首次啟動引導。
+- 遊戲庫與每款遊戲頁。
+- TANK5 控制中心。
+- Vulkan Lab。
+- GPU Driver 安全中心。
+- 每款遊戲最佳化頁。
+- 效能監測頁。
+- 故障診斷與安全回復。
+- 更新與版本中心。
+
+介面要繁體中文、白話、圖文並茂、點擊目標清楚；新手先看到「現在狀態、代表什麼、下一步做什麼」，技術細節可展開。不能為了霓虹效果犧牲可讀性。沒有實測數據時顯示「尚未收集」，不可製造 FPS、溫度、相容率或成功狀態。
+
+## C. 本階段 GitHub 已提交成果
+
+- App 控制中心新手文字與測試順序：`b4f2be17c42a0bcd4d7c07fddfeb3e7c59395555`
+- TANK5 Cyberpunk Forge 色盤：`4284591525e50856d1be423d1f8a6cabd8e22eb2`、`45c9c197e9152f014ab03d3c051cdaf95c1a41a7`
+- 跟隨 app 資源色盤的觸控回饋：`a7fe6a271af411e810de6e61d5397b3eb4bc8a8f`
+- 首頁 SVG 主視覺：`585d7581b49896b6c007e14674156456dd416719`
+- 詳細手機產品與 UI 規格：`350400cf45731dea69b43e96f253fc8487e560cd`
+- TANK5 開發分支 README：`21242c699424f0ee147c11e1a7d3be7c0dbf4e6b`
+- GitHub 預設 main 首頁 README：`95fca7011f87ca06c9924f42de09930b08e128b9`
+- 本階段 worklog：`0f7e6ecc289b78af4c937de53bd1b03bace80e0f`
+- 最新交接覆蓋前的開發分支 HEAD：`023caaa26bab921038a2199e8f8d7a9b0e89eacf`
+
+重要文件：
+- `README.md`
+- `assets/tank5-cyberpunk-overview.svg`
+- `docs/TANK5_CYBERPUNK_UI_SPEC.md`
+- `docs/WORKLOG/2026-12-20-android-only-cyberpunk-forge.md`
+- `docs/CHATGPT_HANDOVER.md`
+
+## D. CI／APK 狀態（本次查核）
+
+- 完整原生 APK workflow：run `50591993983`，head SHA `a7fe6a271af411e810de6e61d5397b3eb4bc8a8f`。查核當下仍在執行 Gradle 完整 APK build；Prepare engine 與硬體 identity JVM tests 步驟已通過，Verify APK 與 Upload artifact 尚未開始。
+- Android validation workflow：run `50592138853`，head SHA `21242c699424f0ee147c11e1a7d3be7c0dbf4e6b`，因後續 push/concurrency 而取消，不能算成功。
+- 0.1.2 基準 full-native APK workflow #12（run `50589406224`）是成功的舊版建置，**不包含本階段 Cyberpunk UI 更新**。
+- 目前尚未取得本階段新版 APK artifact。後續聊天必須重新查 Actions 最新 run，不要把舊 APK 當作最新 UI 版。
+- 真正 TANK5 真機安裝、Vulkan、遊戲、畫面、效能、溫度與長時間測試仍未驗證。
+
+## E. 下一階段順序
+
+1. 重新查最新 TANK5 branch HEAD 與 Actions 最新 run。
+2. 確認 run `50591993983` 是否完成。若成功，下載並驗證 artifact；若失敗，抓取可取得的 job logs，修正失敗點後重跑。
+3. 核對 APK package、versionName、debug signature、native Prepare engine assets、16 KB ELF alignment、SHA-256。
+4. 繼續 Android App 首頁與首次啟動流程，不要只停在 Control Center。
+5. 完成 Vulkan Readiness 的新手卡片：通過／注意／不支援／尚未收集，並逐項說明「代表什麼、對遊戲的影響、下一步」。
+6. 完成核心 zh-TW 文案，不可假裝全 App 已翻譯。
+7. 真機測試開始前仍維持 System Vulkan；MaliSX2 手動測試；PanVK 不自動啟用。
+8. 每個有意義階段要更新 main README（當產品介紹有變）、開發分支 README、UI 規格、WORKLOG 與本文件，最後一節必須保持最新完整提示詞。
+
+## F. 最新可直接貼到新聊天的接手提示詞
+
+你現在接手 **TANK5 Native Optimizer — Android-only 手機端專案**。使用者已最終指定只需要 TANK 5 9400e 專屬 Android 工具。請勿開發 Windows／PC 版、PC Switch Native Studio、桌面 XCI 轉 EXE 或跨平台產品。
+
+**先讀文件**
+1. `README.md`（GitHub 預設首頁產品介紹）
+2. `docs/TANK5_CYBERPUNK_UI_SPEC.md`（手機端完整功能與 UI 規格）
+3. `docs/WORKLOG/2026-12-20-android-only-cyberpunk-forge.md`（最近階段工作紀錄）
+4. `docs/CHATGPT_HANDOVER.md`（唯一交接歷史與本段最新提示詞）
+
+**GitHub**
+- Repository：`https://github.com/UUPIECENO/tank5-native-optimizer`
+- TANK5 開發分支：`tank5/9400e-g720mc12-foundation`
+- 每次開始先查最新 HEAD，不要假設歷史 SHA 仍是最新。
+- 直接用 GitHub 讀寫程式碼和文件，不要要求使用者重傳大型 ZIP 或手動修改原始碼。
+
+**產品定位**
+- 只做 Android 手機端。
+- 裝置：8849 TANK 5。
+- SoC：MediaTek Dimensity 9400e／MT6989T-e／MT6989T。
+- GPU：Immortalis-G720；MC12 必須由 renderer／driver 明確證明。
+- Package：`dev.nxnative.android.tank5`。
+- 以 Valhall Native／Peanuts Native 原生 Android Prepare engine 為核心，保留完整原生引擎與既有功能。
+
+**UI 規格**
+- 賽博龐克 Cyberpunk Forge：午夜藍黑、電光青、紫光、琥珀提醒、珊瑚紅危險狀態。
+- GitHub 首頁已加入 SVG 產品主視覺與繁體中文產品介紹。
+- App 真正介面必須同步落地，不是只做宣傳圖。
+- 完整目標頁面：Home Command Deck、Game Library、TANK5 Control Center、Vulkan Lab、Driver Safety Center、Per-game Tuning、Performance Telemetry、Recovery Desk、Update Center。
+- 使用繁體中文與白話說明；每個頁面讓使用者知道「現在狀態、代表什麼、下一步」。
+- UI 必須圖文並茂、觸控友善、可讀性高，支援小螢幕、橫向與控制器。
+- 沒有真實數據就顯示尚未收集，不能造假 FPS、GPU 溫度、MC12 或相容率。
+
+**安全規則**
+- System Vulkan 是 TANK5 預設。
+- MaliSX2 只能手動測試。
+- PanVK 是 experimental，不能自動啟用。
+- 手動設定永遠優先於 AutoTune。
+- 電池溫度／Android thermal status 不是 GPU die 溫度。
+- 不把 G720 MC7／MC8 數據當 MC12 實測。
+- 不包含遊戲本體、BIOS、firmware 或 keys；使用者自行提供合法取得的遊戲資料。
+- 雲端 CI 成功不代表真機遊戲通過。
+
+**立即任務**
+1. 查最新 branch HEAD 與 Actions workflow。
+2. 查核 full-native run `50591993983`；它曾在 Prepare engine 成功後進入 Gradle APK build，但結果尚未查明。
+3. 若成功，下載最新 full-native artifact，核對 APK package/version/signature/hash/16 KB alignment/Prepare assets；若失敗，檢查 logs，修復並重跑。
+4. 繼續製作 Android 首頁、首次啟動引導、Vulkan 結果卡片與 zh-TW 核心流程。
+5. 完成後建立新的完整原生 APK；再安排 TANK5 實機測試。
+6. 每一階段必須 commit GitHub、更新產品頁、UI 規格、交接文件及 WORKLOG，並在回覆末尾給出下一新聊天可直接複製的完整提示詞。
+
+不要詢問已經確定的產品範圍；自行做安全、可回復、可驗證的決策並直接完成。
