@@ -1,8 +1,8 @@
 package dev.peanuts.touch;
 
 /**
- * When the on-screen controls show (Settings › On-screen controller › Show and Hide after no touch), without any View: Auto hides them at the first input from
- * a real controller and brings them back when the last controller disconnects; On keeps them with a controller; Off never shows them. Hide after no touch hides
+ * When the on-screen controls show (Settings › On-screen controller › Show and Hide after no touch), without any View: Auto hides them as soon as a real controller is
+ * assigned to a player and brings them back when the last controller disconnects; On keeps them with a controller; Off never shows them. Hide after no touch hides
  * them in Auto and On once no finger touched the screen for its time (never while a finger is down), and the next touch only brings them back.
  * Pure Java: checked on the JVM (AutoHideJvmTest).
  */
@@ -15,8 +15,8 @@ public final class AutoHide {
     private long last;
     private int down;   // fingers on the screen
 
-    /** Input from a real controller (a button, or a stick pushed past half): Auto hides the controls */
-    public void padInput() { padUsed = true; }
+    /** A real controller was accepted as a player: Auto hides the controls as soon as it connects to the game. */
+    public void padConnected() { padUsed = true; }
     /** The last controller disconnected: Auto shows them again */
     public void padsGone() { padUsed = false; }
     public boolean padUsed() { return padUsed; }
