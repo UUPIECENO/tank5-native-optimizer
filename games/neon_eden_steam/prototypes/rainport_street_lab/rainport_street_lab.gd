@@ -319,7 +319,7 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 		draw_line(clamp_pos + Vector2(0.0, 0.0), clamp_pos + Vector2(11.0, 0.0),
 			Color("#232D42"), 2.0)
 	# AC box on the front/roof junction with fan and louvers.
-	var ac := top[0].lerp(top[1], 0.67) + Vector2(0.0, 12.0)
+	var ac: Vector2 = top[0].lerp(top[1], 0.67) + Vector2(0.0, 12.0)
 	draw_rect(Rect2(ac, Vector2(26.0, 17.0)), Color("#0B0E17"))
 	draw_rect(Rect2(ac + Vector2(2.0, 2.0), Vector2(22.0, 13.0)), Color("#232D42"))
 	draw_circle(ac + Vector2(8.0, 8.0), 4.0, Color("#151B2B"))
@@ -336,7 +336,7 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 	# Roof parapet, antenna and blinking aviation light.
 	draw_line(top[0] + Vector2(0.0, -2.0), top[1] + Vector2(0.0, -2.0),
 		Color("#232D42"), 2.0)
-	var antenna := top[0].lerp(top[1], 0.52)
+	var antenna: Vector2 = top[0].lerp(top[1], 0.52)
 	draw_line(antenna, antenna + Vector2(0.0, -20.0), Color("#232D42"), 2.0)
 	var pulse := 1.0 if sin(_time * 4.2) > 0.0 else 0.18
 	draw_circle(antenna + Vector2(0.0, -21.0), 2.0, Color("#FF0055", pulse))
