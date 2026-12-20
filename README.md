@@ -6,6 +6,7 @@
 - [H29 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
 - [H29 可驗證進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
 - [H29 本地派工實作](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md)
+- [Debug 簽章與存檔安全提醒](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)
 - [H29 工作紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)
 
 H29 已把 24H 派工 UI 接入 NeonEdenCanvas，新增 LocalDispatchLedger 與獨立加密存檔 slot；目前 Starter-only。**Full Native run #63 已 completed / success**，真正 Prepare engine、完整 ARM64 APK、16 KiB ELF alignment、zipalign、apksigner 與 artifact upload 全部通過。 [下載 APK artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206/artifacts/17358637987)；APK SHA-256：`8dcc376d73bef25de100ed7fc216eaa6d32103fef073d727b47d8e46ed479b4d`。仍無 Android Emulator PNG 或 TANK5 真機驗收。
