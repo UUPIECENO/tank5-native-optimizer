@@ -1825,3 +1825,43 @@ H31 六城職業：
 重要：H31 規格不是功能完成。當前已知可玩內容仍以 G1-a 雨港 Canvas 與 H29 本地派工為準；六城正式素材、六職業技能、義肢動畫、中央城、多人公會反攻均未完成。生成式概念圖不得稱為實機截圖。
 
 下一步：核對 H30/H31 CI，盤點 Android RPG 現有原始碼與資產，完成雨港 G1-b 一個可操作垂直切片，並持續同步 README／Progress／Next prompt／Worklog。
+
+
+# H32 交接補充 — 純 2D 與瑪奇式生活世界（2026-12-20）
+
+## 本階段專案盤點
+- 專案分支基準：`tank5/9400e-g720mc12-foundation`；H32 規格 commit `88a3f4b1a65661b35be724e280a777b28e168427`。
+- 入口：`MainActivity` → `NeonEdenActivity` → `NeonEdenCanvas`。
+- Canvas 是單一 Android View，直接用 Canvas/Paint 繪製雨港 4200×1800 虛擬世界；現有角色／NPC／建築為幾何佔位，不是正式 sprite 美術。
+- G1-a 現有手動移動、簡單阻擋、三位 NPC、資料終端、補給商店、診所支線、簡易巡邏機械、射擊和 SharedPreferences 原型存檔。
+- H29 24 小時派工已接 Canvas；本機派工使用 LocalDispatchLedger 和獨立加密存檔 slot；Android Keystore AES-GCM + AtomicFile。
+- H30/H31 新增 CareerMorphologyProgression（18 職業、跨城偷渡、肉身 Contract Zero、過載失序、死亡懲罰）及 CityLordExileProgression（城主叛逃、技術移植、反攻、原城主隨軍、奪回返城、神機錯亂者全陣營均分淨 CRED）。均為 deterministic Java 規則模型，不是全球權威服務。
+- 完整 Git tree 7,856 paths；沒有 dfx.json、Motoko/Rust Canister、.did、ICP backend、Nexus web frontend；沒有 NEON EDEN 正式 sprite、tilemap、動畫圖集與遊戲 PNG。
+
+## 使用者最新美術要求
+- 純 2D：RO／Tree of Savior 的 2D 角色與場景品質；Fallout 2 的等角構圖和廢土環境敘事。
+- 絕不做 3D／2.5D。
+- HUD 乾淨；探索時畫面 80% 以上留給世界，常駐只留生命／必要狀態、小地圖（可收合）和最少操作；上下文互動提示只在附近出現。
+- 不要像免洗手遊，不要滿屏面板、數字、巨大任務卡和常駐 24H 派工按鈕。
+
+## 瑪奇式生活感（只借鑑高層次體驗，全部重做成原創賽博龐克）
+可手動移動到場景物件並操作：採礦／拆解、打撈、釣魚、植物採集、園藝、料理、藥劑、機械鍛造、縫製染色、木作家具、電子製作、原創樂曲演奏、坐下休息、營火分享料理、攝影／旅行日誌、寵物照護、住宅布置、攤位、商隊。所有生活技能跨職業可學；職業只提供專精。NPC 有工作與休息日程、關係和記憶。公共旅舍／溫室／工作台可用，不買房也能完整遊玩。手動生活活動是主玩法，24h派工是輕量補充。
+
+## 第一個可玩生活垂直切片
+雨港夜市＋診所＋船塢＋公共溫室＋工作間；至少五位有可觀察日程的 NPC；實際釣魚、採集／打撈、種植、料理、簡易生活工藝、營火社交；至少一條生活支線與主線「第七分鐘失蹤」互相影響；可存檔重進；觸控與手把可操作。
+
+## CI／測試狀態
+- H29 Full Native #63 成功只對應 source 0ea848a；不能拿來替 H30/H31/H32背書。
+- H30/H31 quick validation #363（source 71352b9）成功。
+- 同 source Full Native #78 失敗，卡在「Validate TANK 5 hardware and NEON EDEN world rules」。
+- H31 docs Android debug #369（source 78e96bc）success，只證明 Android ARM64 Debug build/upload，不是 Full Native Prepare，也不是 TANK5 真機。
+- H32 文件 commit 後要重新查 Actions。
+- 無 Android Emulator 截圖、無 TANK5 真機截圖與驗收。
+
+## 下一聊天要做
+1. 查 H32 文件 commit 的最新 Actions，分清快速驗證／Full Native／Emulator／真機。
+2. 先把 NeonEdenCanvas HUD 極簡化，保留既有功能和操作位置，派工移入生活頁／工作板。
+3. 建立純 2D tilemap／sprite pipeline；先雨港角色和一個街區。
+4. 落實手動移動探索與生活玩法，而不是只做生活技能名單或選單。
+5. 完成 Emulator PNG artifact、測試步驟，再交 TANK5 真機驗收。
+6. 每次聊天結束前更新 GitHub README 首頁、Progress、Master Prompt、Next Chat Prompt、Handover、Worklog、Screenshot Log；README 首頁須顯示這次完成了什麼、哪些仍未完成、下一步。

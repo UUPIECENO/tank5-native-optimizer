@@ -1,3 +1,37 @@
+# H32 最新接手規則：純 2D × 生活世界（2026-12-20）
+
+**這一節優先於本檔所有較舊規格。** 專案已盤點並修正為純 2D。完整盤點：`docs/NEON_EDEN_H32_PROJECT_AUDIT_AND_HANDOVER.md`；美術職業規格：`docs/NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md`；生活玩法：`docs/NEON_EDEN_H32_LIVING_WORLD_LIFE.md`。
+
+## 使用者最新要求
+- 純 2D，不做 3D／2.5D。
+- 可參考 RO、Tree of Savior 的 2D RPG 角色和場景細節，以及 Fallout 2 的等角 2D 構圖、廢土環境敘事；不得抄素材、人物、地圖、UI、音樂或任務。
+- HUD 精簡，避免免洗手遊式常駐面板、滿版提示和過多按鈕。
+- 必須能手動移動和探索，並且有像瑪奇一樣有深度的生活感：採集、釣魚、種植、料理、製作、演奏、營火分享、寵物照護、玩家住宅、擺攤、商隊、社區和 NPC 日常生活。
+- 24 小時派工保留為輕量補充；不能用派工取代玩家親自做的生活技能。
+- 每次聊天結束前，必須把本次實際完成內容、狀態、下一步同步上傳到 GitHub 專案 README 首頁、進度、Handover、Next Chat Prompt、Worklog。
+
+## 專案實際基線（盤點後）
+- 分支：`tank5/9400e-g720mc12-foundation`。
+- H32 規格更新 commit：`88a3f4b1a65661b35be724e280a777b28e168427`。
+- 入口：MainActivity → NeonEdenActivity → NeonEdenCanvas。
+- 現有 Canvas 是幾何佔位原型，不是正式 2D 美術；沒有正式 sprite sheet、tilemap、方向動畫或遊戲 PNG。
+- 已有 G1-a：雨港手動移動、簡單阻擋、霧雀／季衡／黎醫師、資料終端、補給攤、診所支線、簡易巡邏機械、射擊和本機存檔。
+- H29 已接入 24 小時本地派工；Android Keystore AES-GCM + AtomicFile 本地 slot；Local CRED／素材不進全球帳本。
+- H30/H31 Java 領域模型：CareerMorphologyProgression（每城三職業、18 職業、跨城偷渡、Contract Zero、神經失序、死亡規則）；CityLordExileProgression（城主叛逃、科技移植、全城主叛逃後反攻、原城主 NPC 隨軍、成功回城、全體神機錯亂者均分城市淨 CRED）。
+- 未建立 ICP Canister、dfx.json、Motoko／Rust backend、Nexus 官網或全球身份 API。
+- 還沒有正式 sprite／tilemap、Emulator screenshot、TANK5 真機驗收。
+
+## 生活系統第一個可玩切片
+雨港街區先完成：手動走進夜市、診所、船塢、公共溫室、工作間；至少 5 位有日程的 NPC；可操作釣魚、採集／打撈、種植、料理、簡單工藝、營火坐下／演奏／分享料理；生活支線要和主線調查互相影響；完整本機存檔。禁止只做靜態生活技能選單。
+
+## 優先工程步驟
+1. 先核對新 commit 的 Actions，明確區分快速驗證、完整 APK、模擬器、TANK5 真機。
+2. 改造 NeonEdenCanvas HUD：保留必要生命狀態、上下文互動、最少操作；移除常駐多資源數字和大型 24H 按鈕；24H 放進生活頁／工作板。
+3. 建立純 2D asset pipeline：tilemap、圖層遮擋、角色方向 sprite、NPC／敵人 sprite 和 2D 動畫。
+4. 先完成雨港一個可玩生活街區，再擴展六城；保留 G1-a 的 NPC、商店、任務、存檔和 H29 派工。
+5. 每完成一段都用真實 Emulator 啟動截圖與 tests 驗證，之後才到 TANK5 真機。
+6. 不要先做空殼六城 UI 或 NFT／付款。先做出有趣、可探索、可生活的離線核心。
+
 # 新聊天唯一接手提示詞 — H29（2026-12-20，台灣時間）
 
 > **本文件是目前唯一權威接手入口。請先完整讀完，再開始任何修改。** 舊版 handover、progress 或 master prompt 若與本文件衝突，以本文件為準；程式碼、Actions 和實際裝置證據若與文件不同，必須先核實程式及 CI，再修正文檔。不要讓使用者重述已經決定的事情。
