@@ -38,27 +38,33 @@ jobs:
           ./Godot_v4.8-stable_linux.x86_64 --version
 
       - name: Import and parse project
+        env:
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
         run: |
           ./Godot_v4.8-stable_linux.x86_64             --headless --editor --path games/neon_eden_steam --quit
 
       - name: Run core gameplay tests
+        env:
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
         run: |
           timeout 30s ./Godot_v4.8-stable_linux.x86_64 --headless --path games/neon_eden_steam --script res://tests/smoke_test.gd
 
       - name: Install virtual display and software OpenGL
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 fonts-noto-cjk
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 fonts-noto-cjk
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
 
       - name: Capture Rainport runtime screenshot
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
         run: |
           mkdir -p artifacts
           timeout 90s xvfb-run -a ./Godot_v4.8-stable_linux.x86_64 \
             --path games/neon_eden_steam \
-            --rendering-method gl_compatibility \
-            --rendering-driver opengl3 \
+            --rendering-method mobile \
+            --rendering-driver vulkan \
             --resolution 1280x720 \
             --script res://tests/capture_rainport_screenshot.gd -- \
             "$GITHUB_WORKSPACE/artifacts/rainport-world.png"
