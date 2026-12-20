@@ -1,3 +1,19 @@
+## H41.1｜美術重做版真實遊戲畫面（2026-12-20）
+
+- 使用者退回 H40.2 畫面後，H41 已重做人物與店面；本次截圖是真實 Godot 4.8 runtime，不是概念稿。
+- Godot Core CI #22 / `50630934200` success；[run](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50630934200)。
+- Source commit：`e77d5ff9a21571d21c759dfa207969108bae3d9b`。
+- Artifact：[H41 Rainport screenshot #17367737480](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50630934200/artifacts/17367737480)。
+- 原始 PNG：320×180；SHA-256 `5ac8bc39aa5022b1ea4ee2652de9b91fa990d34c907fa331455a2b890cdf963e`。
+- Artifact ZIP digest：`8c2e76d852b4b9597d00bfa824a0bff9a60f6dd20b54af1c34349d7a752aa3f1`。
+- 檢查畫面可見角色尺寸與服裝輪廓提升、中央夜市雨棚／招牌／貨架更完整、診所窗框和側牆、維修舖立面和道路材質；UI 大橫條移除。
+- **結論不是最終 pass：** 此版本比 H40.2 明顯改善，但仍是原型；角色四／八方向、細節層次、建築獨特識別、更多環境敘事與可探索空間仍待完成，使用者最終接受未知。
+- H41.2 起，擷取 workflow 同時保存原始 PNG 和 4× nearest-neighbor PNG；雙圖輸出尚待下一輪 CI 確認。
+- 不使用 ImageGen。
+
+---
+
+
 ## H41｜美術驗收退回與新版畫面待驗（2026-12-20）
 
 - 使用者已判定 H40.2 畫面「美術不行」；正式記為視覺驗收不合格，不再當作可接受美術成果展示。
