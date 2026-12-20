@@ -311,3 +311,49 @@
 ## H25 工程狀態
 
 H25 只新增世界規則、ICP 營收架構和交接文件；沒有新增 Android gameplay code、網站、Canister、真實付款、APK 或新實機截圖。不可說已完成或已能收款。下一步先建立 central city state model、world boss cycle state machine 和 Contract Zero 任務狀態機，並對 ICP 收益流程做本機 mock 訂單測試。
+
+
+---
+
+# H28 — 全球成長反哺本地世界（最新決策）
+
+**下一聊天必讀：**
+- [本地／ICP 雙世界架構](NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md)
+- [本地存檔安全與跨世界進度](NEON_EDEN_LOCAL_SAVE_SECURITY.md)
+- [H28 工作紀錄](WORKLOG/2026-12-20-neon-eden-h28-cross-progression.md)
+
+## 最終跨進度規則
+- Global → Local：全球經權威服務確認的職業、等級、Boss 勝利、裝備精通，解鎖本地工作、材料、生活活動、研究與工坊圖樣。
+- Local → Global：任何本地 CRED、材料、裝備、等級、稱號、任務、探索、Boss、掛機時間都不能換成全球資料。
+- Local CRED 永遠不可交易、轉帳、兌 ICP、換 World CRED 或上鏈。
+- 只有純外觀偏好設定可從本地同步帳號。
+- Global profile 必須由線上帳號服務驗證後才能建立 LocalProgressionBenefits；該 Java class 是規則計算器，不是簽章驗證器。正式整合前不得信任本機自填 level/class。
+
+## 全球成長解鎖本地內容
+- Breaker：機械工坊／廢料回收。
+- Signalist：訊號校準／資料修復。
+- Ghost：夜間遺跡調查。
+- Interface：共生溫室研究。
+- Merchant：城際商隊與補給委託。
+- Glitched：異常調查／零心記憶。
+- 全球等級 1–9、10–24、25–49、50–79、80–100，24h 本地派工收益分別 20／22／24／26／28 Local CRED；最高 +40%，不再提高。
+- 普通材料每階段 +1，最高 +4。
+- Boss 世界勝利解鎖本地 Boss 記憶研究。
+- 全球裝備精通 tier 1–4 解鎖本地工坊圖樣與展示；不複製原鏈上裝備、asset_id、戰鬥數值或交易權。
+
+## 24 小時派工
+- 全帳號一個派工槽；每 24 小時點一次。
+- 第一次點擊啟動，不立即給獎。
+- 到期再次點擊，領取上一輪並啟動下一輪。
+- 缺席多日只領一輪，不累積。
+- 全球等級只改變本地收益階級，不增加領取次數。
+- 本地派工不挖礦、不跑背景常駐工作。
+
+## H28 已新增程式
+- LocalProgressionBenefits.java：全球 progression → 本地活動與收益。
+- LocalIdleEconomy.java：職業工作、Boss 研究工作、24h 單次派工。
+- HybridEconomyRulesJvmTest.java：跨進度、每日上限和 Local/World 隔離測試。
+- Full Native CI 已把 LocalProgressionBenefits 加入 JVM 編譯／測試清單。
+
+## 尚未完成
+Global profile API／簽章驗證、派工 UI、派工素材展示、LocalSaveVault 與現有 RPG save 整合、ICP Canister、全球伺服器均未完成。不能把 Java domain model 稱為已接上遊戲。
