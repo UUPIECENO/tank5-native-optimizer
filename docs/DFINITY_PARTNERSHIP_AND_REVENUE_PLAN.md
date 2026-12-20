@@ -28,6 +28,12 @@
 5. ICP Service Discoverability／ICP MCP 官方文件：https://docs.internetcomputer.org/guides/frontends/service-discoverability/
 6. ICP 應用架構官方文件：https://docs.internetcomputer.org/getting-started/app-architecture/
 
+## 2.1 更重要的產品差異：自主學習與共同成長
+
+EDEN LINK 的核心不是將聊天記錄同步到另一台裝置，而是每位角色會在授權範圍內建立好奇心清單、主動提問、研究資料、測試工作方法、記錄失敗並整理技能卡。夥伴依主人確認的偏好和共同經歷改善任務方式；跨裝置同步同一角色的身份、已驗證技能、待辦和加密記憶。這能形成長期使用價值，而不是只能靠一次性遊戲銷售。
+
+完整規格已建立，但程式尚未實作。第一個 Demo 應證明「記住一次→主動問一次→學成一項技能→下次做得更好」，再談訂閱定價。
+
 ## 3. 我們跟 ICP／DFINITY 的真正契合點
 
 不是「把一個手機遊戲搬上區塊鏈」，而是：
