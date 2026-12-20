@@ -237,8 +237,8 @@ public final class NeonEdenCanvas extends View {
         float dt = Math.min(0.05f, Math.max(0f, (now - lastFrameMs) / 1000f));
         lastFrameMs = now;
         if (running) update(dt);
-        canvas.save();        canvas.scale(density, density);
-        updateCamera();
+        canvas.save();
+        canvas.scale(density, density);        updateCamera();
         drawWorld(canvas);
         canvas.restore();
 
@@ -476,9 +476,9 @@ public final class NeonEdenCanvas extends View {
         boolean controllerConnected = hasPhysicalController();
 
         // Exploration HUD: one compact health readout, nothing else.
-        p.setColor(0x99071320);        c.drawRoundRect(18f, 17f, 150f, 43f, 9f, 9f, p);
-        p.setColor(0xff344958);
-        c.drawRoundRect(25f, 25f, 124f, 33f, 4f, 4f, p);
+        p.setColor(0x99071320);
+        c.drawRoundRect(18f, 17f, 150f, 43f, 9f, 9f, p);
+        p.setColor(0xff344958);        c.drawRoundRect(25f, 25f, 124f, 33f, 4f, 4f, p);
         p.setColor(playerHealth > 35f ? 0xff55d9c6 : 0xffef7189);
         c.drawRoundRect(25f, 25f, 25f + 99f * playerHealth / 100f, 33f, 4f, 4f, p);
         p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
@@ -755,10 +755,10 @@ public final class NeonEdenCanvas extends View {
 
     public boolean handleGameKey(KeyEvent e) {
         int code = e.getKeyCode();
-        boolean down = e.getAction() == KeyEvent.ACTION_DOWN;        if (dispatchOpen) {
+        boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
+        if (dispatchOpen) {
             if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
-                dispatchOpen = false; invalidate(); return true;
-            }
+                dispatchOpen = false; invalidate(); return true;            }
             if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
                 dispatchSelection = Math.max(0, dispatchSelection - 1); invalidate(); return true;
             }            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
@@ -974,11 +974,11 @@ public final class NeonEdenCanvas extends View {
         float height = dispatchPanelHeight();
         if (x >= left + width - 54f && x <= left + width - 12f
                 && y >= top + 8f && y <= top + 48f) {
-            dispatchOpen = false;            invalidate();
+            dispatchOpen = false;
+            invalidate();
             return;
         }
-        for (int i = 0; i < 3; i++) {
-            float rowTop = top + 160f + i * 41f;
+        for (int i = 0; i < 3; i++) {            float rowTop = top + 160f + i * 41f;
             if (x >= left + 14f && x <= left + width - 14f
                     && y >= rowTop && y <= rowTop + 35f) {
                 dispatchSelection = i;                invalidate();
@@ -1193,12 +1193,12 @@ public final class NeonEdenCanvas extends View {
         c.drawText("×", left + width - 34f, top + 31f, p);
     }
 
-    private void updateStick(float x, float y) {        stickX = clamp((x - stickDownX) / 43f, -1f, 1f);
+    private void updateStick(float x, float y) {
+        stickX = clamp((x - stickDownX) / 43f, -1f, 1f);
         stickY = clamp((y - stickDownY) / 43f, -1f, 1f);
     }
 
-    private boolean hitCircle(float x, float y, float cx, float cy, float radius) {
-        return distance(x, y, cx, cy) <= radius;
+    private boolean hitCircle(float x, float y, float cx, float cy, float radius) {        return distance(x, y, cx, cy) <= radius;
     }
     private void neonText(Canvas c, String text, float x, float y, float size, int color) {
         p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
