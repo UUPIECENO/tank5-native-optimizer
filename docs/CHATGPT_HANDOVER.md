@@ -625,3 +625,27 @@ Cyberpunk Forge 色彩語言：午夜藍黑、電光青、紫光、琥珀提示�
 - 不虛構 MC12、FPS、GPU 溫度、相容率或真機成功。
 - 雲端 CI 成功不代表遊戲已在 TANK5 可玩。
 - 使用繁體中文，直接工作，不詢問已知產品範圍；使用者不是程式設計師，盡量透過 GitHub 完成。
+
+
+## H7. XCI 單檔匯入 UI 缺口（2026-12-20，最新檢查）
+
+經檢查 MainActivity.java、Nup.java、PickedNup.java、GameCopy.java、NspDirect.java 與 dev.peanuts.importer.Native：
+
+- Native JNI API 註解列出 NSP／XCI／NSZ／XCZ → .nup，並提供 probe、writeNup、extractExefs。
+- NspDirect 描述的是 direct NSP／XCI dump folder，依賴 nsp-direct.tsv manifest。
+- 目前 MainActivity.addGame() 的 UI 選項仍是資料夾、.nup 或 NSP Box .nsp；Nup.extOf() 僅辨識 .nup／.nsp。
+- 所以 **原生層具備 XCI 能力，但單一 XCI 檔案從首頁選取到匯入完成的使用者流程尚未完成**。此項必須列為 P2 高優先，不得宣稱已可直接使用。
+
+### H7.1 XCI Wizard 實作要求
+
+1. Android SAF 選取單一 XCI；不強迫使用者開啟 All files access。
+2. 顯示檔案大小、可讀性、來源與可用儲存空間；先檢查再開始。
+3. 檢查使用者自己的 keys；不包含、不下載、不散佈 keys。
+4. 選擇原生 .nup 建置或 direct extraction，清楚說明對儲存空間與啟動方式的影響。
+5. 進度必須來自真實 native callback；支援取消、重試、失敗說明及 .part 暫存清理。
+6. 不刪除或改寫原始 XCI；取消或失敗保留來源檔。
+7. 成功後加入遊戲庫，並明確顯示尚需 Prepare／真機相容性測試的狀態。
+
+### H7.2 最新下一步
+
+先讀 docs/TANK5_CYBERPUNK_UI_SPEC.md 第 12 節，分析原生 importer 的實際呼叫鏈與 keys 設定來源，再實作 XCI SAF 流程；不要只修改檔案選擇器的副檔名就宣稱完成。同步完成 zh-TW 新手文案、容量檢查、取消／重試與回復安全性測試。
