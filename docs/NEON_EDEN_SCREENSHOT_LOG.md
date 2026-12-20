@@ -75,3 +75,20 @@
 - Package／version：dev.nxnative.android.tank5／0.1.2 Debug
 - ARM64；真實 Prepare engine、16 KB zipalign、apksigner 和 ARM64 ELF alignment 驗證通過。
 - **Run #30 不包含 emulator screenshot；也沒有 TANK5 真機截圖。**
+
+
+---
+
+## H24 新增住宅功能畫面狀態
+
+以下都是新設計規格，並非 Android 遊戲實機畫面；目前沒有住宅 UI source、Android 執行 PNG 或 TANK5 真機截圖：
+- 六城住宅總覽與六種住宅外觀。
+- 雨港港灣生活台。
+- 鐵潮機械工坊展間。
+- 冠霧全息檔案館。
+- 玻璃庭私人共生花圃。
+- 灰潮社區生活廳。
+- 失訊零訊記憶劇場。
+- NEON EDEN Nexus 登入、錢包連接、ICP 訂單和 Ledger 區塊核驗狀態。
+
+新增的 assets/neon-eden-housing-districts.svg 是設計資訊圖，不是遊戲截圖；不能標記成 emulator 或 TANK5 device screenshot。
