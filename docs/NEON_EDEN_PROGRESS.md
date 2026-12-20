@@ -137,3 +137,26 @@
 - [ ] Screenshot Log 更新；真機圖／模擬器圖／概念圖明確區分。
 - [ ] APK run、artifact、hash、版本與驗證結果記錄。
 - [ ] 從 GitHub 回讀所有更新，檢查檔案、連結與狀態一致。
+
+
+---
+
+# H22–H24 最新新增設計（尚未實作）
+
+## 六城敵對陣營與 PvP
+六城現在是六個玩家出生陣營，各有安全核心、外圍警戒區、爭奪區和高危遺址；不同出生城市玩家在安全核心外可互相攻擊。每城有一項出生被動和三條起源技能樹，詳見 [六城陣營／PvP／零界行者](NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)。
+
+## 零界行者單件噴裝
+使用者已修正死亡規則：不是死亡箱整包噴裝，而是零界行者每次死亡最多隨機噴出一件當時穿戴裝備，直接落在地圖上供玩家爭奪。背包和倉庫不噴；一般職業不掉裝。被噴的是原資產，不得複製。此規則尚未寫入 Android 程式。
+
+## ICP 資產帳本防複製
+每件物品使用唯一 canonical asset_id，Canister 管理 owner、裝備狀態、世界掉落、交易託管及 provenance；死亡與拾取使用冪等 update，並發拾取只有一個成功。架構見 [ICP Asset Ledger 防複製規格](NEON_EDEN_ASSET_LEDGER_SECURITY.md)。尚未建立 Canister 或部署測試網。
+
+## 六城 ICP 永久住宅
+新增 [六城住宅與 ICP 功能解鎖規格](NEON_EDEN_HOUSING_DISTRICTS_ICP.md)。六城各一套主要住宅系列，付費購買後永久解鎖該城生活功能；功能非戰力，不影響 PvP、Boss 掉率或 CRED 產出。免費旅舍仍能完整支援主線。住宅尚未接入遊戲程式或收款。
+
+## NEON EDEN Nexus 官網
+新增 [官網、ICP 付款與角色復歸規格](NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md)。首版先逐筆自持錢包付款、Ledger block 核驗；個人 ICP 預存 subaccount 延後至法律與保管風險審查後。Internet Identity 與錢包簽署分開，網站與 Android 的 Principal 一致性必須驗證。官網尚未建立。
+
+## 實作狀態
+本階段新增玩法、資產安全、住宅和營收規格；**沒有新增 Android gameplay source、Canister、網站、真實付款、APK、模擬器截圖或 TANK5 真機測試。** G1-a 原型與 Run #30 APK 基線維持 H21 記錄，不能將新規格說成已完成。
