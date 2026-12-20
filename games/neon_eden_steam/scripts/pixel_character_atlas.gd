@@ -5,8 +5,8 @@ class_name PixelCharacterAtlas
 # Each role has its own silhouette, costume construction and palette.
 # No generated images or external sprite sheets are used.
 
-const WIDTH := 26
-const HEIGHT := 38
+const WIDTH := 52
+const HEIGHT := 76
 const SYMBOLS := ["O", "H", "h", "S", "s", "e", "N", "C", "c", "T", "t",
 	"P", "p", "B", "b", "M", "m", "A", "a", "V", "v"]
 
@@ -28,6 +28,7 @@ static func get_frame(role: String, animation_phase: float = 0.0) -> Array:
 			_draw_auntie(matrix, frame_index)
 		"doctor":
 			_draw_doctor(matrix, frame_index)
+	_add_fine_details(matrix, role, frame_index)
 	return _to_rows(matrix)
 
 
@@ -57,6 +58,14 @@ static func _new_matrix() -> Array:
 
 
 static func _put(matrix: Array, x: int, y: int, symbol: String) -> void:
+	var base_x := x * 2
+	var base_y := y * 2
+	for dy in range(2):
+		for dx in range(2):
+			_fine_put(matrix, base_x + dx, base_y + dy, symbol)
+
+
+static func _fine_put(matrix: Array, x: int, y: int, symbol: String) -> void:
 	if y >= 0 and y < HEIGHT and x >= 0 and x < WIDTH:
 		matrix[y][x] = symbol
 
@@ -236,6 +245,44 @@ static func _draw_auntie(matrix: Array, frame: int) -> void:
 	_put(matrix, 20, 20, "M")
 	_rect(matrix, 8, 25, 3, 2, "T")
 	_rect(matrix, 15, 25, 3, 2, "T")
+
+
+static func _add_fine_details(matrix: Array, role: String, frame: int) -> void:
+	match role:
+		"player":
+			# Hood seams, eye glints, jacket fasteners and cybernetic signal pixels.
+			for point in [Vector2i(17, 8), Vector2i(20, 9), Vector2i(35, 34),
+					Vector2i(38, 39), Vector2i(40, 43), Vector2i(42, 46),
+					Vector2i(19, 30), Vector2i(31, 37), Vector2i(28, 43)]:
+				_fine_put(matrix, point.x, point.y, "t")
+			_fine_put(matrix, 22, 17, "e")
+			_fine_put(matrix, 31, 17, "e")
+			_fine_put(matrix, 39, 42, "M")
+		"kai":
+			# Hair strands, radio grille, scarf stitching and courier satchel clasps.
+			for point in [Vector2i(23, 5), Vector2i(27, 7), Vector2i(31, 5),
+					Vector2i(24, 31), Vector2i(26, 35), Vector2i(32, 37),
+					Vector2i(37, 44), Vector2i(8, 44), Vector2i(9, 47)]:
+				_fine_put(matrix, point.x, point.y, "t")
+			_fine_put(matrix, 39, 28, "M")
+			_fine_put(matrix, 8, 42, "A")
+		"auntie":
+			# Hair ornaments, apron embroidery, woven cuff and market charm.
+			for point in [Vector2i(37, 3), Vector2i(39, 5), Vector2i(41, 7),
+					Vector2i(21, 37), Vector2i(25, 39), Vector2i(29, 41),
+					Vector2i(33, 39), Vector2i(35, 43), Vector2i(18, 46)]:
+				_fine_put(matrix, point.x, point.y, "t")
+			_fine_put(matrix, 24, 19, "e")
+			_fine_put(matrix, 33, 19, "e")
+			_fine_put(matrix, 40, 41, "M")
+		"doctor":
+			# Glasses shine, coat stitching, diagnostic case and medical insignia.
+			for point in [Vector2i(20, 17), Vector2i(22, 17), Vector2i(29, 17),
+					Vector2i(31, 17), Vector2i(16, 31), Vector2i(19, 35),
+					Vector2i(36, 33), Vector2i(39, 39), Vector2i(42, 47)]:
+				_fine_put(matrix, point.x, point.y, "t")
+			_fine_put(matrix, 27, 38, "A")
+			_fine_put(matrix, 40, 51, "M")
 
 
 static func _draw_doctor(matrix: Array, frame: int) -> void:
