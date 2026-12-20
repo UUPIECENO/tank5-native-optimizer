@@ -1,3 +1,25 @@
+# 下一聊天交接｜H40.1 後續任務
+
+請先讀 `docs/GPT_START_HERE.md`、`docs/NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE.md` 及最新工作紀錄，查最新分支 HEAD 和 GitHub Actions。不要要求使用者重述決策或手動編輯程式；不使用任何生圖額度。
+
+## 已落地程式
+- 雨港 16 種 Dual-Grid cardinal edge masks、兩類地表 atlas。
+- Sprite Stacking 多層厚度切片與矩陣四分之一旋轉 helper。
+- 程序高度法線圖、CanvasTexture diffuse／normal／specular、水窪。
+- 三個 PointLight2D 光源及動態亮度。
+- NPC／玩家／調查物件 Y-sort painter order。
+- smoke tests 覆蓋地形、法線、堆疊、旋轉、排序。
+
+## 下一步
+1. 查最新 Godot Core CI 完整狀態／日誌；修正所有 parser／runtime errors。
+2. 用 Godot 4.8 實際開啟雨港並產生 runtime PNG，驗收地形接縫、水窪法線和動態光、人物堆疊與遮擋；不能拿概念圖冒充。
+3. 若能自動截圖，建立 CLI／CI artifact；否則記錄精確 blocker。
+4. 製作真正四／八方向角色原畫與 walk／idle／talk／interact／fishing／combat 影格，不以旋轉正面 sprite 代替。
+5. 擴展雨港可走動空間、碰撞、室內、環境敘事。
+6. 每輪更新首頁、GPT_START_HERE、NEXT_CHAT_PROMPT、PROGRESS、HANDOVER、SCREENSHOT_LOG 和工作紀錄，並回讀確認。
+
+Godot CI success 只代表程式測試；不能代表美術品質驗收。Steam Godot 與 Android/TANK5 工程保持分離。
+
 # H39 下一位 GPT 直接執行提示詞（2026-12-20）
 
 你正在接手 NEON EDEN: AFTERLIGHT。不要要求使用者重述需求或編輯程式。使用者已授權你自主決策，偏好繁體中文、直接結果和少問問題。
