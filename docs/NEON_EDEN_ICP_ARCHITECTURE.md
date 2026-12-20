@@ -47,3 +47,35 @@ Canister 運算、儲存與網路由營運者準備 cycles 支付；不是玩家
 - https://docs.internetcomputer.org/guides/authentication/internet-identity/
 - https://docs.internetcomputer.org/guides/digital-assets/ledgers/
 - https://docs.internetcomputer.org/concepts/cycles/
+
+
+---
+
+## 最新商業化補充（2026-12-20）
+
+### 付款渠道必須分開
+- Google Play 版本：Play 內數位商品／功能原則上使用 Google Play Billing；未符合特定地區及方案例外前，不可從 App 內連到外部 ICP 付款。
+- Direct APK 版本：待台灣法規、錢包供應商、商家帳戶控制權與安全審查完成後，才使用玩家自持錢包的 ICP Ledger 付款。
+- 兩種版本共用商品 SKU／權益資料，但付款驗證器分開；Play build 不能暗中導流外部付款。
+- Google Play 政策：https://support.google.com/googleplay/android-developer/answer/18977446
+- 區塊鏈內容政策：https://support.google.com/googleplay/android-developer/answer/13607354
+
+### ICP 商品付款核驗
+- 先建立 order id、SKU、最終金額、期限、玩家 Principal、memo／reference。
+- 玩家在自持錢包主動簽署付款；不收集私鑰或助記詞。
+- 後端查 ICP Ledger／Index，核對 Ledger ID、收款 Principal／subaccount 或適用的 legacy account、金額、memo、時間和唯一 block index。
+- 一個 Ledger block 只能交付一次權益；重複 callback／重播要冪等。
+- 查詢 ledger fee／decimals，不硬編碼；處理少付、超額、過期、退款和客服案件。
+- ICRC-1 account 型態為 owner Principal + optional 32-byte subaccount；舊式 64 位 hex AccountIdentifier 不能直接當成 ICRC-1 Principal。
+
+### cycles 成本原則
+- ICP Canister 的 compute、storage、messages 需要 cycles；query calls 免費，但 update／storage 會消耗 cycles。
+- 1 GiB 儲存一年約 10T cycles，1T cycles 約 1 XDR（官方文件估算約 US$1.30–1.40；部署時重新核算）。
+- 即時戰鬥留在本機，Canister 只保存角色摘要、社交、世界事件與訂單／權益；cycles 不足時降級線上功能，不影響離線內容。
+- 官方資料：https://docs.internetcomputer.org/concepts/cycles/；https://docs.internetcomputer.org/guides/digital-assets/ledgers/
+
+### 商業原則
+- 先免費序章／Demo，再賣一次性支持者包、角色外觀、公寓裝飾和完成後的故事章節。
+- 不做 Play-to-Earn、代幣提款、付費戰力、賭博抽卡或未經審核的 NFT 市集。
+- DFINITY Developer Grants 截至 2026-09-14 的論壇回覆仍表示暫停且沒有其他當時可用計畫；不可將 grants 當成預算收入：https://forum.dfinity.org/t/buhdda-icp-development-update-and-grant-program-guidance/75633
+- 完整價格假設、收入情境、獲客指標和每階段商業任務見 [NEON EDEN 收益策略報告](NEON_EDEN_MONETIZATION_PLAN.md)。
