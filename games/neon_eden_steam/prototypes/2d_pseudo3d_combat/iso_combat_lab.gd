@@ -5,6 +5,45 @@ extends Node2D
 ## cut-face scenery, procedural normal-lit materials and drawn telegraphs.
 
 const VIEW := Vector2(640.0, 360.0)
+
+class HighResolutionCombatHUD extends Control:
+	var hp_ratio := 1.0
+	var energy_ratio := 1.0
+	var enemy_labels: Array[Dictionary] = []
+	var font: Font
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		font = SystemFont.new()
+		font.font_names = PackedStringArray(["Microsoft JhengHei", "Noto Sans CJK TC", "PingFang TC", "Microsoft YaHei", "Arial"])
+		font.allow_system_fallback = true
+
+	func set_combat_data(hp_value: float, energy_value: float, labels: Array[Dictionary]) -> void:
+		hp_ratio = clampf(hp_value, 0.0, 1.0)
+		energy_ratio = clampf(energy_value, 0.0, 1.0)
+		enemy_labels = labels.duplicate(true)
+		queue_redraw()
+
+	func _draw() -> void:
+		# Two hairline meters only: no panels, feed, headings or key strip.
+		draw_rect(Rect2(14.0, 14.0, 116.0, 3.0), Color("#0B0E17"))
+		draw_rect(Rect2(14.0, 14.0, 116.0 * hp_ratio, 3.0), Color("#FF0055"))
+		draw_rect(Rect2(14.0, 21.0, 116.0, 2.0), Color("#0B0E17"))
+		draw_rect(Rect2(14.0, 21.0, 116.0 * energy_ratio, 2.0), Color("#00F0FF"))
+		for enemy in enemy_labels:
+			var center: Vector2 = enemy["screen_pos"]
+			var title := String(enemy["title"])
+			var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12).x
+			draw_string(font, Vector2(center.x - width * 0.5, center.y - 82.0), title,
+				HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color("#00F0FF"))
+			var hp_bar := Rect2(center.x - 25.0, center.y - 75.0, 50.0, 3.0)
+			draw_rect(hp_bar, Color("#0B0E17"))
+			draw_rect(Rect2(hp_bar.position, Vector2(50.0 * float(enemy["hp_ratio"]), 3.0)), Color("#FF0055"))
+			var break_bar := Rect2(center.x - 25.0, center.y - 70.0, 50.0, 2.0)
+			draw_rect(break_bar, Color("#151B2B"))
+			draw_rect(Rect2(break_bar.position, Vector2(50.0 * float(enemy["stagger_ratio"]), 2.0)), Color("#FFB800"))
+
 const ISO_X := 32.0 # 64 px wide isometric diamond tile
 const ISO_Y := 16.0 # 32 px tall isometric diamond tile
 const PLAYER_SPEED := 3.35
@@ -69,7 +108,7 @@ var _enemies: Array[Dictionary] = []
 var _effects: Array[Dictionary] = []
 var _floaters: Array[Dictionary] = []
 var _rain: Array[Dictionary] = []
-var _font: Font
+var _hud_overlay: Control
 
 var _hp := 100.0
 var _energy := 100.0
@@ -93,9 +132,17 @@ var _message_time := 2.8
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_font = _create_font()
 	_build_sprite_textures()
 	_seed_rain()
+	var hud_layer := CanvasLayer.new()
+	hud_layer.name = "HighResolutionHUDLayer"
+	hud_layer.layer = 20
+	add_child(hud_layer)
+	var hud := HighResolutionCombatHUD.new()
+	hud.name = "HighResolutionCombatHUD"
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud_layer.add_child(hud)
+	_hud_overlay = hud
 	_spawn_enemy(Vector2(2.0, 2.1), "raider", 72.0, "街區獵犬")
 	_enemies[0]["state"] = "windup"
 	_enemies[0]["timer"] = 0.92
@@ -104,6 +151,23 @@ func _ready() -> void:
 	_spawn_enemy(Vector2(4.5, -1.8), "sentinel", 116.0, "鎮暴機兵")
 	set_process(true)
 	queue_redraw()
+	_update_high_resolution_hud()
+
+
+func _update_high_resolution_hud() -> void:
+	if _hud_overlay == null:
+		return
+	var labels: Array[Dictionary] = []
+	for enemy in _enemies:
+		if bool(enemy["dead"]):
+			continue
+		labels.append({
+			"screen_pos": _iso(Vector2(enemy["pos"])),
+			"title": String(enemy["title"]),
+			"hp_ratio": float(enemy["hp"]) / maxf(1.0, float(enemy["max_hp"])),
+			"stagger_ratio": float(enemy["stagger"]) / 100.0
+		})
+	_hud_overlay.call("set_combat_data", _hp / 100.0, _energy / 100.0, labels)
 
 
 func _create_font() -> Font:
@@ -230,6 +294,7 @@ func _process(delta: float) -> void:
 			_instability = 58.0
 			_hp = maxf(1.0, _hp - 12.0)
 			_show_message("神機錯亂結束：系統反噬 -12 HP")
+	_update_high_resolution_hud()
 	queue_redraw()
 
 
