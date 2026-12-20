@@ -55,7 +55,7 @@ CI 所有步驟均成功：Godot 4.8 import、核心 smoke tests、Rainport runt
 - 使用者尚未對 H42.3／H42.4 畫面作最終美術驗收。
 
 ## 新 GPT 第一優先任務
-1. 先查 branch `tank5/9400e-g720mc12-foundation` 的 HEAD 與 Actions，確認 commit `b8775f7683522510d72c2160b11487b1a17643be` 是否有最新 Godot CI。
+1. 先查 branch `tank5/9400e-g720mc12-foundation` 的 HEAD 與 Actions；H42.4 程式 commit `b8775f7683522510d72c2160b11487b1a17643be` 已由 CI #79 驗證，先檢查最新文件 HEAD，再接續下一階段。
 2. 若 CI 失敗，檢查 Godot 4.8 log，修復實際錯誤後再跑；若成功，下載最新戰鬥 artifact 並打開 1280×720 PNG。
 3. 對照使用者新 Palette Lock 和 24×48 人物規格，檢查人物比例、皮膚／服裝辨識度、HUD、攻擊預告與深度排序。
 4. 下一步優先完成全場景 palette mapping、64×32 菱形地磚與建築子模組，之後再拆分戰鬥模組。
