@@ -57,10 +57,18 @@ func _run_tests() -> void:
 	assert(saved_state["schema_version"] == 2, "save schema migration")
 	assert(saved_state.has("companion"), "migration adds future companion profile")
 
+	var world_script := load("res://scripts/rainport_world.gd") as GDScript
+	if world_script == null or not world_script.can_instantiate():
+		printerr("RainportWorld script failed to load")
+		quit(1)
+		return
 	var packed_scene := load("res://scenes/rainport_world.tscn") as PackedScene
 	assert(packed_scene != null, "Rainport playable scene must load")
 	var instance := packed_scene.instantiate()
-	assert(instance != null, "Rainport scene must instantiate")
+	if instance == null or instance.get_script() == null:
+		printerr("Rainport scene has no valid attached script")
+		quit(1)
+		return
 	get_root().add_child(instance)
 	await process_frame
 	instance.queue_free()

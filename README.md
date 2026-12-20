@@ -8,7 +8,7 @@
 - **程式化美術：** [2D 像素美術管線](docs/NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE.md)。
 - **遊戲專案入口：** [games/neon_eden_steam](games/neon_eden_steam/README.md)。
 - **新交接入口：** [GPT_START_HERE.md](docs/GPT_START_HERE.md)；下一位 GPT 先讀這裡，再查最新 Actions。
-- **Godot 初始 CI：** commit `96001583` 對應 Godot Core CI #1 / `50626518629` 成功（官方 Godot 4.8 下載、專案解析及核心 smoke tests）。新場景提交後仍要查後續 CI，不能沿用舊結果。
+- **Godot CI #1：** `50626518629` 的初始規則／存檔測試成功。Godot Core CI #2 / `50627338915` 雖顯示 success，但日誌曾發現 `GameState` script compile error，故不算乾淨驗證；已修正並加上 script-load hard test，待新一輪 CI。
 - **品質實話：** 目前屬第一個可操作開發垂直切片；尚未完成實際視窗截圖走關、手把／Steam Deck 驗收、完整正式美術、Steam 商店頁或收入。不要把 CI 成功當成遊戲品質通過。
 
 ---

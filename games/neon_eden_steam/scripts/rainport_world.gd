@@ -4,6 +4,9 @@ const SCREEN_WIDTH := 320.0
 const SCREEN_HEIGHT := 180.0
 const WORLD_WIDTH := 640.0
 const PLAYER_SPEED := 62.0
+const GameStateScript = preload("res://scripts/game_state.gd")
+
+var _game_state: Node
 
 const PLAYER_ROWS := [
 	"...HHHHHH....",
@@ -60,6 +63,11 @@ var _targets: Array[Dictionary] = [
 
 
 func _ready() -> void:
+	_game_state = get_node_or_null("/root/GameState")
+	if _game_state == null:
+		_game_state = GameStateScript.new()
+		_game_state.name = "GameStateRuntime"
+		add_child(_game_state)
 	_random.randomize()
 	_camera_x = clampf(player_position.x - SCREEN_WIDTH * 0.5, 0.0, WORLD_WIDTH - SCREEN_WIDTH)
 	set_process(true)
@@ -116,7 +124,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_F9:
 			_load_game()
 		KEY_F2:
-			GameState.new_game()
+			_game_state.new_game()
 			_show_message("已開始新的雨港旅程。")
 
 
@@ -335,16 +343,16 @@ func _draw_hud() -> void:
 	draw_rect(Rect2(5, 4, 204, 22), Color("#477e83"), false, 1.0)
 	_screen_text(Vector2(10, 13), "RAINPORT  /  PIER 07", Color("#bde9df"), 7)
 	_screen_text(Vector2(10, 22), "%s   CREDITS %d   ENERGY %d" % [
-		GameState.get_clock_text(), int(GameState.data.get("credits", 0)),
-		int(GameState.data.get("energy", 0))], Color("#8fc6bd"), 6)
-	var clue_count := (GameState.data.get("evidence", []) as Array).size()
+		_game_state.get_clock_text(), int(_game_state.data.get("credits", 0)),
+		int(_game_state.data.get("energy", 0))], Color("#8fc6bd"), 6)
+	var clue_count := (_game_state.data.get("evidence", []) as Array).size()
 	draw_rect(Rect2(250, 4, 65, 22), Color(0.025, 0.06, 0.10, 0.94))
 	draw_rect(Rect2(250, 4, 65, 22), Color("#477e83"), false, 1.0)
 	_screen_text(Vector2(255, 13), "CLUES %d/3" % clue_count, Color("#f0c78f"), 7)
-	_screen_text(Vector2(255, 22), "LV %d" % int(GameState.data.get("level", 1)), Color("#9ed5ca"), 6)
+	_screen_text(Vector2(255, 22), "LV %d" % int(_game_state.data.get("level", 1)), Color("#9ed5ca"), 6)
 
 	draw_rect(Rect2(5, 29, 310, 13), Color(0.02, 0.05, 0.09, 0.88))
-	_screen_text(Vector2(10, 38), GameState.get_objective_text(), Color("#d5e6d9"), 6)
+	_screen_text(Vector2(10, 38), _game_state.get_objective_text(), Color("#d5e6d9"), 6)
 
 	if _message_timer > 0.0:
 		draw_rect(Rect2(13, 145, 294, 17), Color(0.02, 0.05, 0.09, 0.92))
@@ -353,7 +361,7 @@ func _draw_hud() -> void:
 
 	var controls := "WASD/ARROWS MOVE  E TALK/SEARCH  F FISH  R REPAIR  T SOUP  V SELL  F5 SAVE  F9 LOAD"
 	_screen_text(Vector2(6, 177), controls, Color("#9ab7b7"), 5)
-	if String(GameState.data.get("case_status", "")) == "decision":
+	if String(_game_state.data.get("case_status", "")) == "decision":
 		_screen_text(Vector2(190, 55), "1 PUBLISH   2 PROTECT", Color("#ffe0aa"), 7)
 
 
@@ -398,7 +406,7 @@ func _interact() -> void:
 		return
 	if String(target["kind"]) == "evidence":
 		var clue_id := String(target["id"])
-		var result: Dictionary = GameState.record_evidence(clue_id)
+		var result: Dictionary = _game_state.record_evidence(clue_id)
 		if bool(result.get("ok", false)):
 			var reveals := {
 				"relay_log": "中繼站紀錄：七分鐘中斷使用了港務局的舊維修憑證。",
@@ -412,7 +420,7 @@ func _interact() -> void:
 		return
 
 	var npc_id := String(target["id"])
-	GameState.record_conversation(npc_id, 1)
+	_game_state.record_conversation(npc_id, 1)
 	var lines := {
 		"kai": "季衡低聲說：有人用舊維修憑證切斷了中繼站。我只是不想讓無辜的人背鍋。",
 		"auntie_yu": "余姨把熱湯往你這邊推了推：這條街的人都記得那晚的雨，只有監控不記得。",
@@ -426,7 +434,7 @@ func _go_fishing() -> void:
 	if player_position.x < 545.0:
 		_show_message("到最右側的碼頭邊才能釣魚。")
 		return
-	var result: Dictionary = GameState.go_fishing(_random.randi_range(0, 99))
+	var result: Dictionary = _game_state.go_fishing(_random.randi_range(0, 99))
 	if not bool(result.get("ok", false)):
 		_show_message("體力不足，先去余姨的攤位喝碗熱湯。")
 		return
@@ -443,7 +451,7 @@ func _repair_generator() -> void:
 	if player_position.x > 155.0:
 		_show_message("發電機在左側修理舖外。")
 		return
-	var result: Dictionary = GameState.repair_generator()
+	var result: Dictionary = _game_state.repair_generator()
 	if bool(result.get("ok", false)):
 		_show_message("發電機修好了！街區路燈重新亮起，獲得 80 遊戲幣。")
 		_save_game(false)
@@ -457,7 +465,7 @@ func _buy_soup() -> void:
 	if player_position.x < 165.0 or player_position.x > 340.0:
 		_show_message("余姨的熱湯攤位在街區中央。")
 		return
-	var result: Dictionary = GameState.buy_soup()
+	var result: Dictionary = _game_state.buy_soup()
 	if bool(result.get("ok", false)):
 		_show_message("喝完熱湯，恢復 30 點體力。")
 		_save_game(false)
@@ -469,8 +477,8 @@ func _sell_fish() -> void:
 	if player_position.x < 165.0 or player_position.x > 340.0:
 		_show_message("回夜市找余姨出售漁獲。")
 		return
-	var rare := int(GameState.data.get("common_fish", 0)) <= 0
-	var result: Dictionary = GameState.sell_fish(rare)
+	var rare := int(_game_state.data.get("common_fish", 0)) <= 0
+	var result: Dictionary = _game_state.sell_fish(rare)
 	if bool(result.get("ok", false)):
 		_show_message("漁獲售出，獲得 %d 遊戲幣。" % int(result.get("credits_gained", 0)))
 		_save_game(false)
@@ -479,7 +487,7 @@ func _sell_fish() -> void:
 
 
 func _choose_ending(choice: String) -> void:
-	var result: Dictionary = GameState.choose_ending(choice)
+	var result: Dictionary = _game_state.choose_ending(choice)
 	if not bool(result.get("ok", false)):
 		if String(result.get("reason", "")) == "evidence_incomplete":
 			_show_message("先在修理舖、中繼站、診所與碼頭蒐集三項證據。")
@@ -494,7 +502,7 @@ func _choose_ending(choice: String) -> void:
 
 
 func _save_game(show_message: bool = true) -> void:
-	if GameState.save_game():
+	if _game_state.save_game():
 		if show_message:
 			_show_message("旅程已安全存檔。")
 	else:
@@ -502,7 +510,7 @@ func _save_game(show_message: bool = true) -> void:
 
 
 func _load_game() -> void:
-	if GameState.load_game():
+	if _game_state.load_game():
 		_show_message("已讀取上次的雨港旅程。")
 	else:
 		_show_message("找不到存檔，先開始一段新旅程。")

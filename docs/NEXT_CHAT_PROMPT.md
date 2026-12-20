@@ -18,14 +18,15 @@
 - 商城轉蛋只消耗遊戲內賺取的貨幣，特色外觀為主；禁止付費抽卡、付費抽券與 Pay-to-Win。
 
 ## 已建置內容（必須先驗證）
-- 初始 Godot CI #1 / `50626518629` success，驗證官方 Godot 4.8 下載、匯入解析與當時的核心規則 smoke tests。
-- Rainport scene / `scripts/rainport_world.gd` 是新加入的可操作場景；本次提交後 CI 尚待查結果，不能把初始 #1 當作它的驗證。
+- 初始 Godot CI #1 / `50626518629` success，驗證官方 Godot 4.8 下載、匯入解析與核心規則 smoke tests。
+- Godot Core CI #2 / `50627338915` 顯示 success，但日誌中發現 `Identifier not found: GameState`；該測試並未因腳本載入錯誤而失敗，因此不算有效場景驗證。最新修正以 Node path 取得 autoload，並新增 GDScript load hard test；接手時查修正 commit 後的 CI。
+- Rainport 主場景：`scenes/rainport_world.tscn`，控制與繪圖：`scripts/rainport_world.gd`。
 - 控制：WASD/方向鍵、E、F、R、T、V、1、2、F5、F9。
 - 第一案：relay log／cargo manifest／clinic record 三線索；公開證據或保護診所兩結局；釣魚／打撈／修理／熱湯／經濟／NPC 關係／存檔。
 - 初始程式化畫面示範只屬對話中的視覺方向預覽，非 repo 資產、非 runtime 截圖。
 
 ## 立即執行
-1. 查最新 commit 與 CI，修正所有 parse/test error；不要只看 workflow 名稱。
+1. 查最新 commit 與 CI，確認 RainportWorld script `can_instantiate()` 通過、scene attached script 非空、所有 smoke test 無 compile error；不要只看 workflow 名稱。
 2. 取得實際 runtime 畫面，核對解析度、字體、HUD、角色大小、互動距離和地圖行走區。
 3. 改善像素 sprite：四方向逐格動畫、頭髮／外套／義肢／背包／鞋靴，NPC 具有明顯不同輪廓。
 4. 將場景分拆成可重用 tiles／模組；完成室內、診所、貨櫃、夜市、舊信號塔；加入碰撞和 NPC 日程。

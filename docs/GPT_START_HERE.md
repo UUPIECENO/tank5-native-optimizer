@@ -23,6 +23,7 @@
 - 代碼入口：`games/neon_eden_steam/scripts/rainport_world.gd`、`game_rules.gd`、`game_state.gd`；測試 `tests/smoke_test.gd`。
 
 ### CI／證據
+- Godot Core CI #2 / `50627338915` 雖顯示 success，完整 job log 有 `Identifier not found: GameState` script compile error；原 smoke test 沒有 fail-fast，因此不能列為乾淨驗證。最新提交已改為 scene 透過 `/root/GameState` 取得 Autoload，測試會在 `GDScript.can_instantiate()` 失敗時 `quit(1)`。新 CI 必須重新確認。
 - commit `96001583affe9aeff5d5db37a59a7d7c0570a1e2) 的 Godot Core CI #1 / run ID `50626518629` success：Godot 4.8 stable 下載、專案解析、核心 smoke test 全通過。這是第一批邏輯／存檔測試，不是目前新雨港場景走關驗收。
 - 同 commit TANK 5 validation #615 success。
 - 新的可操作場景和文件更新後要重新查最新 Godot CI。明確區分：解析／單元測試／場景執行／實際截圖／完整走關／真機手把。

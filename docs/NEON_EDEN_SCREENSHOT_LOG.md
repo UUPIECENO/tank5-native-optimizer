@@ -1,6 +1,7 @@
 # H39 畫面證據與程式化預覽（2026-12-20）
 
 - **對話預覽（非遊戲執行截圖）：** 本輪使用 Python 程式在 320×180 邏輯畫布上繪製像素風雨港街景，再放大為 1280×720；包含修理舖、余姨夜市、診所、貨櫃、路面反光、雨勢與像素人物。這證明不使用生圖額度也能做出程式化畫面，但該 PNG 尚未存入 repo，也不是 Godot runtime 證據。
+- **Godot Core CI #2 / `50627338915`：** 雖然 workflow 狀態為 success，完整 job log 有 `Identifier not found: GameState`，不算有效場景通過；已新增修正與 fail-fast 測試，待新 CI。
 - **Godot 新場景：** `games/neon_eden_steam/scenes/rainport_world.tscn` 和 `scripts/rainport_world.gd` 已新增；待本次提交 CI 和實際運行截圖驗收。
 - **初始 Godot CI #1：** `50626518629` success；它在新場景建立前執行，不可拿來證明新場景實際顯示成功。
 - **仍缺：** Godot 執行視窗完整截圖／錄影、走過全地圖、完整兩結局走關、Steam 控制器、Steam Deck、TANK5 真機／手把。

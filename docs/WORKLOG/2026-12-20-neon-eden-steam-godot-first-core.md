@@ -21,3 +21,9 @@
 
 ## 發行決策
 採買斷遊戲＋免費 Demo；先做離線完整核心遊戲。Steam Direct Fee 為 US$100／App，至少 US$1,000 Adjusted Gross Revenue 才可回收；首款上架有 21 天等待期，Coming Soon 至少兩週。遊戲品質達可公開 Demo 後才進入帳戶與付款程序，現在不需要付款。
+
+
+## CI 日誌深入檢查與修正
+- Godot Core CI #2 / `50627338915` 雖然 job 顯示 success，但讀取完整 logs 後發現 RainportWorld 在第 119 行因測試模式下 Autoload 不可見而報 `Identifier not found: GameState`。當時 smoke test 仍打印 PASS，代表測試設計不足。
+- 已將場景改為先取得 `/root/GameState`，若不存在則建立獨立 runtime state node；新增 GDScript `can_instantiate()` fail-fast 檢查與 scene attached script 檢查。
+- 修正後的 CI 尚未完成；不得回報為通過，需以新 run 的實際日誌為準。
