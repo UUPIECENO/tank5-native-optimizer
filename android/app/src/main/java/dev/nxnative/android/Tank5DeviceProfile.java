@@ -39,6 +39,26 @@ final class Tank5DeviceProfile {
         return g.contains("G720") || g.contains("IMMORTALIS-G720");
     }
 
+    /** Exact device-model check; avoid classifying other G720 phones as a TANK 5. */
+    static boolean isTank5Model(String manufacturer, String model) {
+        String m = normalize(model);
+        String f = normalize(manufacturer);
+        return m.contains("TANK-5") || (f.contains("8849") && m.contains("TANK5"));
+    }
+
+    /** Human-readable, evidence-aware summary for a diagnostic report. */
+    static String diagnosticSummary(String manufacturer, String model, String socRaw, String gpuName) {
+        if (!isTank5Model(manufacturer, model)) return "not identified as 8849 TANK 5";
+        boolean socOk = isDimensity9400e(socRaw);
+        boolean gpuOk = isG720(gpuName);
+        StringBuilder out = new StringBuilder("8849 TANK 5 model");
+        out.append(" · SoC ").append(socOk ? "Dimensity 9400e confirmed" : "not confirmed (" + (socRaw == null || socRaw.isEmpty() ? "not reported" : socRaw) + ")");
+        out.append(" · GPU ").append(gpuOk ? "Immortalis-G720 family reported" : (gpuName == null || gpuName.isEmpty() ? "not reported" : gpuName));
+        if (gpuOk && !reportsMc12(gpuName)) out.append(" · MC12 core count not exposed by renderer");
+        else if (reportsMc12(gpuName)) out.append(" · MC12 explicitly reported");
+        return out.toString();
+    }
+
     /** Exact target identity when the OS exposes the SoC; GPU fallback is family-only. */
     static boolean isTank5Target(String socRaw, String gpuName) {
         return isDimensity9400e(socRaw) && isG720(gpuName);
