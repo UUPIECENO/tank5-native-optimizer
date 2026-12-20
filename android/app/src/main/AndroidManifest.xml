@@ -73,6 +73,13 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay" />
+        <!-- NEON EDEN is isolated from the Switch native GameActivity and renderer. -->
+        <activity
+            android:name=".NeonEdenActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:theme="@style/Theme.Banana" />
         <activity
             android:name=".MainActivity"
             android:theme="@style/Theme.Banana"
