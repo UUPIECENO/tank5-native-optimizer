@@ -1,3 +1,17 @@
+# H41.1｜雨港美術重做版已執行並產生真實截圖（2026-12-20）
+
+**上一版美術已被使用者退回；本輪已實際修改，而不是只補企劃文件。**
+
+- Godot Core CI #22 / [50630934200](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50630934200)：**success**，專案解析、smoke tests、Xvfb/OpenGL 啟動、runtime screenshot 擷取與上傳全部成功。
+- Source commit：`e77d5ff9a21571d21c759dfa207969108bae3d9b`。
+- Screenshot artifact：[`NEON-EDEN-Rainport-Runtime-Screenshot` #17367737480](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50630934200/artifacts/17367737480)。
+- 原始 PNG：320×180，SHA-256 `5ac8bc39aa5022b1ea4ee2652de9b91fa990d34c907fa331455a2b890cdf963e`。
+- 本輪視覺改動：四名角色改成 26×38 像素、四格步行姿態與角色獨立色盤；角色以快取貼圖加堆疊切片渲染；雨港店面增加側牆透視、屋頂、窗框、窗光、雨棚、招牌、工具／貨架／貨櫃細節；HUD 收斂；Dual-Grid 路面恢復。
+- **視覺狀態：明顯改善中的原型，仍未取得使用者最終美術驗收。** 目前仍需四／八方向專屬角色原畫、更多動作、建築模組化、室內／巷弄、材質細節和氛圍 polish。禁止稱為最終商業品質。
+- 下一輪截圖流程已升級，會同時保存原始 PNG 與 4× nearest-neighbor 預覽。
+- 不使用 ImageGen，不消耗生圖額度。
+
+
 # H41｜美術驗收退回，雨港角色與街景重新設計（2026-12-20）
 
 **使用者驗收：H40.2 上一張雨港畫面不合格。** 原因是建築過度矩形化、人物尺寸和輪廓不足、道路材質簡化、HUD 遮擋場景。CI 成功只證明程式可執行，不代表美術通過。
