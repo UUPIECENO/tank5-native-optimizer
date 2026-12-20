@@ -487,3 +487,34 @@ TANK5 Native Optimizer 是 **Android 手機端 Switch 原生遊戲執行與管�
 - `747b080cc96dcaaf90481a75eedd9b571583ef1f`：新增掌上主機體驗流程 SVG，供 GitHub 首頁查看。
 
 本階段修改後的完整 APK 尚待最新 Actions 結果；實體 TANK5 搖桿測試尚未執行。
+
+
+## 11. 最新建置與驗收狀態（2026-12-20）
+
+### 11.1 控制器自動隱藏修改版已完成雲端建置
+
+- GitHub Actions： [run #21 / 50593002252](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)
+- Source commit：`bca577d2eeceb753e694a479e9664cf83875126c`
+- Artifact ID：`17352433479`（`TANK5-Native-Optimizer-Full-APK`）
+- Package：`dev.nxnative.android.tank5`；versionName：`0.1.2`
+- APK SHA-256：`728afb3cf98462d871ae63d82d69588f4297029d29d38bf22cc6fa95e0135733`
+- APK bytes：142,077,466（約 136 MiB）
+- CI 已成功完成真實 Android Prepare engine、Gradle ARM64 APK、Prepare assets 檢查、zipalign、APK v2 signature、套件與版本核對、SHA-256 與 artifact upload。
+- 16 個 ARM64 shared libraries 的所有 ELF PT_LOAD segment 均為 `0x4000`，即 16 KB 對齊。
+
+### 11.2 驗證邊界
+
+這代表雲端已成功產出包含控制器連線即隱藏修改的完整 debug APK。**不代表已在 8849 TANK 5 真機成功安裝或執行遊戲。** 以下仍待真機驗收：
+
+- USB-C 有線及 Bluetooth 控制器是否都能被 Android 偵測並分配給遊戲玩家。
+- Auto 模式是否在分配玩家後立即隱藏虛擬按鍵；最後一支控制器斷線後是否恢復。
+- Auto／On／Off 與同時觸控模式是否都符合設定。
+- XCI／NSP 匯入、Prepare、遊戲啟動、畫面、音訊、觸控、存檔及至少 10 分鐘穩定性。
+
+### 11.3 下一階段優先工作
+
+1. 在 TANK5 真機驗證 run #21 APK，先保存使用者資料並避免因簽章不相容而要求直接解除安裝。
+2. 完成 Home 的「加入遊戲」新手引導：選檔、格式辨識、keys／空間檢查、direct 或 .nup 路徑說明、Prepare 進度、取消與重試。
+3. 建立完整 zh-TW／en App UI 字串資源；App 語言與 Switch 遊戲語言分離。
+4. 將狀態、下一步、錯誤解釋和救援呈現成 Cyberpunk Forge 資訊卡；不顯示虛構進度或效能數字。
+
