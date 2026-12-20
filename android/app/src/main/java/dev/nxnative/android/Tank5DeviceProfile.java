@@ -74,6 +74,14 @@ final class Tank5DeviceProfile {
         return isG720(g) && (g.contains("MC12") || g.contains("12-CORE") || g.contains("12CORE"));
     }
 
+    /**
+     * Automatic custom-driver installation stays disabled on the TANK 5 until this exact
+     * device has passed real Vulkan/gameplay validation. Manual driver selection remains available.
+     */
+    static boolean allowAutomaticMaliSx2(String manufacturer, String model, String socRaw, String gpuName) {
+        return !isTank5Model(manufacturer, model) && !isTank5Target(socRaw, gpuName);
+    }
+
     /** Human-readable identity without inventing an unreported core count. */
     static String describe(String socRaw, String gpuName) {
         String soc = friendlySoc(socRaw);
