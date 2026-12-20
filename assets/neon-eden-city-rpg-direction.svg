@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">NEON EDEN AFTERLIGHT 原創 2D 開放城市 RPG</title>
+<desc id="desc">城市探索、任務多解法、角色義體構築、城市選擇後果、公寓生活和 ICP 全球連線的設計圖，屬於企劃示意圖，不是遊戲截圖。</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#180d2d"/></linearGradient>
+ <linearGradient id="cy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e5c5"/><stop offset="1" stop-color="#32aaff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#42e8dc"/></marker>
+</defs>
+<rect width="1200" height="680" rx="28" fill="url(#bg)"/>
+<g opacity=".12" stroke="#51d8e6"><path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/><path d="M100 0V680M200 0V680M300 0V680M400 0V680M500 0V680M600 0V680M700 0V680M800 0V680M900 0V680M1000 0V680M1100 0V680"/></g>
+<text x="60" y="62" fill="#f4fbff" font-size="32" font-family="Arial,sans-serif" font-weight="700">NEON EDEN : AFTERLIGHT</text>
+<text x="62" y="94" fill="#7bdedb" font-size="17" font-family="Arial,sans-serif">ORIGINAL 2D OPEN-CITY RPG · ANDROID NATIVE · DESIGN DIAGRAM</text>
+<rect x="60" y="130" width="1080" height="120" rx="18" fill="#101f32" stroke="#2ecfc5" stroke-width="2"/>
+<text x="90" y="168" fill="#8df5e8" font-size="18" font-family="Arial,sans-serif" font-weight="700">A CITY THAT FEELS ALIVE</text>
+<g fill="#eaf7ff" font-family="Arial,sans-serif" font-size="21" font-weight="700"><text x="90" y="210">Explore districts</text><text x="390" y="210">Meet people &amp; gather intel</text><text x="770" y="210">Choose your approach</text></g>
+<path d="M290 192H370M700 192H750" stroke="#42e8dc" stroke-width="3" marker-end="url(#a)"/>
+<g>
+ <rect x="60" y="300" width="240" height="145" rx="18" fill="#10283a" stroke="#28d6c7" stroke-width="2"/>
+ <text x="85" y="338" fill="#73f5e3" font-size="18" font-family="Arial,sans-serif" font-weight="700">MISSION APPROACH</text><text x="85" y="379" fill="#fff" font-size="21" font-family="Arial,sans-serif">Stealth · Hack</text><text x="85" y="412" fill="#fff" font-size="21" font-family="Arial,sans-serif">Talk · Fight</text>
+ <rect x="345" y="300" width="240" height="145" rx="18" fill="#211735" stroke="#bd5aff" stroke-width="2"/>
+ <text x="370" y="338" fill="#db9aff" font-size="18" font-family="Arial,sans-serif" font-weight="700">BUILD YOURSELF</text><text x="370" y="379" fill="#fff" font-size="21" font-family="Arial,sans-serif">Cyberware · Skills</text><text x="370" y="412" fill="#fff" font-size="21" font-family="Arial,sans-serif">Weapons · Mods</text>
+ <rect x="630" y="300" width="240" height="145" rx="18" fill="#2a1b27" stroke="#ffae54" stroke-width="2"/>
+ <text x="655" y="338" fill="#ffc17b" font-size="18" font-family="Arial,sans-serif" font-weight="700">CITY CONSEQUENCES</text><text x="655" y="379" fill="#fff" font-size="21" font-family="Arial,sans-serif">Factions · Heat</text><text x="655" y="412" fill="#fff" font-size="21" font-family="Arial,sans-serif">NPCs · Districts</text>
+ <rect x="915" y="300" width="225" height="145" rx="18" fill="#142338" stroke="#49aaff" stroke-width="2"/>
+ <text x="940" y="338" fill="#8dcaff" font-size="18" font-family="Arial,sans-serif" font-weight="700">LIVE IN THE CITY</text><text x="940" y="379" fill="#fff" font-size="21" font-family="Arial,sans-serif">Apartment · Radio</text><text x="940" y="412" fill="#fff" font-size="21" font-family="Arial,sans-serif">Friends · Workshop</text>
+</g>
+<g fill="none" stroke="#42e8dc" stroke-width="3" marker-end="url(#a)"><path d="M300 372H335"/><path d="M585 372H620"/><path d="M870 372H905"/><path d="M1028 455V500H180V455"/></g>
+<rect x="60" y="520" width="1080" height="100" rx="18" fill="#0d1c2e" stroke="#a64dff" stroke-width="2"/>
+<text x="90" y="558" fill="#d99cff" font-size="18" font-family="Arial,sans-serif" font-weight="700">OPTIONAL ICP / DFINITY ONLINE WORLD</text>
+<text x="90" y="592" fill="#ecf7ff" font-size="20" font-family="Arial,sans-serif">Identity · Cloud Save · Friends · Guilds · Global Events · Cosmetic Store</text>
+<text x="1138" y="654" text-anchor="end" fill="#9ab0c3" font-size="13" font-family="Arial,sans-serif">DESIGN CONCEPT — NOT AN IN-GAME SCREENSHOT</text>
+</svg>
