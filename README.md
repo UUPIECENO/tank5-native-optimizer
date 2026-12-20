@@ -51,6 +51,12 @@ See [TANK 5 engineering and validation notes](docs/TANK5_9400E_G720_MC12.md). Th
 
 ---
 
+## TANK5 0.1.2 field-test dashboard
+
+The 0.1.2 build adds a dedicated **TANK5 Control Center** under Settings → Help. It shows the phone/SoC/GPU identity, available RAM, selected Vulkan driver, last collected Vulkan readiness summary, Android thermal status and battery-cell temperature. It also opens the full Vulkan Readiness check and the standalone graphics self-test, and can copy/share a complete diagnostic report.
+
+The screen is evidence-aware: it distinguishes renderer-reported GPU information from SoC-inferred Immortalis-G720 information, never claims to read GPU-die temperature from battery telemetry, and keeps the system Vulkan driver as the safe default until TANK5 game testing is completed. It does not automatically enable MaliSX2 or experimental PanVK.
+
 ## TANK5-specific behavior
 
 - **Device identity:** recognizes MT6989T-e / MT6989T as Dimensity 9400e, distinguishes MT6989 (Dimensity 9300) and MT6991 (Dimensity 9400), and never infers MC12 from a generic G720 renderer string.
