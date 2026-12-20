@@ -37,6 +37,12 @@ jobs:
           chmod +x Godot_v4.8-stable_linux.x86_64
           ./Godot_v4.8-stable_linux.x86_64 --version
 
+      - name: Install Xvfb and Vulkan software renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 fonts-noto-cjk
+          find /usr/share/vulkan/icd.d -maxdepth 1 -iname '*lvp*.json' -print
+
       - name: Import and parse project
         run: |
           export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -iname '*lvp*.json' -print -quit)"
@@ -48,12 +54,6 @@ jobs:
           export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -iname '*lvp*.json' -print -quit)"
           test -n "$VK_ICD_FILENAMES"
           timeout 30s ./Godot_v4.8-stable_linux.x86_64 --headless --path games/neon_eden_steam --script res://tests/smoke_test.gd
-
-      - name: Install virtual display and software OpenGL
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers libvulkan1 fonts-noto-cjk
-          find /usr/share/vulkan/icd.d -maxdepth 1 -iname '*lvp*.json' -print
 
       - name: Capture Rainport runtime screenshot
         env:
