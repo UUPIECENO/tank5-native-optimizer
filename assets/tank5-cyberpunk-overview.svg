@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">TANK5 Native Optimizer — Cyberpunk Forge</title>
+  <desc id="desc">A cyberpunk-inspired product overview showing a rugged phone, diagnostic cards, a GPU status display and a glowing neon interface.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060916"/>
+      <stop offset=".55" stop-color="#0b1226"/>
+      <stop offset="1" stop-color="#160d2b"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#68f3ff"/>
+      <stop offset="1" stop-color="#118dbd"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a86bff"/>
+      <stop offset="1" stop-color="#5d35b9"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd18a"/>
+      <stop offset="1" stop-color="#ff8e3d"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#27324a"/>
+      <stop offset=".5" stop-color="#0a1020"/>
+      <stop offset="1" stop-color="#32304b"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#1e4770" stroke-width="1" opacity=".35"/>
+      <circle cx="0" cy="0" r="1.5" fill="#45dfff" opacity=".45"/>
+    </pattern>
+    <filter id="glowC" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowV" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="screen">
+      <rect x="790" y="94" width="260" height="454" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#grid)"/>
+  <path d="M0 478L180 390 280 425 420 310 520 360 650 255" fill="none" stroke="#1c8eb4" stroke-width="2" opacity=".25"/>
+  <path d="M0 520L170 434 280 468 420 355 520 408 650 302" fill="none" stroke="#9a5cff" stroke-width="2" opacity=".18"/>
+  <path d="M0 574H1280" stroke="#37e9ff" stroke-width="2" opacity=".18"/>
+  <g opacity=".35" fill="#111b32" stroke="#315171" stroke-width="2">
+    <path d="M1100 0h42v270h-42zM1155 0h70v340h-70zM1238 0h42v230h-42z"/>
+    <path d="M0 255h44v220H0zM55 310h60v165H55zM128 220h28v255h-28z"/>
+  </g>
+  <g fill="#43eaff" opacity=".7">
+    <circle cx="1105" cy="80" r="3"/><circle cx="1180" cy="125" r="3"/><circle cx="1220" cy="70" r="2"/>
+    <circle cx="80" cy="320" r="3"/><circle cx="145" cy="278" r="2"/><circle cx="1040" cy="590" r="2"/>
+  </g>
+  <g transform="translate(74 90)">
+    <path d="M0 0h80l-14 10H0z" fill="url(#cyan)"/>
+    <text x="0" y="67" fill="#43eaff" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="5">DEVICE-FOCUSED ANDROID TOOL</text>
+    <text x="0" y="142" fill="#f2f8ff" font-family="Arial,sans-serif" font-size="58" font-weight="800">TANK5</text>
+    <text x="0" y="200" fill="#f2f8ff" font-family="Arial,sans-serif" font-size="42" font-weight="700">NATIVE OPTIMIZER</text>
+    <text x="2" y="249" fill="#9bb4d0" font-family="Arial,sans-serif" font-size="23">9400e · Immortalis-G720</text>
+    <g transform="translate(0 284)">
+      <rect width="302" height="48" rx="12" fill="#0c2134" stroke="#2ddcf6" stroke-width="1.5"/>
+      <circle cx="23" cy="24" r="6" fill="#40e7ff" filter="url(#glowC)"/>
+      <text x="43" y="31" fill="#c9faff" font-family="Arial,sans-serif" font-size="17" font-weight="700">CYBERPUNK FORGE UI</text>
+    </g>
+    <g transform="translate(0 352)" font-family="Arial,sans-serif">
+      <text x="0" y="0" fill="#eaf4ff" font-size="20" font-weight="700">手機端專屬工具</text>
+      <text x="0" y="33" fill="#9bb4d0" font-size="16">硬體辨識 · Vulkan 診斷 · 遊戲管理</text>
+      <text x="0" y="60" fill="#9bb4d0" font-size="16">安全驅動策略 · 真機效能分析</text>
+    </g>
+  </g>
+  <g transform="rotate(-3 920 320)">
+    <rect x="767" y="64" width="306" height="524" rx="42" fill="#03050d" stroke="#53647e" stroke-width="5"/>
+    <rect x="779" y="76" width="282" height="500" rx="34" fill="url(#phone)" stroke="#152a43" stroke-width="2"/>
+    <g clip-path="url(#screen)">
+      <rect x="790" y="94" width="260" height="454" fill="#080d1c"/>
+      <rect x="790" y="94" width="260" height="454" fill="url(#grid)" opacity=".6"/>
+      <rect x="808" y="114" width="224" height="42" rx="9" fill="#101d33" stroke="#23607a"/>
+      <text x="824" y="141" fill="#eaf6ff" font-family="Arial,sans-serif" font-size="18" font-weight="700">TANK5 CONTROL</text>
+      <text x="824" y="177" fill="#42eaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">SYSTEM TELEMETRY</text>
+      <rect x="808" y="188" width="224" height="74" rx="12" fill="#101d33" stroke="#2a5470"/>
+      <text x="824" y="211" fill="#9db4cd" font-family="Arial,sans-serif" font-size="11">SOC IDENTIFICATION</text>
+      <text x="824" y="236" fill="#f3f8ff" font-family="Arial,sans-serif" font-size="19" font-weight="700">DIMENSITY 9400e</text>
+      <text x="824" y="251" fill="#42eaff" font-family="Arial,sans-serif" font-size="10">MT6989T-e · ARM64</text>
+      <g transform="translate(808 276)">
+        <rect width="105" height="78" rx="11" fill="#101d33" stroke="#23627d"/>
+        <rect x="119" width="105" height="78" rx="11" fill="#17132d" stroke="#7145aa"/>
+        <text x="13" y="20" fill="#91a9c8" font-family="Arial,sans-serif" font-size="10">GPU FAMILY</text>
+        <text x="13" y="44" fill="#43eaff" font-family="Arial,sans-serif" font-size="17" font-weight="700">G720</text>
+        <text x="13" y="62" fill="#91a9c8" font-family="Arial,sans-serif" font-size="10">MC12 needs proof</text>
+        <text x="132" y="20" fill="#aa9ad0" font-family="Arial,sans-serif" font-size="10">DRIVER</text>
+        <text x="132" y="44" fill="#c79bff" font-family="Arial,sans-serif" font-size="15" font-weight="700">SYSTEM</text>
+        <text x="132" y="62" fill="#aa9ad0" font-family="Arial,sans-serif" font-size="10">SAFE DEFAULT</text>
+      </g>
+      <rect x="808" y="368" width="224" height="67" rx="11" fill="#101d33" stroke="#235b75"/>
+      <text x="824" y="390" fill="#9db4cd" font-family="Arial,sans-serif" font-size="10">VULKAN READINESS</text>
+      <path d="M824 412h188" stroke="#263a57" stroke-width="8" stroke-linecap="round"/>
+      <path d="M824 412h126" stroke="url(#cyan)" stroke-width="8" stroke-linecap="round" filter="url(#glowC)"/>
+      <text x="824" y="428" fill="#d8faff" font-family="Arial,sans-serif" font-size="10">CHECK REQUIRED · REAL DEVICE DATA</text>
+      <rect x="808" y="449" width="224" height="42" rx="10" fill="#0d2c3c" stroke="#35e5ff"/>
+      <text x="920" y="476" text-anchor="middle" fill="#c8fbff" font-family="Arial,sans-serif" font-size="13" font-weight="700">RUN DIAGNOSTICS</text>
+      <rect x="808" y="503" width="105" height="31" rx="8" fill="#2a1b48" stroke="#9a68ff"/>
+      <rect x="927" y="503" width="105" height="31" rx="8" fill="#332414" stroke="#ffb45c"/>
+      <text x="860" y="523" text-anchor="middle" fill="#d7c6ff" font-family="Arial,sans-serif" font-size="10">VULKAN</text>
+      <text x="980" y="523" text-anchor="middle" fill="#ffe1b8" font-family="Arial,sans-serif" font-size="10">THERMAL</text>
+    </g>
+    <rect x="882" y="84" width="76" height="9" rx="5" fill="#03050b"/>
+    <circle cx="973" cy="88" r="4" fill="#243851"/>
+  </g>
+  <g transform="translate(1124 150)" filter="url(#glowV)">
+    <path d="M32 0l8 26 26 8-26 8-8 26-8-26L0 34l24-8z" fill="#a86bff"/>
+    <path d="M83 85l5 16 16 5-16 5-5 16-5-16-16-5 16-5z" fill="#43eaff"/>
+  </g>
+  <path d="M72 601H1208" stroke="#2b5274" stroke-width="1" opacity=".7"/>
+  <text x="74" y="620" fill="#6f8eaa" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">ENGINEERING STATUS FIRST · NO FAKE FPS · NO UNSAFE DRIVER AUTO-SWITCH</text>
+</svg>
