@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980" role="img" aria-labelledby="t d">
+<title id="t">NEON EDEN 六城領主戰與經濟系統設計圖</title>
+<desc id="d">六座原創城市各自的城市特色、Boss與公會攻城，城主NPC商店遊戲幣稅收分配，以及有限遊戲幣來源和消耗的設計示意圖。不是實際遊戲畫面。</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071322"/><stop offset="1" stop-color="#1b1031"/></linearGradient>
+<linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00e3c4"/><stop offset="1" stop-color="#279fff"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#874dff"/><stop offset="1" stop-color="#dc50ff"/></linearGradient>
+</defs>
+<rect width="1440" height="980" rx="30" fill="url(#bg)"/>
+<g opacity=".1" stroke="#42c9df"><path d="M0 100H1440M0 200H1440M0 300H1440M0 400H1440M0 500H1440M0 600H1440M0 700H1440M0 800H1440M0 900H1440"/><path d="M100 0V980M200 0V980M300 0V980M400 0V980M500 0V980M600 0V980M700 0V980M800 0V980M900 0V980M1000 0V980M1100 0V980M1200 0V980M1300 0V980"/></g>
+<text x="58" y="70" fill="#f3fbff" font-family="Arial,sans-serif" font-size="36" font-weight="700">NEON EDEN : SIX CITY SIEGE &amp; ECONOMY</text>
+<text x="60" y="108" fill="#88e7df" font-family="Arial,sans-serif" font-size="19">DESIGN OVERVIEW · NOT AN IN-GAME SCREENSHOT · 2026-12-20</text>
+<g font-family="Arial,sans-serif">
+<g>
+<rect x="55" y="155" width="420" height="170" rx="18" fill="#10283a" stroke="#36cabc" stroke-width="2"/>
+<text x="82" y="198" fill="#89f3e5" font-size="24" font-weight="700">RAINPORT · 雨港市</text><text x="82" y="242" fill="#f4f8ff" font-size="20">自由港／藥水／貨運</text><text x="82" y="283" fill="#a5d6e9" font-size="19">Boss：深潮巨匣</text>
+</g>
+<g>
+<rect x="510" y="155" width="420" height="170" rx="18" fill="#2b1c2a" stroke="#ffae58" stroke-width="2"/>
+<text x="537" y="198" fill="#ffc27b" font-size="24" font-weight="700">IRONWAKE · 鐵潮城</text><text x="537" y="242" fill="#f4f8ff" font-size="20">鍛造／武器／義體</text><text x="537" y="283" fill="#f2c3a1" font-size="19">Boss：熔爐君王</text>
+</g>
+<g>
+<rect x="965" y="155" width="420" height="170" rx="18" fill="#15243b" stroke="#4baaff" stroke-width="2"/>
+<text x="992" y="198" fill="#9bd4ff" font-size="24" font-weight="700">CROWNMIST · 冠霧城</text><text x="992" y="242" fill="#f4f8ff" font-size="20">企業高層／情報／駭入</text><text x="992" y="283" fill="#b3caee" font-size="19">Boss：天衡監理體</text>
+</g>
+<g>
+<rect x="55" y="350" width="420" height="170" rx="18" fill="#1b2d2a" stroke="#7edb9d" stroke-width="2"/>
+<text x="82" y="393" fill="#a3ffc0" font-size="24" font-weight="700">GLASSGARDEN · 玻璃庭市</text><text x="82" y="437" fill="#f4f8ff" font-size="20">生物科技／藥劑／抗性</text><text x="82" y="478" fill="#b3edc8" font-size="19">Boss：無日女王</text>
+</g>
+<g>
+<rect x="510" y="350" width="420" height="170" rx="18" fill="#2c2429" stroke="#ec8b8b" stroke-width="2"/>
+<text x="537" y="393" fill="#ffa6a6" font-size="24" font-weight="700">ASHENWAKE · 灰潮城</text><text x="537" y="437" fill="#f4f8ff" font-size="20">社區／醫療／平價生活</text><text x="537" y="478" fill="#efc5c5" font-size="19">Boss：疫巢守母</text>
+</g>
+<g>
+<rect x="965" y="350" width="420" height="170" rx="18" fill="#221d38" stroke="#b48cff" stroke-width="2"/>
+<text x="992" y="393" fill="#d2b5ff" font-size="24" font-weight="700">NULLSIGNAL · 失訊城</text><text x="992" y="437" fill="#f4f8ff" font-size="20">地下資料／稀有刻印</text><text x="992" y="478" fill="#d6c6f6" font-size="19">Boss：回聲編譯者</text>
+</g>
+</g>
+<rect x="55" y="555" width="1330" height="160" rx="20" fill="#111f34" stroke="url(#purple)" stroke-width="2"/>
+<text x="88" y="600" fill="#d9aaff" font-family="Arial,sans-serif" font-size="25" font-weight="700">GUILD SIEGE · THREE PHASES</text>
+<g fill="#f2f6ff" font-family="Arial,sans-serif" font-size="21">
+<text x="100" y="658">01 情報與後勤</text><text x="510" y="658">02 外圍突破／城市節點</text><text x="1000" y="658">03 領主核心</text>
+</g>
+<g stroke="#63e7dc" stroke-width="3" fill="none"><path d="M300 650H475M825 650H965"/></g>
+<rect x="55" y="750" width="640" height="155" rx="20" fill="#102c3b" stroke="#2bd8c9" stroke-width="2"/>
+<text x="88" y="794" fill="#8ef5e6" font-family="Arial,sans-serif" font-size="24" font-weight="700">CASTLE LORD NPC SERVICE TAX</text>
+<text x="88" y="839" fill="#fff" font-family="Arial,sans-serif" font-size="21">3% 初始測試稅率 · 50% 城市基金</text><text x="88" y="878" fill="#fff" font-family="Arial,sans-serif" font-size="21">30% 公會城庫 · 20% 綁定領主津貼</text>
+<rect x="735" y="750" width="650" height="155" rx="20" fill="#271d37" stroke="#b75cff" stroke-width="2"/>
+<text x="768" y="794" fill="#d9b0ff" font-family="Arial,sans-serif" font-size="24" font-weight="700">HEALTHY ECONOMY &amp; RARITY</text>
+<text x="768" y="839" fill="#fff" font-family="Arial,sans-serif" font-size="21">有限 CRED 來源 · 真正貨幣 Sink</text><text x="768" y="878" fill="#fff" font-family="Arial,sans-serif" font-size="21">低供給 Boss 卡 · 綁定碎片保底</text>
+<text x="1380" y="950" text-anchor="end" fill="#ffbd76" font-family="Arial,sans-serif" font-size="16">CONCEPT DIAGRAM ONLY · EQUIPMENT HAS NO DURABILITY OR REPAIR COST</text>
+</svg>
