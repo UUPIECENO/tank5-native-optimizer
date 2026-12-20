@@ -6,12 +6,13 @@
 
 - GitHub 專案：`UUPIECENO/tank5-native-optimizer`
 - TANK5 工作分支：`tank5/9400e-g720mc12-foundation`
-- 本次檢查的工作分支 HEAD：`d6ff6be67e0d289f6ffaaec7a9e329a56e6ee994`
-- 工作分支 HEAD 提交：`Fix APK verification to expect version 0.1.2`
+- 本文件上一輪交接基準 HEAD：`d6ff6be67e0d289f6ffaaec7a9e329a56e6ee994`
+- 本階段最新已知工作分支 HEAD：`21242c699424f0ee147c11e1a7d3be7c0dbf4e6b`（Android-only README／產品頁提交；交接文件本次更新會再產生新 SHA）
 - GitHub `main` HEAD：`e827062e0da0302b025b3bb550698fc9d829057d`（2026-12-19 15:38:52 UTC）
-- 比較結果：TANK5 工作分支比 main 領先 32 個提交、落後 0 個提交。**後續 TANK5 開發應以工作分支為基準，不要誤把 main 當成最新 TANK5 版本。**
+- 在 `d6ff6be` 時，工作分支比 main 領先 32 個提交、落後 0 個提交。該數字是歷史比較基準，不是目前差異數。**所有 TANK5 程式與最新功能以工作分支為準。**
 - 使用者上傳的 `tank5-native-optimizer-main.zip` 是 main 線來源；本次已直接從 GitHub 讀取工作分支，不需要再次上傳 208 MB 原始碼 ZIP。
 - 原始專案本質：Valhall Native / Peanuts Native 原生 Android Switch 執行環境的 TANK5 裝置專用分支，不是一般 Android 清理器，也不是只做介面的測試殼。
+- **最新明確範圍修正：只做 Android 手機端 TANK5 9400e 專屬 App。** 不開發 Windows 工作台、PC 版 Switch Native Studio、桌面 XCI 轉 EXE 或其他跨平台產品。
 
 ## 1. 專案目標與裝置
 
