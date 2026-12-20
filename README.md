@@ -65,7 +65,7 @@
 - [完整玩法系統：職業、行商、怪物卡、六城攻城](${linkBase}docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md)
 - [六城領主戰、城主稅收與反通膨規格](${linkBase}docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
 - [真實遊戲圖片／截圖證據紀錄](${linkBase}docs/NEON_EDEN_SCREENSHOT_LOG.md)
-- [最新六城經濟階段工作紀錄](${linkBase}docs/WORKLOG/2026-12-20-neon-eden-six-city-siege-economy.md)
+- [最新六城經濟階段工作紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/WORKLOG/2026-12-20-neon-eden-six-city-siege-economy.md)
 
 ---
 
