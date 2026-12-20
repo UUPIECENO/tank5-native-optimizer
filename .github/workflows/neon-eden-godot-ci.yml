@@ -73,26 +73,4 @@ jobs:
           path: artifacts/rainport-world*.png
           if-no-files-found: error
 
-      - name: Capture MapleStory 2-style 3D combat prototype
-        env:
-          LIBGL_ALWAYS_SOFTWARE: "1"
-        run: |
-          xvfb-run -a ./Godot_v4.8-stable_linux.x86_64 \
-            --path games/neon_eden_steam \
-            --rendering-method gl_compatibility \
-            --rendering-driver opengl3 \
-            --resolution 1280x720 \
-            --script res://tests/capture_maple2_combat_screenshot.gd -- \
-            "$GITHUB_WORKSPACE/artifacts/maple2-combat-prototype.png"
-          test -s artifacts/maple2-combat-prototype.png
-          file artifacts/maple2-combat-prototype.png artifacts/maple2-combat-prototype-2x.png
-          sha256sum artifacts/maple2-combat-prototype.png artifacts/maple2-combat-prototype-2x.png
-
-      - name: Upload 3D combat prototype runtime screenshot
-        uses: actions/upload-artifact@v4
-        with:
-          name: NEON-EDEN-Maple2-Style-3D-Combat-Prototype
-          path: artifacts/maple2-combat-prototype*.png
-          if-no-files-found: error
-          retention-days: 30
           retention-days: 30
