@@ -178,7 +178,7 @@ public final class MaliDiag {
         if (a == null || a.isFinishing()) return;
         String txt = buildReport(a);
         ClipboardManager cm = (ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
-        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Valhall Mali Diagnostics", txt));
+        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(AppBrand.title() + " Diagnostics", txt));
         Toast.makeText(a, I18n.t("Mali diagnostics copied to clipboard", "Diagnóstico Mali copiado al portapapeles"), Toast.LENGTH_SHORT).show();
     }
 }
