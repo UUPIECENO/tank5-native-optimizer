@@ -32,8 +32,8 @@
 ## 本階段真實進度
 
 - G0：六城、Boss、公會攻城、城主稅收、稀有供給與經濟平衡已完成文件化。
-- G1：Android 原生 RPG Activity／Renderer、可玩地圖、戰鬥、任務、Boss 尚未實作。
-- 實機圖片：目前仍沒有 NEON EDEN RPG 實機截圖；本圖是設計資訊圖，不能當成遊戲畫面。
+- G1-a：TANK5 Home 入口、獨立 NeonEdenActivity／Canvas、雨港場景、手動移動、兩位 NPC、資料終端、簡易敵人與本機原型存檔已存在原始碼；完整 G1-b 任務尚未完成。
+- 畫面證據：目前有 Canvas 原型源碼，但尚無成功的新 source APK／實際執行截圖或 TANK5 真機驗收；本圖是進度資訊圖，不是遊戲畫面。
 
 
 ## 第一階段收入模式｜X 推廣＋ICP 自願直接支持
@@ -236,7 +236,7 @@
 | 項目 | 狀態 |
 |---|---|
 | G0 世界觀、主線／支線藍圖、生活系統、UI、ICP 收益架構、Steam 研究、完整提示詞與圖解 | 文件已建立 |
-| G1 可玩角色、地圖、怪物、戰鬥、掉落、升級、Boss、存檔 | 尚未實作 |
+| G1-a 原生 Canvas 原型（入口／雨港／移動／NPC／互動／簡易敵人／小型存檔） | 源碼已存在；新 source APK build／實機待驗 |\n| G1-b 完整任務、敵人 AI、背包、掉落、Boss、聲畫與 screenshot tests | 尚未完成 |
 | G2 NPC、主支線、秘密探索與區域後果 | 尚未實作 |
 | G3 生活、房間、夥伴、製作、進化 | 尚未實作 |
 | G4 正式原創美術、動畫、音樂與音效／TANK5 真機 | 尚未實作／實測 |
@@ -252,7 +252,7 @@
 - [TANK5 Cyberpunk UI 規格](TANK5_CYBERPUNK_UI_SPEC.md)
 - [跨聊天接手紀錄](CHATGPT_HANDOVER.md)
 
-**下一個真正的程式里程碑：G1 本機可玩切片。** 先做一段能移動、探索、戰鬥、掉裝備、升級、打 Boss 並保存進度的短流程，再擴張城市、生活與 ICP 線上世界。
+**下一個真正的程式里程碑：G1-b 完成可玩垂直切片。** G1-a 入口與第一版 Canvas 原型已存在； 先做一段能移動、探索、戰鬥、掉裝備、升級、打 Boss 並保存進度的短流程，再擴張城市、生活與 ICP 線上世界。
 
 
 ---
@@ -283,7 +283,7 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 
 ### 目前進度（務必如實）
 - G0：原創 2D 開放城市 RPG 設計文件與概念圖已建立。
-- G1：Android RPG 程式、可玩場景、戰鬥、任務、NPC、存檔尚未實作。
+- G1-a：Android 入口、Canvas 場景、手動移動、兩位 NPC、終端互動、簡易攻擊與小型本機保存已存在；完整任務、AI、背包、Boss 和正式聲畫未完成。
 - ICP：Canister、Internet Identity、社交、商城、收款和收入尚未實作。
 - TANK5 RPG 真機驗收：尚未執行。
 
@@ -293,6 +293,22 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 
 ---
 
+
+
+
+## G1-a：已存在的 Android 原生互動原型
+
+![NEON EDEN G1-a 進度資訊圖（非遊戲截圖）](assets/neon-eden-progress-dashboard.svg)
+
+**這不是只有企劃：原始碼裡已經有第一版可操作原型。** TANK5 首頁有 NEON EDEN 入口，獨立 Activity 會顯示雨港下層 Canvas 畫面，玩家可以手動移動、跟 NPC 對話、調查資料終端和攻擊一台簡化巡邏機械；有小型本機進度保存。
+
+- [工程盤點：目前程式真正能做什麼、限制在哪裡](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
+- [MainActivity 首頁入口原始碼](android/app/src/main/java/dev/nxnative/android/MainActivity.java)
+- [NeonEdenActivity 原始碼](android/app/src/main/java/dev/nxnative/android/NeonEdenActivity.java)
+- [NeonEdenCanvas 原始碼](android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java)
+- [最新可驗證進度](docs/NEON_EDEN_PROGRESS.md)
+
+**目前限制：** 美術是 Canvas 幾何佔位圖，只有兩位 NPC 和簡化任務／敵人；完整主線、支線、多解法、Boss AI、背包／裝備／刻印卡、商人市場、音樂音效均未完成。此原型的新 source 尚待成功 APK build；目前沒有真正執行截圖或 TANK5 真機驗收，所以不能把設計圖當實機圖。
 
 ## NEON EDEN 如何產生收益
 
@@ -313,3 +329,9 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 - [收入／付款架構圖（設計示意，非已部署系統）](assets/neon-eden-revenue-architecture.svg)
 - [收益階段與進度](docs/NEON_EDEN_PROGRESS.md)
 
+
+
+### 最新工程交接入口
+- [G1 原生原型工程盤點](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
+- [下一聊天完整接手提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [最新交接紀錄 H16](docs/CHATGPT_HANDOVER.md)
