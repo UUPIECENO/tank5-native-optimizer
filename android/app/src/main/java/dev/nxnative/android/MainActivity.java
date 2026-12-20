@@ -52,6 +52,7 @@ public final class MainActivity extends Activity {
     private TextView poppedText;   // Settings › About: "Bananas Popped: n" (null when Settings is not shown)
     private Ui.Setting overlayRow, resRow, capRow, upsRow, sharpRow, drsRow, lsfgRow, gpuRow, autoTuneRow, updateRow, expRow, timeRow;
     private boolean resumed, settingsPage;
+    private View lifeToolsAnchor;
     private boolean advancedOpen;   // the Advanced page (AdvancedPage) is open over Settings or a game's page
     private String advancedTitleId, advancedName;   // its game (null: Settings' page for every game)
     private Game settingsGame;   // the game whose settings page shows (GameSettings), else null
@@ -316,25 +317,61 @@ public final class MainActivity extends Activity {
 
     private void buildHome(LinearLayout content) {
         overlayRow = null;
+        lifeToolsAnchor = null;
         // PEANUTS begin: the library's Find, Sort, View and Build all left of upstream's header buttons (the wiki, Settings) (dev.peanuts.ui.Library.headerTools;
         // on a phone held upright they are the dock's). Screens off is on the Builds page, where builds are
         LinearLayout trailing = new LinearLayout(this);
         trailing.setOrientation(LinearLayout.HORIZONTAL);
-        trailing.setGravity(android.view.Gravity.TOP);   // as headerButtons' own row: the wiki's label hangs below its button
+        trailing.setGravity(android.view.Gravity.TOP);
         trailing.addView(dev.peanuts.ui.Library.headerTools(this));
         trailing.addView(headerButtons());
         // PEANUTS end
-        content.addView(dev.peanuts.ui.Library.homeHeader(Ui.header(this, Ui.badge(this, 44), AppBrand.title(), Prefs.buildId(), trailing)));   // the build identifier under the title (Prefs.buildId, the part of the overlay's build tag after the app's name), so a screenshot of Home names its build; Settings › About has the full tag   // PEANUTS: rebrand; homeHeader: the build line is no focus stop
-        dev.peanuts.ui.BottomScreen.home(this, () -> page(true));   // PEANUTS: bottom screen (dev.peanuts.ui.BottomScreen)
+        content.addView(dev.peanuts.ui.Library.homeHeader(Ui.header(this, Ui.badge(this, 44), AppBrand.title(), Prefs.buildId(), trailing)));
+        dev.peanuts.ui.BottomScreen.home(this, () -> page(true));
+
         if (AppBrand.isTank5()) {
             Ui.add(content, Ui.section(this, "NEON EDEN · AFTERLIGHT"), Ui.SECTION_GAP);
-            LinearLayout rpg = settingsCard(content);
-            rpg.addView(new Ui.Setting(this, "🌆", "進入 NEON EDEN：霓虹伊甸",
+            LinearLayout game = settingsCard(content);
+            game.addView(new Ui.Setting(this, "🌆", "NEON EDEN：開始冒險",
                     v -> startActivity(new Intent(this, NeonEdenActivity.class)))
-                    .value("原生 2D 探索原型 · 手動移動、NPC 互動、任務線索與戰鬥測試")
+                    .value("主遊戲 · 純 2D 城市探索、生活技能、任務與角色成長")
                     .chevron(this).view);
+            game.addView(Ui.action(this, R.drawable.ic_play, "開始遊戲", Ui.Kind.PRIMARY,
+                    v -> startActivity(new Intent(this, NeonEdenActivity.class))), 8);
+
+            Ui.add(content, Ui.section(this, "生活技能 · 實用工具"), Ui.SECTION_GAP);
+            LinearLayout tools = settingsCard(content);
+            tools.addView(new Ui.Setting(this, "🕹️", "Switch 遊戲匯入與準備",
+                    v -> scrollToLifeTools())
+                    .value("把工具收在遊戲的生活技能分類，不取代主遊戲")
+                    .chevron(this).view);
+            tools.addView(new Ui.Setting(this, "🎮", "控制器與虛擬按鍵",
+                    v -> dev.peanuts.controllers.ControllersActivity.open(this))
+                    .value("手把設定、按鍵配置與輸入測試")
+                    .chevron(this).view);
+            tools.addView(new Ui.Setting(this, "📱", "TANK5 設備診斷中心",
+                    v -> startActivity(new Intent(this, Tank5ControlActivity.class)))
+                    .value("9400e／G720、Vulkan 與設備狀態")
+                    .chevron(this).view);
+            tools.addView(new Ui.Setting(this, "🧹", "儲存空間管理",
+                    v -> StorageUi.dialog(this))
+                    .value("管理工具產生的暫存與舊檔，不碰遊戲存檔")
+                    .chevron(this).view);
+
+            lifeToolsAnchor = Ui.section(this, "Switch 遊戲庫 · 匯入／準備／啟動");
+            Ui.add(content, lifeToolsAnchor, Ui.SECTION_GAP);
+            LinearLayout importCard = settingsCard(content);
+            importCard.addView(new Ui.Setting(this, "📦", "匯入已支援的遊戲備份",
+                    v -> addGame())
+                    .value("依目前支援格式選擇資料夾、.nup 或 NSP Box .nsp")
+                    .chevron(this).view);
+            TextView accuracy = Ui.small(this,
+                    "說明：這是手機端原生遊戲資料整理、Prepare 與啟動工具，不是把 XCI 轉成獨立 Android APK。單一 XCI 檔案的首頁選取流程仍待補齊；支援格式與遊戲相容性須逐項驗證。");
+            accuracy.setPadding(dp(4), dp(4), dp(4), dp(4));
+            Ui.add(content, accuracy, 4);
         }
-        Ondevice.attach(this, content, content.getChildCount());   // a game being prepared and its progress (hidden when there is none)
+
+        Ondevice.attach(this, content, content.getChildCount());
         fixGap(content, Ui.GAP);
         gameBox = new LinearLayout(this);
         gameBox.setOrientation(LinearLayout.VERTICAL);
@@ -343,6 +380,19 @@ public final class MainActivity extends Activity {
         if (getIntent() == null || !getIntent().getBooleanExtra("run", false)) {
             content.post(() -> dev.peanuts.ui.WelcomeNotice.showIfNeeded(this));
         }
+    }
+
+    private void scrollToLifeTools() {
+        View target = lifeToolsAnchor;
+        android.widget.ScrollView scroll = pageScroll();
+        if (target == null || scroll == null) return;
+        scroll.post(() -> {
+            int[] targetLocation = new int[2];
+            int[] scrollLocation = new int[2];
+            target.getLocationOnScreen(targetLocation);
+            scroll.getLocationOnScreen(scrollLocation);
+            scroll.smoothScrollTo(0, Math.max(0, targetLocation[1] - scrollLocation[1] - dp(12)));
+        });
     }
 
     /** The Ondevice card is added without a margin: give it the cards' gap */
@@ -546,6 +596,13 @@ public final class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        if (i != null && i.getBooleanExtra("open_life_tools", false)) {
+            if (!onHome()) page(false);
+            else build();
+            refresh();
+            scrollToLifeTools();
+            return;
+        }
         if (dev.peanuts.GameReturn.back(this, i)) return;   // PEANUTS: the app's icon while a game runs: back to the game, not Home (the launcher's start closed the game's screen above this singleTask root)
         fromIntent(i);
         dev.peanuts.ctl.Ctl.attach(this);   // PEANUTS: as in onCreate
