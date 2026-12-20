@@ -1,6 +1,6 @@
 # H43.1｜雨港主街第二輪美術修整、24×48 角色與極簡戰鬥場（2026-12-20）
 
-<badge color="success">Godot CI #133 SUCCESS</badge>
+**Godot CI #133：SUCCESS**
 
 - CI run：[#133 / 50641551248](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50641551248)
 - 驗證 source commit：`f94cf392550234d3a51d37150099875436ea1bd5`
