@@ -1,3 +1,15 @@
+# H34.1 最新 CI 狀態校正（2026-12-20）
+
+- Full Native APK run #83（ID `50614475295`）：最新查詢仍為 `in_progress`；Job 正在安裝 native build prerequisites，尚未進入 NEON EDEN／APK 編譯步驟，不能宣稱通過。
+- TANK5 validation run #389（ID `50614475380`）：已變為 `completed / cancelled`；驗證 job 在 Android SDK 安裝步驟遭取消，沒有完成 NEON EDEN 規則測試。不可把它寫成 pending 或 success。
+- 這兩個狀態是本次最新查詢快照；接手時要重新查 GitHub Actions，不得假設仍是同一狀態。
+- 新增雨港 G1-b 第一章關卡設計：[第七分鐘失蹤](NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md)。文件定義三種調查路徑、四種處理結局、NPC／生活系統後果及驗收條件；目前只是設計，遊戲程式尚未實作。
+
+## H34.1 新關卡文件與驗證界線（2026-12-20）
+- 雨港 G1-b 主線「第七分鐘失蹤」已建立關卡設計文件；三調查路線、四種選擇結局、生活技能支線及驗收條件均有文件定義。
+- 該文件不是遊戲實際場景或 Android 執行截圖；目前仍沒有 G1-b 的 Emulator PNG／影片或 TANK5 真機畫面。
+- Full Native #83 最新為 in_progress；validation #389 已 cancelled。沒有可宣稱成功的新 APK 或新規則驗證證據。
+
 ## H34：極簡 HUD 程式已提交，但尚無真實截圖（2026-12-20）
 
 - NEON EDEN Canvas HUD 已改成小型生命值＋條件式觸控控制；有外接實體控制器時，虛擬控制按鈕應隱藏。
