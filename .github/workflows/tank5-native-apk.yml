@@ -1,0 +1,159 @@
+name: TANK 5 Native APK (full Prepare engine)
+
+on:
+  push:
+    branches:
+      - "tank5/**"
+    paths:
+      - ".github/workflows/tank5-native-apk.yml"
+      - "android/app/**"
+      - "android/ondevice/**"
+      - "android/environment.yml"
+      - "peanuts/scripts/ondevice-stage.sh"
+      - "peanuts/scripts/pack_worker/**"
+      - "dm/gfx/tools/**"
+      - "dm/third_party/ooz/**"
+      - "dm/third_party/zstd-zbic/**"
+      - "dm/tools/rwspin_native/**"
+      - "dm/third_party/ryujinx/**"
+      - "scripts/pack_android.py"
+      - "docs/TANK5_FULL_APK_BUILD.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tank5-full-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full-native-apk:
+    name: Build full ARM64 APK with on-device Prepare engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Cache Gradle and .NET dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.nuget/packages
+          key: ${{ runner.os }}-tank5-full-${{ hashFiles('android/app/**/*.gradle*', 'android/app/gradle/wrapper/gradle-wrapper.properties', 'dm/gfx/tools/dmsh_xlate_android/**/*.csproj', 'dm/third_party/ryujinx/**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-tank5-full-
+            ${{ runner.os }}-gradle-tank5-
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install Android SDK and NDK
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::Android sdkmanager was not found under $SDK_ROOT/cmdline-tools"
+            exit 1
+          fi
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Install native build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh ninja-build cmake clang lld build-essential zlib1g-dev libssl-dev libicu-dev libkrb5-dev python3 python3-pip
+
+      - name: Validate TANK 5 hardware identity
+        run: |
+          mkdir -p "$RUNNER_TEMP/tank5-test"
+          javac -d "$RUNNER_TEMP/tank5-test" android/app/src/main/java/dev/nxnative/android/Tank5DeviceProfile.java android/app/src/jvmtest/java/dev/nxnative/android/Tank5DeviceProfileJvmTest.java
+          java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.Tank5DeviceProfileJvmTest
+
+      - name: Build the real Android Prepare engine
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+          DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+          DOTNET_NOLOGO: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tank5-ondevice"
+          zsh peanuts/scripts/ondevice-stage.sh "$RUNNER_TEMP/tank5-ondevice"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libpython3.14.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libnxpack.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libdmsh_xlate.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libSPIRV-Tools-shared.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libzbicdec.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libdmsh_spvn.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libdmsh_rwspin.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/lib/libunoodle.so"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/python/lib/python3.14/os.py"
+          test -s "$RUNNER_TEMP/tank5-ondevice/stage/python/lib/python3.14/site-packages/lz4/frame/__init__.py"
+          echo "All required on-device packer components are present."
+
+      - name: Build full TANK 5 APK (native pack engine)
+        working-directory: android/app
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+        run: |
+          set +e
+          for attempt in 1 2 3; do
+            echo "Full Gradle build attempt $attempt/3"
+            ./gradlew --no-daemon --stacktrace --max-workers=2 assembleDebug \
+              -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 Native Optimizer" \
+              -PnxGenericHost=true -PnxPackStage="$RUNNER_TEMP/tank5-ondevice/stage" -PnxVersion=0.1.0 \
+              2>&1 | tee "$RUNNER_TEMP/tank5-full-gradle.log"
+            status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then exit 0; fi
+            if ! grep -Eqi 'HTTP 429|status code 429|Too Many Requests' "$RUNNER_TEMP/tank5-full-gradle.log"; then
+              exit "$status"
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Maven rate limit detected; retrying after backoff."
+              sleep $((attempt * 30))
+            fi
+          done
+          exit 1
+
+      - name: Verify APK contains the real Prepare engine
+        working-directory: android/app
+        run: |
+          set -euo pipefail
+          APK="$(find build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)"
+          test -n "$APK" && test -s "$APK"
+          unzip -l "$APK" > "$RUNNER_TEMP/tank5-apk-contents.txt"
+          for item in "lib/arm64-v8a/libpython3.14.so" "lib/arm64-v8a/libnxpack.so" "lib/arm64-v8a/libdmsh_xlate.so" "lib/arm64-v8a/libSPIRV-Tools-shared.so" "assets/pack/python.zip" "assets/pack/tools.zip" "assets/pack/version.txt"; do
+            grep -Fq "$item" "$RUNNER_TEMP/tank5-apk-contents.txt" || { echo "::error::APK missing $item"; exit 1; }
+          done
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          sha256sum "$APK" | tee "$RUNNER_TEMP/TANK5-Native-APK.sha256"
+          echo "APK=$APK"
+
+      - name: Upload full native APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: TANK5-Native-Optimizer-Full-APK
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            ${{ runner.temp }}/TANK5-Native-APK.sha256
+          if-no-files-found: error
+          retention-days: 30
