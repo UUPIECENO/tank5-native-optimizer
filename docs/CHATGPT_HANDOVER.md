@@ -509,3 +509,21 @@ Cyberpunk Forge 色彩語言：午夜藍黑、電光青、紫光、琥珀提示�
 6. 所有工作直接透過 GitHub 讀寫程式與文件，不要求使用者重複描述或手動修改程式。
 
 請直接延續並完成可安全、可驗證的工作，不要再詢問已知產品範圍。
+
+
+## G10. 最新狀態補充（2026-12-20，晚於 G7 的重新查核）
+
+- 開發分支 HEAD 在本次交接補充前查到：`3ba38dde10e3a3fd2f14f5c40a40b5f0b08d6114`。此 HEAD 包含最新 branch README CI 狀態說明。
+- 分支 README 最後一次更新：`3ba38dde10e3a3fd2f14f5c40a40b5f0b08d6114`。
+- 本階段 worklog 最後一次更新：`a551e332b360324580082df5e17b48ccd450e833`。
+- 預設 main README 圖文補充：`e37b8dbba6cd9d982f707421fd9fd893eb7ecca5`，已內嵌掌上主機流程 SVG，不只是文字連結。
+- Run #21 `50593002252` 最新查核進度已前進：
+  - hardware identity validation：success
+  - real Android Prepare engine build：success
+  - full TANK5 Gradle APK build：in_progress
+  - verify APK contains real Prepare engine：pending
+  - upload full native APK：pending
+  - 尚無 artifact，尚不能提供新版 APK。
+- 本文件最後更新會產生新的 Git commit；後續新聊天務必再讀 branch HEAD，不要沿用上述舊 HEAD。
+
+本階段的重點仍是：XCI／NSP 原生路徑已存在；控制器連線立即隱藏程式已修改；完整 App zh-TW 與 TANK5 真機測試尚未完成。
