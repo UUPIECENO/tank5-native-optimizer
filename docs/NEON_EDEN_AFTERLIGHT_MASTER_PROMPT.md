@@ -1,3 +1,5 @@
+> **最新權威方向：2026-12-20 起採用「原創 2D 開放城市 RPG」，詳細設計以 `docs/NEON_EDEN_CITY_RPG_DIRECTION.md` 為準；本文件後段會覆蓋早期企劃。**
+
 # NEON EDEN：AFTERLIGHT × TANK5 × ICP
 ## 完整產品企劃與跨聊天主提示詞
 
@@ -135,3 +137,49 @@ Canister 的運算、儲存和網路由開發者用 cycles 支付，不是玩家
 不要再停留在企劃，下一步直接完成 G1 本機垂直切片。先檢查 Activity lifecycle、theme、Gradle、renderer、assets、儲存和控制器 input；新增獨立 NeonEden 模組與首頁入口。實作真正可玩的 2D 場景：角色移動、camera、tilemap、碰撞、一種怪物 AI、普攻／閃避／技能、HP、掉落、EXP 升級、一個三招式 Boss、繁中 HUD、本機原子存檔、觸控搖桿和 Android 實體控制器。先做完整可玩短流程，再擴大城市、生活、主線、支線、美術和音效。
 
 設計吸收高評價作品的多解法任務、選擇後果、好奇心探索、互通地圖、Boss 讀招、生活節奏與每次遊玩有進展；只借鑑方法，不複製素材。ICP 先 local replica／測試環境，再做身分、同步、好友、公會、非同步世界 Boss；測試網付款驗證、block index 去重、防重放、冪等交付後才考慮主網。每階段更新 README、UI spec、worklog、handover、圖解和測試。不得捏造完成狀態。不要重問已知產品範圍。
+
+
+---
+
+# 最新方向覆蓋（2026-12-20）— 原創 2D 開放城市 RPG
+
+> **此節與 `docs/NEON_EDEN_CITY_RPG_DIRECTION.md` 優先於本文件早期的刷怪導向、固定三職業或單純短流程描述。** 舊文件保留作歷史企劃，不代表最新遊戲方向。
+
+使用者明確要求：遊戲的沉浸感、城市生命力、任務自由度、角色構築、戰鬥／駭入深度應以《Cyberpunk 2077》級成熟開放城市 RPG 作為品質標竿，改編成真正適合 TANK5 的 Android 原生 2D 遊戲，而不是把 Cyberpunk 2077 原作檔案直接轉換、拆包或移植。
+
+最新方向：
+- 原創名稱：**NEON EDEN：AFTERLIGHT**；原創主城 **Vesper 霧環城**。
+- 2D 斜俯視／等角 2.5D 連接式開放街區，橫向手機優先。
+- 城市生活、NPC 日程與記憶、派系、人脈、聲望、警戒、可探索室內和交通。
+- 任務有情報、潛行、駭入、交涉／交易、正面戰鬥等多種解法，選擇要改變城市與人物。
+- 玩家無固定職業，以體能／反射／技術／神經／交涉、義體、武器和裝備自由構築。
+- 即時槍械／近戰、掩體、視線、彈藥、駭入、潛行、警戒和可反制 Boss。
+- 公寓／工作間、休息、收納、改裝義體、電台、收藏、夥伴和訊息。
+- 離線主線先完整可玩，ICP／DFINITY 作為自願的身份、同步、好友、公會、全球事件及自願付費服務。
+- 所有角色、城市、派系、任務、台詞、美術、音樂、UI 和程式均須原創或取得授權；不得將其宣傳為 Cyberpunk 2077 移植版。
+
+詳細規格與 G1 驗收：`docs/NEON_EDEN_CITY_RPG_DIRECTION.md`。
+設計示意圖（不是遊戲截圖）：`assets/neon-eden-city-rpg-direction.svg`。
+
+## 每階段必須交接的工作制度
+
+每個階段完成或暫停時，必須在同一開發分支更新：
+1. 首頁 README：玩家可以直接看懂新增內容、實際介面、狀態與下一步。
+2. `docs/NEON_EDEN_PROGRESS.md`：逐項標示規格、程式、測試、CI、真機驗收五種狀態。
+3. 本 Master Prompt：更新最新決策與下一階段完整指令。
+4. `docs/CHATGPT_HANDOVER.md`：新增階段編號、時間、branch、commit、檔案、證據、限制、未完成項目和下一聊天完整提示詞。
+5. `docs/WORKLOG/`：建立本階段紀錄。
+6. `docs/TANK5_CYBERPUNK_UI_SPEC.md` 和必要 SVG：更新實際畫面與互動；概念圖必須標「設計示意，非實機截圖」。
+7. APK 階段記錄 Actions run、artifact、hash、package/version、簽章、16 KB 驗證；真機測試另外記錄裝置、測試流程和結果。
+
+不可以只更新程式卻不更新交接，也不可只寫企劃就稱為已實作。下一聊天提示詞必須包含 repo、branch、package、目標、限制、目前狀態、直接下一步和驗收條件，讓使用者無須重講。
+
+## 最新下一階段完整提示詞（可直接複製到新聊天）
+
+接手 `UUPIECENO/tank5-native-optimizer`，唯一開發分支 `tank5/9400e-g720mc12-foundation`，Android package `dev.nxnative.android.tank5`，目標 8849 TANK 5／Dimensity 9400e。只開發 Android，不做 Windows／PC 版。保留 Valhall Native／Peanuts Native 的 Switch 匯入、Prepare、執行、Vulkan、控制器和復原功能，不重寫或破壞原功能。
+
+先讀 README、AGENTS.md、PEANUTS.md、docs/CHATGPT_HANDOVER.md、docs/NEON_EDEN_CITY_RPG_DIRECTION.md、docs/NEON_EDEN_PROGRESS.md、docs/TANK5_CYBERPUNK_UI_SPEC.md 及最新 WORKLOG。最新決策是：打造具有成熟開放城市 RPG 沉浸感的**原創 2D 賽博龐克 RPG**，不是直接轉換或移植 Cyberpunk 2077。全部美術、角色、城市、派系、任務、音樂、音效和程式需原創或授權。
+
+不要再停在企劃。先檢查 Android Activity、Gradle、renderer、input、assets、storage 與 lifecycle，確認最適合的原生 2D 實作路徑，再新增獨立 NEON EDEN 模組。G1 交付雨港下層 15–25 分鐘可玩任務：連接街道、夜食攤、診所、住宅、屋頂和能源站；至少 3 位有日程／立場的 NPC；主線「第七分鐘失蹤」與至少 2 條支線；同一委託有潛行／駭入／交涉／戰鬥等不同解法和可見後果；近戰／槍械／駭入初始構築、至少兩種義體、敵人 AI、機制型 Boss、報酬、街區變化、公寓存檔與改裝。支援觸控及實體控制器，離線可玩。
+
+先驗證設計和技術方案，再實作真正內容。加測試，跑完整 ARM64 APK CI；真機 TANK5 驗收另外標記。ICP 先在本機玩法穩定後加 Internet Identity、角色同步、好友、公會、全球事件，最後才做 Ledger 測試網商城與主網安全審查。收入目標是逐步支應 GPT 訂閱與營運成本，不承諾收益。每個階段都必須詳細更新首頁、進度、Master Prompt、UI spec、worklog、handover、示意圖和下一聊天提示詞。不詢問已知需求、不捏造完成或測試結果。
