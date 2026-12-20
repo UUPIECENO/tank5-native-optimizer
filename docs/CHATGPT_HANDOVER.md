@@ -1,3 +1,51 @@
+# H42.4｜純程式 2D 偽 3D、美術規範與戰鬥邏輯修正（2026-12-20）
+
+> **本輪不是完成版宣告。** 已對程式原型做實際修正與美術規格落地；最新程式仍需由對應 commit 的 Godot CI 和 runtime 截圖驗證。
+
+## 本輪實際修改
+- 修正神機錯亂時的移動反轉重複執行問題，現在只反轉一次。
+- 精準閃避改為判斷「閃避前確實在敵人攻擊預告區、閃避後離開預告區」，不再只要敵人正在蓄力就送能量。
+- 敵人受擊擊退改為從玩家位置向外推開，不再一律沿玩家面向推動。
+- R 重置遭遇戰時，補齊普攻、閃避、無敵、技能冷卻、神機錯亂 tick 與畫面震動等狀態重設。
+- Smoke test 現在會把戰鬥場景真正加入 SceneTree，等待 _ready 執行，再檢查兩種敵人、純 2D、等角投影、精靈堆疊及精準閃避。
+- 移除 Godot workflow 的 continue-on-error，核心 smoke test 失敗會使 CI 失敗，不再被忽略。
+- 角色像素矩陣由舊尺寸改為 **24×48** 成人修長比例（實際輸出 ImageTexture 為 48×96，2 倍像素）。
+- 戰鬥角色、敵人和雨港角色 ImageTexture 已開始套用使用者指定的八色 Palette Lock。
+
+## 使用者最新美術規格（最高優先）
+- 純 Godot 4.8 GDScript + CanvasItem Shader + WorldEnvironment；只用 Node2D／CanvasItem，嚴禁 Node3D、Camera3D、MeshInstance3D、真正 3D 模型。
+- 目標：賽博龐克雨夜、2:1 等角投影、高密度像素、2D 偽 3D。
+- 核心色盤：背景／建築 #0B0E17、#151B2B、#232D42；霧氣／過渡 #0D3B4C、#2A153D；焦點 #00F0FF、#FF0055、#FFB800。允許依規格計算約 15% 明暗階調；不可任意增加新色。
+- 所有程式生成 Image 像素陣列必須受 Palette Lock 約束。
+- 人物基準矩陣 24×48，成人修長比例；必須有髮型／頭部輪廓、高領外套或風衣、明確雙腿站姿，以及 1–2 個微弱義體發光點。
+- 建築以 64×32 等角地磚為基準，拆成底層、中層、屋頂／招牌、側面與道具等子模組；不可只用一個矩形代表整棟建築。
+- 琥珀暖光 #FFB800 專門凸顯安全互動區（例如熱湯攤、診所入口），與冷色雨夜形成對比。
+- 使用者貼上的美術規範訊息在「冷氣……」處截斷；新 GPT 不可自行假設未收到的後續條款，應先依已知條款執行並在必要時從目前對話補讀。
+
+## CI 與截圖狀態
+- H42.3 基準 CI #70 / run `50634981683`：**success**，Godot 4.8 import、smoke tests、Rainport runtime screenshot、純 2D 戰鬥 runtime screenshot 均成功。
+- H42.3 戰鬥 artifact #`17369925782`： [下載真實遊戲截圖 ZIP](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634981683/artifacts/17369925782)，包含 640×360 原圖與 1280×720 nearest 預覽；artifact SHA-256 `5bb7ee64d302c9a19b9b530f01271f92dd74e75a8432e69bf21177db40d0e428`。
+- 已實際打開 1280×720 PNG 檢查：等角場地、玩家、兩種敵人、HP／能量／失控 HUD、敵人攻擊預告可見；這是可操作開發原型，不是最終美術驗收。
+- H42.4 目前程式 HEAD：`b8775f7683522510d72c2160b11487b1a17643be`。
+- CI #78 / run `50635414432` 是較早 commit `0c319c6f9cfce2b98f44251b2a7919e7c6c2322b` 的執行，當時仍 in_progress；它**不包含**後續 smoke test commit `b8775f7...`。必須查詢最新 Actions，確認有沒有為 HEAD 建立新 run；不可將 #78 當作 HEAD 驗證結果。
+
+## 尚未完成／不可宣稱完成
+- Rainport 環境繪圖仍有大量舊色碼，尚未完成全場景 Palette Lock；目前只先鎖定角色／敵人 ImageTexture。
+- 64×32 等角地磚及建築模組化仍待落地。
+- 角色完整四／八方向專屬原畫、idle／walk／attack／dodge／hit／fall 動畫仍待完成。
+- 武器流派、晶片、Boss 多階段、弱點、處決、掉落、數值平衡、手把與長時間遊玩測試仍待完成。
+- 使用者尚未對 H42.3／H42.4 畫面作最終美術驗收。
+
+## 接手操作清單
+- Repo/branch：`UUPIECENO/tank5-native-optimizer` / `tank5/9400e-g720mc12-foundation`。
+- Steam 專案：`games/neon_eden_steam/`；Godot 4.8。
+- 先確認最新 CI 是否覆蓋 HEAD `b8775f7683522510d72c2160b11487b1a17643be`；#78 僅覆蓋較早 commit。
+- 先看最新 PNG，再改美術；不使用生圖。
+- 下一階段：全域 palette lock → 64×32 等角地磚／建築模組 → 方向動畫 → 武器／晶片／Boss → 手把與長時間測試。
+- 每個工作階段結束都更新人類首頁和 GPT 接手 prompt，並記錄實際 CI 與截圖證據。
+
+---
+
 # H42.3｜純 2D 偽 3D 戰鬥展示版完成 CI 與真實截圖（2026-12-20）
 
 **最新可檢查版本已通過 Godot 測試，並產生可直接查看的戰鬥畫面。**
