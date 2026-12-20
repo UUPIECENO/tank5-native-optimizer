@@ -110,6 +110,15 @@ public final class BossChallengeRules {
         if (attackerZone == null || defenderZone == null || world == null) return false;
 
         if (world.isSafeZone(attackerZone) || world.isSafeZone(defenderZone)) return false;
+
+        // Once the world boss is defeated, the entire neutral city becomes
+        // open PvP for every player, including members of the same faction.
+        if (world.getBossPhase() == EclipseJunctionWorldState.BossPhase.DEFEATED) {
+            return true;
+        }
+
+        // While the boss cycle is active, same-faction players can attack
+        // only those who have actively challenged the boss and are marked.
         if (sameFaction && !isPublicHuntTarget(challenge, defenderId, nowMs)) return false;
         return true;
     }
