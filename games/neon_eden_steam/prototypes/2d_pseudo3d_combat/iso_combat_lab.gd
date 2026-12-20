@@ -769,23 +769,22 @@ func _draw_street_props() -> void:
 
 
 func _draw_platform_edges() -> void:
-	# No glowing arena border: only a dark curb and interrupted worn edge paint.
-	var curb_left := _iso(Vector2(-5.0, 4.8))
-	var curb_right := _iso(Vector2(5.0, 4.8))
-	draw_line(curb_left, curb_right, Color("#0B0E17"), 5.0)
-	draw_line(curb_left + Vector2(0.0, -2.0), curb_right + Vector2(0.0, -2.0),
-		Color("#232D42", 0.58), 1.0)
-	for marker_index in range(9):
-		var t := 0.06 + float(marker_index) * 0.11
+	# Keep curb detail local to the near street edge; never outline the entire arena.
+	var curb_left := _iso(Vector2(-3.2, 4.8))
+	var curb_right := _iso(Vector2(3.2, 4.8))
+	draw_line(curb_left, curb_right, Color("#0B0E17", 0.72), 2.0)
+	for marker_index in range(7):
+		var t := 0.08 + float(marker_index) * 0.14
 		var point := curb_left.lerp(curb_right, t)
-		draw_line(point + Vector2(-4.0, -3.0), point + Vector2(4.0, -3.0),
-			Color("#232D42", 0.58), 1.0)
-	# A recessed drain grate at the near edge of the lane.
-	var drain := _iso(Vector2(-1.6, 4.4))
-	draw_colored_polygon(_iso_ellipse(drain, 0.56, 0.22), Color("#0B0E17"))
-	for slot in range(5):
-		var x := drain.x - 12.0 + float(slot) * 6.0
-		draw_line(Vector2(x, drain.y - 2.0), Vector2(x + 1.0, drain.y + 2.0),
+		if marker_index % 2 == 0:
+			draw_line(point + Vector2(-3.0, -2.0), point + Vector2(3.0, -2.0),
+				Color("#232D42", 0.45), 1.0)
+	# Small drain inset, not a stage perimeter.
+	var drain := _iso(Vector2(-1.6, 4.35))
+	draw_colored_polygon(_iso_ellipse(drain, 0.48, 0.18), Color("#0B0E17"))
+	for slot in range(4):
+		var x := drain.x - 9.0 + float(slot) * 6.0
+		draw_line(Vector2(x, drain.y - 1.5), Vector2(x + 1.0, drain.y + 1.5),
 			Color("#232D42"), 1.0)
 
 func _draw_wet_surfaces() -> void:
