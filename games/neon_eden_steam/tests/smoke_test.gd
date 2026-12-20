@@ -92,6 +92,7 @@ func _run_tests() -> void:
 
 	state_node.new_game()
 	assert(state_node.data["level"] == 1, "new save starts at level 1")
+	assert(int(state_node.data["hp"]) == 100, "new save starts with full player HP")
 	assert(state_node.data["credits"] == 160, "starting credits")
 	assert(state_node.data["case_status"] == "investigating", "case starts open")
 
@@ -134,7 +135,8 @@ func _run_tests() -> void:
 	assert(soup["state"]["energy"] == 100, "soup restores energy, capped at 100")
 
 	var saved_state: Dictionary = GameRules.migrate_save({"schema_version": 1, "level": 2})
-	assert(saved_state["schema_version"] == 2, "save schema migration")
+	assert(saved_state["schema_version"] == 3, "save schema migration")
+	assert(int(saved_state["hp"]) == 100, "legacy save migration adds player HP")
 	assert(saved_state.has("companion"), "migration adds future companion profile")
 
 	var world_script := load("res://scripts/rainport_world.gd") as GDScript
@@ -151,6 +153,10 @@ func _run_tests() -> void:
 		return
 	get_root().add_child(instance)
 	await process_frame
+	var rainport_hud_layer := instance.find_child("RainportHUDLayer", true, false) as CanvasLayer
+	assert(rainport_hud_layer != null, "Rainport uses a dedicated high-resolution HUD CanvasLayer")
+	assert(rainport_hud_layer.layer == 20, "Rainport HUD stays above world rendering")
+	print("SMOKE_RAINPORT_HIGH_RES_HUD_PASS")
 	print("SMOKE_RAINPORT_READY")
 	instance.queue_free()
 	print("SMOKE_RAINPORT_RELEASED")
