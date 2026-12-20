@@ -1,3 +1,14 @@
+# H36.1 最新交付｜第 09 號月台關卡與美術方向鎖定（2026-12-20）
+
+- Full Native #110 / `50618158235`：完整成功，13 個步驟全數通過。
+- [下載 H36 APK 工件](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50618158235/artifacts/17362907938)；Artifact ID `17362907938`；App `0.1.2`，package `dev.nxnative.android.tank5`，ARM64。
+- APK SHA-256：`9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`；Artifact ZIP SHA-256：`eb883824ea2e75c3b17d55f67fc873b09a3b2e5d09d6f3aa68fdd2bd69e244ed`。
+- `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 函式庫全部通過 16 KB 對齊檢查。尚未有 Emulator 或 TANK 5 真機運行證據。
+- 使用者 2026-12-20 提供的畫面參考圖已成為 NEON EDEN 主美術方向最高優先級；規格見 `docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md`。正式美術尚未整合，幾何佔位仍待替換。
+- 第 09 號月台新增獨立室內、三組解謎、車廂碰撞與可行走列車，v5 加密存檔兼容 v3／v4。
+- Android validation #476 因併行取消而非測試失敗或通過。下一步是 Emulator／8849 TANK 5 實機完整走關、控制器測試及正式 2D 美術資產。
+
+---
 # H36 最新進度｜第 09 號月台室內與列車關卡（2026-12-20）
 
 - **最新完整建置：** Full Native #110 / ID `50618158235`：第 9 步「遊戲規則與 NEON EDEN 世界驗證」已 **success**；第 10 步「原生 Prepare 引擎」已 **success**；第 11 步完整 ARM64 APK 編譯仍在 `in_progress`，內容驗證及 artifact 上傳尚未完成。
