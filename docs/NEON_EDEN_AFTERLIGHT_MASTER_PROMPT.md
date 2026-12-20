@@ -538,3 +538,10 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 
 ## H30 城主流亡／反攻／返城／全陣營均分覆蓋
 使用者已指定：六城原城主為原有 Boss NPC；首次失敗流亡中央城並強化 ZEROHEART、開隱藏區；六位全叛逃才開神機錯亂者公會反攻；反攻時原城主 Boss NPC 在戰場與神機錯亂者並肩攻打；成功後同一 NPC 回城恢復城市 Boss／城主；奪回城的淨 CRED 由全體合資格神機錯亂者帳號平均分享，不限勝利公會。失敗則原城主撤回 ZEROHEART。詳見 [H30 規格](NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md)。H30 Java domain model／JVM tests 已加入，CI 待核驗；多人 AI／公會／Canister／分紅 UI 未完成。
+
+
+## H38.2 自主學習與最新驗證補充
+
+- AI 隨行夥伴要能主動發現未知、提出問題、研究、試做技能、反思並量測進步；也要能與主人一起學習新主題，保留共同學習日誌。
+- 設計詳見 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md` 第 14–17 節。規格完成不代表 Android／Windows runtime 已實作。
+- Full Native #117 與 Android validation #568 成功是 H37 工具導航版本的建置證據；H38.2 最新 Android validation #601 當時仍 in_progress。任何新聊天都要重新查最新 Actions。
