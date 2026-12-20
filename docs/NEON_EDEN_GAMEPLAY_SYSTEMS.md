@@ -253,3 +253,15 @@ G1 後續加入職業導師與行商師的第一段劇情，再加怪物刻印�
 
 
 > **商人服務更正：** 行商師不提供任何裝備修理或耐久恢復，因為裝備沒有耐久系統。可提供鑑價、改造、義體校準、插槽／刻印處理、製作與寄售。
+
+
+---
+
+## G1-a 原型實際源碼範圍（2026-12-20）
+
+目前已存在一個獨立 Android Canvas 原型，不再是單純企劃。入口、Activity 和畫面已在 source 中：
+- MainActivity：TANK5 Home 顯示 NEON EDEN 入口。
+- NeonEdenActivity：獨立原生 Activity，不重用 Switch GameActivity。
+- NeonEdenCanvas：雨港下層 Canvas 畫面、手動移動、簡單碰撞、兩位固定 NPC、資料終端、兩階段主線線索、簡化巡邏機械攻擊和小型本機存檔。
+
+現階段商人 NPC 只有介紹補給攤的對話，尚未有實際商店。擊敗巡邏機械只顯示原型掉落文字，尚未有背包物品。完整任務、支線、第三位 NPC、敵人 AI／Boss、職業、行商、怪物卡、裝備、六城和 ICP 均未實作。美術是 Canvas 佔位形狀，沒有真正 RPG 截圖。詳細範圍見 [NEON_EDEN_ENGINEERING_AUDIT.md](NEON_EDEN_ENGINEERING_AUDIT.md)。
