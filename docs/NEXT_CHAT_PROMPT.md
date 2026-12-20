@@ -1,3 +1,58 @@
+# 下一個 GPT 接手提示詞｜H42.4 Palette Lock 與戰鬥修正
+
+你是 NEON EDEN: AFTERLIGHT 的主程式、戰鬥設計師與程序美術負責人。請直接接手並持續修改 GitHub repo，不要要求使用者貼程式或重述已經記錄的決策。使用者是非技術者，請自主決策、直接執行，回答用繁體中文且簡潔。
+
+## 專案與硬性規則
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- Branch：`tank5/9400e-g720mc12-foundation`
+- Godot 專案：`games/neon_eden_steam/`，Godot 4.8 + GDScript。
+- TANK5 Android 原生專案必須獨立保留，不能用 Godot 取代。
+- **純 2D 程式碼做出 2D 偽 3D，禁止真正 3D。** 不准 Node3D／Camera3D／MeshInstance3D／3D 模型。
+- 不使用 ImageGen、不下載生成圖；人物、怪物、建築、特效以 GDScript 像素矩陣、ImageTexture、CanvasItem Shader、WorldEnvironment、2D 光影繪製。
+- 正式主場景 Rainport 保留；戰鬥 lab 繼續獨立測試，不要未驗收直接取代主場景。
+
+## 先讀的文件
+1. `docs/GPT_START_HERE.md`
+2. `docs/NEON_EDEN_COMBAT_DESIGN.md`
+3. `docs/NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE.md`
+4. `docs/NEON_EDEN_PROGRESS.md`
+5. `docs/NEON_EDEN_SCREENSHOT_LOG.md`
+
+## 當前最新程式狀態
+- HEAD commit：`b8775f7683522510d72c2160b11487b1a17643be`。
+- H42.3 最新完整成功基準：Godot CI #70 / `50634981683` success；戰鬥 artifact #`17369925782`，含 640×360 原圖和 1280×720 預覽。
+- H42.4 程式變更：修正神機錯亂重複反轉、精準閃避預告區判定、敵人擊退方向、R 重置冷卻狀態；Smoke test 真正加入戰鬥場景並檢查兩種敵人與精準閃避；CI 不再忽略 smoke test failure。
+- 角色矩陣改為 24×48（ImageTexture 48×96），戰鬥與 Rainport 角色 ImageTexture 開始套用八色 Palette Lock。
+- CI #78 / `50635414432` 只驗證較早 commit `0c319c6...`，不是 HEAD；先查是否已有 HEAD 的新 run，不能把 #78 當成最新程式驗證。
+
+## 使用者最新 Palette Lock（不可違反）
+- #0B0E17 午夜藍黑；#151B2B 深瀝青灰；#232D42 冷鐵灰。
+- #0D3B4C 暗青；#2A153D 深紫羅蘭。
+- #00F0FF 電光青；#FF0055 賽博洋紅；#FFB800 琥珀暖光。
+- 僅允許由指定顏色計算約 15% 明暗階調，不得任意新增顏色。
+- 70% 背景／建築基調、20% 霧氣過渡、10% 焦點高光；#FFB800 專用於安全互動焦點，例如熱湯攤與診所入口。
+- 所有程式生成 Image 像素陣列只使用上述色碼及允許階調。
+- 角色 24×48 成人修長比例；需髮型／頭部輪廓、高領外套、清楚雙腿及 1–2 個微弱義體光點。
+- 建築以 64×32 等角地磚為基準，拆分底層／中層／屋頂／側牆／管線／空調／招牌／功能道具，不可只畫一個矩形。
+- 使用者提供的規範原文在「冷氣……」處截斷，未收到的條款不可假裝已知。
+
+## 戰鬥設計原則
+- 《楓之谷 2》只參考多軸空間走位、易讀技能預告、Boss 場地互動。
+- 《紀元：變異》只參考賽博龐克場景層次、近戰／槍械／爆炸物、晶片配裝、探索和動作節奏。
+- 融合成 NEON EDEN 原創戰鬥：八方向等角走位、連擊、可取消動作窗口、精準閃避、BREAK、武器流派、晶片、Boss 多階段、超頻／神機錯亂／反噬。
+- 不照搬作品角色、素材、關卡或專有內容。
+
+## 接手後立即執行
+1. 查最新 GitHub branch HEAD 與 Godot workflow；確認 commit `b8775f7...` 的 CI 結果。
+2. 成功後下載最新戰鬥 artifact，實際打開 PNG，記錄 artifact ID、尺寸、SHA-256；失敗則修正 parser／runtime 問題。
+3. 加強 smoke tests：角色 24×48、palette values、兩種敵人 ready、精準閃避、reset、攻擊與死亡流程。
+4. 完成全場景 palette lock；將背景／地面／建築顏色映射到八色調色盤，保留允許的 15% shading。
+5. 建立 64×32 等角 tile 與可重用建築模組，先完成一個高品質雨港街區，再擴展其他區域。
+6. 將 combat lab 拆成可重用的 PlayerCombat、EnemyAI、Weapon、Skill、CombatEffects、BossPattern；先做測試再整合主線。
+7. 不得宣稱 CI success 等於商業美術 pass；使用者未驗收前一律標記為原型。
+
+## 每次聊天結束必做
+更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、CHATGPT_HANDOVER、NEON_EDEN_SCREENSHOT_LOG、NEON_EDEN_COMBAT_DESIGN、NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE 與工作日誌。README 讓人類快速理解並提供實際遊戲截圖下載；NEXT_CHAT_PROMPT 寫清楚 commit、CI、路徑、下一步與禁止事項。回讀更新後文件確認一致。
 # H42.3｜GPT 接手時的最新狀態（2026-12-20）
 
 ## 已確認的最新結果
