@@ -14,6 +14,12 @@ func _initialize() -> void:
 
 
 func _run_tests() -> void:
+	print("SMOKE_TEST_START")
+	var timeout_timer := create_timer(90.0)
+	timeout_timer.timeout.connect(func():
+		printerr("SMOKE_TEST_TIMEOUT")
+		quit(2)
+	)
 	var state_node = GameStateScript.new()
 	var atlas_roles: Array = PixelCharacterAtlas.roles()
 	assert(atlas_roles.size() == 4, "four distinct character definitions exist")
@@ -139,7 +145,9 @@ func _run_tests() -> void:
 		return
 	get_root().add_child(instance)
 	await process_frame
+	print("SMOKE_RAINPORT_READY")
 	instance.queue_free()
+	print("SMOKE_RAINPORT_RELEASED")
 
 	# The new combat lab is 2D-only and does not replace the Rainport main scene.
 	var combat_packed := load("res://prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn") as PackedScene
@@ -148,7 +156,9 @@ func _run_tests() -> void:
 	assert(combat_instance != null, "combat lab must use a Node2D root")
 	get_root().add_child(combat_instance)
 	await process_frame
+	print("SMOKE_COMBAT_SCENE_READY")
 	var combat_status: Dictionary = combat_instance.call("get_demo_status")
+	print("SMOKE_COMBAT_STATUS: " + str(combat_status))
 	assert(String(combat_status["renderer"]) == "2D", "combat lab must use pure 2D rendering")
 	assert(String(combat_status["projection"]) == "isometric_pseudo_3d",
 		"combat lab must use isometric pseudo-3D projection")
@@ -159,6 +169,7 @@ func _run_tests() -> void:
 		"combat lab contains warning telegraphs and cyberpsychosis")
 	combat_instance.queue_free()
 	await process_frame
+	print("SMOKE_COMBAT_RELEASED")
 
 	assert(state_node.save_game("user://neon_eden_smoke_test.cfg"), "save should succeed")
 	var reloaded = GameStateScript.new()
@@ -166,5 +177,6 @@ func _run_tests() -> void:
 	assert(reloaded.data["ending"] == "protect_clinic", "ending survives save/load")
 	assert(reloaded.data["evidence"].size() == 3, "evidence survives save/load")
 
+	print("SMOKE_TEST_PASS")
 	print("NEON EDEN core smoke tests: PASS")
 	quit(0)
