@@ -345,9 +345,10 @@ public final class NeonEdenCanvas extends View {
         if (inPlatform09) {
             nx = clamp(nx, 90f, PLATFORM09_W - 90f);
             ny = clamp(ny, 430f, PLATFORM09_H - 90f);
-            // The closed carriage bulkhead is physically solid until all three station systems align.
+            // Until the three station systems align, the entire carriage shell blocks entry.
+            // Collision follows all four sides, so the player cannot walk around the sealed door.
             if (!platform09Puzzle.isTrainDoorUnlocked()
-                    && nx > 1685f && nx < 1835f && ny > 560f && ny < 970f) {
+                    && nx > 1780f && nx < 2635f && ny > 555f && ny < 1000f) {
                 nx = playerX;
             }
             playerX = nx;
