@@ -689,12 +689,12 @@ public final class MainActivity extends Activity {
         TextView h = Ui.heading(this, "Add your game");
         h.setGravity(Gravity.CENTER);
         Ui.add(c, h, 12, Ui.wrap());
-        TextView t = Ui.small(this, "Pick your dump folder, the one with base/ (and updates/), or your game's .nup or .nsp file.");
+        TextView t = Ui.small(this, I18n.t("Pick your dump folder, the one with base/ (and updates/), or your game's .nup or .nsp file.", "Elige la carpeta del juego o su archivo .nup / .nsp."));
         t.setGravity(Gravity.CENTER);
         Ui.add(c, t, 6, Ui.wrap());
         LinearLayout steps = Ui.row(this);
         steps.setGravity(Gravity.CENTER);
-        String[] s = {"1  Pick dump", "2  Prepare", "3  Play"};
+        String[] s = {I18n.t("1  Pick dump", "1  Elegir juego"), I18n.t("2  Prepare", "2  Preparar"), I18n.t("3  Play", "3  Jugar")};
         for (int k = 0; k < s.length; k++) {
             LinearLayout.LayoutParams lp = Ui.wrap();
             if (k > 0) lp.leftMargin = dp(6);
@@ -703,7 +703,7 @@ public final class MainActivity extends Activity {
             steps.addView(chip, lp);
         }
         Ui.add(c, steps, 16, Ui.wrap());
-        Ui.add(c, Ui.action(this, R.drawable.ic_add, "Add game", Ui.Kind.PRIMARY, v -> addGame()), 20);
+        Ui.add(c, Ui.action(this, R.drawable.ic_add, I18n.t("Add game", "Añadir juego"), Ui.Kind.PRIMARY, v -> addGame()), 20);
         return c;
     }
 
@@ -1054,8 +1054,8 @@ public final class MainActivity extends Activity {
     /** Add game: the dump is a folder (base/, updates/) or one .nup file (NUP.md); the user says which, then the system picker opens for it */
     void addGame() {
         if (!Environment.isExternalStorageManager()) { addWithoutAccess(); return; }
-        new dev.peanuts.ui.Sheet(this).setTitle("Add game: your dump is…")
-                .setItems(new String[] {"A folder (with base/, and updates/ if any)", "A .nup file, or an NSP Box .nsp file"}, (d, w) -> {
+        new dev.peanuts.ui.Sheet(this).setTitle(I18n.t("Add game: your dump is…", "Añadir juego: ¿qué tipo de archivo tienes?"))
+                .setItems(new String[] {I18n.t("A folder (with base/, and updates/ if any)", "Una carpeta (con base/ y updates/ si los hay)"), I18n.t("A .nup file, or an NSP Box .nsp file", "Un archivo .nup o .nsp de NSP Box")}, (d, w) -> {
                     if (w == 0) pickFolder(PICK_GAME, "Pick your dump folder (with base/, and updates/ if any)");
                     else pickNup();
                 })
@@ -1068,9 +1068,9 @@ public final class MainActivity extends Activity {
      * they are
      */
     private void addWithoutAccess() {
-        new dev.peanuts.ui.Sheet(this).setTitle("Add game: your dump is…")
-                .setItems(new String[] {"A .nup or .nsp file (used where it is)", "A dump folder (copied into the app: a folder needs All files access to be read where it is)",
-                        "Allow All files access"}, (d, w) -> {
+        new dev.peanuts.ui.Sheet(this).setTitle(I18n.t("Add game: your dump is…", "Añadir juego: ¿qué tipo de archivo tienes?"))
+                .setItems(new String[] {I18n.t("A .nup or .nsp file (used where it is)", "Un archivo .nup o .nsp (se usa desde su ubicación)"), I18n.t("A dump folder (copied into the app: a folder needs All files access to be read where it is)", "Una carpeta del juego (se copia en la app; para leerla desde su ubicación se necesita acceso a todos los archivos)"),
+                        I18n.t("Allow All files access", "Permitir acceso a todos los archivos")}, (d, w) -> {
                     if (w == 0) pickNupHere();
                     else if (w == 1) { dev.peanuts.ui.Toasts.makeText(this, "Pick your dump folder (with base/, and updates/ if any)", Toast.LENGTH_LONG).show(); GameCopy.pickTree(this); }
                     else openAccessSettings();
