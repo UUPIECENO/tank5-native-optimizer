@@ -238,7 +238,7 @@ public final class CityLordExileProgressionJvmTest {
                 world, CityLordExileProgression.City.RAINPORT,
                 "siege-stale", "guild-x", 1L),
                 "stale world revisions cannot change exile state");
-        expectIllegalArgument(() -> state.applyGlitchedCounterSiegeReclaim(
+        expectIllegalState(() -> state.applyGlitchedCounterSiegeReclaim(
                 world, CityLordExileProgression.City.RAINPORT, "no-active-battle",
                 "guild-glitched-coalition", CityLordExileProgression.GuildFaction.GLITCHED,
                 finalRevision + 2L),
