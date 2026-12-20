@@ -191,3 +191,27 @@ NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市�
 詳細設計、進度和交接入口請看 [唯一 Android 開發分支](https://github.com/UUPIECENO/tank5-native-optimizer/tree/tank5/9400e-g720mc12-foundation)，尤其是 `docs/NEON_EDEN_CITY_RPG_DIRECTION.md`、`docs/NEON_EDEN_PROGRESS.md`、`docs/CHATGPT_HANDOVER.md`。
 
 **每個階段必須詳細更新首頁、進度、Master Prompt、UI spec、Worklog、Handover、圖解與下一聊天完整提示詞。** G1 原生 RPG 可玩內容目前尚未實作；設計文件不等於遊戲已完成。
+
+
+---
+
+
+## NEON EDEN 如何產生收益
+
+![NEON EDEN 收益與 ICP 付款架構（設計示意，非已部署系統）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-revenue-architecture.svg)
+
+**商業策略：免費序章／Demo 建立玩家，再以一次性支持者包、角色與武器外觀、公寓裝飾、完成後的故事章節、原創 OST／數位美術集取得收入。** 不賣戰力、不賭博抽卡、不做 Play-to-Earn、不宣稱玩家能靠遊戲提款。
+
+### 付款分流
+- Google Play 版本：依 Google Play 規定，數位商品原則上使用 Play Billing。
+- Direct APK 版本：完成法規與安全審查後，才評估玩家自持 ICP 錢包付款。
+- 兩種版本共用商品權益資料，但付款驗證器分開；不能在 Play 版內暗中導流外部 ICP 付款。
+
+### 真實進度
+收益策略、價格假設、付款架構與成本報告已完成文件化；商品目錄、商城 UI、Canister、錢包、Ledger 付款、退款、主網和實際收入均尚未實作。目標是逐步支應 GPT 與營運成本，不保證獲利。
+
+
+- [收益策略與 ICP 商業化完整報告](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_MONETIZATION_PLAN.md)
+- [收入／付款架構圖（設計示意，非已部署系統）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-revenue-architecture.svg)
+- [收益階段與進度](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+
