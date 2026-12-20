@@ -41,7 +41,7 @@
 | NSZ／XCZ 壓縮格式 | <badge>原生程式已有</badge> | 真機檔案與 Prepare 測試 |
 | 手機端 Prepare／遊戲庫 | <badge>原生流程已有</badge> | 完整新手流程與逐款驗證 |
 | USB-C／Bluetooth 實體搖桿 | <badge>原生程式已有</badge> | TANK5 真機相容性測試 |
-| 接上實體搖桿自動隱藏虛擬按鍵 | <badge color="success">已修改程式</badge> | 最新 CI 與真機測試 |
+| 接上實體搖桿自動隱藏虛擬按鍵 | <badge color="success">修改版 APK CI 成功</badge> | TANK5 真機測試 |
 | 虛擬搖桿版面、透明度、大小與每款遊戲設定 | <badge>原生程式已有</badge> | Cyberpunk Forge 介面整合 |
 | App 多國語言 | <badge color="warning">尚未完成</badge> | zh-TW／en 完整在地化，再擴充 |
 | 遊戲內語言 | <badge>已有獨立處理</badge> | 依遊戲語言支援測試 |
@@ -55,7 +55,7 @@
 - **On**：即使接著實體控制器，也保留虛擬按鍵。
 - **Off**：不顯示虛擬按鍵。
 
-本階段已將 Auto 隱藏時機從「第一次按下按鍵」提前為「控制器成功接入並分配玩家」。仍保留使用者明確選擇同時使用觸控與實體控制器的特殊模式。此修改尚未由本階段最新 APK CI 與 TANK 5 真機測試驗收。
+本階段已將 Auto 隱藏時機從「第一次按下按鍵」提前為「控制器成功接入並分配玩家」。仍保留使用者明確選擇同時使用觸控與實體控制器的特殊模式。控制器修改版 run #21 已完整建置成功；仍待 TANK 5 真機確認 USB-C／Bluetooth 接入、玩家分配、Overlay 隱藏與斷線恢復。
 
 ## 多國語言：不能把遊戲語言當成 App 翻譯
 
@@ -97,14 +97,17 @@
 
 ### 最近一次成功的完整原生 APK CI
 
-- [GitHub Actions run #17 — Full Prepare engine（控制器修改前成功）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50591993983) · [run #21 — 控制器修改後重新建置（查核時進行中）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)
-- Run ID：`50591993983`
-- 建置來源 commit：`a7fe6a271af411e810de6e61d5397b3eb4bc8a8f`
-- Job：完整 ARM64 APK、原生 Prepare engine、驗證 APK 內含真正 Prepare engine、上傳 artifact，全部成功。
-- Artifact：`TANK5-Native-Optimizer-Full-APK`，ID `17352770412`，有效期限至 2027-01-19。
-- Artifact ZIP SHA-256：`4dd657c8ef13c72c29402b72c1d5bebdbdd41693782baef031c8d51f0d11442e`（這是 artifact ZIP digest，不是 APK 本體 SHA-256）。
+<badge color="success">run #21 完整成功</badge>
 
-**建置版本界線：** run #17 是本次控制器接入隱藏修改之前的成功建置。新的控制器接入修改已提交，但必須等新一輪 Actions 完整成功後，才能把新 APK 標為已建置。這不是正式 GitHub Release，也尚未完成 TANK5 真機遊戲驗證。
+- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)，head `bca577d2eeceb753e694a479e9664cf83875126c`。
+- 完整 ARM64 APK、真實 Android Prepare engine、APK 內含 Prepare assets 驗證、zipalign、APK v2 簽章、16 KB ELF 檢查及 artifact upload 全部成功。
+- Artifact ID：`17352433479`；ZIP digest：`783067b2243d595554b1515d9e9332e95f2c1b519c068d58e7df1eef6549e98a`。
+- APK package：`dev.nxnative.android.tank5`；version：`0.1.2`；APK 大小：142,077,466 bytes。
+- APK SHA-256：`728afb3cf98462d871ae63d82d69588f4297029d29d38bf22cc6fa95e0135733`。
+- 16 個 ARM64 原生函式庫全部 `PT_LOAD 0x4000`（16 KB）；原生 Prepare assets 均存在。
+- [開啟 run #21 並下載 artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)
+
+**限制：** 這是 debug APK，不是正式 Release；仍未在 TANK5 真機驗證遊戲啟動、音訊、畫面、存檔及 USB-C／Bluetooth 控制器行為。
 
 ### 驅動安全規則
 
@@ -117,7 +120,7 @@
 ## 目前開發階段
 
 - **P0 原生基礎**：NSP／XCI 匯入、Prepare、direct path、遊戲執行與控制器底層已有程式路徑。
-- **P1 控制器不遮擋**：已提交「成功分配實體控制器就 Auto 隱藏」修改；待新 CI 與真機驗收。
+- **P1 控制器不遮擋**：成功分配實體控制器就 Auto 隱藏的修改版 APK CI 已成功；待 TANK5 USB-C／Bluetooth 真機驗收。
 - **P2 懶人匯入與繁中引導**：正在規格化，尚未完成 UI。
 - **P3 多語言**：尚未完成 App zh-TW 字串抽離及翻譯。
 - **P4 TANK5 實機遊戲驗證**：尚未完成。
