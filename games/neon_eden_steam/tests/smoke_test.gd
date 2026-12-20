@@ -199,6 +199,12 @@ func _run_tests() -> void:
 	assert(bool(street_status["hot_soup_stall"]) and bool(street_status["data_terminal"]), "street includes soup stall and data terminal")
 	assert(String(street_status["puddle_noise"]) == "FastNoiseLite" and bool(street_status["reflection_shader"]), "noise puddle mask and reflection shader are created")
 	assert(bool(street_status["world_environment_glow"]), "WorldEnvironment glow is configured")
+	assert(bool(street_status["canvas_modulate"]), "Rainport has deep-blue CanvasModulate lighting")
+	assert(int(street_status["point_light_count"]) >= 6, "warm and neon PointLight2D sources illuminate the street")
+	assert(bool(street_status["three_face_buildings"]), "foreground buildings expose three distinct light planes")
+	assert(bool(street_status["dynamic_character_scarf"]), "player and courier have animated scarf accessories")
+	assert(bool(street_status["contact_shadows"]), "all actors have contact shadows")
+	assert(bool(street_status["rain_splash_rings"]), "rain impact rings animate on the road surface")
 	street_instance.queue_free()
 	await process_frame
 	print("SMOKE_RAINPORT_STREET_LAB_PASS")
