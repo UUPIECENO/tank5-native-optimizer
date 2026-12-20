@@ -342,3 +342,35 @@
 - 創作者 ICP 支持是獨立的自願轉帳，沒有任何遊戲內回饋。
 
 此原則已寫入六城轉蛋／強化文件、六城經濟文件和下一聊天提示詞，不得改成付費抽卡。
+
+---
+
+# 最新 Android 全原生 APK 建置結果（2026-12-20）
+
+<badge color="success">Full-native build #30 成功</badge>
+
+- Workflow run：[#30 — 50600319048](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
+- APK source commit：`e4be15319f1fb57324ef553c017efd9380914de2`
+- GitHub Actions artifact：`17355757397`（`TANK5-Native-Optimizer-Full-APK`）
+- Artifact ZIP SHA-256：`53ac425d8b3fb3288e5a66670b59d2c173255e75dcb6eef69cf8be39c3a1051e`
+- APK：`nxnative-debug.apk`，142,093,874 bytes（約 135.5 MiB）
+- APK SHA-256：`ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da`
+- Package：`dev.nxnative.android.tank5`
+- Version：`0.1.2`（versionCode 100200）
+- ABI：`arm64-v8a`
+- APK v2 signature verification：通過。
+- zipalign：`-P 16` 驗證通過。
+- 16 個 ARM64 shared libraries 的 PT_LOAD segment 全部為 16 KiB 相容對齊（`0x4000`）。
+- 真實 Prepare engine assets 驗證：通過，包含 `libpython3.14.so`、`libnxpack.so`、`libdmsh_xlate.so`、`assets/pack/python.zip`、`tools.zip`、`version.txt`。
+
+### 此 APK 包含的 RPG 原型程式
+來源 commit 已包含雨港下層 Canvas 原型、季衡有限庫存補給商店、CRED 購買、藥包／彈藥／轉運票、黎醫師「診所補給」支線和相關本機存檔欄位。
+
+### 尚未證明
+- 這是 Debug CI APK，不是正式 Release 簽署版本。
+- CI build 成功不等於已在 8849 TANK5 真機操作成功。
+- 尚無 emulator screenshot artifact，也尚無 TANK5 真機截圖。
+- 六城轉蛋、城主財政、外觀衣櫃、裝備強化和發光薄膜目前仍只有規格，尚未加入這個 APK。
+- 這個 artifact 的來源 commit 是上述 source commit；後續 README／交接文件提交不會改變這個 APK 內的程式內容。
+
+下載：[GitHub Actions run #30 與 APK artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)。
