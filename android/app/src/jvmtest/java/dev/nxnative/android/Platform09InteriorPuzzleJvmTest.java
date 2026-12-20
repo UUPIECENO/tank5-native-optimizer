@@ -19,7 +19,8 @@ public final class Platform09InteriorPuzzleJvmTest {
         puzzle.toggleRelay(2);
         check(puzzle.isPowerAligned(), "relay pattern A/C must align");
         check(!puzzle.isTrainDoorUnlocked(), "power alone must not open the train door");
-        puzzle.advanceClockDial();
+        for (int i = 0; i < 7; i++) puzzle.advanceClockDial();
+        check(puzzle.isClockAligned(), "clock must be restored to 00:07");
         check(!puzzle.isTrainDoorUnlocked(), "clock alone must not open the train door");
         puzzle.collectMemoryFragment(0);
         puzzle.collectMemoryFragment(1);
