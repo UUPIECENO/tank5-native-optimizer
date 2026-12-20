@@ -4,6 +4,10 @@ const GameRules = preload("res://scripts/game_rules.gd")
 const GameStateScript = preload("res://scripts/game_state.gd")
 const RainportScene = preload("res://scenes/rainport_world.tscn")
 const PixelCharacterAtlas = preload("res://scripts/pixel_character_atlas.gd")
+const DualGridTerrain = preload("res://scripts/dual_grid_terrain.gd")
+const ProceduralNormalMap = preload("res://scripts/procedural_normal_map.gd")
+const StackedPixelSprite = preload("res://scripts/stacked_pixel_sprite.gd")
+const WorldDepthSort = preload("res://scripts/world_depth_sort.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_tests")
@@ -22,6 +26,40 @@ func _run_tests() -> void:
 	assert(player_frame != player_walk, "player walk frames are distinct")
 	assert(player_frame != kai_frame and kai_frame != auntie_frame and auntie_frame != doctor_frame, "NPC silhouettes are distinct")
 	assert(PixelCharacterAtlas.get_frame("unknown").is_empty(), "unknown sprite role safely returns empty")
+
+	var dual_grid_atlas := DualGridTerrain.build_atlas(8)
+	assert(dual_grid_atlas.get_width() == 32 and dual_grid_atlas.get_height() == 64,
+		"dual-grid atlas contains 16 variants for two terrain surfaces")
+	assert(DualGridTerrain.all_masks().size() == 16, "dual-grid has all 16 edge masks")
+	assert(DualGridTerrain.pattern_for_neighbors(0, 1, 0, 0, 0) == DualGridTerrain.NORTH,
+		"north transition maps to north bit")
+	assert(DualGridTerrain.pattern_for_neighbors(0, 1, 1, 1, 1) == 15,
+		"all four terrain edges can transition together")
+	assert(DualGridTerrain.terrain_type_at(12, 2) == 1, "deterministic puddle region is wet")
+	assert(DualGridTerrain.terrain_type_at(0, 0) == 0, "street outside puddles is dry")
+
+	var flat_heights := PackedFloat32Array()
+	flat_heights.resize(9)
+	var flat_normals := ProceduralNormalMap.build_normal_map(flat_heights, 3, 3)
+	var flat_center: Color = flat_normals.get_pixel(1, 1)
+	assert(absf(flat_center.r - 0.5) < 0.02 and absf(flat_center.g - 0.5) < 0.02
+		and flat_center.b > 0.98, "flat height field produces an upright normal")
+	var slope_heights := PackedFloat32Array([0.0, 1.0, 2.0, 0.0, 1.0, 2.0, 0.0, 1.0, 2.0])
+	var slope_normals := ProceduralNormalMap.build_normal_map(slope_heights, 3, 3)
+	assert(slope_normals.get_pixel(1, 1).r < 0.5, "normal map encodes a positive X slope")
+	var water_texture := ProceduralNormalMap.build_water_canvas_texture(24, 8)
+	assert(water_texture.diffuse_texture != null and water_texture.normal_texture != null,
+		"wet surface CanvasTexture has albedo and generated normal map")
+
+	var rotated_rows := StackedPixelSprite.rotate_rows(["AB", "CD"], 1)
+	assert(rotated_rows == ["CA", "DB"], "stacked sprite supports quarter-turn rotation")
+	assert(StackedPixelSprite.slice_offsets(3).size() == 3, "stacked sprite generates depth slices")
+	var depth_items: Array = [
+		{"id": "front", "sort_y": 12.0, "sort_x": 1.0},
+		{"id": "back", "sort_y": 4.0, "sort_x": 1.0}
+	]
+	var sorted_items := WorldDepthSort.sort_by_pivot(depth_items)
+	assert(String(sorted_items[0]["id"]) == "back", "Y-sort draws back objects before front objects")
 
 	state_node.new_game()
 	assert(state_node.data["level"] == 1, "new save starts at level 1")
