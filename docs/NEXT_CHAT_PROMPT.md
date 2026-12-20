@@ -1,3 +1,19 @@
+# H41.1 接手更新｜美術重做版 runtime 已成功擷取
+
+- 上一版 H40.2 已被使用者退回；H41 已重畫 26×38 人物、四格步行姿態、四名角色專屬色盤及裝備細節。
+- 雨港四個店面／設施重做立面，含側牆、屋頂、窗框、窗光、牆面紋理、雨棚、櫃台、工具、貨櫃細節；HUD 精簡。
+- Godot Core CI #22 / `50630934200` **success**；真實 runtime screenshot artifact #17367737480 已上傳。
+- PNG 320×180，SHA-256 `5ac8bc39aa5022b1ea4ee2652de9b91fa990d34c907fa331455a2b890cdf963e`。
+- 新截圖流程現已加入原始圖＋4× nearest-neighbor 預覽輸出，但該雙圖流程的下一輪 CI 尚待執行。
+
+## 下一步
+1. 取得 H41.2 雙尺寸截圖並檢查大圖。
+2. 製作真正四／八方向角色原畫和 idle／walk／talk／interact／fishing／combat。
+3. 把建築拆成可重用模組，繼續提高店面／室內細節密度，加入巷弄與前景遮擋。
+4. 擴充街道材質與粒子、雨霧、蒸氣、反射和燈牌效果；效果必須服務場景而非蓋過細節。
+5. 直到使用者接受新畫面前，均標示「美術驗收待確認」，不可宣稱正式美術完成。
+6. 每輪更新首頁與交接文件，保持不使用生圖額度。
+
 # H41 接手指示｜美術驗收退回後重做
 
 使用者明確判定 H40.2 雨港畫面「美術不行」。不要辯解，不要再用光效或技術名詞掩飾低品質。先讀 GPT_START_HERE、NEON_EDEN_ART_DIRECTION_REJECTION_AND_RESET、NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE，再查最新 branch HEAD 和 Actions。
