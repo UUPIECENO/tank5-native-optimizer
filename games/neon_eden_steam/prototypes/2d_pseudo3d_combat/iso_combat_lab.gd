@@ -767,60 +767,57 @@ func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 
 func _draw_building_modules(base: Array, top: Array[Vector2], width: float,
 		depth: float, height: float) -> void:
-	# Visible front facade: recessed windows, sill lips and individual lit panes.
 	var facade_mid: Vector2 = top[1].lerp(top[2], 0.5)
-	for index in range(3):
-		var t := 0.22 + float(index) * 0.27
-		var pane: Vector2 = top[1].lerp(top[2], t) + Vector2(0.0, height * 5.0)
-		draw_rect(Rect2(pane + Vector2(-4.0, -1.0), Vector2(8.0, 13.0)), Color("#0B0E17"))
-		draw_rect(Rect2(pane + Vector2(-3.0, 1.0), Vector2(6.0, 9.0)),
-			Color("#0D3B4C") if index != 1 else Color("#2A153D"))
-		draw_line(pane + Vector2(-3.0, 10.0), pane + Vector2(3.0, 10.0),
-			Color("#232D42"), 1.0)
-	# Vertical conduit and cable trunk on the left visible edge.
-	var pipe_top := top[0].lerp(top[3], 0.25)
-	var pipe_bottom := base[0].lerp(base[3], 0.25)
+	# Roller shutter: recessed frame, individual steel slats and vertical rails.
+	var door := Rect2(facade_mid + Vector2(-19.0, height * 8.5), Vector2(38.0, 26.0))
+	draw_rect(door, Color("#0B0E17"))
+	draw_rect(door.grow(-2.0), Color("#151B2B"))
+	for rib in range(6):
+		var y := door.position.y + 4.0 + float(rib) * 3.2
+		draw_line(Vector2(door.position.x + 3.0, y),
+			Vector2(door.end.x - 3.0, y), Color("#232D42"), 1.0)
+	draw_line(door.position + Vector2(2.0, 2.0),
+		door.position + Vector2(2.0, 24.0), Color("#232D42"), 2.0)
+	draw_line(door.position + Vector2(36.0, 2.0),
+		door.position + Vector2(36.0, 24.0), Color("#232D42"), 2.0)
+	# External vertical piping with clamp brackets.
+	var pipe_top: Vector2 = top[0].lerp(top[3], 0.25)
+	var pipe_bottom: Vector2 = base[0].lerp(base[3], 0.25)
 	draw_line(pipe_top + Vector2(5.0, 2.0), pipe_bottom + Vector2(5.0, -2.0),
-		Color("#232D42"), 3.0)
+		Color("#232D42"), 4.0)
 	draw_line(pipe_top + Vector2(5.0, 2.0), pipe_bottom + Vector2(5.0, -2.0),
 		Color("#0D3B4C"), 1.0)
-	# Rooftop ventilation box, cooling fins and warning stripe.
-	var roof_anchor: Vector2 = top[0].lerp(top[1], 0.58).lerp(top[3].lerp(top[2], 0.58), 0.35)
-	var vent := PackedVector2Array([
-		roof_anchor + Vector2(-8.0, -2.0), roof_anchor + Vector2(0.0, -6.0),
-		roof_anchor + Vector2(8.0, -2.0), roof_anchor + Vector2(0.0, 2.0)
-	])
-	draw_colored_polygon(vent, Color("#151B2B"))
-	draw_polyline(PackedVector2Array([vent[0], vent[1], vent[2], vent[3], vent[0]]),
-		Color("#232D42"), 1.0)
+	for clamp_index in range(3):
+		var clamp_point := pipe_top.lerp(pipe_bottom, 0.3 + float(clamp_index) * 0.28)
+		draw_line(clamp_point + Vector2(1.0, 0.0),
+			clamp_point + Vector2(10.0, 0.0), Color("#232D42"), 2.0)
+	# Outdoor AC condenser with fan hub and metal louvres.
+	var ac := top[0].lerp(top[1], 0.68) + Vector2(0.0, height * 6.0)
+	draw_rect(Rect2(ac, Vector2(22.0, 15.0)), Color("#0B0E17"))
+	draw_rect(Rect2(ac + Vector2(2.0, 2.0), Vector2(18.0, 11.0)), Color("#232D42"))
+	draw_circle(ac + Vector2(8.0, 7.0), 4.0, Color("#151B2B"))
+	draw_arc(ac + Vector2(8.0, 7.0), 3.0, 0.0, TAU, 12, Color("#0D3B4C"), 1.0)
 	for fin in range(3):
-		draw_line(roof_anchor + Vector2(-4.0 + float(fin) * 4.0, -2.0),
-			roof_anchor + Vector2(-4.0 + float(fin) * 4.0, 1.0), Color("#0D3B4C"), 1.0)
-	# Neon sign and a distinct amber safety lamp.
-	var sign_pos := facade_mid + Vector2(0.0, height * 7.0)
-	draw_rect(Rect2(sign_pos + Vector2(-15.0, -4.0), Vector2(30.0, 8.0)), Color("#0B0E17"))
-	draw_rect(Rect2(sign_pos + Vector2(-13.0, -3.0), Vector2(26.0, 6.0)), Color("#2A153D"))
-	draw_line(sign_pos + Vector2(-11.0, 0.0), sign_pos + Vector2(11.0, 0.0),
-		Color("#FF0055"), 1.0)
-	draw_circle(sign_pos + Vector2(18.0, 4.0), 2.0, Color("#FFB800"))
+		draw_line(ac + Vector2(15.0, 4.0 + float(fin) * 3.0),
+			ac + Vector2(19.0, 4.0 + float(fin) * 3.0), Color("#0D3B4C"), 1.0)
+	# Hanging vertical sign with pixel strokes.
+	var sign := facade_mid + Vector2(23.0, height * 5.0)
+	draw_rect(Rect2(sign, Vector2(13.0, 34.0)), Color("#0B0E17"))
+	draw_rect(Rect2(sign + Vector2(2.0, 2.0), Vector2(9.0, 30.0)), Color("#151B2B"))
+	var neon := Color("#FF0055") if int(width * 10.0) % 2 == 0 else Color("#00F0FF")
+	for pixel_row in range(5):
+		draw_rect(Rect2(sign + Vector2(4.0, 5.0 + float(pixel_row) * 5.0),
+			Vector2(5.0, 2.0)), neon)
+	draw_rect(Rect2(sign + Vector2(5.0, 29.0), Vector2(3.0, 2.0)), Color("#FFB800"))
+	# Roof parapet and radio mast, plus a pulsing aviation warning light.
+	draw_line(top[0] + Vector2(0.0, -2.0), top[1] + Vector2(0.0, -2.0),
+		Color("#232D42"), 2.0)
+	var antenna := top[0].lerp(top[1], 0.5)
+	draw_line(antenna + Vector2(0.0, -1.0), antenna + Vector2(0.0, -18.0),
+		Color("#232D42"), 2.0)
+	var warning := Color("#FF0055") if sin(_time * 4.0) > 0.0 else Color("#2A153D")
+	draw_circle(antenna + Vector2(0.0, -19.0), 2.0, warning)
 
-
-func _draw_street_props() -> void:
-	# Vending machine, freight lockbox and rooftop extraction vent.
-	var vending := _iso(Vector2(-4.1, 0.5))
-	draw_rect(Rect2(vending + Vector2(-10.0, -35.0), Vector2(20.0, 35.0)), Color("#0B0E17"))
-	draw_rect(Rect2(vending + Vector2(-8.0, -32.0), Vector2(16.0, 29.0)), Color("#151B2B"))
-	draw_rect(Rect2(vending + Vector2(-6.0, -28.0), Vector2(12.0, 10.0)), Color("#0D3B4C"))
-	for row in range(3):
-		draw_rect(Rect2(vending + Vector2(-5.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#00F0FF"))
-		draw_rect(Rect2(vending + Vector2(2.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#FFB800"))
-	_draw_iso_block(Vector2(4.2, 1.2), 0.85, 0.75, 0.65,
-		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
-	var vent := _iso(Vector2(-3.2, -1.6))
-	draw_rect(Rect2(vent + Vector2(-12.0, -4.0), Vector2(24.0, 7.0)), Color("#151B2B"))
-	for fin in range(4):
-		draw_line(vent + Vector2(-9.0 + fin * 6.0, -2.0),
-			vent + Vector2(-9.0 + fin * 6.0, 3.0), Color("#232D42"), 1.0)
 
 
 func _draw_telegraphs() -> void:
