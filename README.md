@@ -97,7 +97,7 @@
 
 ### 最近一次成功的完整原生 APK CI
 
-- [GitHub Actions run #17 — Full Prepare engine](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50591993983)
+- [GitHub Actions run #17 — Full Prepare engine（控制器修改前成功）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50591993983) · [run #21 — 控制器修改後重新建置（查核時進行中）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)
 - Run ID：`50591993983`
 - 建置來源 commit：`a7fe6a271af411e810de6e61d5397b3eb4bc8a8f`
 - Job：完整 ARM64 APK、原生 Prepare engine、驗證 APK 內含真正 Prepare engine、上傳 artifact，全部成功。
