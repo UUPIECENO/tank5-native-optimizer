@@ -171,7 +171,7 @@ func _create_radial_light_texture(size: int) -> Texture2D:
 	for y in range(size):
 		for x in range(size):
 			var distance := Vector2(float(x) - center, float(y) - center).length() / radius
-			var alpha := pow(maxf(0.0, 1.0 - distance), 2.2)
+			var alpha := pow(maxf(0.0, 1.0 - distance), 1.28)
 			image.set_pixel(x, y, Color(1.0, 1.0, 1.0, alpha))
 	return ImageTexture.create_from_image(image)
 
@@ -181,21 +181,24 @@ func _setup_neon_lights() -> void:
 	var lights: Array[Dictionary] = [
 		# Broad warm pool over the soup counter, pavement and nearby actors.
 		{"position": _iso(Vector2(0.45, -1.35)) + Vector2(0.0, -19.0),
-			"color": Color("#FFB800"), "energy": 1.75, "scale": 1.65},
+			"color": Color("#FFB800"), "energy": 1.45, "scale": 2.25},
 		{"position": _iso(Vector2(3.5, -1.0)) + Vector2(0.0, -20.0),
-			"color": Color("#FFB800"), "energy": 1.15, "scale": 1.25},
+			"color": Color("#FFB800"), "energy": 0.95, "scale": 1.9},
+		# Wide, cool environmental fill reveals the steel planes without erasing the night.
+		{"position": Vector2(320.0, 152.0), "color": Color("#7691BB"),
+			"energy": 0.95, "scale": 5.2},
 		# Cyan repair-shop lettering, clinic marker and data-terminal screen.
 		{"position": Vector2(214.0, 103.0), "color": Color("#00F0FF"),
-			"energy": 1.35, "scale": 1.25},
+			"energy": 1.1, "scale": 2.35},
 		{"position": _iso(Vector2(3.65, -0.15)) + Vector2(0.0, -57.0),
-			"color": Color("#00F0FF"), "energy": 1.25, "scale": 1.3},
+			"color": Color("#00F0FF"), "energy": 1.0, "scale": 2.3},
 		{"position": _iso(Vector2(0.9, 0.75)) + Vector2(0.0, -18.0),
-			"color": Color("#00F0FF"), "energy": 1.15, "scale": 0.92},
+			"color": Color("#00F0FF"), "energy": 0.95, "scale": 1.55},
 		# Magenta awning edge and distant vertical signage.
 		{"position": _iso(Vector2(0.45, -1.35)) + Vector2(-39.0, -22.0),
-			"color": Color("#FF0055"), "energy": 1.05, "scale": 1.05},
+			"color": Color("#FF0055"), "energy": 0.82, "scale": 1.85},
 		{"position": Vector2(500.0, 120.0), "color": Color("#FF0055"),
-			"energy": 1.05, "scale": 1.18}
+			"energy": 0.82, "scale": 2.0}
 	]
 	for entry in lights:
 		var light := PointLight2D.new()
@@ -212,11 +215,11 @@ func _setup_neon_lights() -> void:
 		_neon_light_positions.append(Vector2(entry["position"]))
 
 func _create_rain_streak_texture() -> Texture2D:
-	var image := Image.create(5, 24, false, Image.FORMAT_RGBA8)
+	var image := Image.create(5, 14, false, Image.FORMAT_RGBA8)
 	image.fill(Color(1.0, 1.0, 1.0, 0.0))
-	for y in range(24):
-		var center_x := 1 + int(float(y) / 10.0)
-		var fade := 0.35 + 0.65 * (1.0 - float(y) / 24.0)
+	for y in range(14):
+		var center_x := 1 + int(float(y) / 7.0)
+		var fade := 0.35 + 0.65 * (1.0 - float(y) / 14.0)
 		for x in range(5):
 			var distance := absf(float(x - center_x))
 			if distance <= 1.0:
@@ -253,9 +256,9 @@ func _make_rain_layer(layer_name: String, amount_value: int, speed_min: float,
 
 func _setup_weather_particles() -> void:
 	_rain_streak_texture = _create_rain_streak_texture()
-	_make_rain_layer("RainBackground", 210, 75.0, 105.0, 0.24, 0.95)
-	_make_rain_layer("RainMidground", 310, 115.0, 155.0, 0.42, 1.35)
-	_make_rain_layer("RainForeground", 190, 175.0, 225.0, 0.62, 1.8)
+	_make_rain_layer("RainBackground", 160, 75.0, 105.0, 0.20, 0.65)
+	_make_rain_layer("RainMidground", 220, 115.0, 155.0, 0.34, 0.9)
+	_make_rain_layer("RainForeground", 130, 175.0, 225.0, 0.48, 1.15)
 	_steam_particle = GPUParticles2D.new()
 	_steam_particle.name = "HotSoupSteam"
 	_steam_particle.position = _iso(Vector2(0.45, -1.25)) + Vector2(0.0, -30.0)
@@ -363,12 +366,12 @@ func _draw() -> void:
 
 func _draw_live_weather_effects() -> void:
 	# The hand-drawn streaks are a crisp foreground layer; GPU layers provide depth/parallax.
-	for index in range(72):
+	for index in range(54):
 		var speed := 18.0 + float(index % 5) * 5.0
 		var x := float(posmod(index * 71 + int(_time * speed), 660)) - 10.0
 		var y := float(posmod(index * 43 + int(_time * (speed * 1.45)), 380)) - 10.0
-		var length := 7.0 + float(index % 4) * 2.0
-		var alpha := 0.2 + float(index % 4) * 0.065
+		var length := 5.0 + float(index % 3) * 2.0
+		var alpha := 0.13 + float(index % 4) * 0.04
 		draw_line(Vector2(x, y), Vector2(x + 2.8, y + length),
 			Color(0.55, 0.88, 1.0, alpha), 1.0)
 	# Expanding rain rings live on the road plane and fade out before the next impact.
