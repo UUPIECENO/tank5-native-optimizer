@@ -69,7 +69,7 @@ func _bake_static_background() -> void:
 	bake_viewport.name = "RainportStaticBakeViewport"
 	bake_viewport.size = Vector2i(int(VIEW.x), int(VIEW.y))
 	bake_viewport.transparent_bg = false
-	bake_viewport.use_hdr_2d = false
+	bake_viewport.use_hdr_2d = true
 	bake_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(bake_viewport)
 	var renderer := Node2D.new()
@@ -89,7 +89,8 @@ func _bake_static_background() -> void:
 		push_warning("Rainport static background image is empty; using live draw fallback.")
 		bake_viewport.queue_free()
 		return
-	baked_image.convert(Image.FORMAT_RGBA8)
+	# Retain HDR overbright neon pixels in a half-float texture so the parent glow pass can bloom them.
+	baked_image.convert(Image.FORMAT_RGBAH)
 	_static_background_texture = ImageTexture.create_from_image(baked_image)
 	var background := Sprite2D.new()
 	background.name = "CachedRainportStreetBackground"
@@ -115,7 +116,8 @@ func get_demo_status() -> Dictionary:
 		"player_present": _actor_textures.has("player"),
 		"hot_soup_stall": true,
 		"data_terminal": true,
-		"world_environment_glow": _world_environment != null
+		"world_environment_glow": _world_environment != null,
+		"static_background_cached": _static_background_texture != null
 	}
 
 
