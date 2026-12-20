@@ -50,7 +50,7 @@
 
 - [最新完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
 - [收益策略與 ICP 商業化完整報告](docs/NEON_EDEN_MONETIZATION_PLAN.md)
-- [最新交接紀錄 H15](docs/CHATGPT_HANDOVER.md)
+- [最新交接紀錄 H18](docs/CHATGPT_HANDOVER.md)
 - [原創開放城市 RPG 設計規格](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
 - [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md)
 
@@ -337,6 +337,13 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 **每座城市的轉蛋機只消耗玩家正常遊玩取得的 CRED。** CRED 不出售、不用 ICP／現金購買、不賣抽券或抽數，也不以付費會員、通行證、付費禮包或商品贈券間接增加抽數。轉蛋只提供外觀；城主取得的分成是綁定遊戲內 CRED，並非真實收入。
 
 即使不是付費項目，我們仍會公開獎池、機率、保底及重複品兌換規則，作為公平承諾。
+
+
+## 城市轉蛋規則｜純遊戲幣，不是付費項目
+
+每座城市的轉蛋機只消耗玩家透過正常遊戲賺取的 CRED。**不出售 CRED、抽數或轉蛋券，不可用 ICP／現金／付費會員／付費通行證／付費禮包間接取得抽數。**轉蛋只提供外觀；城主分成也是不可兌現的遊戲內 CRED。即使是非付費玩法，仍會主動公開獎池、機率與保底，作為公平承諾。
+
+完整規格：[六城轉蛋、外觀衣櫃與臨界強化](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
 
 ### 最新工程交接入口
 - [G1 原生原型工程盤點](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
