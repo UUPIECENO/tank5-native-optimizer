@@ -954,7 +954,7 @@ public final class NeonEdenCanvas extends View {
             showToast(dispatchLockMessage);
         } else if (outcome.isClaimed()) {
             showToast("領取 +" + outcome.getCredGranted() + " Local CRED · "
-                    + resourceDisplayName(outcome.getResourceGranted()) + " +" + outcome.getResourceAmount()
+                    + dispatchResourceName(outcome.getResourceGranted()) + " +" + outcome.getResourceAmount()
                     + " · 已開始下一輪 24 小時派工");
         } else if (outcome.isStarted()) {
             showToast("派工已開始 · 24 小時後回來點一次領取");
