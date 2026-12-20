@@ -245,3 +245,26 @@ Run #21 `50593002252` 再查時已通過「Build the real Android Prepare engine
 - 因此單一 XCI 檔案從手機首頁選取、檢查、匯入、Prepare 的完整 UI 流程尚未完成。這是產品真實缺口，必須補，不得用「原生 API 已支援」掩蓋。
 
 下一階段要實作 XCI SAF file picker、keys／可用空間／random-access 檢查、原生匯入或 direct extraction、真實進度／取消／重試與暫存回收；任何失敗都保留原始檔。
+
+
+---
+
+## 新階段：TANK5 加入遊戲流程第一批繁體中文（2026-12-20）
+
+### 程式修改
+- Commit 2519b587590cfbd532774355427dc2a60540003b：I18n.java 新增繁體中文詞條，涵蓋新增遊戲、選擇資料夾／.nup／.nsp、檔案權限說明、步驟標籤及錯誤對話框詞條。
+- Commit 1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d：MainActivity.java 的首頁空遊戲卡及加入遊戲類型選擇改用 I18n.t()，同時保留原生系統檔案選擇器、GameCopy、gamePicked、Prepare 和既有安全檢查。
+- 沒有重寫 launcher，沒有更改匯入核心或檔案存取權限模型。
+- 本次屬於第一批流程在地化，不代表整個 App 已完成繁體中文。
+
+### CI
+- 完整原生 APK run #22：50593885433。
+- 同 commit 的硬體驗證 workflow：50593885415。
+- 建立時 run #22 queued、validation pending；尚未產生新版 APK artifact。
+- 等待 CI 完成後，需檢查完整 build、APK signature、zipalign、16 KB ELF alignment、Prepare assets 和 hash。
+
+### 尚未完成
+- 加入遊戲之後的檔案分析、keys／儲存空間檢查與 Prepare 卡片仍需更完整的繁中引導。
+- 其餘 Home、Settings、Game Settings、控制器、Vulkan、Recovery、Update 仍有英文硬編碼字串。
+- 完整 zh-TW／en locale 選擇器與全 App 翻譯尚未完成。
+- 真機 XCI／NSP 與控制器測試尚未完成。
