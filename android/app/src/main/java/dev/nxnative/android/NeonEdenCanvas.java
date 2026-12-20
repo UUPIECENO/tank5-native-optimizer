@@ -66,6 +66,8 @@ public final class NeonEdenCanvas extends View {
     private boolean dispatchOpen;
     private boolean mainMenuOpen;
     private int mainMenuSelection;
+    private boolean endingChoiceOpen;
+    private int endingSelection;
     private int shopSelection;
     private int dispatchSelection;
     private boolean fishingActive;
@@ -285,7 +287,7 @@ public final class NeonEdenCanvas extends View {
             fishingBiteReady = false;
             showToast("魚脫鉤了。水面又恢復平靜。");
         }
-        if (shopOpen || dispatchOpen || mainMenuOpen) {
+        if (shopOpen || dispatchOpen || mainMenuOpen || endingChoiceOpen) {
             velocityX = 0f;
             velocityY = 0f;
             if (SystemClock.uptimeMillis() > dialogueUntil) dialogue = "";
@@ -369,6 +371,7 @@ public final class NeonEdenCanvas extends View {
         drawNpc(c, 1120, 1000, "黎醫師", Color.rgb(89, 198, 244));
         drawTerminal(c, 2350, 980);
         drawFishingSpot(c, 2680, 1390);
+        drawStationEntrance(c, 3740, 915);
         drawDrone(c, 3240, 1000);
         drawPlayer(c);
 
@@ -590,9 +593,10 @@ public final class NeonEdenCanvas extends View {
         if (shopOpen) drawShop(c);
         if (dispatchOpen) drawDispatchPanel(c);
         if (mainMenuOpen) drawMainMenu(c);
+        if (endingChoiceOpen) drawEndingChoices(c);
 
         // Dialogues are shown only after the player actively interacts.
-        if (!shopOpen && !dispatchOpen && !mainMenuOpen
+        if (!shopOpen && !dispatchOpen && !mainMenuOpen && !endingChoiceOpen
                 && dialogueUntil > SystemClock.uptimeMillis() && !dialogue.isEmpty()) {
             p.setColor(0xe6101d30);
             c.drawRoundRect(18f, h - 118f, w - 18f, h - 22f, 12f, 12f, p);
@@ -620,6 +624,88 @@ public final class NeonEdenCanvas extends View {
         mainMenuOpen = false;
         stickX = 0f;
         stickY = 0f;
+        invalidate();
+    }
+
+    private void drawStationEntrance(Canvas c, float x, float y) {
+        p.setColor(0xff182737);
+        c.drawRoundRect(x - 48f, y - 36f, x + 48f, y + 42f, 7f, 7f, p);
+        p.setColor(0xff30485b);
+        c.drawRoundRect(x - 34f, y - 28f, x + 34f, y + 36f, 5f, 5f, p);
+        if (rainportMission.isPlatformRevealed()) {
+            p.setColor(0xff153f52);
+            c.drawRoundRect(x - 24f, y - 18f, x + 24f, y + 36f, 14f, 14f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(2f);
+            p.setColor(0xff46d9d0);
+            c.drawRoundRect(x - 23f, y - 18f, x + 23f, y + 36f, 14f, 14f, p);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0xff8ef7e9);
+            c.drawCircle(x, y + 8f, 4f, p);
+            neonText(c, "09", x - 10f, y - 42f, 20f, 0xff78eee1);
+        } else {
+            p.setColor(0xff60717b);
+            c.drawRect(x - 20f, y - 5f, x + 20f, y + 1f, p);
+            p.setTextSize(12f);
+            p.setColor(0xff9aaab2);
+            c.drawText("停運", x - 13f, y - 42f, p);
+        }
+    }
+
+    private void drawEndingChoices(Canvas c) {
+        float left = screenW * 0.5f - 184f;
+        float top = screenH * 0.5f - 118f;
+        p.setColor(0xe9091521);
+        c.drawRoundRect(left - 6f, top - 6f, left + 374f, top + 244f, 16f, 16f, p);
+        p.setColor(0xf0132435);
+        c.drawRoundRect(left, top, left + 368f, top + 238f, 12f, 12f, p);
+        p.setTextSize(16f);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        p.setColor(0xff83eee1);
+        c.drawText("第七分鐘失蹤", left + 18f, top + 27f, p);
+        p.setTextSize(10.5f);
+        p.setColor(0xffa9c1ce);
+        c.drawText("你要如何處理第 09 號月台的記憶？", left + 18f, top + 47f, p);
+        String[] labels = {
+                "公開廣播｜讓整座街區知道真相",
+                "交給診所｜先修復病患身份",
+                "交給檔案商｜換取地下情報",
+                "自行封存｜保留完整原始證據"
+        };
+        for (int i = 0; i < labels.length; i++) {
+            float rowTop = top + 61f + i * 39f;
+            p.setColor(i == endingSelection ? 0xff245466 : 0xff1a2f41);
+            c.drawRoundRect(left + 12f, rowTop, left + 356f, rowTop + 32f, 7f, 7f, p);
+            p.setTextSize(11.5f);
+            p.setColor(i == endingSelection ? 0xfff2ffff : 0xffc5d8e3);
+            c.drawText(labels[i], left + 22f, rowTop + 20f, p);
+        }
+        p.setTextSize(9f);
+        p.setColor(0xff8ea8b8);
+        c.drawText("搖桿方向選擇 · A 確認 · B 暫不決定", left + 18f, top + 222f, p);
+    }
+
+    private void resolveRainportEnding() {
+        if (!endingChoiceOpen) return;
+        RainportMissingSevenMission.Ending[] endings = RainportMissingSevenMission.Ending.values();
+        if (endingSelection < 0 || endingSelection >= endings.length) return;
+        rainportMission.resolve(endings[endingSelection]);
+        endingChoiceOpen = false;
+        switch (rainportMission.getEnding()) {
+            case BROADCAST_TO_DISTRICT:
+                showDialogue("你把七分鐘的記憶送上公共廣播。夜市的燈一盞盞亮起，居民開始認出那些被刪除的名字。");
+                break;
+            case HAND_TO_CLINIC:
+                showDialogue("你把原始資料交給黎醫師。診所先替病患重建身份，這份信任也開啟了新的醫療調查。");
+                break;
+            case SELL_TO_UNDERGROUND_ARCHIVIST:
+                showDialogue("地下檔案商收下資料副本，答應替你打開失訊層的情報網。雨港的黑市開始記住你的名字。");
+                break;
+            case KEEP_SEALED:
+                showDialogue("你封存了完整記憶，沒有讓任何勢力取得原件。真相還在你手上，代價是暫時獨自承受它。");
+                break;
+        }
+        saveProgress();
         invalidate();
     }
 
@@ -691,6 +777,21 @@ public final class NeonEdenCanvas extends View {
 
     private void interact() {
         if (shopOpen) { shopOpen = false; showToast("已離開補給攤"); invalidate(); return; }
+        float dStation = distance(playerX, playerY, 3740, 915);
+        if (dStation < 205f) {
+            if (!rainportMission.isPlatformRevealed()) {
+                showDialogue("舊地鐵已停運。封鎖門後只有潮濕的軌道聲；你還沒有足夠線索證明這裡曾經有第 09 號月台。");
+            } else if (rainportMission.getEnding() == null) {
+                endingChoiceOpen = true;
+                endingSelection = 0;
+                stickX = 0f;
+                stickY = 0f;
+                invalidate();
+            } else {
+                showDialogue("第 09 號月台已經留下你的決定。這份記憶改變了雨港，但故事還沒有結束。");
+            }
+            return;
+        }
         float dFishing = distance(playerX, playerY, 2680, 1390);
         if (dFishing < 190f) {
             interactFishingSpot();
@@ -701,7 +802,11 @@ public final class NeonEdenCanvas extends View {
         float dMerchant = distance(playerX, playerY, 1680, 1000);
         float dTerminal = distance(playerX, playerY, 2350, 980);
         if (dWhisper < 180f) {
-            if (questStage == 0) {
+            if (rainportMission.getEnding() == RainportMissingSevenMission.Ending.BROADCAST_TO_DISTRICT) {
+                showDialogue("霧雀：整座夜市都聽見那段廣播了。至少這一次，城市沒能替所有人決定該記得什麼。");
+            } else if (rainportMission.getEnding() == RainportMissingSevenMission.Ending.KEEP_SEALED) {
+                showDialogue("霧雀：你把原件留在自己手上？小心，知道真相的人，有時比說出真相的人更危險。");
+            } else if (questStage == 0) {
                 questStage = 1;
                 showDialogue("霧雀：你的身份紀錄每天都會缺失七分鐘。去查貨櫃旁的資料終端，別相信官方時間戳。");
                 showToast("取得線索：七分鐘缺口");
@@ -710,7 +815,10 @@ public final class NeonEdenCanvas extends View {
             }
             saveProgress();
         } else if (dDoctor < 180f) {
-            if (sideQuestStage == 0) {
+            if (rainportMission.getEnding()
+                    == RainportMissingSevenMission.Ending.HAND_TO_CLINIC) {
+                showDialogue("黎醫師：我們已經開始重建病患的身份索引。有人醒來後記得的第一件事，是自己原本有一個家。");
+            } else if (sideQuestStage == 0) {
                 sideQuestStage = 1;
                 showDialogue("黎醫師：診所的急救藥包快用完了。季衡的攤位還有存貨，買一份帶回來，我會支付補給報酬。");
                 showToast("支線接取：診所補給");
@@ -735,6 +843,11 @@ public final class NeonEdenCanvas extends View {
                 showDialogue("黎醫師：診所已收到補給。雨港這一帶還有很多人需要幫助。");
             }
         } else if (dMerchant < 180f) {
+            if (rainportMission.getEnding()
+                    == RainportMissingSevenMission.Ending.SELL_TO_UNDERGROUND_ARCHIVIST) {
+                showDialogue("季衡：檔案商已經把你的名字放進地下名冊。往後有些貨，不會出現在公開貨單上。");
+                return;
+            }
             shopOpen = true;
             shopSelection = 0;
             dialogue = "";
@@ -932,6 +1045,28 @@ public final class NeonEdenCanvas extends View {
     public boolean handleGameKey(KeyEvent e) {
         int code = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
+        if (endingChoiceOpen) {
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
+                endingChoiceOpen = false;
+                invalidate();
+                return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
+                endingSelection = (endingSelection + 3) % 4;
+                invalidate();
+                return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
+                endingSelection = (endingSelection + 1) % 4;
+                invalidate();
+                return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) {
+                resolveRainportEnding();
+                return true;
+            }
+            return true;
+        }
         if (mainMenuOpen) {
             if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE
                     || code == KeyEvent.KEYCODE_BUTTON_START || code == KeyEvent.KEYCODE_MENU)) {
@@ -995,7 +1130,7 @@ public final class NeonEdenCanvas extends View {
     }
 
     @Override public boolean onGenericMotionEvent(MotionEvent e) {
-        if (shopOpen || dispatchOpen || mainMenuOpen) return true;
+        if (shopOpen || dispatchOpen || mainMenuOpen || endingChoiceOpen) return true;
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
                 && e.getAction() == MotionEvent.ACTION_MOVE) {
             float x = e.getAxisValue(MotionEvent.AXIS_X);
@@ -1011,6 +1146,22 @@ public final class NeonEdenCanvas extends View {
         float x = e.getX() / density;
         float y = e.getY() / density;
         int action = e.getActionMasked();
+
+        if (endingChoiceOpen) {
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                float left = screenW * 0.5f - 184f;
+                float top = screenH * 0.5f - 118f;
+                if (x >= left + 12f && x <= left + 356f
+                        && y >= top + 61f && y <= top + 217f) {
+                    endingSelection = Math.max(0, Math.min(3, (int) ((y - top - 61f) / 39f)));
+                    resolveRainportEnding();
+                } else if (x < left || x > left + 368f || y < top || y > top + 238f) {
+                    endingChoiceOpen = false;
+                    invalidate();
+                }
+            }
+            return true;
+        }
 
         if (mainMenuOpen) {
             if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
