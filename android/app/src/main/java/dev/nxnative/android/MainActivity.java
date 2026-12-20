@@ -336,8 +336,6 @@ public final class MainActivity extends Activity {
                     v -> startActivity(new Intent(this, NeonEdenActivity.class)))
                     .value("主遊戲 · 純 2D 城市探索、生活技能、任務與角色成長")
                     .chevron(this).view);
-            game.addView(Ui.action(this, R.drawable.ic_play, "開始遊戲", Ui.Kind.PRIMARY,
-                    v -> startActivity(new Intent(this, NeonEdenActivity.class))), 8);
 
             Ui.add(content, Ui.section(this, "生活技能 · 實用工具"), Ui.SECTION_GAP);
             LinearLayout tools = settingsCard(content);
