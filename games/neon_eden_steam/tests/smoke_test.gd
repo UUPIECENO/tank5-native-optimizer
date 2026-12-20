@@ -46,6 +46,12 @@ func _run_tests() -> void:
 		"M": Color("#00F0FF"), "m": Color("#0D3B4C"), "A": Color("#FFB800"),
 		"a": Color("#2A153D"), "V": Color("#2A153D"), "v": Color("#151B2B")
 	}
+	var locked_palette: Array[Color] = [
+		Color("#0B0E17"), Color("#151B2B"), Color("#232D42"), Color("#0D3B4C"),
+		Color("#2A153D"), Color("#00F0FF"), Color("#FF0055"), Color("#FFB800")
+	]
+	for pixel_color in sprite_palette.values():
+		assert(locked_palette.has(pixel_color), "generated character pixels must obey palette lock")
 	var character_texture := PixelCharacterAtlas.build_texture("player", 0.0, sprite_palette)
 	assert(character_texture != null and character_texture.get_width() == 48
 		and character_texture.get_height() == 96, "24x48 high-density character texture builds")
