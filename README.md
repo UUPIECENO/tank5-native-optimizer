@@ -57,7 +57,7 @@ CI 所有步驟均成功：Godot 4.8 import、核心 smoke tests、Rainport runt
 ## 一般玩家現在可以理解的進度
 NEON EDEN 已有一個可操作的純 2D 等角戰鬥實驗室：可移動、三段連擊、閃避、範圍斬、電磁脈衝、神經超頻，並可對抗兩種會蓄力預告攻擊的敵人。這個場景使用程式碼繪製，不是真正 3D。
 
-**實際畫面：** [開啟 H42.3 Godot 戰鬥截圖（含 1280×720 預覽）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634981683/artifacts/17369925782)。H42.4 的 24×48 人物矩陣、調色盤與戰鬥修正已提交，最新 CI 驗證仍待確認。
+**實際畫面：** [開啟 H42.4 Godot 戰鬥截圖（含 1280×720 預覽）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182/artifacts/17369758097)。H42.4 的 24×48 人物矩陣、八色調色盤與戰鬥修正已由 Godot CI #79 驗證；[查看 H42.4 實際戰鬥畫面](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182/artifacts/17369758097)。
 
 完整玩法：[NEON_EDEN_COMBAT_DESIGN.md](docs/NEON_EDEN_COMBAT_DESIGN.md)；新 GPT 接手：[GPT_START_HERE.md](docs/GPT_START_HERE.md)；下一聊天提示詞：[NEXT_CHAT_PROMPT.md](docs/NEXT_CHAT_PROMPT.md)。
 
