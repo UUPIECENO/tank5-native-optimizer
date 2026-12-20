@@ -17,7 +17,7 @@
 
 # 最新大型玩法：六城領主戰、公會攻城與反通膨經濟
 
-![NEON EDEN 六城領主戰、六座城市 Boss、城主稅收與經濟平衡設計示意圖（非實機截圖）](../assets/neon-eden-six-city-siege-economy.svg)
+![NEON EDEN 六城領主戰、六座城市 Boss、城主稅收與經濟平衡設計示意圖（非實機截圖）](assets/neon-eden-six-city-siege-economy.svg)
 
 **最新規格已整理：** 六座城市各有獨特商業、Boss、Boss 刻印與攻城地形；公會以三階段攻城爭奪 7 天城市治理權，城主可從 NPC 商店服務稅取得遊戲內稅收分配。城主所得不是 ICP，不可兌現。
 
@@ -43,9 +43,14 @@
 
 - [最新完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
 - [收益策略與 ICP 商業化完整報告](docs/NEON_EDEN_MONETIZATION_PLAN.md)
-- [最新交接紀錄 H12](docs/CHATGPT_HANDOVER.md)
+- [最新交接紀錄 H15](docs/CHATGPT_HANDOVER.md)
 - [原創開放城市 RPG 設計規格](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
 - [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md)
+
+- [完整玩法系統：職業、行商、怪物卡、六城攻城](${linkBase}docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md)
+- [六城領主戰、城主稅收與反通膨規格](${linkBase}docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
+- [真實遊戲圖片／截圖證據紀錄](${linkBase}docs/NEON_EDEN_SCREENSHOT_LOG.md)
+- [最新六城經濟階段工作紀錄](${linkBase}docs/WORKLOG/2026-12-20-neon-eden-six-city-siege-economy.md)
 - [本階段工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-open-city-rpg-pivot.md)
 
 
