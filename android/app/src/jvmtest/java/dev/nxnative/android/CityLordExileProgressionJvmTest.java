@@ -135,10 +135,10 @@ public final class CityLordExileProgressionJvmTest {
                 "stale world revisions cannot change exile state");
         expectIllegalArgument(() -> state.applyFirstSiegeExile(
                 world, CityLordExileProgression.City.IRONWAKE,
-                siege-rainport-0001", "guild-harbor", finalRevision + 2L),
+                "siege-rainport-0001", "guild-harbor", finalRevision + 2L),
                 "a match id cannot be reused for another city");
         expectIllegalArgument(() -> state.applyHiddenAreaCountermeasure(
-                world, CityLordExileProgression.City.RAINPORT, quest-iron-countermeasure",
+                world, CityLordExileProgression.City.RAINPORT, "quest-iron-countermeasure",
                 finalRevision + 2L),
                 "a quest receipt cannot be reused for another hidden region");
 
