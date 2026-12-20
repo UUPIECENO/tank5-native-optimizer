@@ -1,3 +1,19 @@
+# 最新開發交接 H29｜本地 24 小時派工已接入 Android 原型
+
+目前唯一工作分支：`tank5/9400e-g720mc12-foundation`。Android 程式與最新 NEON EDEN 進度以開發分支為準，不要把 main 當成最新程式碼分支。
+
+- [H29 唯一下一聊天提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [H29 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [H29 可驗證進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+- [H29 本地派工實作](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md)
+- [H29 工作紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)
+
+H29 已把 24H 派工 UI 接入 NeonEdenCanvas，新增 LocalDispatchLedger 與獨立加密存檔 slot；目前 Starter-only。H29 CI／APK、Emulator PNG 和 TANK5 真機驗收須以最新 Actions 結果為準，不能把舊 run #317 當成新程式通過證據。
+
+![本地派工 UI 設計示意（非遊戲實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-local-dispatch-panel.svg)
+
+---
+
 <div align="center">
 
 ![TANK5 Cyberpunk Forge](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/tank5-cyberpunk-overview.svg)
@@ -15,7 +31,7 @@
 
 ---
 
-# 最新開發交接 H21｜2026-12-20
+# 歷史交接快照 H21｜2026-12-20
 
 **新聊天請先從以下文件接手（所有連結明確指向唯一開發分支）：**
 
