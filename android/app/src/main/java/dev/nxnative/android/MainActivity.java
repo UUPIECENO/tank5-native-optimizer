@@ -452,6 +452,11 @@ public final class MainActivity extends Activity {
 
         Ui.add(content, Ui.section(this, "Help"), Ui.SECTION_GAP);
         LinearLayout help = settingsCard(content);
+        if (AppBrand.isTank5()) {
+            help.addView(new Ui.Setting(this, "🛡️", "TANK5 專用控制中心",
+                    v -> startActivity(new Intent(this, Tank5ControlActivity.class)))
+                    .value("9400e / G720 狀態、Vulkan 診斷、熱狀態與完整回報").chevron(this).view);
+        }
         help.addView(new Ui.Setting(this, "📋", "Readiness check", v -> startActivityForResult(new Intent(this, ReadinessActivity.class), ReadinessActivity.REQUEST))
                 .value("Can this phone run your games?").chevron(this).view);   // (ReadinessActivity.java)
         help.addView(new Ui.Setting(this, "🧪", "Graphics self-test", v -> startActivity(new Intent(this, SelftestActivity.class))).value("Needs no game").chevron(this).view);
