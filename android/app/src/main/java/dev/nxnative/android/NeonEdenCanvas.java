@@ -968,18 +968,16 @@ public final class NeonEdenCanvas extends View {
 
     private void interact() {
         if (shopOpen) { shopOpen = false; showToast("已離開補給攤"); invalidate(); return; }
+        if (inPlatform09) {
+            interactPlatform09();
+            return;
+        }
         float dStation = distance(playerX, playerY, 3740, 915);
         if (dStation < 205f) {
             if (!rainportMission.isPlatformRevealed()) {
                 showDialogue("舊地鐵已停運。封鎖門後只有潮濕的軌道聲；你還沒有足夠線索證明這裡曾經有第 09 號月台。");
-            } else if (rainportMission.getEnding() == null) {
-                endingChoiceOpen = true;
-                endingSelection = 0;
-                stickX = 0f;
-                stickY = 0f;
-                invalidate();
             } else {
-                showDialogue("第 09 號月台已經留下你的決定。這份記憶改變了雨港，但故事還沒有結束。");
+                enterPlatform09();
             }
             return;
         }
@@ -1064,6 +1062,111 @@ public final class NeonEdenCanvas extends View {
         } else {
             showDialogue("附近沒有可互動目標。觀察招牌、人物和環境線索，自己尋找路線。");
         }
+    }
+
+    private void enterPlatform09() {
+        returnWorldX = playerX;
+        returnWorldY = playerY;
+        inPlatform09 = true;
+        playerX = 250f;
+        playerY = 780f;
+        stickX = 0f;
+        stickY = 0f;
+        velocityX = 0f;
+        velocityY = 0f;
+        showDialogue("封鎖門在身後落下。雨聲消失了，只剩列車供電的低鳴。電源、時鐘和三段失落記憶，仍卡在這裡。");
+        saveProgress();
+        invalidate();
+    }
+
+    private void leavePlatform09() {
+        inPlatform09 = false;
+        playerX = returnWorldX;
+        playerY = returnWorldY;
+        stickX = 0f;
+        stickY = 0f;
+        velocityX = 0f;
+        velocityY = 0f;
+        showToast("已返回雨港街區。");
+        saveProgress();
+        invalidate();
+    }
+
+    private void interactPlatform09() {
+        if (distance(playerX, playerY, 190f, 760f) < 155f) {
+            leavePlatform09();
+            return;
+        }
+
+        float[] relayX = {520f, 730f, 940f};
+        int nearestRelay = -1;
+        float nearestRelayDistance = Float.MAX_VALUE;
+        for (int i = 0; i < relayX.length; i++) {
+            float d = distance(playerX, playerY, relayX[i], 690f);
+            if (d < nearestRelayDistance) { nearestRelayDistance = d; nearestRelay = i; }
+        }
+        if (nearestRelay >= 0 && nearestRelayDistance < 150f) {
+            boolean aligned = platform09Puzzle.toggleRelay(nearestRelay);
+            if (aligned) {
+                showDialogue("三路電源回到正確相位。舊列車的車廂燈逐盞亮起。");
+            } else {
+                showToast("電源 " + (char) ('A' + nearestRelay) + " 已切換。牆上記號要求 A、C 接通，B 斷開。");
+            }
+            saveProgress();
+            invalidate();
+            return;
+        }
+
+        if (distance(playerX, playerY, 1202f, 666f) < 165f) {
+            boolean aligned = platform09Puzzle.advanceClockDial();
+            if (aligned) {
+                showDialogue("時間校準完成：00:07。城市的時鐘終於承認，那七分鐘真的存在過。");
+            } else {
+                showToast("校準器目前是 00:" + String.format(Locale.ROOT, "%02d", platform09Puzzle.getClockMinute()) + "。線索指向 00:07。");
+            }
+            saveProgress();
+            invalidate();
+            return;
+        }
+
+        float[] memoryX = {1130f, 1370f, 1500f};
+        float[] memoryY = {1000f, 1000f, 520f};
+        int nearestMemory = -1;
+        float nearestMemoryDistance = Float.MAX_VALUE;
+        for (int i = 0; i < memoryX.length; i++) {
+            float d = distance(playerX, playerY, memoryX[i], memoryY[i]);
+            if (d < nearestMemoryDistance) { nearestMemoryDistance = d; nearestMemory = i; }
+        }
+        if (nearestMemory >= 0 && nearestMemoryDistance < 145f) {
+            boolean collected = platform09Puzzle.collectMemoryFragment(nearestMemory);
+            if (collected) {
+                showDialogue("記憶片段 " + (nearestMemory + 1) + " 已取回。三段殘缺影像開始拼合成同一列車乘客名單。");
+            } else {
+                showToast("這段記憶已經收進你的本機檔案。");
+            }
+            saveProgress();
+            invalidate();
+            return;
+        }
+
+        if (distance(playerX, playerY, 1640f, 820f) < 190f) {
+            if (!platform09Puzzle.isTrainDoorUnlocked()) {
+                showDialogue("車廂封鎖尚未解除。電源相位、00:07 校準與三段乘客記憶，缺一不可。");
+            } else if (rainportMission.getEnding() == null) {
+                endingChoiceOpen = true;
+                endingSelection = 0;
+                stickX = 0f;
+                stickY = 0f;
+                dialogue = "";
+                dialogueUntil = 0L;
+            } else {
+                showDialogue("你已經決定這段記憶的去向。車廂深處仍有尚未解讀的影像。");
+            }
+            invalidate();
+            return;
+        }
+
+        showDialogue("這裡沒有自動導航。沿著月台走，檢查電源櫃、時鐘與三個記憶匣。");
     }
 
     private void interactFishingSpot() {
