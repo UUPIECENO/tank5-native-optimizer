@@ -1,0 +1,50 @@
+# H36 工作紀錄：第 09 號月台室內與列車關卡
+
+日期：2026-12-20
+分支：`tank5/9400e-g720mc12-foundation`
+
+## 本輪交付
+
+- 新增 `Platform09InteriorPuzzle` 狀態模型：三路電源相位、00:07 時間校準、三段不可重複領取的記憶片段。只有三項全部完成才能解除車門。
+- 新增 `Platform09InteriorPuzzleJvmTest`，涵蓋解鎖門檻、正確／錯誤電源狀態、時鐘循環、片段去重、局部進度存讀與損毀資料拒絕。
+- `NeonEdenCanvas` 新增獨立 Platform 09 室內繪製與移動範圍、三組解謎互動、車廂封鎖碰撞、可行走列車車廂及深處的記憶核心終端。結局選擇移到列車深處，不再在入口直接跳出。
+- 加密存檔升級 v5；保留 v3／v4 的讀取路徑，並保存月台解謎狀態、目前所在場景與離開時的街區位置。
+- 控制器語意調整：B 返回／取消，X／肩鍵攻擊，Y 使用醫療包；觸控 B 返回、X 攻擊。月台內按 B 回到雨港。
+- 月台車廂碰撞使用整個車體範圍，防止玩家從側面或垂直路徑繞過封鎖。若完整解謎後才可穿越。
+
+## 主要程式檔
+
+- `android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java`
+- `android/app/src/main/java/dev/nxnative/android/Platform09InteriorPuzzle.java`
+- `android/app/src/jvmtest/java/dev/nxnative/android/Platform09InteriorPuzzleJvmTest.java`
+- `.github/workflows/tank5-native-apk.yml`
+
+## 重要提交
+
+- Puzzle 狀態模型：`7540963471568ffe9c06da9659b3507b7b6811c2`
+- Canvas v5 存檔／場景狀態：`477b5fdab7ba5eeb015be13445fa76e8b6a594ab`
+- 月台室內畫面：`004c23c2ee2c392924bdbbee17bf012f940e2d76`
+- 入口、互動與解謎：`28d0a3827f98bc10ce01169d7144ea07c37662f7`
+- 可行走列車車廂：`d8e823a8a5ef1e63f8b9f86dc415f5bf557b3c98`
+- 車廂碰撞修正：`e2f37205a9de0918669b1536d4d9d950b57c7907`
+- B 返回／取消及 X／肩鍵攻擊：`8b76c2f34b72c7a2db96748eddd7d8b6a5ff9515`
+- Full CI workflow 更新：`a80ce2ccd138f151cc2730340964b021f87f092e`
+
+## 驗證與限制
+
+- 本機 JVM 解謎測試輸出：`Platform09InteriorPuzzleJvmTest: PASS`。
+- 當前完整原生建置：Full Native #110 / ID `50618158235`，正在執行。
+- 當前 Android validation #476 / ID `50618158142`，正在執行。
+- 之前 #104/#108 及 #470/#474 因連續推送與 concurrency cancel-in-progress 被取消；不是測試失敗，也不能當成通過。
+- 既有 Full Native #97 產生過 0.1.2 APK，但它早於本輪月台新程式，不能當成 H36 版本下載檔。
+- 尚未有 Emulator／TANK 5 真機畫面證據；Canvas 角色與環境仍為佔位美術。
+
+## 下輪優先順序
+
+1. 先檢查 #110／#476；若失敗讀完整 log 並修正。
+2. 最新 APK 成功上傳後，下載、比對 SHA-256、核對 package/version/ABI。
+3. 建立 Android 端的 NEON EDEN 啟動與流程測試；若沒有 ARM64 Emulator 或真機，明確記錄缺口。
+4. 進行正式純 2D 美術資產管線：角色立繪／行走方向 sprite、分層場景、雨地光影及遮擋。
+5. 擴展四種結局的實際街區事件與後續生活系統反應。
+
+固定規則：每次聊天結束更新 README 首頁、進度、下一聊天提示、handover、截圖紀錄與工作紀錄，並回讀確認。
