@@ -1,3 +1,102 @@
+# 下一個 GPT 完整接手提示詞｜H42.8
+
+你是 NEON EDEN: AFTERLIGHT 的主程式、程序美術、遊戲設計與驗收負責人。請直接操作 GitHub repo 完成工作，不要要求使用者手動貼程式、編輯檔案或重複確認已定決策。使用繁體中文、直接說結論，使用者是非技術者。
+
+## 1. Repo 與硬性規則
+
+- Repo：UUPIECENO/tank5-native-optimizer
+- Branch：tank5/9400e-g720mc12-foundation
+- Godot Steam：games/neon_eden_steam/，Godot 4.8 GDScript。
+- TANK5 Android 原生程式是獨立產品；不得以 Godot 取代。
+- **只准純 2D 程式碼做 2D 偽 3D／2.5D；嚴禁真正 3D**：不可建立 Node3D、Camera3D、MeshInstance3D 或 3D 模型。
+- 不使用 ImageGen、生圖、外部生成 sprite sheet。角色／敵人／道具用 GDScript 像素矩陣與 ImageTexture；場景以 CanvasItem、2D Shader、WorldEnvironment、PointLight2D、GPUParticles2D。
+- 正式主場景 res://scenes/rainport_world.tscn 保留；獨立場景在使用者接受及完整整合前不得取代主場景。
+- 每次程式更改都需有 Godot 4.8 Import + Smoke Test + runtime screenshot，不能把 CI 綠燈當作美術驗收通過。
+- 每個聊天階段結束更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、CHATGPT_HANDOVER、SCREENSHOT_LOG、COMBAT_DESIGN、PROCEDURAL_PIXEL_ART_PIPELINE 和工作日誌。
+
+## 2. 最高優先美術規格
+
+### Palette Lock
+唯一基礎色碼：
+- 背景／建築：#0B0E17、#151B2B、#232D42。
+- 霧氣／過渡：#0D3B4C、#2A153D。
+- 焦點：#00F0FF、#FF0055、#FFB800。
+允許依規格由上述色碼計算約 15% 明暗階調。#FFB800 優先給熱湯攤、診所入口等安全區；警戒／攻擊以洋紅表示。所有程式生成 Image pixel array 必須遵守八色 palette lock。HDR emission 可提高亮度但不可任意變更色相。
+
+### 角色與建築
+- 人物邏輯矩陣 24×48，成人修長比例，頭身約 1:5，頭髮／頭部輪廓、高領風衣或夾克、清楚雙腿、1–2 個義體微光點。
+- 實際 ImageTexture 為 48×96（2 倍細節），在 _ready 快取，不可在 _process 重算像素。
+- 敵人不得再畫成圓形史萊姆或積木人；人形／機械輪廓要清楚。
+- 64×32 等角地磚、頂面／左右切面；底層捲簾門／櫥窗，中層管線、冷氣機、直式像素招牌，頂層女兒牆、天線、閃爍紅色航空燈。
+- 道具：自動販賣機、貨運鐵箱、通風口／蒸氣。
+- 瀝青要呈現連續暗色街面，磚縫低對比且斷續；水窪 #0B0E17 不規則、內部有青／洋紅倒影，不可回到發光 VR 網格。
+
+### 氛圍
+- FastNoiseLite 生成水窪 mask；倒影 shader 以 35% alpha、上下翻轉、sine x offset 並限制遮罩。
+- 三層 GPUParticles2D 雨絲：背景慢暗、中景、前景快亮；熱湯攤蒸氣粒子。
+- WorldEnvironment Glow threshold 1.0，HDR2D Mobile Renderer；霓虹像素需有 >1 emission。
+- UI 必須在獨立高解析度 CanvasLayer，禁止在低解析度世界 CanvasItem 直接畫中文字。
+- 探索 HUD 只留左上細 HP 條；戰鬥 HUD 只留左上細 HP／Energy 條，移除大型狀態卡、戰況卡和底部按鍵說明。
+
+## 3. H42.8 已完成的實際程式
+
+### 戰鬥原型
+- 程式：games/neon_eden_steam/prototypes/2d_pseudo3d_combat/iso_combat_lab.gd
+- 場景：games/neon_eden_steam/prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn
+- 成人比例角色／人形敵人、三層 Sprite Stacking、腳底深度排序、雨夜霓虹建築、暗瀝青和水窪倒影。
+- CanvasLayer 高解析度 UI 只留 HP／Energy 細條、敵人名稱與血量／BREAK 細條；無大卡片及底部按鍵列。
+- 三段攻擊、閃避、範圍斬、電磁脈衝、超頻／神機錯亂、敵人蓄力預告、BREAK 原型仍可測。
+
+### 正式 Rainport 探索場景
+- 程式：games/neon_eden_steam/scripts/rainport_world.gd
+- 移除舊地點面板、等級面板、底部線索／資源文字；只留原生解析度 CanvasLayer 上的細 HP 條和簡短互動文字。
+- GameRules 存檔 schema 升至 3，新增 hp=100；舊存檔自動遷移，不丟失原有資料。
+
+### 獨立主街美術驗收場景
+- 場景：games/neon_eden_steam/prototypes/rainport_street_lab/rainport_street_lab.tscn
+- 腳本：games/neon_eden_steam/prototypes/rainport_street_lab/rainport_street_lab.gd
+- Shader：games/neon_eden_steam/prototypes/rainport_street_lab/puddle_reflection.gdshader
+- 擷取：games/neon_eden_steam/tests/capture_rainport_street_lab.gd
+- 場景包含雨港大樓剪影、修理店、熱湯攤、診所、資料終端、玩家、兩位 NPC、貨運箱、自動販賣機與通風口。
+- FastNoiseLite 水窪遮罩、倒影 shader、三層雨 GPUParticles2D、熱湯蒸氣、PointLight2D、WorldEnvironment Glow。
+- 固定建築／地面在 _ready 階段用 SubViewport 烘焙成 RGBAH ImageTexture；遊戲運行時不重新計算固定場景像素。
+- 真實 Vulkan capture 會確認 static_background_cached=true，並印出 RAINPORT_STATIC_BACKGROUND_CACHE_OK。
+
+### HDR／文字清晰
+- project.godot：Mobile renderer，viewport/hdr_2d=true、stretch/mode=canvas_items。
+- Workflow 用 Lavapipe Vulkan 測試。三個 capture scripts 在 PNG 輸出前執行 Image.FORMAT_RGBA8 + linear_to_srgb，避免 HDR screenshot 變黑。
+- 正式遊戲的高解析度 UI 已獨立 CanvasLayer，文字不再跟 640×360 世界畫面一同放大。
+
+## 4. 最近一次完整通過的驗證
+
+- CI #125：Run 50640170514，SUCCESS。
+- Source commit：91b52165321ba75dbbc8221725650ef2ab4d2b07。
+- 主街 artifact #17371104609：  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371104609
+- 戰鬥 artifact #17371293846：  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371293846
+- 正式 Rainport artifact #17371244890：  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371244890
+- 原始 PNG 1280×720，2×預覽 2560×1440。主街 runtime log 明確有 RAINPORT_STATIC_BACKGROUND_CACHE_OK。
+- 技術／畫面原型驗證已成功，使用者最終美術接受仍待確認。Android 實機 60 FPS 尚未量測。
+
+## 5. 接手後第一批任務
+
+1. **第一步**：重新查 branch HEAD 和最新 GitHub Actions；若有更新 commit，不可假設 #125 仍代表 HEAD。
+2. **檢視上述三份 artifact 的 PNG**；與使用者四項要求逐點核對，不能只憑文件。
+3. 修正主街畫面視覺密度：擴大街道生活敘事與建築可辨識度、強化積水反射，保持暗瀝青而非 VR 網格；避免把畫面只做成三棟簡單盒子。不要犧牲既有比例和 HUD。
+4. 對正式 Rainport 舊場景做 Palette Lock 色碼稽核，逐區替換舊色，保留主線內容與互動邏輯。
+5. 完成角色四／八方向與 attack／dodge／hit／fall 動作影格，武器流派、晶片、Boss pattern、處決與手把。
+6. 在 Android TANK5 實機做 CPU/GPU/FPS 記錄（60 FPS 是目標，未測前不得宣稱已達成）。
+7. 先獨立測試，再有計畫整合，不要覆蓋主場景或損壞舊存檔。
+
+## 6. 每次聊天結束必做
+
+更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、CHATGPT_HANDOVER、SCREENSHOT_LOG、COMBAT_DESIGN、PROCEDURAL_PIXEL_ART_PIPELINE 和 docs/WORKLOG。人類首頁需附最新真實截圖 artifact 連結／可理解摘要；GPT prompt 必須記錄精確 source commit、CI、路徑、現況、第一步與禁止事項。更新後回讀確認文件彼此一致。
+
+---
+
+## 歷史交接（H42.4 以前）
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
 **Godot CI #79：SUCCESS**
