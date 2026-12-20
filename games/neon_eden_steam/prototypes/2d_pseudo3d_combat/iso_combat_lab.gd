@@ -247,6 +247,7 @@ func _process(delta: float) -> void:
 			_instability = 58.0
 			_hp = maxf(1.0, _hp - 12.0)
 			_show_message("神機錯亂結束：系統反噬 -12 HP")
+	_update_high_resolution_hud()
 	queue_redraw()
 
 
@@ -612,7 +613,6 @@ func _draw() -> void:
 	_draw_floaters()
 	_draw_rain()
 	draw_set_transform(Vector2.ZERO)
-	_draw_hud()
 
 
 func _draw_backdrop() -> void:
@@ -931,54 +931,15 @@ func _draw_rain() -> void:
 
 
 func _draw_hud() -> void:
-	# Compact left status card; it never extends over the central battlefield.
-	draw_rect(Rect2(12.0, 12.0, 214.0, 108.0), Color(0.025, 0.055, 0.09, 0.94))
-	draw_rect(Rect2(12.0, 12.0, 214.0, 108.0), Color("#327d91"), false, 1.2)
-	_draw_text(Vector2(22.0, 30.0), "NEON EDEN  //  戰鬥測試", 12, Color("#b9fff0"))
-	_draw_text(Vector2(22.0, 49.0), "HP", 9, Color("#ffd5df"))
-	_draw_bar(Rect2(48.0, 41.0, 112.0, 8.0), _hp / 100.0, Color("#ff587e"))
-	_draw_text(Vector2(167.0, 49.0), str(int(_hp)) + "/100", 9, Color("#fff0f3"))
-	_draw_text(Vector2(22.0, 68.0), "能量", 9, Color("#ccefff"))
-	_draw_bar(Rect2(48.0, 60.0, 112.0, 8.0), _energy / 100.0, Color("#4abfed"))
-	_draw_text(Vector2(167.0, 68.0), str(int(_energy)), 9, Color("#d7f8ff"))
-	_draw_text(Vector2(22.0, 87.0), "失控", 9, Color("#ffc4a7"))
-	var instability_color := Color("#ff577b") if _instability >= 75.0 else Color("#ffad68")
-	_draw_bar(Rect2(48.0, 79.0, 112.0, 8.0), _instability / 100.0, instability_color)
-	_draw_text(Vector2(167.0, 87.0), str(int(_instability)) + "%", 9, Color("#ffe2d5"))
-	var mode := "神機錯亂" if _berserk_time > 0.0 else ("超頻中" if _overclock_time > 0.0 else "常態")
-	_draw_text(Vector2(22.0, 108.0), "狀態：" + mode + "   擊破 " + str(_kills) + "/2",
-		9, Color("#effff8"))
-
-	# Situation card sits in the upper-right clear zone rather than over actors.
-	draw_rect(Rect2(398.0, 12.0, 230.0, 66.0), Color(0.02, 0.045, 0.075, 0.9))
-	draw_rect(Rect2(398.0, 12.0, 230.0, 66.0), Color("#294e64"), false, 1.0)
-	_draw_text(Vector2(410.0, 29.0), "戰況 / COMBAT FEED", 9, Color("#93e9e0"))
-	_draw_text(Vector2(410.0, 48.0),
-		_message if _message_time > 0.0 else "觀察敵人紅色預告並找出空檔",
-		9, Color("#e9fff9"))
-	_draw_text(Vector2(410.0, 66.0),
-		"連擊 " + str(_combo) + "   閃避 " + ("就緒" if _dodge_cd <= 0.0 else "%.1f秒" % _dodge_cd),
-		9, Color("#a7d9e5"))
-
-	# Controls run along the lower edge only.
-	draw_rect(Rect2(12.0, 326.0, 616.0, 25.0), Color(0.015, 0.035, 0.065, 0.9))
-	_draw_text(Vector2(23.0, 343.0),
-		"WASD移動  SPACE連擊  Q閃避  1斷層  2脈衝  F超頻  R重置",
-		10, Color("#e5f9f7"))
-
+	# HUD intentionally lives on the independent CanvasLayer.
+	pass
 
 func _draw_bar(rect: Rect2, ratio: float, tint: Color, outline: bool = true) -> void:
-	draw_rect(rect, Color("#142538"))
-	draw_rect(Rect2(rect.position, Vector2(rect.size.x * clampf(ratio, 0.0, 1.0), rect.size.y)), tint)
-	if outline:
-		draw_rect(rect, Color("#8bbbc4"), false, 1.0)
-
+	pass
 
 func _draw_text(position: Vector2, value: String, size: int, tint: Color) -> void:
-	if _font == null:
-		return
-	draw_string(_font, position, value, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, tint)
-
+	# No text is rasterized into the low-resolution world canvas.
+	pass
 
 func _iso_ellipse(center: Vector2, radius_x: float, radius_y: float) -> PackedVector2Array:
 	var points := PackedVector2Array()
