@@ -1,3 +1,65 @@
+# H43.3｜CC0 像素素材管線切換與素材收件目錄建立（2026-12-21）
+
+**本輪工作範圍：只建立資料夾、素材規格與交接規範；尚未替換場景圖形。**
+
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- Branch：`tank5/9400e-g720mc12-foundation`
+- 上一個已驗證遊戲 source：`ae27d8956cf5b123b43330dc3b535d8b96f612bb`
+- 上一個成功 Godot Core CI：[#137 / 50643723373](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50643723373)。
+- 素材入口：[`games/neon_eden_steam/assets/README.md`](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/games/neon_eden_steam/assets/README.md)
+- 授權紀錄：[`games/neon_eden_steam/assets/ASSET_CREDITS.md`](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/games/neon_eden_steam/assets/ASSET_CREDITS.md)
+
+## 正式美術管線決策
+
+停止以 GDScript 的 `draw_rect`／多邊形／`Image.set_pixel` 數學拼色塊來充當建築與角色正式外觀。新基底改用來源明確、授權為 **CC0 1.0 Universal** 的 PNG Sprite／Tileset；GDScript 負責載入、TileSet／TileMapLayer 組裝、動畫、排序、互動與遊戲邏輯。
+
+**保留程式化效果**：既有 CanvasModulate 深藍夜色、PointLight2D 暖／冷／洋紅光、WorldEnvironment Glow、三層 GPUParticles2D 雨、地面水花、積水反射 Shader、蒸氣與獨立高解析度 CanvasLayer HUD 不改方向。純 2D Node2D／CanvasItem 路線不變，不加入真正 3D，也不使用 AI 生圖。
+
+## 素材資料夾與放置位置
+
+```text
+res://assets/
+├─ tilesets/terrain/          # rainport_ground_atlas.png
+├─ tilesets/architecture/     # rainport_architecture_atlas.png
+├─ signage/                   # rainport_signs.png
+├─ characters/player/         # player_4dir.png
+├─ characters/npcs/           # npc_kai.png、npc_auntie.png
+├─ props/market/              # soup_stall.png、湯鍋／燈籠
+├─ props/street/              # vending_machine、data_terminal、crate、AC、vent
+├─ ui/icons/                  # ui_icons.png（非第一批必需）
+└─ ASSET_CREDITS.md           # 原始來源 URL 與 CC0 授權登記
+```
+
+## 最小素材清單與建議像素尺寸
+
+| 優先 | 素材 | 建議尺寸／格數 | 放置位置 |
+|---|---|---|---|
+| 1 | 等角柏油地面 atlas | 單格 64×32；建議 8×8 格＝512×256 | `tilesets/terrain/` |
+| 2 | 建築三面／牆面 atlas | 基礎格 64×32；牆／側面 64×96，窗 64×64，捲門 128×96，屋頂邊 128×32 | `tilesets/architecture/` |
+| 3 | 霓虹直式招牌 | 單件 32×96 或 64×128 | `signage/` |
+| 4 | 主角四方向 sprite sheet | 單格 32×64；8 欄×4 列＝256×256；每列一方向，1 格站立＋7 格走路 | `characters/player/` |
+| 5 | Kai／余姨 NPC | 單格 32×64；每位先 4 格待機＋4 格走路（128×128） | `characters/npcs/` |
+| 6 | 熱湯攤 | 建議 128×96 或更大；湯鍋／碗／燈籠可 32×32 或 32×48 | `props/market/` |
+| 7 | 販賣機／資料終端 | 32×64 或 64×96 | `props/street/` |
+| 8 | 貨箱／冷氣／通風口 | 64×64／64×32／32×32 | `props/street/` |
+
+若找到的 CC0 圖包尺寸不同，請先放原始 PNG，不要自行平滑縮放或裁切；整合時再按實際格尺寸設定 Atlas／SpriteFrames。地板與可重複建築優先 TileMapLayer；獨特大型攤位、角色與招牌使用 Sprite2D／AnimatedSprite2D，並維持正確 Y-sort。
+
+## 匯入、像素與授權規則
+
+- 所有 TileMapLayer、Sprite2D、AnimatedSprite2D 的 CanvasItem Texture Filter 設為 **Nearest**；禁止 Linear。關閉不必要 mipmap，保留 PNG 原尺寸與透明通道。
+- CanvasModulate 負責統一夜色；必要時只對背景建築做個別 modulate，避免把角色／安全互動焦點二次壓暗。PointLight2D 繼續打亮湯攤及霓虹。
+- **只接收來源頁明確標示 CC0 1.0 Universal 的素材**；「免費／可商用／免署名」不自動等於 CC0。每個檔案需在 ASSET_CREDITS.md 登記原始頁、作者、授權與下載日期。
+- 外部 CC0 PNG 不要求逐像素改成八色盤；保留原圖，透過整體色調、CanvasModulate 與局部光照融入雨港風格。既有八色盤仍用於程式特效、光源色與視覺識別。
+- UI 文字仍在高解析度 CanvasLayer；UI icon 是可選項，先不阻擋場景素材替換。
+- Steam PC／Android 共用素材；TileMapLayer 可減少重複地面／建築物件的節點成本，但仍需實機量測 Draw Calls、FPS、記憶體與溫度。
+
+## 當前狀態與下一步
+
+已建立素材資料夾與規格文件，**沒有加入任何外部 PNG，也沒有改動主街場景程式碼或既有光影**。下一步等第一批 CC0 PNG 放進指定資料夾後，讀取實際圖片與格尺寸，建立 TileSet／TileMapLayer／SpriteFrames，再逐區替換原幾何佔位並跑 Vulkan runtime 截圖。使用者最終美術驗收仍保留。
+
+---
+
 # H43.2｜程序光影與等角建築升級（CI #137 SUCCESS）
 
 ## 本輪驗證
