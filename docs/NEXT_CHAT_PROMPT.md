@@ -179,3 +179,22 @@ ICP cycles 用於 canister compute、storage、messages；需要監控餘額與 
 
 ### 下一個聊天的商業任務
 G1 可玩切片優先於錢包和商城。先驗證遊戲好玩與 30–50 位封閉測試者需求，再實作商品／權益 schema、商品頁和 mock payments。只有本機遊戲與退費流程穩定後，才做 ICP 測試網；主網付款須完成法律、商戶帳戶、交易安全、退款、稅務與 cycles 審查。
+
+
+---
+
+## 本機修改與收益保護（最新硬性要求）
+
+**純離線且由手機自行判斷購買權益的系統一定能被有能力的玩家修改；不能承諾 0 破解。** 不能以本機存檔旗標、APK 裡的隱藏變數或前端購買 callback 作為付費解鎖依據。
+
+最近查核（2026-12-20）：GitHub repository `UUPIECENO/tank5-native-optimizer` 目前 visibility 是 **Public**。正式商業化前建議改為 Private，限制原始碼和 CI 存取；但 Private 不會讓已公開 forks 或下載副本消失。未經使用者明確授權不可變更 repo visibility。GitHub 官方說明：https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+
+安全設計：
+- Google Play 版：Purchase token 送安全後端查 Google Play Developer API；只有 PURCHASED 才發放、PENDING 不發放；後端追蹤退款／撤銷／重複通知；評估 Play Integrity 檢查 App 完整性。官方：https://developer.android.com/google/play/billing/security 、https://developer.android.com/google/play/billing/backend 、https://developer.android.com/google/play/integrity/overview
+- Direct APK／ICP 版：後端／Canister 核對 Ledger 交易後寫入權益；簽發包含 Principal、SKU、版本、期限、nonce 的 entitlement ticket。簽章私鑰留在後端，App 只放驗簽公鑰。離線使用可有短期寬限，但不能假裝這能阻止高手 patch。
+- 所有線上經濟、商城、排行榜、公會、交易和世界 Boss 由後端／Canister 保存權威資料；不能相信玩家本機傳來的金幣、掉落、排名或付費旗標。
+- 已購單機內容可離線使用；不因斷網刪存檔或封鎖免費核心內容。線上競爭功能只接受經驗證客戶端及伺服器資料。
+- Release signing key、ICP 管理金鑰、Google service account、私鑰／助記詞不得進 repo、APK 或聊天；使用 GitHub Secrets／受限安全儲存。R8／資產加密只是提高破解成本，不是絕對保護。
+
+詳細方案請讀 `docs/NEON_EDEN_MONETIZATION_PLAN.md` 第 14 節。
+
