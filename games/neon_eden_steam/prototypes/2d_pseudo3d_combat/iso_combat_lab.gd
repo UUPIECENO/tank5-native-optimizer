@@ -909,34 +909,34 @@ func _draw_player() -> void:
 	var frame_index := posmod(floori(_time * 10.0), _player_textures.size())
 	var texture: Texture2D = _player_left_textures[frame_index] if _facing.x < -0.25 else _player_textures[frame_index]
 	var center := _iso(_player_pos)
-	var size := Vector2(48.0, 96.0)
-	var base := center - Vector2(size.x * 0.5, size.y - 2.0)
+	var size := Vector2(24.0, 48.0)
+	var base := center - Vector2(size.x * 0.5, size.y - 1.0)
 	draw_colored_polygon(_iso_ellipse(center + Vector2(0.0, 1.0), 0.58, 0.23),
 		Color(0.005, 0.015, 0.025, 0.65))
-	StackedPixelSprite.draw_stacked_texture(self, texture, base - Vector2(1.5, 1.5),
-		3, Vector2(1.0, 1.0), Color("#151B2B"), 0.80)
+	StackedPixelSprite.draw_stacked_texture(self, texture, base - Vector2(0.5, 0.5),
+		3, Vector2(0.5, 0.5), Color("#151B2B"), 0.5)
 	draw_texture_rect(texture, Rect2(base, size), false)
 	if _invulnerable > 0.0:
-		draw_arc(center - Vector2(0.0, 42.0), 31.0, 0.0, TAU, 40,
-			Color("#00F0FF", 0.55), 1.5)
+		draw_arc(center - Vector2(0.0, 22.0), 22.0, 0.0, TAU, 40,
+			Color("#00F0FF", 0.55), 1.0)
 	if _overclock_time > 0.0:
-		draw_arc(center - Vector2(0.0, 42.0), 34.0, _time * 2.0, _time * 2.0 + 4.8,
-			36, Color("#FFB800"), 2.0)
+		draw_arc(center - Vector2(0.0, 22.0), 24.0, _time * 2.0, _time * 2.0 + 4.8,
+			36, Color("#FFB800"), 1.2)
 	if _berserk_time > 0.0:
-		draw_arc(center - Vector2(0.0, 42.0), 37.0, -_time * 4.0, -_time * 4.0 + 5.2,
-			36, Color("#FF0055"), 3.0)
+		draw_arc(center - Vector2(0.0, 22.0), 26.0, -_time * 4.0, -_time * 4.0 + 5.2,
+			36, Color("#FF0055"), 1.8)
 
 func _draw_enemy(index: int) -> void:
 	var enemy: Dictionary = _enemies[index]
 	var texture := _enemy_textures[String(enemy["kind"])] as Texture2D
 	var center := _iso(Vector2(enemy["pos"]))
-	var size := Vector2(48.0, 96.0)
-	var base := center - Vector2(size.x * 0.5, size.y - 2.0)
+	var size := Vector2(24.0, 48.0)
+	var base := center - Vector2(size.x * 0.5, size.y - 1.0)
 	draw_colored_polygon(_iso_ellipse(center + Vector2(0.0, 2.0), 0.66, 0.26),
 		Color(0.005, 0.012, 0.02, 0.72))
 	var tint := Color("#FFB800") if float(enemy["flash"]) > 0.0 else Color("#151B2B")
-	StackedPixelSprite.draw_stacked_texture(self, texture, base - Vector2(2.0, 1.0),
-		3, Vector2(1.0, 1.0), tint, 0.84)
+	StackedPixelSprite.draw_stacked_texture(self, texture, base - Vector2(0.5, 0.5),
+		3, Vector2(0.5, 0.5), tint, 0.5)
 	draw_texture_rect(texture, Rect2(base, size), false)
 
 func _draw_effects() -> void:
