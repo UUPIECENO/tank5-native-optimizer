@@ -1,6 +1,6 @@
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
-<badge>Godot CI #79：SUCCESS</badge>
+**Godot CI #79：SUCCESS**
 
 - CI run：[`50635445182`](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182)
 - 驗證的程式 commit：`b8775f7683522510d72c2160b11487b1a17643be`
