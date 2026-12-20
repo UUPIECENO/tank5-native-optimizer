@@ -45,6 +45,21 @@ public final class HybridEconomyRulesJvmTest {
         check(secondClaim.getLocalCredGranted() == 0,
                 "daily local CRED cap prevents repeated claim inflation");
 
+        LocalIdleEconomy.State halfHourState = new LocalIdleEconomy.State(
+                5_000L, 5_000L, 0);
+        LocalIdleEconomy.Result halfHourOne = LocalIdleEconomy.claim(
+                halfHourState, LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
+                5_000L + 30L * 60L * 1000L);
+        check(halfHourOne.getLocalCredGranted() == 0,
+                "a partial hour does not grant early rewards");
+        check(halfHourOne.getNextState().getFractionalElapsedMs() == 30L * 60L * 1000L,
+                "partial idle time is preserved");
+        LocalIdleEconomy.Result halfHourTwo = LocalIdleEconomy.claim(
+                halfHourOne.getNextState(), LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
+                5_000L + 60L * 60L * 1000L);
+        check(halfHourTwo.getLocalCredGranted() == 12,
+                "two half-hour visits accumulate into one hourly reward");
+
         LocalIdleEconomy.State partialState = new LocalIdleEconomy.State(
                 10_000L, 10_000L, 0);
         LocalIdleEconomy.Result garden = LocalIdleEconomy.claim(
