@@ -62,7 +62,8 @@ final class Ui {
         GradientDrawable mask = new GradientDrawable();   // an opaque copy of the shape: a transparent button (QUIET) still shows its ripple
         mask.setColor(Color.BLACK);
         mask.setCornerRadius(shape.getCornerRadius());
-        return new RippleDrawable(ColorStateList.valueOf(0x4434E7FF), shape, mask);
+        int rippleColor = (col(c, R.color.bn_banana) & 0x00FFFFFF) | 0x44000000;
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), shape, mask);
     }
 
     static Typeface face(int weight) { return Typeface.create(Typeface.SANS_SERIF, weight, false); }
