@@ -162,6 +162,8 @@
 
 ![NEON EDEN 系統架構圖](../assets/neon-eden-icp-architecture.svg)
 
+![NEON EDEN 遊戲探索與成長循環](../assets/neon-eden-game-loop.svg)
+
 **這個專案新增一款規劃內建於同一支 TANK5 Android App 的原創 2D 賽博龐克動作 RPG。** 目標不是陽春打怪，而是一座可以生活、探索、交友、解謎、戰鬥、收集和長期成長的霓虹城市。
 
 ### 世界與玩法
