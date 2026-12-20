@@ -26,6 +26,10 @@ var _time := 0.0
 var _puddle_sprite: Sprite2D
 var _steam_particle: GPUParticles2D
 var _world_environment: WorldEnvironment
+var _puddle_centers: Array[Vector2] = []
+var _puddle_polygons: Array[PackedVector2Array] = []
+var _neon_light_nodes: Array[PointLight2D] = []
+var _neon_light_positions: Array[Vector2] = []
 
 
 class MinimalStreetHUD extends Control:
@@ -43,6 +47,7 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_build_actor_textures()
 	_setup_world_environment()
+	_setup_neon_lights()
 	_setup_weather_particles()
 	_setup_puddle_reflection()
 	_setup_minimal_hud()
@@ -85,18 +90,51 @@ func _setup_world_environment() -> void:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_CANVAS
 	environment.glow_enabled = true
-	environment.glow_intensity = 0.65
-	environment.glow_bloom = 0.06
+	environment.glow_intensity = 0.72
+	environment.glow_bloom = 0.08
 	environment.glow_hdr_threshold = 1.0
 	environment.glow_hdr_scale = 1.0
 	_world_environment = WorldEnvironment.new()
 	_world_environment.name = "RainportWorldEnvironment2D"
 	_world_environment.environment = environment
 	add_child(_world_environment)
-	# HDR 2D is enabled where the active renderer supports it. GL Compatibility
-	# safely falls back to SDR; the 2D neon strokes still have authored halos.
 	get_viewport().use_hdr_2d = true
 
+
+func _create_radial_light_texture(size: int) -> Texture2D:
+	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var center := float(size - 1) * 0.5
+	var radius := maxf(1.0, center)
+	for y in range(size):
+		for x in range(size):
+			var distance := Vector2(float(x) - center, float(y) - center).length() / radius
+			var alpha := pow(maxf(0.0, 1.0 - distance), 2.2)
+			image.set_pixel(x, y, Color(1.0, 1.0, 1.0, alpha))
+	return ImageTexture.create_from_image(image)
+
+
+func _setup_neon_lights() -> void:
+	var texture := _create_radial_light_texture(64)
+	var lights: Array[Dictionary] = [
+		{"position": _iso(Vector2(0.45, -1.35)) + Vector2(0.0, -10.0),
+			"color": Color("#FFB800"), "energy": 0.95, "scale": 1.75},
+		{"position": _iso(Vector2(3.5, -1.0)) + Vector2(0.0, -16.0),
+			"color": Color("#FFB800"), "energy": 0.7, "scale": 1.5},
+		{"position": _iso(Vector2(0.9, 0.75)) + Vector2(0.0, -14.0),
+			"color": Color("#00F0FF"), "energy": 0.55, "scale": 1.2},
+		{"position": Vector2(500.0, 120.0), "color": Color("#FF0055"),
+			"energy": 0.38, "scale": 1.4}
+	]
+	for entry in lights:
+		var light := PointLight2D.new()
+		light.texture = texture
+		light.texture_scale = float(entry["scale"])
+		light.color = entry["color"]
+		light.energy = float(entry["energy"])
+		light.position = entry["position"]
+		add_child(light)
+		_neon_light_nodes.append(light)
+		_neon_light_positions.append(Vector2(entry["position"]))
 
 func _make_rain_layer(layer_name: String, amount_value: int, speed_min: float,
 		speed_max: float, alpha: float, particle_scale: float) -> GPUParticles2D:
@@ -155,15 +193,36 @@ func _setup_puddle_reflection() -> void:
 	_noise.frequency = 0.026
 	_noise.fractal_octaves = 3
 	_noise.fractal_lacunarity = 2.0
+	_puddle_centers = [Vector2(112.0, 276.0), Vector2(330.0, 318.0), Vector2(520.0, 284.0)]
+	var radii := [Vector2(48.0, 15.0), Vector2(68.0, 19.0), Vector2(43.0, 14.0)]
 	var mask := Image.create(int(VIEW.x), int(VIEW.y), false, Image.FORMAT_RGBA8)
 	mask.fill(Color(0.0, 0.0, 0.0, 0.0))
-	for y in range(170, int(VIEW.y)):
-		for x in range(int(VIEW.x)):
-			var noise_value := _noise.get_noise_2d(float(x), float(y))
-			var road_weight := clampf((float(y) - 168.0) / 74.0, 0.0, 1.0)
-			var alpha := clampf((noise_value - 0.12) * 2.0, 0.0, 0.52) * road_weight
-			if alpha > 0.04:
-				mask.set_pixel(x, y, Color("#0B0E17", alpha))
+	for puddle_index in range(_puddle_centers.size()):
+		var center: Vector2 = _puddle_centers[puddle_index]
+		var radius: Vector2 = radii[puddle_index]
+		var polygon := PackedVector2Array()
+		for index in range(40):
+			var angle := TAU * float(index) / 40.0
+			var nx := cos(angle)
+			var ny := sin(angle)
+			var edge_noise := _noise.get_noise_2d(
+				center.x + nx * radius.x, center.y + ny * radius.y
+			)
+			var scale_factor := 0.86 + (edge_noise + 1.0) * 0.12
+			polygon.append(center + Vector2(nx * radius.x * scale_factor,
+				ny * radius.y * scale_factor))
+		_puddle_polygons.append(polygon)
+		for y in range(maxi(0, int(center.y - radius.y - 3.0)),
+				mini(int(VIEW.y), int(center.y + radius.y + 4.0))):
+			for x in range(maxi(0, int(center.x - radius.x - 3.0)),
+					mini(int(VIEW.x), int(center.x + radius.x + 4.0))):
+				var dx := (float(x) - center.x) / radius.x
+				var dy := (float(y) - center.y) / radius.y
+				var dist := dx * dx + dy * dy
+				var edge_noise := _noise.get_noise_2d(float(x), float(y)) * 0.22
+				if dist < 0.78 + edge_noise:
+					var alpha := clampf(0.5 + (0.78 + edge_noise - dist), 0.0, 0.86)
+					mask.set_pixel(x, y, Color("#0B0E17", alpha))
 	var mask_texture := ImageTexture.create_from_image(mask)
 	_puddle_sprite = Sprite2D.new()
 	_puddle_sprite.name = "NoisePuddleReflectionLayer"
@@ -172,12 +231,11 @@ func _setup_puddle_reflection() -> void:
 	_puddle_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var material := ShaderMaterial.new()
 	material.shader = PuddleShader
-	material.set_shader_parameter("waterline", 0.64)
+	material.set_shader_parameter("waterline", 0.68)
 	material.set_shader_parameter("reflection_strength", 0.35)
 	material.set_shader_parameter("wave_pixels", 1.8)
 	_puddle_sprite.material = material
 	add_child(_puddle_sprite)
-
 
 func _setup_minimal_hud() -> void:
 	var layer := CanvasLayer.new()
@@ -232,28 +290,73 @@ func _draw_harbor_silhouette() -> void:
 
 
 func _draw_asphalt() -> void:
+	# The road reads as one continuous deep-asphalt street, not a luminous diamond grid.
+	draw_rect(Rect2(0.0, 168.0, VIEW.x, VIEW.y - 168.0), Color("#151B2B"))
+	draw_rect(Rect2(0.0, 168.0, VIEW.x, 8.0), Color("#0B0E17"))
+	# 64x32 isometric block seams are deliberately faint and discontinuous.
 	for x in range(-6, 7):
 		for z in range(-6, 7):
 			var center := _iso(Vector2(x, z))
-			var tile := PackedVector2Array([
+			if center.y < 172.0 or center.y > 360.0:
+				continue
+			var diamond := PackedVector2Array([
 				center + Vector2(ISO_X, 0.0), center + Vector2(0.0, ISO_Y),
 				center - Vector2(ISO_X, 0.0), center - Vector2(0.0, ISO_Y)
 			])
-			var base := Color("#151B2B") if (x + z) % 3 != 0 else Color("#0B0E17")
-			draw_colored_polygon(tile, base)
-			# Subtle asphalt block seams, tar patches and hairline cracks.
-			draw_line(tile[0], center + Vector2(0.0, 1.0), Color("#232D42", 0.22), 0.8)
+			if (x + z) % 2 == 0:
+				draw_line(diamond[0], diamond[1], Color("#232D42", 0.12), 0.8)
 			if (x * 5 + z * 7) % 6 == 0:
-				draw_line(center + Vector2(-10.0, 2.0), center + Vector2(-4.0, -1.0),
-					Color("#0B0E17", 0.82), 1.0)
-	# Drain channels and manhole cover.
-	draw_line(Vector2(0.0, 316.0), Vector2(640.0, 316.0), Color("#0B0E17"), 4.0)
-	draw_line(Vector2(0.0, 314.0), Vector2(640.0, 314.0), Color("#232D42"), 1.0)
+				draw_line(center + Vector2(-9.0, 2.0), center + Vector2(-3.0, -1.0),
+					Color("#0B0E17", 0.45), 1.0)
+	# Irregular dark tar repairs and road wear, using only locked palette shades.
+	for patch in range(18):
+		var px := float((patch * 97 + 31) % 620)
+		var py := float(190 + (patch * 37) % 142)
+		var width := 10.0 + float((patch * 13) % 24)
+		var height := 1.0 + float(patch % 3)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(px, py), Vector2(px + width, py - 1.0),
+			Vector2(px + width - 3.0, py + height), Vector2(px + 2.0, py + height + 1.0)
+		]), Color("#0B0E17", 0.24))
+	# Drain channel, grate and manhole.
+	draw_line(Vector2(0.0, 326.0), Vector2(640.0, 326.0), Color("#0B0E17"), 4.0)
+	draw_line(Vector2(0.0, 324.0), Vector2(640.0, 324.0), Color("#232D42"), 1.0)
 	for x in range(10, 640, 18):
-		draw_line(Vector2(float(x), 316.0), Vector2(float(x + 5), 320.0),
+		draw_line(Vector2(float(x), 326.0), Vector2(float(x + 5), 330.0),
 			Color("#232D42"), 1.0)
-	draw_ellipse_placeholder(Vector2(102.0, 296.0))
+	draw_ellipse_placeholder(Vector2(102.0, 304.0))
+	_draw_puddle_highlights()
+	# Slow manual rain streaks complement the three cached GPU particle layers.
+	for index in range(54):
+		var x := float(posmod(index * 71 + int(_time * (12.0 + float(index % 3) * 4.0)), 660)) - 10.0
+		var y := float(posmod(index * 43 + int(_time * (18.0 + float(index % 5) * 3.0)), 360))
+		draw_line(Vector2(x, y), Vector2(x + 1.5, y + 4.0),
+			Color("#0D3B4C", 0.15 + float(index % 3) * 0.045), 1.0)
 
+
+func _draw_puddle_highlights() -> void:
+	var colors: Array[Color] = [Color("#00F0FF"), Color("#FF0055"), Color("#00F0FF")]
+	for index in range(_puddle_centers.size()):
+		var center: Vector2 = _puddle_centers[index]
+		var tint: Color = colors[index]
+		if index < _puddle_polygons.size():
+			draw_colored_polygon(_puddle_polygons[index], Color("#0B0E17", 0.78))
+		# Stretched, broken reflections remain within each irregular puddle boundary.
+		for row in range(5):
+			var dy := -6.0 + float(row) * 3.0
+			var ellipse_factor := sqrt(maxf(0.0, 1.0 - pow(dy / 16.0, 2.0)))
+			var half_width := (18.0 + float((row * 7 + index * 5) % 11)) * ellipse_factor
+			var wave := sin(_time * 1.5 + float(row * 2 + index)) * 2.0
+			var left := center.x - half_width + wave
+			var right := center.x + half_width + wave
+			var segment_left := left + half_width * 0.18
+			var segment_right := minf(right - half_width * 0.12,
+				segment_left + 8.0 + float((row * 5) % 9))
+			draw_line(Vector2(segment_left, center.y + dy),
+				Vector2(segment_right, center.y + dy + 0.4),
+				Color(tint, 0.25 + 0.1 * sin(_time + row)), 1.0)
+		draw_line(center + Vector2(-5.0, 8.0), center + Vector2(11.0, 8.0),
+			Color("#232D42", 0.36), 1.0)
 
 func draw_ellipse_placeholder(center: Vector2) -> void:
 	draw_colored_polygon(_ellipse(center, 23.0, 8.0), Color("#0B0E17"))
