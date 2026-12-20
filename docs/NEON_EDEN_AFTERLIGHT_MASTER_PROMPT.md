@@ -261,3 +261,12 @@ G1 可玩功能未完成前，沒有 NEON EDEN 實機遊戲截圖。不得把設
 
 
 > **最新裝備經濟硬規則：不設耐久、不修理、不折舊、不死亡掉落。行商師不得提供裝備修理服務；只提供補給、鑑價、製作、改造、義體校準、插槽／刻印處理、寄售和物流。**
+
+
+---
+
+## 最新工程事實修正（2026-12-20）
+
+G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」。TANK5 Home 已有入口，獨立 NeonEdenActivity 建立 NeonEdenCanvas；有雨港 Canvas 場景、手動移動、簡單障礙碰撞、兩位固定 NPC、資料終端、兩階段線索、單一簡易敵人攻擊和 SharedPreferences demo save。
+
+這不是完整 G1 垂直切片，也不代表成功 APK 或真機通過。請以 [NEON_EDEN_ENGINEERING_AUDIT.md](NEON_EDEN_ENGINEERING_AUDIT.md) 為準。下一步沿用現有程式，取得最新 source 的成功 APK artifact、加 emulator screenshot tests，再補完整任務、NPC、地圖、背包、敵人 AI 和 Boss。不要重做或破壞現有 NeonEdenActivity／NeonEdenCanvas。
