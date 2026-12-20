@@ -5,10 +5,19 @@ import java.security.GeneralSecurityException;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 
-/** Tests one-tap 24-hour accrual and authenticated local-save encryption. */
+/** JVM tests for local 24-hour jobs, cross-progression and anti-tamper boundaries. */
 public final class HybridEconomyRulesJvmTest {
     private static void check(boolean value, String message) {
         if (!value) throw new AssertionError(message);
+    }
+
+    private static void expectIllegalArgument(Runnable action, String message) {
+        try {
+            action.run();
+            throw new AssertionError(message);
+        } catch (IllegalArgumentException expected) {
+            // Expected.
+        }
     }
 
     private static void expectSecurityFailure(byte[] envelope, SecretKey key, String message)
@@ -17,7 +26,7 @@ public final class HybridEconomyRulesJvmTest {
             LocalSaveCrypto.decrypt(envelope, key);
             throw new AssertionError(message);
         } catch (GeneralSecurityException expected) {
-            // Expected: modified or unauthentic save envelope.
+            // Expected.
         }
     }
 
@@ -48,8 +57,8 @@ public final class HybridEconomyRulesJvmTest {
                 1_000L + day);
         check(completed.isClaimed() && completed.isStarted(),
                 "tap at 24 hours claims one and starts the next cycle");
-        check(completed.getLocalCredGranted() == LocalIdleEconomy.LOCAL_CRED_PER_CYCLE,
-                "one cycle grants fixed local CRED");
+        check(completed.getLocalCredGranted() == 20,
+                "starter profile receives 20 local CRED");
         check(completed.getResourceGranted() == LocalIdleEconomy.Resource.SCRAP
                         && completed.getResourceAmount() == 4,
                 "previous job reward is granted, not the newly selected job");
@@ -60,7 +69,7 @@ public final class HybridEconomyRulesJvmTest {
         LocalIdleEconomy.Result missedDays = LocalIdleEconomy.tap(
                 completed.getNextState(), LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
                 1_000L + day + 5L * day);
-        check(missedDays.getLocalCredGranted() == LocalIdleEconomy.LOCAL_CRED_PER_CYCLE,
+        check(missedDays.getLocalCredGranted() == 20,
                 "several missed days never bank multiple rewards");
         check(missedDays.getResourceGranted() == LocalIdleEconomy.Resource.HERB
                         && missedDays.getResourceAmount() == 4,
@@ -73,9 +82,58 @@ public final class HybridEconomyRulesJvmTest {
                         && backwards.getLocalCredGranted() == 0,
                 "clock rollback grants nothing");
 
-        check(!completed.isExportable()
-                        && !completed.canBeTraded()
-                        && !completed.canBeRedeemedForICP(),
+        LocalProgressionBenefits merchant = LocalProgressionBenefits.fromCanonicalWorldProfile(
+                25, LocalProgressionBenefits.GlobalProfession.MERCHANT, 0, 2);
+        check(merchant.getLocalCredPerCycle() == 24,
+                "global levels increase local-only CRED in controlled steps");
+        check(merchant.getLocalBlueprintTier() == 2,
+                "global equipment mastery unlocks local blueprint tier");
+        check(merchant.isJobUnlocked(LocalIdleEconomy.JobType.MERCHANT_CARAVAN),
+                "merchant class unlocks local caravan job");
+        check(!merchant.isJobUnlocked(LocalIdleEconomy.JobType.MECH_WORKSHOP),
+                "merchant cannot use another profession's job");
+
+        LocalIdleEconomy.State advancedState = new LocalIdleEconomy.State();
+        LocalIdleEconomy.Result advancedStart = LocalIdleEconomy.tap(
+                advancedState, LocalIdleEconomy.JobType.MERCHANT_CARAVAN,
+                10_000L, merchant);
+        LocalIdleEconomy.Result advancedClaim = LocalIdleEconomy.tap(
+                advancedStart.getNextState(), LocalIdleEconomy.JobType.MERCHANT_CARAVAN,
+                10_000L + day, merchant);
+        check(advancedClaim.getLocalCredGranted() == 24,
+                "global progression enhances local-only daily income");
+        check(advancedClaim.getResourceGranted() == LocalIdleEconomy.Resource.COURIER_STAMP
+                        && advancedClaim.getResourceAmount() == 7,
+                "merchant route yields a larger local-only courier resource batch");
+
+        LocalProgressionBenefits bossVeteran = LocalProgressionBenefits.fromCanonicalWorldProfile(
+                80, LocalProgressionBenefits.GlobalProfession.GLITCHED, 1, 4);
+        check(bossVeteran.getLocalCredPerCycle() == 28,
+                "global level has a hard local CRED cap");
+        check(bossVeteran.getLocalResourceAmount(5) == 9,
+                "local material bonus has a bounded progression tier");
+        check(bossVeteran.hasBossMemoryResearch(),
+                "world boss victory unlocks local memory research");
+        check(bossVeteran.isJobUnlocked(LocalIdleEconomy.JobType.ANOMALY_STUDY),
+                "glitched profession unlocks local anomaly study");
+        check(bossVeteran.isJobUnlocked(LocalIdleEconomy.JobType.BOSS_MEMORY_RESEARCH),
+                "boss victory unlocks a local-only research activity");
+        check(!bossVeteran.canMintWorldAsset()
+                        && !bossVeteran.canCreateWorldCRED()
+                        && !bossVeteran.canCreateTradeableWorldItem(),
+                "global progression never lets local work mint canonical assets");
+
+        expectIllegalArgument(() -> LocalIdleEconomy.tap(
+                new LocalIdleEconomy.State(), LocalIdleEconomy.JobType.MECH_WORKSHOP,
+                20_000L, merchant),
+                "locked profession job cannot be selected");
+        expectIllegalArgument(() -> LocalProgressionBenefits.fromCanonicalWorldProfile(
+                101, LocalProgressionBenefits.GlobalProfession.NONE, 0, 0),
+                "invalid level must be rejected");
+
+        check(!advancedClaim.isExportable()
+                        && !advancedClaim.canBeTraded()
+                        && !advancedClaim.canBeRedeemedForICP(),
                 "local idle CRED is never exportable, tradeable or redeemable");
 
         check(HybridWorldBoundary.domainOf(HybridWorldBoundary.DataType.LOCAL_CRED)
