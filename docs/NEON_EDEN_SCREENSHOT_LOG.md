@@ -1,0 +1,49 @@
+# NEON EDEN：實際遊戲畫面與截圖證據紀錄
+
+> 更新：2026-12-20  
+> 這份紀錄只接受由實際 Android App 執行後擷取的畫面。概念 SVG、生成圖片、UI 設計稿不得標成實機遊戲截圖。
+
+## 目前狀態
+
+**目前沒有 NEON EDEN RPG 實機遊戲截圖。** 原因是 G1 Android 原生遊戲 Activity／Renderer、可玩場景和戰鬥尚未實作，現在的圖檔是設計／架構示意，不是玩家正在操作的畫面。
+
+| 內容 | 圖片狀態 | 說明 |
+|---|---|---|
+| 世界入口／城市 HUD | 尚無實機圖 | 需要 G1 入口與 HUD 完成後擷取 |
+| 雨港下層地圖 | 尚無實機圖 | 需要可移動、碰撞、鏡頭和場景互動 |
+| NPC 對話／任務選擇 | 尚無實機圖 | 需要 NPC 與任務系統 |
+| 轉職試煉／職業 UI | 尚無實機圖 | 需要導師任務與轉職實作 |
+| 行商師攤位／補給艙 | 尚無實機圖 | 需要商品庫存、商店和區域互動 |
+| 怪物刻印卡／裝備插槽 | 尚無實機圖 | 需要物品資料與裝備 UI |
+| Boss 戰／技能特效 | 尚無實機圖 | 需要戰鬥與敵人 AI |
+| 玩家市場／交易紀錄 | 尚無實機圖 | 先有 mock market，再做 UI |
+| ICP 自願支持資訊頁 | 尚無實機圖 | 收款地址驗證前不可公開真正地址 |
+
+## 每張實機截圖的標準
+
+每張圖至少記錄：
+- Git commit SHA 和 APK version。
+- Android 裝置型號；標明真機或 emulator。
+- 測試日期、螢幕方向和解析度。
+- 測試路徑（例如：啟動 → 雨港下層 → 與 NPC 對話）。
+- 畫面對應功能與已知問題。
+- 原始 PNG／影片位置及 SHA-256。
+- 若為 emulator 截圖，不能寫成 TANK5 真機截圖。
+
+## 自動化截圖流程要求
+
+G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App 並將 screenshot PNG 作為 Actions artifact。真機測試另由 TANK5 裝置擷取，不能拿 emulator 圖代替。
+
+建議 CI artifact：
+- `neon-eden-ui-screenshots`
+- `neon-eden-instrumentation-results`
+- `tank5-device-screenshots`（只接受真機測試）
+
+首頁畫面區塊必須逐張標明「實機」或「模擬器」以及對應 commit。未完成時顯示「目前尚無實機截圖」，不放假畫面。
+
+## 概念圖索引
+
+概念圖可以用於規劃與視覺方向，但一定標明非遊戲畫面：
+- `assets/neon-eden-city-rpg-direction.svg`：玩法架構示意圖。
+- `assets/neon-eden-revenue-architecture.svg`：自願支持／付款渠道示意圖。
+- `assets/neon-eden-progress-dashboard.svg`：目前進度資訊圖。
