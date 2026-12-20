@@ -270,3 +270,16 @@ G1 可玩功能未完成前，沒有 NEON EDEN 實機遊戲截圖。不得把設
 G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」。TANK5 Home 已有入口，獨立 NeonEdenActivity 建立 NeonEdenCanvas；有雨港 Canvas 場景、手動移動、簡單障礙碰撞、兩位固定 NPC、資料終端、兩階段線索、單一簡易敵人攻擊和 SharedPreferences demo save。
 
 這不是完整 G1 垂直切片，也不代表成功 APK 或真機通過。請以 [NEON_EDEN_ENGINEERING_AUDIT.md](NEON_EDEN_ENGINEERING_AUDIT.md) 為準。下一步沿用現有程式，取得最新 source 的成功 APK artifact、加 emulator screenshot tests，再補完整任務、NPC、地圖、背包、敵人 AI 和 Boss。不要重做或破壞現有 NeonEdenActivity／NeonEdenCanvas。
+
+
+---
+
+## 六城轉蛋、衣櫃與 RO 風格臨界強化（2026-12-20）
+
+完整規格：[NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md](NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
+
+六城商城各有當地主題轉蛋機，只用不可兌現 CRED 抽限定外觀，不抽戰力。城主可獲城市轉蛋營收的綁定遊戲內分成；初始模型 40% 城市基金、25% 公會城庫、20% 城主綁定津貼、15% 系統移除。不得兌換 ICP／現金，不出售 CRED／抽數。
+
+任何已取得裝備可登錄永久外觀衣櫃，登錄不消耗原裝備，套用外觀只改視覺。+1–+5 安全、+6–+8 風險、+9–+12 臨界；高階失敗可能爆裂當件裝備，但已登錄外觀保留，不連帶刪除其他物品。+9 以上成功出現薄型發光能量膜，純視覺、不加隱藏戰力。
+
+此為最新設計，六城完整機台、衣櫃、城主分成和強化系統尚未實作。不要把企劃當程式或實機功能。
