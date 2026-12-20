@@ -1,3 +1,33 @@
+# H43.1｜程序美術管線與最新真實場景（CI #133 SUCCESS）
+
+## 最新驗證
+- Source commit `f94cf392550234d3a51d37150099875436ea1bd5`；Godot CI #133 / Run `50641551248` success。
+- 主街 Artifact #17372511431；戰鬥 #17371864431；正式 Rainport #17372606005。
+- 三個場景輸出 1280×720 PNG 和 2560×1440 2× nearest preview，均已打開檢查。
+
+## 已執行的程序美術
+- 24×48 logical 角色矩陣，ImageTexture 48×96；正式 Rainport draw rect 也是真正 24×48。
+- 八色 Palette Lock；角色／建築像素矩陣在載入階段建好並快取。
+- 主街用 64×32 等角座標，背景 skyline 由不同高低樓體、窗格、天線和警示燈構成；修理舖／熱湯攤／診所均有分層立面。
+- 店面包含捲簾門、窗格、外露管線、AC 外機、直式像素招牌、屋頂女兒牆和閃爍警示燈。
+- FastNoiseLite irregular puddle mask + mirrored sin-wave reflection shader；雨粒子三層、熱湯蒸氣、WorldEnvironment glow、PointLight2D。
+- 固定背景由 SubViewport 一次烘焙為 RGBAH ImageTexture；Xvfb runtime capture 必須檢查快取非空。Headless smoke 只測資源和邏輯。
+- UI 專用 CanvasLayer，專案 canvas_items stretch；HDR screenshot 轉 RGBA8 + linear-to-sRGB。
+
+## H133 畫面檢視結果
+- 主街：港區樓群更豐富、余姨熱湯中文招牌可見、診所紫色大面縮為暗色金屬面、街角有路柱／電力箱／垃圾桶／路燈。
+- 戰鬥：不再有大型 arena outline 或長斜 curb；保持小型 drain detail。
+- 正式 Rainport：角色顯示不再壓扁。
+- **不代表商業美術 pass**；仍待使用者驗收，並需持續提高建築細節、道路敘事、角色專屬動畫。
+
+## 下一步
+1. 正式 Rainport draw 顏色全域 Palette audit。
+2. 建築側牆、屋簷、排水、積水反射和 street props 再補細節。
+3. 做角色四／八方向專屬矩陣及 attack/dodge/hit/fall 動畫。
+4. 用 TANK5 Android 真機量測 FPS、1% low、CPU/GPU time、RAM；60 FPS 是目標，不是已驗收事實。
+
+---
+
 ## H42.9｜24×48 正式繪製尺寸與建築立面補強
 
 - 正式 Rainport 角色圖集來源為 48×96，代表 24×48 logical sprite；draw rect 也固定為 24×48，不再沿用舊 26×38 壓縮框。
