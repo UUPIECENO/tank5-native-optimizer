@@ -30,6 +30,8 @@ var _puddle_centers: Array[Vector2] = []
 var _puddle_polygons: Array[PackedVector2Array] = []
 var _neon_light_nodes: Array[PointLight2D] = []
 var _neon_light_positions: Array[Vector2] = []
+var _environment_modulate: CanvasModulate
+var _rain_streak_texture: Texture2D
 var _static_background_texture: ImageTexture
 @export var static_bake_only := false
 
@@ -117,6 +119,12 @@ func get_demo_status() -> Dictionary:
 		"hot_soup_stall": true,
 		"data_terminal": true,
 		"world_environment_glow": _world_environment != null,
+		"canvas_modulate": _environment_modulate != null,
+		"point_light_count": _neon_light_nodes.size(),
+		"three_face_buildings": true,
+		"dynamic_character_scarf": true,
+		"contact_shadows": true,
+		"rain_splash_rings": true,
 		"static_background_cached": _static_background_texture != null
 	}
 
@@ -137,11 +145,15 @@ func _build_actor_textures() -> void:
 
 
 func _setup_world_environment() -> void:
+	_environment_modulate = CanvasModulate.new()
+	_environment_modulate.name = "DeepBlueNightCanvasModulate"
+	_environment_modulate.color = Color("#3A4666")
+	add_child(_environment_modulate)
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_CANVAS
 	environment.glow_enabled = true
-	environment.glow_intensity = 0.72
-	environment.glow_bloom = 0.08
+	environment.glow_intensity = 0.92
+	environment.glow_bloom = 0.12
 	environment.glow_hdr_threshold = 1.0
 	environment.glow_hdr_scale = 1.0
 	environment.glow_hdr_luminance_cap = 8.0
@@ -165,32 +177,58 @@ func _create_radial_light_texture(size: int) -> Texture2D:
 
 
 func _setup_neon_lights() -> void:
-	var texture := _create_radial_light_texture(64)
+	var texture := _create_radial_light_texture(128)
 	var lights: Array[Dictionary] = [
-		{"position": _iso(Vector2(0.45, -1.35)) + Vector2(0.0, -10.0),
-			"color": Color("#FFB800"), "energy": 0.95, "scale": 1.75},
-		{"position": _iso(Vector2(3.5, -1.0)) + Vector2(0.0, -16.0),
-			"color": Color("#FFB800"), "energy": 0.7, "scale": 1.5},
-		{"position": _iso(Vector2(0.9, 0.75)) + Vector2(0.0, -14.0),
-			"color": Color("#00F0FF"), "energy": 0.55, "scale": 1.2},
+		# Broad warm pool over the soup counter, pavement and nearby actors.
+		{"position": _iso(Vector2(0.45, -1.35)) + Vector2(0.0, -19.0),
+			"color": Color("#FFB800"), "energy": 1.75, "scale": 1.65},
+		{"position": _iso(Vector2(3.5, -1.0)) + Vector2(0.0, -20.0),
+			"color": Color("#FFB800"), "energy": 1.15, "scale": 1.25},
+		# Cyan repair-shop lettering, clinic marker and data-terminal screen.
+		{"position": Vector2(214.0, 103.0), "color": Color("#00F0FF"),
+			"energy": 1.35, "scale": 1.25},
+		{"position": _iso(Vector2(3.65, -0.15)) + Vector2(0.0, -57.0),
+			"color": Color("#00F0FF"), "energy": 1.25, "scale": 1.3},
+		{"position": _iso(Vector2(0.9, 0.75)) + Vector2(0.0, -18.0),
+			"color": Color("#00F0FF"), "energy": 1.15, "scale": 0.92},
+		# Magenta awning edge and distant vertical signage.
+		{"position": _iso(Vector2(0.45, -1.35)) + Vector2(-39.0, -22.0),
+			"color": Color("#FF0055"), "energy": 1.05, "scale": 1.05},
 		{"position": Vector2(500.0, 120.0), "color": Color("#FF0055"),
-			"energy": 0.38, "scale": 1.4}
+			"energy": 1.05, "scale": 1.18}
 	]
 	for entry in lights:
 		var light := PointLight2D.new()
+		light.name = "PointLight_%s" % _neon_light_nodes.size()
 		light.texture = texture
 		light.texture_scale = float(entry["scale"])
+		light.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		light.color = entry["color"]
 		light.energy = float(entry["energy"])
 		light.position = entry["position"]
+		light.shadow_enabled = false
 		add_child(light)
 		_neon_light_nodes.append(light)
 		_neon_light_positions.append(Vector2(entry["position"]))
+
+func _create_rain_streak_texture() -> Texture2D:
+	var image := Image.create(5, 24, false, Image.FORMAT_RGBA8)
+	image.fill(Color(1.0, 1.0, 1.0, 0.0))
+	for y in range(24):
+		var center_x := 1 + int(float(y) / 10.0)
+		var fade := 0.35 + 0.65 * (1.0 - float(y) / 24.0)
+		for x in range(5):
+			var distance := absf(float(x - center_x))
+			if distance <= 1.0:
+				image.set_pixel(x, y, Color(0.78, 0.93, 1.0, fade * (1.0 - distance * 0.48)))
+	return ImageTexture.create_from_image(image)
+
 
 func _make_rain_layer(layer_name: String, amount_value: int, speed_min: float,
 		speed_max: float, alpha: float, particle_scale: float) -> GPUParticles2D:
 	var particles := GPUParticles2D.new()
 	particles.name = layer_name
+	particles.texture = _rain_streak_texture
 	particles.amount = amount_value
 	particles.lifetime = 2.6
 	particles.preprocess = 2.2
@@ -204,9 +242,9 @@ func _make_rain_layer(layer_name: String, amount_value: int, speed_min: float,
 	material.gravity = Vector3(22.0, 88.0, 0.0)
 	material.initial_velocity_min = speed_min
 	material.initial_velocity_max = speed_max
-	material.scale_min = particle_scale * 0.8
-	material.scale_max = particle_scale * 1.2
-	material.color = Color("#0D3B4C", alpha)
+	material.scale_min = particle_scale * 0.9
+	material.scale_max = particle_scale * 1.35
+	material.color = Color(0.72, 0.91, 1.0, alpha)
 	particles.process_material = material
 	particles.local_coords = true
 	add_child(particles)
@@ -214,9 +252,10 @@ func _make_rain_layer(layer_name: String, amount_value: int, speed_min: float,
 
 
 func _setup_weather_particles() -> void:
-	_make_rain_layer("RainBackground", 120, 75.0, 105.0, 0.18, 0.7)
-	_make_rain_layer("RainMidground", 180, 115.0, 155.0, 0.28, 1.0)
-	_make_rain_layer("RainForeground", 90, 175.0, 225.0, 0.38, 1.25)
+	_rain_streak_texture = _create_rain_streak_texture()
+	_make_rain_layer("RainBackground", 210, 75.0, 105.0, 0.24, 0.95)
+	_make_rain_layer("RainMidground", 310, 115.0, 155.0, 0.42, 1.35)
+	_make_rain_layer("RainForeground", 190, 175.0, 225.0, 0.62, 1.8)
 	_steam_particle = GPUParticles2D.new()
 	_steam_particle.name = "HotSoupSteam"
 	_steam_particle.position = _iso(Vector2(0.45, -1.25)) + Vector2(0.0, -30.0)
@@ -292,8 +331,8 @@ func _setup_puddle_reflection() -> void:
 	var material := ShaderMaterial.new()
 	material.shader = PuddleShader
 	material.set_shader_parameter("waterline", 0.68)
-	material.set_shader_parameter("reflection_strength", 0.35)
-	material.set_shader_parameter("wave_pixels", 1.8)
+	material.set_shader_parameter("reflection_strength", 0.58)
+	material.set_shader_parameter("wave_pixels", 3.0)
 	_puddle_sprite.material = material
 	add_child(_puddle_sprite)
 
@@ -319,6 +358,28 @@ func _draw() -> void:
 	if _static_background_texture == null:
 		_draw_static_world()
 	_draw_actors()
+	_draw_live_weather_effects()
+
+
+func _draw_live_weather_effects() -> void:
+	# The hand-drawn streaks are a crisp foreground layer; GPU layers provide depth/parallax.
+	for index in range(72):
+		var speed := 18.0 + float(index % 5) * 5.0
+		var x := float(posmod(index * 71 + int(_time * speed), 660)) - 10.0
+		var y := float(posmod(index * 43 + int(_time * (speed * 1.45)), 380)) - 10.0
+		var length := 7.0 + float(index % 4) * 2.0
+		var alpha := 0.2 + float(index % 4) * 0.065
+		draw_line(Vector2(x, y), Vector2(x + 2.8, y + length),
+			Color(0.55, 0.88, 1.0, alpha), 1.0)
+	# Expanding rain rings live on the road plane and fade out before the next impact.
+	for index in range(12):
+		var phase := fposmod(_time * 0.72 + float(index) * 0.173, 1.0)
+		var center := Vector2(24.0 + float((index * 83 + 41) % 592),
+			252.0 + float((index * 37) % 94))
+		var radius_x := lerpf(1.5, 7.0, phase)
+		var radius_y := lerpf(0.7, 2.8, phase)
+		var ring := _ellipse(center, radius_x, radius_y)
+		draw_polyline(ring, Color(0.72, 0.94, 1.0, 0.72 * (1.0 - phase)), 1.0)
 
 
 func _draw_static_world() -> void:
@@ -357,13 +418,24 @@ func _draw_harbor_silhouette() -> void:
 		var bh := float(building["h"])
 		var top_y := 122.0 - bh
 		var wall_color: Color = building["c"]
-		# Narrow roof cap and cut side plane create a layered silhouette.
-		draw_colored_polygon(PackedVector2Array([
+		# Three distinct orthographic planes: lit roof, main wall and deep return wall.
+		var roof := PackedVector2Array([
 			Vector2(bx, top_y + 8.0), Vector2(bx + 10.0, top_y),
 			Vector2(bx + bw, top_y + 5.0), Vector2(bx + bw - 9.0, top_y + 13.0)
-		]), Color("#232D42"))
-		draw_rect(Rect2(bx + 4.0, top_y + 10.0, bw - 12.0, bh - 2.0), wall_color)
-		draw_rect(Rect2(bx + 4.0, top_y + 10.0, 3.0, bh - 2.0), Color("#232D42"))
+		])
+		draw_colored_polygon(roof, Color("#2B364E"))
+		draw_rect(Rect2(bx + 4.0, top_y + 10.0, bw - 12.0, bh - 2.0), Color("#1E2638"))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(bx + bw - 9.0, top_y + 13.0), Vector2(bx + bw, top_y + 5.0),
+			Vector2(bx + bw, top_y + bh + 8.0), Vector2(bx + bw - 9.0, top_y + bh + 8.0)
+		]), Color("#111622"))
+		draw_line(roof[0], roof[1], Color("#4A608A"), 1.0)
+		draw_line(roof[1], roof[2], Color("#4A608A"), 1.0)
+		draw_line(roof[2], roof[3], Color("#4A608A"), 1.0)
+		draw_line(Vector2(bx + 4.0, top_y + 10.0), Vector2(bx + 4.0, top_y + bh + 8.0),
+			Color("#4A608A"), 1.0)
+		draw_line(Vector2(bx + bw - 9.0, top_y + 13.0), Vector2(bx + bw - 9.0, top_y + bh + 8.0),
+			Color("#4A608A"), 1.0)
 		# Individual recessed windows; the pattern varies from tower to tower.
 		var columns := maxi(2, int(bw / 16.0))
 		var rows := maxi(2, int(bh / 17.0))
@@ -433,12 +505,8 @@ func _draw_asphalt() -> void:
 			Color("#232D42"), 1.0)
 	draw_ellipse_placeholder(Vector2(102.0, 304.0))
 	_draw_puddle_highlights()
-	# Slow manual rain streaks complement the three cached GPU particle layers.
-	for index in range(54):
-		var x := float(posmod(index * 71 + int(_time * (12.0 + float(index % 3) * 4.0)), 660)) - 10.0
-		var y := float(posmod(index * 43 + int(_time * (18.0 + float(index % 5) * 3.0)), 360))
-		draw_line(Vector2(x, y), Vector2(x + 1.5, y + 4.0),
-			Color("#0D3B4C", 0.15 + float(index % 3) * 0.045), 1.0)
+	# Animated rain streaks and impact rings are drawn by _draw_live_weather_effects(),
+	# never baked into the static background texture.
 
 
 func _draw_puddle_highlights() -> void:
@@ -491,11 +559,18 @@ func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 	var top: Array[Vector2] = []
 	for point in base:
 		top.append(point - Vector2(0.0, height))
-	draw_colored_polygon(PackedVector2Array([base[0], base[1], top[1], top[0]]), left_color)
-	draw_colored_polygon(PackedVector2Array([base[1], base[2], top[2], top[1]]), right_color)
-	draw_colored_polygon(PackedVector2Array([top[0], top[1], top[2], top[3]]), top_color)
+	# Enforce the requested three-plane value structure for every foreground building.
+	var roof_tone := Color("#2B364E")
+	var key_tone := Color("#1E2638")
+	var shadow_tone := Color("#111622")
+	draw_colored_polygon(PackedVector2Array([base[0], base[1], top[1], top[0]]), key_tone)
+	draw_colored_polygon(PackedVector2Array([base[1], base[2], top[2], top[1]]), shadow_tone)
+	draw_colored_polygon(PackedVector2Array([top[0], top[1], top[2], top[3]]), roof_tone)
+	# One-pixel structural rim on roof, silhouette corners and the main vertical arris.
 	draw_polyline(PackedVector2Array([top[0], top[1], top[2], top[3], top[0]]),
-		Color("#232D42"), 2.0)
+		Color("#4A608A"), 1.0)
+	draw_line(top[1], base[1], Color("#4A608A"), 1.0)
+	draw_line(top[0], base[0], Color("#4A608A", 0.92), 1.0)
 	return {"base": base, "top": top}
 
 
@@ -782,6 +857,24 @@ func _draw_actors() -> void:
 		_draw_actor(String(actor["role"]), Vector2(actor["pos"]), float(actor["phase"]))
 
 
+func _draw_dynamic_scarf(foot: Vector2, role: String, phase: float) -> void:
+	if role == "auntie":
+		return
+	var accent := Color("#00F0FF") if role == "player" else Color("#FF0055")
+	var flutter := sin(_time * 5.2 + phase) * 3.4
+	var points := PackedVector2Array([
+		foot + Vector2(-3.0, -35.0),
+		foot + Vector2(-7.0, -34.0 + flutter * 0.18),
+		foot + Vector2(-12.0, -33.0 + flutter * 0.55),
+		foot + Vector2(-17.0, -31.0 + flutter),
+		foot + Vector2(-21.0, -29.0 + flutter * 1.18)
+	])
+	# Four connected flexible segments: dark outer stroke, neon core and wet edge glint.
+	draw_polyline(points, Color("#0B0E17", 0.96), 4.0)
+	draw_polyline(points, accent, 2.0)
+	draw_line(points[1], points[2], Color(0.82, 0.97, 1.0, 0.92), 1.0)
+
+
 func _draw_actor(role: String, world_pos: Vector2, phase: float) -> void:
 	if not _actor_textures.has(role):
 		return
@@ -790,8 +883,12 @@ func _draw_actor(role: String, world_pos: Vector2, phase: float) -> void:
 	var texture := frames[frame_index] as Texture2D
 	var foot := _iso(world_pos)
 	var origin := foot - Vector2(12.0, 47.0)
-	draw_colored_polygon(_ellipse(foot + Vector2(0.0, 1.0), 9.0, 3.2),
-		Color(0.0, 0.0, 0.0, 0.55))
+	# Tight contact shadow anchors the feet to the wet asphalt instead of floating.
+	draw_colored_polygon(_ellipse(foot + Vector2(0.0, 1.0), 10.5, 4.0),
+		Color(0.0, 0.0, 0.0, 0.74))
+	draw_polyline(_ellipse(foot + Vector2(0.0, 0.8), 7.4, 2.4),
+		Color("#4A608A", 0.38), 1.0)
+	_draw_dynamic_scarf(foot, role, phase)
 	StackedSprite.draw_stacked_texture(self, texture, origin - Vector2(0.5, 0.5),
 		3, Vector2(0.5, 0.5), Color("#151B2B"), 0.5)
 	draw_texture_rect(texture, Rect2(origin, Vector2(24.0, 48.0)), false)
