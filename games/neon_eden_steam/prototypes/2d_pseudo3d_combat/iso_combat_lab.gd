@@ -695,21 +695,29 @@ func _draw_backdrop() -> void:
 
 
 func _draw_stage() -> void:
-	# Dark Rainport asphalt blocks; no luminous VR floor grid.
+	# Continuous Rainport asphalt, with faint 64x32 isometric block joints.
+	draw_rect(Rect2(0.0, 154.0, VIEW.x, VIEW.y - 154.0), Color("#151B2B"))
+	draw_rect(Rect2(0.0, 154.0, VIEW.x, 7.0), Color("#0B0E17"))
 	for x in range(-6, 7):
 		for z in range(-6, 7):
 			var center := _iso(Vector2(x, z))
-			var diamond := PackedVector2Array([
+			if center.y < 160.0 or center.y > VIEW.y:
+				continue
+			var tile := PackedVector2Array([
 				center + Vector2(ISO_X, 0.0), center + Vector2(0.0, ISO_Y),
 				center - Vector2(ISO_X, 0.0), center - Vector2(0.0, ISO_Y)
 			])
-			var tile := Color("#151B2B") if (x + z) % 3 != 0 else Color("#0B0E17")
-			draw_colored_polygon(diamond, tile)
-			draw_line(diamond[0], center + Vector2(0.0, 2.0),
-				Color("#232D42", 0.18), 0.8)
-			if (x * 7 + z * 3) % 5 == 0:
-				draw_line(center + Vector2(-11.0, 2.0), center + Vector2(-4.0, -1.0),
-					Color("#0B0E17", 0.72), 1.0)
+			if (x + z) % 2 == 0:
+				draw_line(tile[0], tile[1], Color("#232D42", 0.10), 0.8)
+			if (x * 7 + z * 3) % 7 == 0:
+				draw_line(center + Vector2(-9.0, 2.0), center + Vector2(-3.0, -1.0),
+					Color("#0B0E17", 0.48), 1.0)
+	# Small tar patches and scattered asphalt grain are not repeated checker tiles.
+	for patch in range(24):
+		var px := float((patch * 83 + 17) % 620)
+		var py := float(185 + (patch * 31) % 158)
+		draw_line(Vector2(px, py), Vector2(px + 5.0 + float(patch % 4) * 2.0, py - 1.0),
+			Color("#0B0E17", 0.26), 1.0)
 	_draw_platform_edges()
 	_draw_wet_surfaces()
 	_draw_street_props()
@@ -747,19 +755,19 @@ func _draw_platform_edges() -> void:
 	]), Color("#232D42", 0.65), 2.0)
 
 func _draw_wet_surfaces() -> void:
-	for puddle in [Vector2(-2.8, 2.8), Vector2(3.0, 2.8), Vector2(4.2, -3.0)]:
+	for puddle in [Vector2(-2.8, 2.8), Vector2(3.0, 2.8), Vector2(4.2, -3.0), Vector2(-4.0, 3.6)]:
 		var center := _iso(puddle)
 		var ripple := 0.5 + 0.5 * sin(_time * 2.1 + puddle.x)
-		draw_colored_polygon(_iso_ellipse(center, 0.72, 0.32), Color("#0B0E17", 0.96))
-		draw_colored_polygon(_iso_ellipse(center, 0.48, 0.18), Color("#151B2B", 0.92))
-		for stripe in range(3):
-			var width := 9.0 + float((stripe * 3) % 5)
-			var y := center.y - 2.0 + float(stripe * 2)
-			var offset := sin(_time * 1.4 + float(stripe)) * 2.0
-			draw_line(Vector2(center.x - width + offset, y),
-				Vector2(center.x + width + offset, y + 0.4),
+		draw_colored_polygon(_iso_ellipse(center, 0.95, 0.38), Color("#0B0E17", 0.92))
+		draw_colored_polygon(_iso_ellipse(center, 0.72, 0.27), Color("#151B2B", 0.84))
+		for stripe in range(4):
+			var dy := -5.0 + float(stripe) * 3.0
+			var offset := sin(_time * 1.4 + float(stripe) + puddle.x) * 2.0
+			var width := 11.0 + float((stripe * 3) % 7)
+			draw_line(center + Vector2(-width + offset, dy),
+				center + Vector2(width + offset, dy + 0.4),
 				Color("#00F0FF" if stripe % 2 == 0 else "#FF0055",
-					0.18 + ripple * 0.18), 1.0)
+					0.20 + ripple * 0.18), 1.0)
 
 func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 		top_color: Color, left_color: Color, right_color: Color) -> void:
