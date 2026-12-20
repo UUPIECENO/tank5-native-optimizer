@@ -141,6 +141,24 @@ func _run_tests() -> void:
 	await process_frame
 	instance.queue_free()
 
+	# The new combat lab is 2D-only and does not replace the Rainport main scene.
+	var combat_packed := load("res://prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn") as PackedScene
+	assert(combat_packed != null, "2D isometric combat lab scene must load")
+	var combat_instance := combat_packed.instantiate()
+	assert(combat_instance is Node2D, "combat lab must use a Node2D root")
+	get_root().add_child(combat_instance)
+	await process_frame
+	var combat_status: Dictionary = combat_instance.get_demo_status()
+	assert(String(combat_status["renderer"]) == "2D", "combat lab must use pure 2D rendering")
+	assert(String(combat_status["projection"]) == "isometric_pseudo_3d",
+		"combat lab must use isometric pseudo-3D projection")
+	assert(int(combat_status["active_enemies"]) == 2, "combat lab spawns two test enemies")
+	assert(int(combat_status["stack_layers"]) >= 3, "characters use sprite stacking")
+	assert(Array(combat_status["combat_features"]).has("telegraph")
+		and Array(combat_status["combat_features"]).has("berserk"),
+		"combat lab contains warning telegraphs and cyberpsychosis")
+	combat_instance.queue_free()
+	await process_frame
 
 	assert(state_node.save_game("user://neon_eden_smoke_test.cfg"), "save should succeed")
 	var reloaded = GameStateScript.new()
