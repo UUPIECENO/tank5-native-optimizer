@@ -802,3 +802,12 @@ H28 已新增 LocalProgressionBenefits Java domain model、更新 LocalIdleEcono
 
 **H31 仍是規格整合階段，沒有新增遊戲玩法程式碼。** 六城正式場景、職業技能、義肢動畫與中央城尚未完成。下一步先完成雨港 G1-b 可玩垂直切片。
 [H31 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h31-visual-classes.md)
+
+
+
+## H39.1 角色像素圖集重構（2026-12-20）
+
+- 新增 `games/neon_eden_steam/scripts/pixel_character_atlas.gd`：玩家、季衡、余姨、黎醫師各自擁有獨立輪廓、服裝像素矩陣、色彩方向與兩張走路影格；不使用生圖額度。
+- `rainport_world.gd` 改由圖集讀取角色影格，NPC 有輕微待機循環，玩家移動時切換步行影格；保留原本遊戲互動與規則。
+- Smoke test 新增四角色資料、玩家動畫影格差異、角色輪廓差異與未知角色安全回傳檢查。
+- 本輪仍是程式化像素美術的第一階段，不等於已達正式商業美術品質；下一步要擴充四方向動畫、人物表情與更多動作，並改善可探索空間與碰撞。

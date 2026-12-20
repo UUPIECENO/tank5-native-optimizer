@@ -3,6 +3,7 @@ extends SceneTree
 const GameRules = preload("res://scripts/game_rules.gd")
 const GameStateScript = preload("res://scripts/game_state.gd")
 const RainportScene = preload("res://scenes/rainport_world.tscn")
+const PixelCharacterAtlas = preload("res://scripts/pixel_character_atlas.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_tests")
@@ -10,6 +11,18 @@ func _initialize() -> void:
 
 func _run_tests() -> void:
 	var state_node = GameStateScript.new()
+	var atlas_roles: Array = PixelCharacterAtlas.roles()
+	assert(atlas_roles.size() == 4, "four distinct character definitions exist")
+	var player_frame: Array = PixelCharacterAtlas.get_frame("player", 0.0)
+	var player_walk: Array = PixelCharacterAtlas.get_frame("player", 1.0)
+	var kai_frame: Array = PixelCharacterAtlas.get_frame("kai", 0.0)
+	var auntie_frame: Array = PixelCharacterAtlas.get_frame("auntie", 0.0)
+	var doctor_frame: Array = PixelCharacterAtlas.get_frame("doctor", 0.0)
+	assert(player_frame.size() >= 16 and player_walk.size() == player_frame.size(), "player has two complete animation frames")
+	assert(player_frame != player_walk, "player walk frames are distinct")
+	assert(player_frame != kai_frame and kai_frame != auntie_frame and auntie_frame != doctor_frame, "NPC silhouettes are distinct")
+	assert(PixelCharacterAtlas.get_frame("unknown").is_empty(), "unknown sprite role safely returns empty")
+
 	state_node.new_game()
 	assert(state_node.data["level"] == 1, "new save starts at level 1")
 	assert(state_node.data["credits"] == 160, "starting credits")

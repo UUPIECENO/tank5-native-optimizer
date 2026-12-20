@@ -2115,3 +2115,11 @@ H31 六城職業：
 4. 落實手動移動探索與生活玩法，而不是只做生活技能名單或選單。
 5. 完成 Emulator PNG artifact、測試步驟，再交 TANK5 真機驗收。
 6. 每次聊天結束前更新 GitHub README 首頁、Progress、Master Prompt、Next Chat Prompt、Handover、Worklog、Screenshot Log；README 首頁須顯示這次完成了什麼、哪些仍未完成、下一步。
+
+
+## H39.1 角色像素圖集重構（2026-12-20）
+
+- 新增 `games/neon_eden_steam/scripts/pixel_character_atlas.gd`：玩家、季衡、余姨、黎醫師各自擁有獨立輪廓、服裝像素矩陣、色彩方向與兩張走路影格；不使用生圖額度。
+- `rainport_world.gd` 改由圖集讀取角色影格，NPC 有輕微待機循環，玩家移動時切換步行影格；保留原本遊戲互動與規則。
+- Smoke test 新增四角色資料、玩家動畫影格差異、角色輪廓差異與未知角色安全回傳檢查。
+- 本輪仍是程式化像素美術的第一階段，不等於已達正式商業美術品質；下一步要擴充四方向動畫、人物表情與更多動作，並改善可探索空間與碰撞。

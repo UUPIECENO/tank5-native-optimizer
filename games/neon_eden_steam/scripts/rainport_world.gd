@@ -5,6 +5,7 @@ const SCREEN_HEIGHT := 180.0
 const WORLD_WIDTH := 640.0
 const PLAYER_SPEED := 62.0
 const GameStateScript = preload("res://scripts/game_state.gd")
+const PixelCharacterAtlas = preload("res://scripts/pixel_character_atlas.gd")
 
 var _game_state: Node
 
@@ -270,62 +271,60 @@ func _draw_interactive_props() -> void:
 
 
 func _draw_characters() -> void:
-	# NPCs use separate silhouettes and palettes; the player has a hood and tool rig.
-	_draw_sprite(Vector2(132.0, 143.0), "kai", Vector2.ZERO)
-	_draw_sprite(Vector2(245.0, 143.0), "auntie", Vector2.ZERO)
-	_draw_sprite(Vector2(438.0, 143.0), "doctor", Vector2.ZERO)
-	_draw_sprite(player_position, "player", Vector2(0.0, -1.0 if _is_moving and int(_walk_phase) % 2 == 0 else 0.0))
+	# NPCs idle subtly; the player uses a faster two-frame walk cycle.
+	_draw_sprite(Vector2(132.0, 143.0), "kai", _rain_phase * 0.12)
+	_draw_sprite(Vector2(245.0, 143.0), "auntie", _rain_phase * 0.09)
+	_draw_sprite(Vector2(438.0, 143.0), "doctor", _rain_phase * 0.08)
+	_draw_sprite(player_position, "player", _walk_phase if _is_moving else 0.0)
 
 
-func _draw_sprite(position_world: Vector2, role: String, offset: Vector2) -> void:
-	var rows: Array = NPC_ROWS
+func _draw_sprite(position_world: Vector2, role: String, animation_phase: float) -> void:
+	var rows: Array = PixelCharacterAtlas.get_frame(role, animation_phase)
+	if rows.is_empty():
+		return
 	var palette := {
-		"H": Color("#24333c"), "S": Color("#c99b7b"), "E": Color("#22272c"),
-		"C": Color("#4f8c87"), "T": Color("#a4d7bc"), "P": Color("#283b4c"),
-		"B": Color("#171f2b"), "M": Color("#8ad7ca"), "A": Color("#d3b181")
+		"H": Color("#26313c"), "S": Color("#d6a487"), "E": Color("#20242a"),
+		"C": Color("#246d70"), "T": Color("#9ad8c5"), "P": Color("#344354"),
+		"B": Color("#151e29"), "M": Color("#73d9ca"), "A": Color("#ddb987"),
+		"N": Color("#202a31")
 	}
 	match role:
-		"player":
-			rows = PLAYER_ROWS
-			palette = {
-				"H": Color("#24313b"), "S": Color("#d5a183"), "E": Color("#22262b"),
-				"C": Color("#246d70"), "T": Color("#9ad8c5"), "P": Color("#344354"),
-				"B": Color("#151e29"), "M": Color("#73d9ca"), "A": Color("#ddb987")
-			}
 		"kai":
 			palette = {
-				"H": Color("#252b36"), "S": Color("#b98168"), "E": Color("#20242a"),
-				"C": Color("#64748a"), "T": Color("#a1bcc5"), "P": Color("#293747"),
-				"B": Color("#151c27"), "M": Color("#74c8c1"), "A": Color("#bca27d")
+				"H": Color("#202b3a"), "S": Color("#bd866e"), "E": Color("#20242a"),
+				"C": Color("#586c86"), "T": Color("#a1c2cc"), "P": Color("#293747"),
+				"B": Color("#151c27"), "M": Color("#74c8c1"), "A": Color("#bca27d"),
+				"N": Color("#29343c")
 			}
 		"auntie":
 			palette = {
-				"H": Color("#49312e"), "S": Color("#d8a77d"), "E": Color("#302626"),
-				"C": Color("#a15e4c"), "T": Color("#e8b47b"), "P": Color("#594b48"),
-				"B": Color("#22212a"), "M": Color("#d5a46a"), "A": Color("#f1d09d")
+				"H": Color("#56362d"), "S": Color("#d8a77d"), "E": Color("#302626"),
+				"C": Color("#a15e4c"), "T": Color("#f0c18a"), "P": Color("#594b48"),
+				"B": Color("#22212a"), "M": Color("#d5a46a"), "A": Color("#f1d09d"),
+				"N": Color("#593e36")
 			}
 		"doctor":
 			palette = {
-				"H": Color("#303943"), "S": Color("#d7ae90"), "E": Color("#252b31"),
-				"C": Color("#4b8b8a"), "T": Color("#b1e3d4"), "P": Color("#334650"),
-				"B": Color("#19252d"), "M": Color("#9ce5d5"), "A": Color("#e7d8bc")
+				"H": Color("#39434b"), "S": Color("#d7ae90"), "E": Color("#252b31"),
+				"C": Color("#d2ddd6"), "T": Color("#67b7b1"), "P": Color("#334650"),
+				"B": Color("#19252d"), "M": Color("#9ce5d5"), "A": Color("#e7d8bc"),
+				"N": Color("#33454a")
 			}
-	var base_x := int(round(position_world.x)) - 6
-	var base_y := int(round(position_world.y)) - 20 + int(offset.y)
-	_world_rect(float(base_x + 2), float(base_y + 20), 9.0, 2.0, Color("#050b12"))
+	var base_x := int(round(position_world.x)) - 8
+	var base_y := int(round(position_world.y)) - 21
+	_world_rect(float(base_x + 3), float(base_y + 19), 11.0, 2.0, Color("#050b12"))
 	for row_index in range(rows.size()):
 		var row := String(rows[row_index])
 		for column in range(row.length()):
 			var pixel := row.substr(column, 1)
-			if not palette.has(pixel):
-				continue
-			var color: Color = palette[pixel]
-			_world_rect(float(base_x + column), float(base_y + row_index), 1.0, 1.0, color)
-	# Distinct mechanical forearm marker on the player sprite.
+			if palette.has(pixel):
+				_world_rect(float(base_x + column), float(base_y + row_index), 1.0, 1.0, palette[pixel])
+	# Character-specific silhouette accents.
 	if role == "player":
-		_world_rect(float(base_x + 10), float(base_y + 9), 2.0, 3.0, Color("#71e1ce"))
-		_world_rect(float(base_x + 11), float(base_y + 10), 1.0, 1.0, Color("#f4e6b2"))
-
+		_world_rect(float(base_x + 13), float(base_y + 10), 2.0, 4.0, Color("#71e1ce"))
+		_world_rect(float(base_x + 14), float(base_y + 11), 1.0, 1.0, Color("#f4e6b2"))
+	elif role == "doctor":
+		_world_rect(float(base_x + 11), float(base_y + 9), 2.0, 2.0, Color("#d86e75"))
 
 func _draw_rain() -> void:
 	for i in range(70):

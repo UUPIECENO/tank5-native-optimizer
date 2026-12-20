@@ -557,3 +557,11 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 - AI 隨行夥伴要能主動發現未知、提出問題、研究、試做技能、反思並量測進步；也要能與主人一起學習新主題，保留共同學習日誌。
 - 設計詳見 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md` 第 14–17 節。規格完成不代表 Android／Windows runtime 已實作。
 - Full Native #117 與 Android validation #568 成功是 H37 工具導航版本的建置證據；H38.2 最新 Android validation #601 當時仍 in_progress。任何新聊天都要重新查最新 Actions。
+
+
+## H39.1 角色像素圖集重構（2026-12-20）
+
+- 新增 `games/neon_eden_steam/scripts/pixel_character_atlas.gd`：玩家、季衡、余姨、黎醫師各自擁有獨立輪廓、服裝像素矩陣、色彩方向與兩張走路影格；不使用生圖額度。
+- `rainport_world.gd` 改由圖集讀取角色影格，NPC 有輕微待機循環，玩家移動時切換步行影格；保留原本遊戲互動與規則。
+- Smoke test 新增四角色資料、玩家動畫影格差異、角色輪廓差異與未知角色安全回傳檢查。
+- 本輪仍是程式化像素美術的第一階段，不等於已達正式商業美術品質；下一步要擴充四方向動畫、人物表情與更多動作，並改善可探索空間與碰撞。

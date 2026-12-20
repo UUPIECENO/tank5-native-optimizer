@@ -864,3 +864,7 @@ Global profile API／簽章驗證、派工 UI、派工素材展示、LocalSaveVa
 5. 不要先做六套空殼職業畫面；先完成一個職業完整可玩的戰鬥、技能、互動與生活技能。
 6. 概念圖必須標示「概念設計／非實機畫面」；只有 Emulator／真機 capture 才能列為遊戲截圖。
 7. 同步 README、Progress、Handover、Next prompt、Worklog；列明真實 commit、測試結果、APK artifact 與未完成項目。
+
+
+## H39.1 接手追加任務
+目前已加入角色像素圖集與兩影格動畫（參考最新 README／Worklog）。下一輪先查最新 Godot Core CI 與分支 HEAD，確認本輪 smoke test；若有 GDScript 語法或靜態型別問題先修到乾淨通過。接著做四方向移動與碰撞／可探索區域，再擴充角色待機、互動、釣魚、修理動作影格。美術全程使用 GDScript 手工像素矩陣與程式材質，不使用圖像生成額度。嚴格區分程式測試、遊戲視窗實際畫面和使用者品質驗收。
