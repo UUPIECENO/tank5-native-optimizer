@@ -479,7 +479,7 @@ public final class I18n {
     }
 
     public static CharSequence tr(CharSequence s) {
-        if (!isEs() || s == null || s.length() == 0) return s;
+        if ((!isEs() && !isZhTW()) || s == null || s.length() == 0) return s;
         String raw = s.toString();
         if (isZhTW()) return ZH_TW.getOrDefault(raw, raw);
         String exact = ES.get(raw);
