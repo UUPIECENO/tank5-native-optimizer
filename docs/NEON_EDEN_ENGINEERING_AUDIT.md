@@ -149,3 +149,10 @@ SharedPreferences 保存：
 CRED 僅由遊戲取得；不賣 CRED／抽數／抽券／強化／保護符，不接受台幣／ICP／Google Play／付費禮包或間接付費，不可兌現或上鏈。城主分成只是遊戲內 CRED 重新分配。開發者 ICP 收入與遊戲貨幣完全分離。
 
 先讓 run #30 APK 真機驗收並做 screenshot test，然後按 G1-b 任務表繼續工程實作。每階段更新首頁、進度、主提示詞、UI spec、worklog、handover、next prompt 和 screenshot log；不得把規格當實作、CI 當真機測試或概念圖當實機截圖。
+
+
+## 8. 最新經濟硬規則：CRED 不是付費項目
+
+六城轉蛋、裝備強化、保護材料與城主津貼均只使用玩家正常遊玩取得的 CRED。不得出售 CRED／抽數／強化次數／保護符；不接受台幣、信用卡、Google Play、ICP、其他代幣、付費禮包、通行證或第三方代充；CRED 不可兌現或上鏈。城主分成是遊戲內 CRED 重新分配，不是現金／ICP。創作者 ICP 支持是 X 推廣後玩家自願直接轉到開發者錢包，完全與遊戲內權益分開。
+
+詳細規則見 [六城轉蛋／衣櫃／臨界強化](NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md) 和 [最新交接 H20](CHATGPT_HANDOVER.md)。
