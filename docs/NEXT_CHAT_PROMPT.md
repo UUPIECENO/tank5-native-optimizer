@@ -1,3 +1,64 @@
+# 下一個 GPT 強制接手提示詞｜H43.3 CC0 像素素材管線
+
+## 最新交接決策（高於下面的歷史規範）
+- Repo：`UUPIECENO/tank5-native-optimizer`；Branch：`tank5/9400e-g720mc12-foundation`。
+- 上一個成功遊戲 source：`ae27d8956cf5b123b43330dc3b535d8b96f612bb`；Godot CI #137 / Run `50643723373` SUCCESS：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50643723373。
+- 本次只新增素材資料夾與文件規範；**沒有替換主街場景、沒有加入外部 PNG、沒有改動程式化光影**。
+- 素材規格入口：`games/neon_eden_steam/assets/README.md`；授權表：`games/neon_eden_steam/assets/ASSET_CREDITS.md`。
+- 開始任何新工作前，必須重新查 branch HEAD 和最近 Actions，以上 source sha 不保證仍是最新。
+
+## 1. 正式美術管線決策（立即生效）
+停止用 GDScript `draw_rect`、多邊形和 `Image.set_pixel` 公式硬刻建築／角色正式外觀。改以使用者提供／取得的 **CC0 1.0 Universal PNG Sprite、Sprite Sheet、TileSet** 作視覺底圖。程式負責資產載入、TileSet、TileMapLayer、AnimatedSprite2D、Y-sort、場景組裝與互動。
+
+- 不用 ImageGen／AI 生圖；CC0 外部素材不是生成圖片。
+- 純 2D Node2D／CanvasItem／2:1 等角 pseudo-3D 保持不變；禁止 Node3D／Camera3D／MeshInstance3D。
+- 程式幾何只保留於非角色／建築的即時效果或必要碰撞／輔助圖示；不再當正式角色、樓房、店面和道具外觀。
+- 既有 H43.2 程式光影必須保留：CanvasModulate `#3A4666`、radial texture + PointLight2D、熱湯攤暖光、青／洋紅招牌光、WorldEnvironment Glow、三層 GPUParticles2D 雨、雨滴水花、puddle reflection Shader、熱湯蒸氣、接觸陰影／動態配件，以及高解析度極簡 HUD。
+- 保留正式主場景 `res://scenes/rainport_world.tscn`；主街 art lab 與 combat lab 不得未經整合與完整測試而取代正式主場景。
+- TANK5 Android 原生專案獨立，不可由 Godot 取代。
+
+## 2. 素材目錄（已建立）
+全部路徑相對 `games/neon_eden_steam/`：
+- `assets/tilesets/terrain/`：地板、柏油、路緣、水窪底 atlas。
+- `assets/tilesets/architecture/`：屋頂、左右側牆、正面牆、窗戶、捲門、屋簷。
+- `assets/signage/`：直式霓虹招牌與診所識別。
+- `assets/characters/player/`：主角。
+- `assets/characters/npcs/`：Kai、余姨。
+- `assets/props/market/`：熱湯攤、湯鍋、燈籠、餐具。
+- `assets/props/street/`：販賣機、資料終端、貨箱、冷氣機、通風口。
+- `assets/ui/icons/`：可選 UI 圖示。
+- `assets/ASSET_CREDITS.md`：逐檔記錄來源頁、作者、CC0 授權名稱和下載日期。
+
+## 3. 第一批最小素材需求
+1. `rainport_ground_atlas.png`：64×32 px 菱形格；建議 8×8＝512×256。需要柏油 variants、路緣／轉角、排水溝／人孔蓋、濕地／水窪底。
+2. `rainport_architecture_atlas.png`：atlas 基礎格 64×32；牆面／側面 64×96、窗 64×64、捲門 128×96、屋頂邊 128×32。要有頂面、左／右方向牆面、正面牆、轉角、窗、捲門與女兒牆。
+3. `rainport_signs.png`：直式招牌 32×96 或 64×128；至少修理店青色、熱湯攤琥珀、診所標誌。
+4. `player_4dir.png`：32×64 frame；8 欄×4 列（256×256），每列下／左／右／上，一格站立＋7 格走路。
+5. `npc_kai.png`、`npc_auntie.png`：32×64 frame；每位先 4 格待機＋4 格走路（128×128）。
+6. `soup_stall.png`：128×96 或更大；可包含攤檯、湯鍋、遮雨棚。小件湯鍋／碗／燈籠 32×32 或 32×48。
+7. `vending_machine.png`／`data_terminal.png`：32×64 或 64×96；`freight_crate.png` 64×64；`ac_unit.png` 64×32；`street_vent.png` 32×32。
+8. UI icon 圖集 16×16／24×24 是非必要項，文字仍用原生高解析度 CanvasLayer。
+
+## 4. Godot 4.8 雙平台匯入規範
+- TileMapLayer、Sprite2D、AnimatedSprite2D 的 CanvasItem Texture Filter 一律 **Nearest**；嚴禁 Linear。關閉不必要 mipmap，保持透明 PNG 原始尺寸，禁止先用平滑工具縮放。
+- 靜態地面與重複建築模組優先 TileMapLayer／TileSet AtlasSource 批次組裝。獨特攤位、單件大型建築、角色、直式招牌可用 Sprite2D／AnimatedSprite2D；正確 Y-sort 優先，不為 Draw Call 犧牲畫面。
+- CanvasModulate 統一夜色；必要時對背景建築做個別 modulate。避免角色與互動安全焦點重複壓暗。PointLight2D 照亮暖攤位與冷色招牌。
+- 外部 CC0 sprite 不強迫逐像素轉成八色；保留原圖色彩，以 CanvasModulate、self_modulate 和 PointLight2D 做整體融合。八色識別色仍用於燈光、特效與 UI 重點。
+- 只接受來源頁明確標示 CC0 1.0 Universal 的檔案；「免費／可商用／免署名」不是授權等價詞。每個檔案的來源 URL／作者／授權／日期必須填入 ASSET_CREDITS.md。
+- Steam PC 和 Android 共用素材，但效能需 TANK5 真機驗證；CI 不等於 60 FPS 證明。
+
+## 5. 素材到位後的第一項實作
+先檢查每張原圖格數、透明通道與授權登記；建立 Ground TileSet／Ground TileMapLayer，再建立 Architecture TileSet／TileMapLayer，之後載入玩家／NPC SpriteFrames、攤位及街道 Props。逐階段保留 H43.2 光影和 HUD，每次完成都擷取真實 Godot 4.8 Vulkan PNG 並打開檢查。**現在不要先猜圖集尺寸、不要先寫死 SpriteFrames，也不要在沒有 PNG 時刪除舊佔位場景。**
+
+## 6. 驗收與交接
+- 目前素材目錄已建立但都是空收件夾；只有 README、ASSET_CREDITS 和 .gitkeep，不代表素材已下載。
+- 目前主街仍是程序幾何佔位；尚未切換成 CC0 圖庫。
+- 每次程式修改需要 Godot Import + Smoke Test + Vulkan runtime screenshot；使用者最終視覺接受仍待確認。
+- 每個工作階段結束更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、CHATGPT_HANDOVER、SCREENSHOT_LOG、PROCEDURAL_PIXEL_ART_PIPELINE 與 WORKLOG，並回讀核對。
+- 回覆使用繁體中文，直接給結果；不要要求使用者自己修改程式碼。
+
+---
+
 # 下一個 GPT 強制接手提示詞｜H43.2 最新雨港視覺版本
 
 ## 最新唯一驗證基準（後續開始前仍需重新查 HEAD）
@@ -56,7 +117,7 @@
 ## 1. 絕對禁止
 - 只准 Godot 4.8 純 2D CanvasItem / Node2D / GDScript / Shader / WorldEnvironment 做 2D pseudo-3D。
 - 禁止 Node3D、Camera3D、MeshInstance3D、真 3D 模型。
-- 不使用 ImageGen、不下載生成 sprite sheet、不用生成圖；所有角色、敵人、建築、道具與特效以程式碼像素矩陣／多邊形／ImageTexture 生成。
+- 不使用 ImageGen／AI 生圖。建築、角色與正式道具外觀改用有明確 CC0 1.0 Universal 授權來源的外部 PNG Sprite／TileSet；GDScript 僅負責載入、組裝、動畫、排序、互動。程式碼可繼續生成雨、光、水花、shader 等動態效果。
 - TANK5 Android 原生專案是獨立產品，不得被 Godot 取代。
 - 正式主場景 `res://scenes/rainport_world.tscn` 必須保留；Rainport street lab 和 combat lab 仍是獨立展示／測試場景，除非完整整合並測試，不可直接替換主場景。
 - CI 綠燈不等於視覺 pass；使用者未接受前不能宣稱美術完成。
@@ -74,9 +135,9 @@
 - #FFB800 琥珀暖光（安全互動焦點，如湯攤／診所）
 背景建築約 70%、霧氣過渡約 20%、焦點高光約 10%；禁止隨便增加色碼。
 
-角色邏輯矩陣 24×48 成人比例（頭身約 1:5），包含髮型、清楚頭部、高領外套／風衣、長腿、靴子、1–2 義體微光。ImageTexture 48×96 為 2× source，_ready cache，禁止 _process 重算 Image。
+角色目標使用外部 CC0 成人比例 sprite；建議單格 32×64 px，四方向 sprite sheet 8 欄×4 列（每列一方向，1 格站立＋7 格走路）。保留頭部、風衣／高領、長腿、靴子和義體輪廓；以 AnimatedSprite2D／SpriteFrames 播放，不再用 GDScript 像素矩陣當正式人物外觀。
 
-建築基準 64×32 等角地磚，拆成底層捲簾門／櫥窗、中層管線／冷氣機／直式像素招牌、頂層女兒牆／天線／閃爍警示燈；加貨箱、販賣機、通風口和蒸氣。不可只畫一個矩形或巨大單色屋頂面。
+建築以 CC0 等角圖集作底，地面基準 64×32；建築 atlas 基礎格 64×32，可用整數倍模組（牆／側面 64×96、窗 64×64、捲門 128×96、屋頂邊 128×32）。需要捲簾門／窗、中層管線／AC／直式霓虹招牌、屋頂女兒牆／天線／警示燈；重複模組優先 TileMapLayer。
 
 場景需要：
 - FastNoiseLite 不規則水窪遮罩；#0B0E17 積水底，青／洋紅倒影，垂直翻轉、35%透明、sinusoidal x shift，限制在水窪 mask。
@@ -161,7 +222,7 @@
 - Godot Steam：games/neon_eden_steam/，Godot 4.8 GDScript。
 - TANK5 Android 原生程式是獨立產品；不得以 Godot 取代。
 - **只准純 2D 程式碼做 2D 偽 3D／2.5D；嚴禁真正 3D**：不可建立 Node3D、Camera3D、MeshInstance3D 或 3D 模型。
-- 不使用 ImageGen、生圖、外部生成 sprite sheet。角色／敵人／道具用 GDScript 像素矩陣與 ImageTexture；場景以 CanvasItem、2D Shader、WorldEnvironment、PointLight2D、GPUParticles2D。
+- 不使用 ImageGen／AI 生圖。角色／敵人／建築／正式道具用授權確認的 CC0 PNG Sprite／TileSet；場景組裝用 TileMapLayer／Sprite2D／AnimatedSprite2D；CanvasItem、2D Shader、WorldEnvironment、PointLight2D、GPUParticles2D 保留作光影與特效。
 - 正式主場景 res://scenes/rainport_world.tscn 保留；獨立場景在使用者接受及完整整合前不得取代主場景。
 - 每次程式更改都需有 Godot 4.8 Import + Smoke Test + runtime screenshot，不能把 CI 綠燈當作美術驗收通過。
 - 每個聊天階段結束更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、CHATGPT_HANDOVER、SCREENSHOT_LOG、COMBAT_DESIGN、PROCEDURAL_PIXEL_ART_PIPELINE 和工作日誌。
