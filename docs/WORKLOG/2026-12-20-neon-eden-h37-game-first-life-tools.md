@@ -55,3 +55,13 @@
 - Full Native #116 / ID `50622193324`: at the latest check, checkout/cache/Java/.NET passed; Android SDK/NDK installation in progress; app rules/build/package steps not yet started.
 - Android validation #556 / ID `50622193343`: pending at last check.
 - New AI Companion spec added: `docs/NEON_EDEN_PORTABLE_AI_COMPANION.md`; no device-control runtime or sync service implemented yet.
+
+
+## H38 自主學習與共同成長設計
+
+- 使用者要求 AI 夥伴能自主學習、自己提出問題、從共同生活中記住經驗、反省和修正，像養育孩子一樣與主人共同成長。
+- 新增 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`，規定五類記憶、來源與可信度、Curiosity Queue、主動提問排程、自主研究／沙盒試做／結果評估、技能卡、成長階段、個性調整、安全界線、ICP 分工與十項驗收。
+- 已將該設計納入 `NEON_EDEN_PORTABLE_AI_COMPANION.md`、`NEON_EDEN_LIFE_SKILLS_AND_TOOLBOX.md`、DFINITY 收入計畫、DFINITY 一頁提案、README、Progress、Next Chat Prompt、Handover 與 Master Prompt。
+- 此輪完成的是完整產品／技術規格。主動提問、長期記憶、技能學習引擎、Android／Windows AI 端點、ICP Canister 和跨裝置同步均尚未實作。
+- 技術原則：先用五類記憶、好奇心佇列、檢索、技能卡和客觀評估改善；不宣稱無限制改寫底層模型。主人可查看／更正／刪除記憶、暫停學習；高風險現實操作逐次確認。
+- 下一位 GPT 須先讀 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`，先實作最小可驗證學習循環，不要只做聊天泡泡或虛假的人格面板。
