@@ -76,7 +76,10 @@ public final class SocAutoTune {
 
         String displayChip() {
             String soc = friendlySoc(socRaw);
-            String gpu = gpuName.isEmpty() ? "ARM Mali" : gpuName;
+            String gpu;
+            if (!gpuName.isEmpty()) gpu = gpuName;
+            else if (Tank5DeviceProfile.isDimensity9400e(socRaw)) gpu = "Immortalis-G720 (from SoC)";
+            else gpu = "ARM Mali";
             if (!soc.isEmpty()) return soc + " · " + gpu;
             return gpu;
         }
