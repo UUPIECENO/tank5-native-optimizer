@@ -76,7 +76,7 @@
 
 ### RPG 程式狀態
 
-**最新真實狀態：G0 設計文件完成；G1-a 已有三 NPC、CRED 有限庫存商店、診所補給支線和 Android Canvas 互動原型；完整 ARM64 原生 APK run #30 成功。G1-b 完整垂直切片、實際 App screenshot、TANK5 真機驗收尚未完成。** 以最新 H19／Engineering Audit 為準。
+**最新真實狀態：G0 設計文件完成；G1-a 已有三 NPC、CRED 有限庫存商店、診所補給支線和 Android Canvas 互動原型；完整 ARM64 原生 APK run #30 成功。G1-b 完整垂直切片、實際 App screenshot、TANK5 真機驗收尚未完成。** 以最新 H20／Engineering Audit 為準。
 - RPG Activity／Renderer／真正可玩場景：未實作。
 - 城市地圖、碰撞、角色、戰鬥、槍械、潛行、駭入：未實作。
 - NPC、派系、任務分支、城市後果、公寓、存檔：未實作。
