@@ -25,7 +25,7 @@
 
 程式原始碼已具備以下原生路徑：
 
-1. **遊戲來源**：支援處理 NSP／XCI；原生匯入介面亦列有 NSZ／XCZ 壓縮格式。
+1. **遊戲來源**：原生匯入 API 支援 NSP／XCI／NSZ／XCZ；目前首頁選檔流程可處理資料夾、.nup 與 .nsp，單一 .xci 檔案的完整 UI 匯入流程尚待補齊。
 2. **資料處理**：可將 NSP／XCI／NSZ／XCZ 原生匯入成專案使用的 `.nup` 封裝；未壓縮 NSP／XCI 亦有 direct read 路徑。
 3. **必要資料**：使用者自行提供合法取得的遊戲檔案與所需 `prod.keys`。App 不內附遊戲、金鑰、韌體或 BIOS。
 4. **Prepare**：手機端原生 Prepare engine 處理遊戲 pack、相容資料與相關工作。
@@ -37,7 +37,8 @@
 
 | 功能 | 目前狀態 | 下一步 |
 |---|---|---|
-| 手機端 XCI／NSP 匯入與處理 | <badge>原生程式已有</badge> | TANK5 真機匯入與遊玩驗證 |
+| NSP／NSZ／XCZ 匯入介面與處理路徑 | <badge>原生程式已有</badge> | TANK5 真機匯入與遊玩驗證 |
+| 單一 XCI 檔案從首頁直接匯入 | <badge color="warning">介面流程未完成</badge> | 加入 XCI 選檔、權限／空間檢查與原生處理流程 |
 | NSZ／XCZ 壓縮格式 | <badge>原生程式已有</badge> | 真機檔案與 Prepare 測試 |
 | 手機端 Prepare／遊戲庫 | <badge>原生流程已有</badge> | 完整新手流程與逐款驗證 |
 | USB-C／Bluetooth 實體搖桿 | <badge>原生程式已有</badge> | TANK5 真機相容性測試 |
@@ -141,3 +142,10 @@
 
 **產品範圍固定：只開發 8849 TANK 5 的 Android 手機端 App，不開發 Windows／PC 桌面版。**
 
+
+
+### XCI 匯入介面缺口（已列為下一個 P2 任務）
+
+原生 JNI 匯入器的註解列出 NSP／XCI／NSZ／XCZ → .nup，並提供 extractExefs 給 direct NSP／XCI 路徑；但目前 MainActivity 的「加入遊戲」選項仍是資料夾、.nup 或 NSP Box 的 .nsp，Nup.extOf 亦只辨識 .nup／.nsp。因此不能把單一 .xci 手機選檔匯入說成已完成。
+
+下一步需實作 SAF XCI 選檔、檔案可讀性與空間檢查、必要時安全複製／暫存、keys 檢查、原生匯入或 direct extraction、可取消進度、失敗清理與重試；不可默默複製大型檔案或刪除原檔。
