@@ -4,9 +4,7 @@
 
 ## 一眼看懂目前進度
 
-<badge color="success">G1-a 原生互動原型源碼存在</badge>
-<badge color="warning">G1-b 完整可玩章節未完成</badge>
-<badge color="warning">無 Android 運行截圖／無 TANK5 真機驗收</badge>
+**目前狀態：G1-a 原生互動原型源碼存在；G1-b 完整可玩章節尚未完成；Android 運行截圖與 TANK5 真機驗收尚無。**
 
 | 項目 | 目前狀態 | 可核對證據 |
 |---|---|---|
