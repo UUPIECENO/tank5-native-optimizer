@@ -43,23 +43,34 @@ public final class LocalIdleEconomy {
         private final long lastClaimEpochMs;
         private final long rollingWindowStartEpochMs;
         private final int localCredEarnedInWindow;
+        private final long fractionalElapsedMs;
 
         public State(long lastClaimEpochMs, long rollingWindowStartEpochMs,
                      int localCredEarnedInWindow) {
+            this(lastClaimEpochMs, rollingWindowStartEpochMs, localCredEarnedInWindow, 0L);
+        }
+
+        public State(long lastClaimEpochMs, long rollingWindowStartEpochMs,
+                     int localCredEarnedInWindow, long fractionalElapsedMs) {
             if (lastClaimEpochMs < 0L || rollingWindowStartEpochMs < 0L) {
                 throw new IllegalArgumentException("timestamps must not be negative");
             }
             if (localCredEarnedInWindow < 0) {
                 throw new IllegalArgumentException("earned CRED must not be negative");
             }
+            if (fractionalElapsedMs < 0L || fractionalElapsedMs >= 60L * 60L * 1000L) {
+                throw new IllegalArgumentException("fractional elapsed time must be under one hour");
+            }
             this.lastClaimEpochMs = lastClaimEpochMs;
             this.rollingWindowStartEpochMs = rollingWindowStartEpochMs;
             this.localCredEarnedInWindow = localCredEarnedInWindow;
+            this.fractionalElapsedMs = fractionalElapsedMs;
         }
 
         public long getLastClaimEpochMs() { return lastClaimEpochMs; }
         public long getRollingWindowStartEpochMs() { return rollingWindowStartEpochMs; }
         public int getLocalCredEarnedInWindow() { return localCredEarnedInWindow; }
+        public long getFractionalElapsedMs() { return fractionalElapsedMs; }
     }
 
     public static final class Result {
@@ -123,9 +134,13 @@ public final class LocalIdleEconomy {
             return new Result(state, 0, new int[Resource.values().length], 0L, true);
         }
 
+        long oneHourMs = 60L * 60L * 1000L;
         long elapsedMs = nowEpochMs - state.lastClaimEpochMs;
-        long simulatedHours = Math.min(elapsedMs / (60L * 60L * 1000L),
+        long totalElapsedMs = elapsedMs + state.fractionalElapsedMs;
+        long simulatedHours = Math.min(totalElapsedMs / oneHourMs,
                 MAX_HOURS_PER_CLAIM);
+        // Preserve only the sub-hour remainder. Whole hours above the four-hour
+        // per-claim ceiling are deliberately discarded rather than banked.
 
         boolean rollingWindowExpired =
                 nowEpochMs - state.rollingWindowStartEpochMs >= ROLLING_DAY_MS;
@@ -148,8 +163,9 @@ public final class LocalIdleEconomy {
                 MAX_LOCAL_CRED_PER_ROLLING_DAY - earnedSoFar);
         int grantedCred = Math.min(desiredCred, remainingDailyCap);
 
+        long fractionalRemainderMs = totalElapsedMs % oneHourMs;
         State next = new State(nowEpochMs, windowStart,
-                earnedSoFar + grantedCred);
+                earnedSoFar + grantedCred, fractionalRemainderMs);
         return new Result(next, grantedCred, resources, simulatedHours, false);
     }
 }
