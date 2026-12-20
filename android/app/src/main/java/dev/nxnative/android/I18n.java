@@ -20,7 +20,17 @@ public final class I18n {
         return "es".equalsIgnoreCase(Locale.getDefault().getLanguage());
     }
 
+    /** Traditional Chinese is enabled only for Hant locales, including Taiwan. */
+    public static boolean isZhTW() {
+        Locale locale = Locale.getDefault();
+        if (!"zh".equalsIgnoreCase(locale.getLanguage())) return false;
+        String country = locale.getCountry();
+        return "TW".equalsIgnoreCase(country) || "HK".equalsIgnoreCase(country)
+                || "MO".equalsIgnoreCase(country) || "Hant".equalsIgnoreCase(locale.getScript());
+    }
+
     public static String t(String en, String es) {
+        if (isZhTW()) return ZH_TW.getOrDefault(en, en);
         return isEs() ? es : en;
     }
 
@@ -406,9 +416,72 @@ public final class I18n {
         ES = Collections.unmodifiableMap(m);
     }
 
+    /** Core Traditional Chinese interface vocabulary for Taiwan and other Hant locales. */
+    private static final Map<String, String> ZH_TW;
+    static {
+        Map<String, String> m = new HashMap<>();
+        String[][] entries = {
+            {"Find", "搜尋"}, {"Sort", "排序"}, {"View", "檢視"}, {"FAQ", "常見問題"},
+            {"Settings", "設定"}, {"Continue", "繼續"}, {"Ready", "就緒"}, {"Not Supported Yet", "尚未支援"},
+            {"Play", "遊玩"}, {"Game page", "遊戲頁面"}, {"Played today", "今日遊玩"},
+            {"Played yesterday", "昨日遊玩"}, {"Not played", "尚未遊玩"}, {"Build needed", "需要準備"},
+            {"Allow file access", "允許檔案存取"}, {"Allow", "允許"}, {"Add your game", "新增遊戲"},
+            {"Grid", "方格"}, {"Row", "列"}, {"Compact", "精簡"}, {"Covers", "封面"},
+            {"Console (Big Picture)", "主機模式（大畫面）"},
+            {"Library", "遊戲庫"}, {"Console", "主機"}, {"Graphics", "圖形"}, {"Controls", "控制"},
+            {"Screens", "螢幕"}, {"Users", "使用者"}, {"App", "應用程式"}, {"Help", "說明"},
+            {"Developer", "開發者"}, {"About", "關於"},
+            {"Folders", "資料夾"}, {"Builds", "建置"}, {"Space", "儲存空間"}, {"Play time", "遊玩時間"},
+            {"Keys and firmware", "金鑰與韌體"}, {"Clock", "時鐘"}, {"Driver", "驅動程式"},
+            {"Picture", "畫面"}, {"Speed", "效能"}, {"Buttons", "按鈕"}, {"Touch", "觸控"},
+            {"Controller", "控制器"}, {"Second screen", "第二螢幕"}, {"Companion", "輔助螢幕"},
+            {"TV", "電視"}, {"Display", "顯示"}, {"Look", "外觀"}, {"Feel", "操作感受"},
+            {"Pop-ups", "彈出視窗"}, {"In-game panel", "遊戲內面板"}, {"Updates", "更新"},
+            {"Extras", "額外功能"}, {"Checks", "檢查"}, {"Questions and logs", "問題與紀錄"},
+            {"Testing", "測試"}, {"More", "更多"},
+            {"Game folder", "遊戲資料夾"}, {"Update and DLC folder", "更新與 DLC 資料夾"},
+            {"Build folder", "建置資料夾"}, {"Add folder", "新增資料夾"}, {"Rescan", "重新掃描"},
+            {"Only while charging", "僅充電時"}, {"Load NSP / XCI directly", "直接載入 NSP / XCI"},
+            {"Free up space", "釋放空間"}, {"Storage", "儲存空間"}, {"Played", "遊玩紀錄"},
+            {"Keys", "金鑰"}, {"Firmware", "韌體"}, {"Time of day", "時段"},
+            {"GPU driver", "GPU 驅動程式"}, {"SoC Auto-Optimization", "SoC 自動最佳化"},
+            {"Console mode", "主機模式"}, {"Resolution", "解析度"}, {"Resolution scale", "解析度比例"},
+            {"Upscaler", "升頻"}, {"FSR sharpness", "FSR 銳利度"}, {"CRT filter", "CRT 濾鏡"},
+            {"Dynamic resolution", "動態解析度"}, {"Frame rate cap", "FPS 上限"},
+            {"Frame generation", "補幀"}, {"Use fast cores", "使用高效能核心"},
+            {"Overlay", "遊戲浮層"}, {"Button mapping", "按鍵配置"},
+            {"On-screen controls", "螢幕觸控按鍵"}, {"Show / hide button", "顯示／隱藏按鈕"},
+            {"Quick menu button", "快速選單按鈕"}, {"Rumble", "震動"},
+            {"Swap screens", "交換螢幕"}, {"Screen rotation", "螢幕旋轉"},
+            {"Keep the screen on while preparing", "準備時保持螢幕開啟"},
+            {"Home view", "首頁檢視"}, {"Theme", "主題"}, {"Haptics", "觸覺回饋"},
+            {"Motion", "動畫"}, {"Sounds", "音效"}, {"App update", "應用程式更新"},
+            {"Check for updates", "檢查更新"}, {"Experimental channel", "實驗版通道"},
+            {"Changelog", "更新紀錄"}, {"Build kits", "建置工具包"}, {"Mod kits", "模組工具包"},
+            {"Readiness check", "相容性檢查"}, {"Graphics self-test", "圖形自我測試"},
+            {"Questions and answers", "問與答"}, {"Share log", "分享紀錄"}, {"Advanced", "進階"},
+            {"Tester settings", "測試者設定"}, {"ADB control (debug)", "ADB 控制（除錯）"},
+            {"System", "系統"}, {"Handheld", "掌機"}, {"Docked", "底座模式"},
+            {"Off", "關閉"}, {"On", "開啟"}, {"Default", "預設"}, {"Cancel", "取消"},
+            {"Close", "關閉"}, {"Done", "完成"}, {"Back", "返回"}, {"Overview", "總覽"},
+            {"Games", "遊戲"}, {"Credits", "製作人員"}, {"Licenses", "授權"},
+            {"Controllers", "控制器"}, {"Opacity", "不透明度"}, {"Size", "大小"},
+            {"Vibrate on press", "按下時震動"}, {"Auto", "自動"}, {"Frame rate", "影格率"},
+            {"Sharpness", "銳利度"}, {"Menu layout", "選單版面"}, {"Text size", "文字大小"},
+            {"Panel size", "面板大小"}, {"Copy Mali diagnostics", "複製 Mali 診斷資訊"},
+            {"Mali diagnostics copied to clipboard", "已複製 Mali 診斷資訊"},
+            {"Copy SoC, GPU, driver, FPS and errors", "複製 SoC、GPU、驅動程式、FPS 與錯誤資訊"},
+            {"Games in this app:", "本版本包含的遊戲："},
+            {"Valhall Native", "Valhall Native"}, {"TANK5 Native Optimizer", "TANK5 原生最佳化器"}
+        };
+        for (String[] entry : entries) m.put(entry[0], entry[1]);
+        ZH_TW = Collections.unmodifiableMap(m);
+    }
+
     public static CharSequence tr(CharSequence s) {
-        if (!isEs() || s == null || s.length() == 0) return s;
+        if ((!isEs() && !isZhTW()) || s == null || s.length() == 0) return s;
         String raw = s.toString();
+        if (isZhTW()) return ZH_TW.getOrDefault(raw, raw);
         String exact = ES.get(raw);
         if (exact != null) return exact;
 
@@ -450,7 +523,7 @@ public final class I18n {
     }
 
     public static void localizeTree(View root) {
-        if (!isEs() || root == null) return;
+        if ((!isEs() && !isZhTW()) || root == null) return;
         if (root instanceof TextView) {
             TextView tv = (TextView) root;
             CharSequence cur = tv.getText();

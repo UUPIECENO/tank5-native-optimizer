@@ -51,7 +51,7 @@ def nxAppId = providers.gradleProperty('nxAppId').getOrElse(nxApp)   // PEANUTS:
 if (nxAppId && !(nxAppId ==~ /[a-z][a-z0-9]*/)) throw new GradleException("nxAppId must be lower-case letters and digits, not $nxAppId")   // PEANUTS
 // PEANUTS: the release is "Peanuts Native" without -PnxLabel (0.1.11's first APK said "Banana Native peanuts"); any other build of the app "Peanuts Native dev",
 // one beside it "Peanuts Native <its -PnxAppId>" (-PnxAppId=peanutstest: "Peanuts Native peanutstest"), another test app "Peanuts Native <its -PnxApp>"
-def nxLabel = providers.gradleProperty('nxLabel').getOrElse(nxRelease ? 'Peanuts Native' : nxApp ? "Peanuts Native ${nxAppId == 'peanuts' ? 'dev' : nxAppId}" : '')
+def nxLabel = providers.gradleProperty('nxLabel').getOrElse(nxAppId == 'tank5' ? 'TANK5 原生最佳化器' : nxRelease ? 'Peanuts Native' : nxApp ? "Peanuts Native ${nxAppId == 'peanuts' ? 'dev' : nxAppId}" : '')
 // The build tag the launcher shows over the game and in its main screen, and writes as the first line of each game log: branch@commit[+dirty] (no build time: the commit and the signer identify a build)
 def gitOut = { List<String> a -> try { providers.exec { commandLine(['git'] + a); ignoreExitValue = true }.standardOutput.asText.get().trim() } catch (Exception e) { '' } }
 def commit = gitOut(['rev-parse', '--short=12', 'HEAD'])
@@ -527,6 +527,7 @@ android {
             java.srcDirs += '../../dm/third_party/mistel/java'   // PEANUTS: Mistel's MIT library for .mncf cheat files, shipped unchanged (dm/third_party/mistel/README.md)
         }
         if (nxApp == 'peanuts') { release { res.srcDirs += 'src/peanuts/res' }; debug { res.srcDirs += 'src/peanuts/res' } }   // PEANUTS: peanut icon/background overlay (a build type's res overrides main's by name)
+        if (nxApp == 'tank5') { release { res.srcDirs += 'src/tank5/res' }; debug { res.srcDirs += 'src/tank5/res' } }   // TANK5: dedicated adaptive icon and brand palette
         // The service and its permissions, merged over the main manifest (a build type's manifest is an overlay)
         release { manifest.srcFile 'src/ondevice/AndroidManifest.xml' }
         debug { manifest.srcFile 'src/ondevice/AndroidManifest.xml' }

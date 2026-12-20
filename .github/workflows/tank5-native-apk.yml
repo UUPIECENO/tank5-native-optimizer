@@ -127,8 +127,8 @@ jobs:
           for attempt in 1 2 3; do
             echo "Full Gradle build attempt $attempt/3"
             ./gradlew --no-daemon --stacktrace --max-workers=2 assembleDebug \
-              -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 Native Optimizer" \
-              -PnxGenericHost=true -PnxPackStage="$RUNNER_TEMP/tank5-ondevice/stage" -PnxVersion=0.1.0 \
+              -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 原生最佳化器" \
+              -PnxGenericHost=true -PnxPackStage="$RUNNER_TEMP/tank5-ondevice/stage" -PnxVersion=0.1.1 \
               2>&1 | tee "$RUNNER_TEMP/tank5-full-gradle.log"
             status=${PIPESTATUS[0]}
             if [ "$status" -eq 0 ]; then exit 0; fi
@@ -187,7 +187,7 @@ jobs:
           BADGING="$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK")"
           echo "$BADGING"
           echo "$BADGING" | grep -F "package: name='dev.nxnative.android.tank5'"
-          echo "$BADGING" | grep -F "versionName='0.1.0'"
+          echo "$BADGING" | grep -F "versionName='0.1.1'"
           sha256sum "$APK" | tee "$RUNNER_TEMP/TANK5-Native-APK.sha256"
           echo "APK=$APK"
 

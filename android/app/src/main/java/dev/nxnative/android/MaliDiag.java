@@ -30,7 +30,7 @@ public final class MaliDiag {
     public static String buildReport(Context c) {
         SocAutoTune.ChipInfo chip = SocAutoTune.detect(c);
         StringBuilder sb = new StringBuilder();
-        sb.append("=== Valhall Native Mali Diagnostics ===\n");
+        sb.append("=== ").append(AppBrand.title()).append(" Diagnostics ===\n");
         sb.append("App: ").append(BuildConfig.NX_PEANUTS_ID.isEmpty() ? BuildConfig.VERSION_NAME : BuildConfig.NX_PEANUTS_ID)
                 .append(" (").append(BuildConfig.APPLICATION_ID).append(" v").append(BuildConfig.VERSION_CODE).append(")\n");
         sb.append("Device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
@@ -178,7 +178,7 @@ public final class MaliDiag {
         if (a == null || a.isFinishing()) return;
         String txt = buildReport(a);
         ClipboardManager cm = (ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
-        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Valhall Mali Diagnostics", txt));
+        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(AppBrand.title() + " Diagnostics", txt));
         Toast.makeText(a, I18n.t("Mali diagnostics copied to clipboard", "Diagnóstico Mali copiado al portapapeles"), Toast.LENGTH_SHORT).show();
     }
 }

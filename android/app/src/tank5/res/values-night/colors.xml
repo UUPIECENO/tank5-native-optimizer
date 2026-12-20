@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FF070D19</color>
+    <color name="bn_bg">#FF070D19</color>
+    <color name="bn_card">#FF0D1829</color>
+    <color name="bn_card_stroke">#FF20334A</color>
+    <color name="bn_tint">#FF10273A</color>
+    <color name="bn_banana">#FF22D3EE</color>
+    <color name="bn_banana_deep">#FF0898B6</color>
+    <color name="bn_on_banana">#FF04121E</color>
+    <color name="bn_text">#FFEAF6FF</color>
+    <color name="bn_text_2">#FF9FB8CC</color>
+    <color name="bn_accent">#FFFFB54A</color>
+    <color name="bn_leaf">#FF16415A</color>
+    <color name="bn_on_leaf">#FFEAFBFF</color>
+    <color name="bn_danger">#FFFF947F</color>
+    <color name="bn_danger_tint">#FF3D2024</color>
+    <color name="bn_warn_tint">#FF3B301B</color>
+</resources>

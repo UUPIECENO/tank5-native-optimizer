@@ -53,9 +53,16 @@ final class Tank5DeviceProfile {
         boolean gpuOk = isG720(gpuName);
         StringBuilder out = new StringBuilder("8849 TANK 5 model");
         out.append(" · SoC ").append(socOk ? "Dimensity 9400e confirmed" : "not confirmed (" + (socRaw == null || socRaw.isEmpty() ? "not reported" : socRaw) + ")");
-        out.append(" · GPU ").append(gpuOk ? "Immortalis-G720 family reported" : (gpuName == null || gpuName.isEmpty() ? "not reported" : gpuName));
-        if (gpuOk && !reportsMc12(gpuName)) out.append(" · MC12 core count not exposed by renderer");
-        else if (reportsMc12(gpuName)) out.append(" · MC12 explicitly reported");
+        if (gpuOk) {
+            out.append(" · GPU Immortalis-G720 family reported by renderer");
+            if (!reportsMc12(gpuName)) out.append(" · MC12 core count not exposed by renderer");
+            else out.append(" · MC12 explicitly reported");
+        } else if ((gpuName == null || gpuName.isEmpty()) && socOk) {
+            out.append(" · GPU Immortalis-G720 family inferred from the 9400e SoC; renderer not reported");
+            out.append(" · MC12 specification is not an on-device renderer reading");
+        } else {
+            out.append(" · GPU ").append(gpuName == null || gpuName.isEmpty() ? "not reported" : gpuName);
+        }
         return out.toString();
     }
 
@@ -72,6 +79,20 @@ final class Tank5DeviceProfile {
     static boolean reportsMc12(String gpuName) {
         String g = normalize(gpuName);
         return isG720(g) && (g.contains("MC12") || g.contains("12-CORE") || g.contains("12CORE"));
+    }
+
+    static boolean isTank5Device(String manufacturer, String model, String socRaw) {
+        return isTank5Model(manufacturer, model) || isDimensity9400e(socRaw);
+    }
+
+    /**
+     * Automatic custom-driver installation stays disabled on the TANK 5 until this exact
+     * device has passed real Vulkan/gameplay validation. Manual driver selection remains available.
+     */
+    static boolean allowAutomaticMaliSx2(String manufacturer, String model, String socRaw, String gpuName) {
+        // The exact 9400e SoC alone is sufficient to keep this device out of the auto-driver path,
+        // even if a firmware build exposes a stale or conflicting renderer string.
+        return !isTank5Device(manufacturer, model, socRaw);
     }
 
     /** Human-readable identity without inventing an unreported core count. */

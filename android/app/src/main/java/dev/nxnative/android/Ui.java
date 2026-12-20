@@ -522,7 +522,8 @@ final class Ui {
     /** Valhall Forge emblem in a circle (Home's header) */
     static ImageView badge(Context c, int sizeDp) {
         ImageView v = new ImageView(c);
-        v.setImageDrawable(new android.graphics.drawable.InsetDrawable(c.getDrawable(R.drawable.pn_icon_valhall_forge), -0.06f));
+        int emblem = AppBrand.isTank5() ? R.drawable.tank5_emblem : R.drawable.pn_icon_valhall_forge;
+        v.setImageDrawable(new android.graphics.drawable.InsetDrawable(c.getDrawable(emblem), -0.06f));
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
         g.setColor(0xFF172638);

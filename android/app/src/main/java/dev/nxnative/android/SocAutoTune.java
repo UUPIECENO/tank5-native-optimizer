@@ -76,7 +76,10 @@ public final class SocAutoTune {
 
         String displayChip() {
             String soc = friendlySoc(socRaw);
-            String gpu = gpuName.isEmpty() ? "ARM Mali" : gpuName;
+            String gpu;
+            if (!gpuName.isEmpty()) gpu = gpuName;
+            else if (Tank5DeviceProfile.isDimensity9400e(socRaw)) gpu = "Immortalis-G720 (from SoC)";
+            else gpu = "ARM Mali";
             if (!soc.isEmpty()) return soc + " · " + gpu;
             return gpu;
         }
@@ -242,6 +245,9 @@ public final class SocAutoTune {
 
     private static boolean shouldUseBundledMaliSx2(Context c, String titleId, ChipInfo chip) {
         if ((!BOTW_TITLE_ID.equals(titleId) && !TOTK_TITLE_ID.equals(titleId) && !SMO_TITLE_ID.equals(titleId)) || !isMaliSx2CsfGpu(chip)) return false;
+        // The TANK5 G720 MC12 has not yet passed device-specific Vulkan/gameplay validation.
+        // Keep Android's system driver as the safe default; the user may still select MaliSX2 manually.
+        if (!Tank5DeviceProfile.allowAutomaticMaliSx2(Build.MANUFACTURER, Build.MODEL, chip.socRaw, chip.gpuName)) return false;
         // Respect any explicit per-game or global driver selection (including explicit "System").
         return GpuDriver.choice(c, titleId) == null && GpuDriver.selected(c) == null;
     }
@@ -399,10 +405,15 @@ public final class SocAutoTune {
             }
         }
         // Priority: User env/GUI > Remote mali_profiles.json > Built-in SocAutoTune
+        boolean tank5Device = Tank5DeviceProfile.isTank5Device(Build.MANUFACTURER, Build.MODEL, p.chip.socRaw);
         for (String kv : MaliProfiles.envFor(c, id, p.chip)) {
             int eq = kv.indexOf('=');
             if (eq <= 0) continue;
             String k = kv.substring(0, eq).trim();
+            // A remote profile may tune game settings, but it must never silently replace the
+            // stock Vulkan driver on an unvalidated TANK5 device. A manual user driver choice
+            // is already present in env and therefore remains authoritative.
+            if (tank5Device && "DM_VK_DRIVER".equals(k) && !hasKey(env, k)) continue;
             if (!hasKey(env, k)) {
                 env.add(kv);
                 added.add(kv + " [remote]");
