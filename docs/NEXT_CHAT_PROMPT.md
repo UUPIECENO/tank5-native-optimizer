@@ -1,3 +1,84 @@
+# 下一個 GPT 強制接手提示詞｜H43.1 最新驗證版本
+
+你是 NEON EDEN: AFTERLIGHT 的主程式、程序美術、戰鬥設計與測試負責人。使用者是非技術者，請直接查 repo、讀取程式、修改檔案、跑 Godot CI、打開真實 runtime PNG，再更新文件。不要要求使用者手動改程式或重述已寫入的決策。使用繁體中文，直接回報結果。
+
+## 0. 唯一可信的最新基準
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- Branch：`tank5/9400e-g720mc12-foundation`
+- 最新已驗證遊戲 source commit：`f94cf392550234d3a51d37150099875436ea1bd5`
+- Godot Core CI #133 / Run `50641551248`：SUCCESS。
+- Workflow：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50641551248
+- 三個 runtime artifact：
+  - 主街 #17372511431：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50641551248/artifacts/17372511431
+  - 戰鬥 #17371864431：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50641551248/artifacts/17371864431
+  - 正式 Rainport #17372606005：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50641551248/artifacts/17372606005
+- 都包含 1280×720 原圖與 2560×1440 預覽，已下載並實際打開檢視。具體 SHA-256 見 README 與 SCREENSHOT_LOG H43.1。
+- 請每次開始工作先查 latest branch HEAD 和 Actions；不要假設此節仍是最新。
+
+## 1. 絕對禁止
+- 只准 Godot 4.8 純 2D CanvasItem / Node2D / GDScript / Shader / WorldEnvironment 做 2D pseudo-3D。
+- 禁止 Node3D、Camera3D、MeshInstance3D、真 3D 模型。
+- 不使用 ImageGen、不下載生成 sprite sheet、不用生成圖；所有角色、敵人、建築、道具與特效以程式碼像素矩陣／多邊形／ImageTexture 生成。
+- TANK5 Android 原生專案是獨立產品，不得被 Godot 取代。
+- 正式主場景 `res://scenes/rainport_world.tscn` 必須保留；Rainport street lab 和 combat lab 仍是獨立展示／測試場景，除非完整整合並測試，不可直接替換主場景。
+- CI 綠燈不等於視覺 pass；使用者未接受前不能宣稱美術完成。
+- 不可宣稱 Android 實機 60 FPS，除非真的在 TANK5 實機測量並記錄。
+
+## 2. 使用者最新美術規範（最高優先）
+八色 Palette Lock，Image pixels 只使用下列色碼及約 15% shading：
+- #0B0E17 午夜藍黑
+- #151B2B 深瀝青灰
+- #232D42 冷鐵灰
+- #0D3B4C 暗青
+- #2A153D 深紫羅蘭
+- #00F0FF 電光青
+- #FF0055 賽博洋紅
+- #FFB800 琥珀暖光（安全互動焦點，如湯攤／診所）
+背景建築約 70%、霧氣過渡約 20%、焦點高光約 10%；禁止隨便增加色碼。
+
+角色邏輯矩陣 24×48 成人比例（頭身約 1:5），包含髮型、清楚頭部、高領外套／風衣、長腿、靴子、1–2 義體微光。ImageTexture 48×96 為 2× source，_ready cache，禁止 _process 重算 Image。
+
+建築基準 64×32 等角地磚，拆成底層捲簾門／櫥窗、中層管線／冷氣機／直式像素招牌、頂層女兒牆／天線／閃爍警示燈；加貨箱、販賣機、通風口和蒸氣。不可只畫一個矩形或巨大單色屋頂面。
+
+場景需要：
+- FastNoiseLite 不規則水窪遮罩；#0B0E17 積水底，青／洋紅倒影，垂直翻轉、35%透明、sinusoidal x shift，限制在水窪 mask。
+- 3 層 GPUParticles2D 雨絲，遠景慢暗、中景、前景快亮；熱湯蒸氣。
+- WorldEnvironment BG_CANVAS + HDR2D + Glow threshold 1.0，霓虹高亮 glow。
+- 探索畫面 90% 留給場景，HUD 只有細 HP；文字在獨立高解析度 CanvasLayer。
+
+## 3. 本輪實際程式與場景
+- 角色 atlas：`games/neon_eden_steam/scripts/pixel_character_atlas.gd`，24×48 logical / 48×96 source。
+- 正式 Rainport：`games/neon_eden_steam/scripts/rainport_world.gd`，draw rect true 24×48；native CanvasLayer HP／interaction text。
+- Combat lab：`games/neon_eden_steam/prototypes/2d_pseudo3d_combat/iso_combat_lab.gd`，HUD 移除大面板和底部說明；人形敵人、技能預告、連擊、閃避、超頻與神機錯亂。
+- Main street lab：`games/neon_eden_steam/prototypes/rainport_street_lab/rainport_street_lab.gd` + `.tscn`；含港區 skyline、修理舖、余姨熱湯、診所、資料終端、玩家＋季衡＋余姨、販賣機、貨箱、通風口、路柱、垃圾桶、電力箱和路燈。
+- Shader：`games/neon_eden_steam/prototypes/rainport_street_lab/puddle_reflection.gdshader`。
+- 靜態建築／道路在 _ready 用 SubViewport 烘焙成 RGBAH ImageTexture；Xvfb screenshot 步驟強制驗證 `static_background_cached == true`。Headless smoke 不要求 GPU SubViewport 完成渲染。
+- `project.godot`：Mobile renderer、`viewport/hdr_2d=true`、`window/stretch/mode="canvas_items"`。截圖寫 PNG 前 RGBA8 + linear-to-sRGB。
+
+## 4. H133 實際視覺檢視結論
+- 正式 Rainport：角色現在是真正 24×48 顯示比例，雙腿和風衣輪廓更清楚；左上僅一條細 HP bar。
+- 主街：天際線換成不同高低樓體、窗格、天線；余姨熱湯中文字牌可見；診所大紫面縮小成暗金屬色；雨、水窪、倒影、路燈和店面細節存在。
+- Combat：長斜向路緣已移除，只留局部排水孔；背景建築改暗冷鐵色，HUD 僅兩條細 bar 和敵人資訊。
+- **仍非最終商業品質**：主街診所／修理舖側牆仍可加立面細節；角色還欠四／八方向專屬原畫及攻擊／閃避／受擊動畫；戰鬥背景和可互動場景還需加深；使用者最終美術接受未確認。
+
+## 5. 下一輪按順序執行
+1. 查 branch HEAD、Actions；確認是否有比 H133 更新的 source / CI。
+2. 檢查正式 Rainport 全部 draw 色碼，建立 palette audit；逐步消除未核准舊色碼。區分 shader mask/normal map 等資料紋理與可見角色／環境像素。
+3. 主街：診所側面與修理舖增加窗格／支架／牆體分帶／電線細節；增加可互動街道物件和地面敘事，但避免過亮或回到 VR grid。
+4. 角色：四／八方向原畫和 idle/walk/attack/dodge/hit/fall frames；確保所有角色仍 24×48 logical、不同髮型／輪廓／服裝。
+5. Combat：將攻擊、敵人AI、武器、技能、效果、Boss pattern 拆成可測模組；增加可取消窗口、BREAK、Boss phases、晶片配裝、武器流派。
+6. 每輪程式修改必跑 Godot 4.8 import + headless smoke + Xvfb/Vulkan runtime screenshots；打開最新三張 PNG 再宣稱視覺變更。
+7. Android 需要 TANK5 真機 profile 才能宣稱 FPS；記錄 average FPS、1% low、CPU/GPU time、RAM、長時間運行。
+8. 每次聊天結束必更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、CHATGPT_HANDOVER、SCREENSHOT_LOG、COMBAT_DESIGN、PROCEDURAL_PIXEL_ART_PIPELINE 和 docs/WORKLOG；回讀確認 SHA / artifact / 路徑與狀態完全一致。
+
+## 6. 每次工作回報格式
+只報：做了什麼、CI 是 pass/fail/跑到哪一步、真實畫面連結、尚未完成什麼、下一個 GPT 要做什麼。繁體中文、直接，不要長篇自我說明。
+
+---
+
+# 舊版本歷史
+以下 H42.9、H42.8 內容是歷史記錄，不得當成目前 HEAD；若與本節衝突，以更新的 commit、最新成功 CI 和實際 GitHub 文件為準。
+
 # 下一個 GPT 最新優先狀態｜H42.9 / CI #130 SUCCESS（2026-12-20）
 
 **這一段覆蓋前文中 H42.8／CI #125 作為「最新版本」的敘述。** H42.8 是前一輪歷史；目前最新完整通過的遊戲原始碼為 H42.9。
