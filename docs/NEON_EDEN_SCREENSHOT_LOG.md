@@ -87,3 +87,18 @@ G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App
 5. TANK5 真機另行擷取和驗收，不把 emulator 影像標成真機。
 
 目前狀態：**source prototype exists / new APK artifact pending / emulator screenshot pending / TANK5 screenshot pending**。
+
+
+---
+
+## 六城轉蛋／衣櫃／臨界強化畫面證據（2026-12-20）
+
+尚未有實機畫面。下一階段應截取：
+- 雨港「潮汐衣櫃」轉蛋機入口、完整獎品池與機率明細。
+- 單抽結果、城市織影券、保底計數與抽獎收據。
+- 裝備「登錄外觀」流程；需證明登錄前後原始裝備仍留在背包。
+- 衣櫃套用外觀後角色外形改變，但原裝備數值不變。
+- +1–+5 安全強化、+6–+8 風險強化、+9 臨界強化警告與二次確認。
+- 臨界成功後的薄型發光膜，以及爆裂後已登錄外觀仍在衣櫃的驗收。
+
+**目前以上均未實作、沒有 screenshot artifact，不能使用概念圖宣稱已完成。**
