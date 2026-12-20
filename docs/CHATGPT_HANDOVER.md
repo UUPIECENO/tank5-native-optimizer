@@ -1751,3 +1751,19 @@ H25 完成世界、遊戲規則、收入方案與交接文件更新；沒有新�
 - 最後查詢時完整 Android Gradle APK build 正在執行，package verification 與 artifact upload 尚未完成。
 - 因此目前狀態應標示「H29 JVM tests + Prepare engine passed；Full APK pending」，不是 APK completed。
 - Quick workflow #318–#320 cancelled 由同 branch push concurrency 引起；不能把取消當成測試失敗。
+
+
+## H29 Full Native 建置修正狀態（2026-12-20）
+
+- 上一輪 Full Native [run #62](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50607879802)（source `689bfab2be71772e8cc836acfb5b48bb70474140`）已通過 H29 JVM rules tests 與真正 Prepare engine build，但在 `compileDebugJavaWithJavac` 因 `NeonEdenCanvas` 呼叫未定義的 `resourceDisplayName(Resource)` 失敗；沒有 APK artifact。
+- 已修正為現有 `dispatchResourceName(Resource)`，修正 source commit：`0ea848ace13dd740631040017ac58488535cdc69`。
+- 新 Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) 使用修正後 commit；已再次通過 Validate TANK5／NEON EDEN JVM tests，Prepare engine build 成功。
+- **最後查詢時完整 Android Gradle APK build 正在執行中**；APK verification 與 artifact upload 尚未完成。不要將其描述為已成功或已可下載。
+- Emulator screenshot 與 TANK5 真機測試仍未完成。
+
+
+### H29 編譯修正記錄
+
+- Gradle error：`NeonEdenCanvas.java:957` 找不到 `resourceDisplayName(Resource)`。
+- 根因：呼叫名稱與同檔已定義的 `dispatchResourceName(Resource)` 不一致。
+- 修正提交：`0ea848ace13dd740631040017ac58488535cdc69`，只更正方法呼叫，不刪除既有功能。
