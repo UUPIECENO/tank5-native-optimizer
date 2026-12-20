@@ -53,9 +53,16 @@ final class Tank5DeviceProfile {
         boolean gpuOk = isG720(gpuName);
         StringBuilder out = new StringBuilder("8849 TANK 5 model");
         out.append(" · SoC ").append(socOk ? "Dimensity 9400e confirmed" : "not confirmed (" + (socRaw == null || socRaw.isEmpty() ? "not reported" : socRaw) + ")");
-        out.append(" · GPU ").append(gpuOk ? "Immortalis-G720 family reported" : (gpuName == null || gpuName.isEmpty() ? "not reported" : gpuName));
-        if (gpuOk && !reportsMc12(gpuName)) out.append(" · MC12 core count not exposed by renderer");
-        else if (reportsMc12(gpuName)) out.append(" · MC12 explicitly reported");
+        if (gpuOk) {
+            out.append(" · GPU Immortalis-G720 family reported by renderer");
+            if (!reportsMc12(gpuName)) out.append(" · MC12 core count not exposed by renderer");
+            else out.append(" · MC12 explicitly reported");
+        } else if ((gpuName == null || gpuName.isEmpty()) && socOk) {
+            out.append(" · GPU Immortalis-G720 family inferred from the 9400e SoC; renderer not reported");
+            out.append(" · MC12 specification is not an on-device renderer reading");
+        } else {
+            out.append(" · GPU ").append(gpuName == null || gpuName.isEmpty() ? "not reported" : gpuName);
+        }
         return out.toString();
     }
 
