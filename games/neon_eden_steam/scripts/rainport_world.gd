@@ -1,5 +1,7 @@
 extends Node2D
 
+# H40.1: Dual-Grid ground, stacked pixel silhouettes, normal-lit puddles and Y-sorted actors.
+
 const SCREEN_WIDTH := 320.0
 const SCREEN_HEIGHT := 180.0
 const WORLD_WIDTH := 640.0
