@@ -2,7 +2,7 @@
 
 - **已成功的基線建置：** Full Native #110 / ID `50618158235` 完整成功，artifact #17362907938；此為 0.1.2 H36.1 APK，尚未包含本輪最新的小修正。
 - **最新程式修正：** commit `723ddd7a38087bc75d7f37ae053c3ca26d2b38b6`。月台出生點移出出口互動範圍，避免首次 A 互動誤觸返回；觸控模式新增 Y 醫療包按鈕，與實體手把 Y 保持一致。
-- **最新完整 APK 工作流程：** Full Native #111 / ID `50619130863`，目前 `in_progress`；尚未完成規則測試、Prepare、APK build、verification 和 upload。
+- **最新完整 APK 工作流程：** Full Native #111 / ID `50619130863`：第 9 步世界規則驗證 **success**；第 10 步原生 Prepare 引擎 **success**；第 11 步完整 ARM64 APK 編譯目前 `in_progress`；第 12 步內容驗證與第 13 步上傳尚未完成。
 - **最新 Android validation：** #506 / ID `50619130842`，目前 `in_progress`；結果尚未確認。
 - **可用但較舊的 H36.1 APK：** artifact #17362907938，package `dev.nxnative.android.tank5`，versionName `0.1.2`、ARM64；APK SHA-256 `9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`。它有月台室內、解謎及列車流程，但不含 H36.2 出生點與觸控 Y 鍵修正；請等 #111 成功後再用新 artifact。
 - **H36.1 CI 已驗證：** `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 函式庫均為 16 KB PT_LOAD alignment（`0x4000`）。#111 必須重新完成同樣檢查。
