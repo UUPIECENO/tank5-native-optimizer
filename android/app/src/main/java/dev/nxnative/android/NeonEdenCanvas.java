@@ -792,6 +792,7 @@ public final class NeonEdenCanvas extends View {
             drawAction(c, w - 64f, h - 70f, 32f, "A", 0);
             drawAction(c, w - 145f, h - 55f, 27f, "B", 0);
             drawAction(c, w - 220f, h - 55f, 25f, "X", 0);
+            drawAction(c, w - 282f, h - 55f, 23f, "Y", 0);
 
             // One small life-menu affordance; dispatch lives inside this menu.
             p.setColor(0x88304458);
@@ -1093,7 +1094,8 @@ public final class NeonEdenCanvas extends View {
         returnWorldX = playerX;
         returnWorldY = playerY;
         inPlatform09 = true;
-        playerX = 250f;
+        // Spawn beyond the exit interaction radius so the first A press cannot eject the player.
+        playerX = 400f;
         playerY = 780f;
         stickX = 0f;
         stickY = 0f;
@@ -1584,6 +1586,7 @@ public final class NeonEdenCanvas extends View {
             if (hitCircle(x, y, screenW - 64, screenH - 70, 46)) { interact(); return true; }
             if (hitCircle(x, y, screenW - 145, screenH - 55, 40)) { backOrCancel(); return true; }
             if (hitCircle(x, y, screenW - 220, screenH - 55, 38)) { attack(); return true; }
+            if (hitCircle(x, y, screenW - 282, screenH - 55, 35)) { useMedkit(); return true; }
             return true;
         }
 
