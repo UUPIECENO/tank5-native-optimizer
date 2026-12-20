@@ -31,6 +31,8 @@ public final class Tank5DeviceProfileJvmTest {
                 "model-based driver safety when SoC is hidden");
         check(!Tank5DeviceProfile.allowAutomaticMaliSx2("Other", "Unknown", "MT6989T-e", ""),
                 "exact 9400e SoC still blocks unvalidated auto-driver selection");
+        check(!Tank5DeviceProfile.allowAutomaticMaliSx2("Other", "Unknown", "MT6989T-e", "Mali-G925"),
+                "exact 9400e SoC blocks auto-driver even if renderer conflicts");
         check(Tank5DeviceProfile.allowAutomaticMaliSx2("Xiaomi", "15T Pro", "MT6989", "Immortalis-G720"),
                 "non-TANK5 G720 devices keep existing auto-selection eligibility");
         check(Tank5DeviceProfile.diagnosticSummary("8849", "TANK 5", "MT6989T-e", "Immortalis-G720")
