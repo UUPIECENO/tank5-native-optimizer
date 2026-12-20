@@ -1,6 +1,6 @@
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
-<badge>Godot CI #79：SUCCESS</badge>
+**Godot CI #79：SUCCESS**
 
 - CI run：[`50635445182`](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182)
 - 驗證的程式 commit：`b8775f7683522510d72c2160b11487b1a17643be`
@@ -16,10 +16,10 @@ CI 所有步驟均成功：Godot 4.8 import、核心 smoke tests、Rainport runt
 
 ---
 
-## H42.4｜新調色盤與 24×48 角色更新（待 CI 驗證）
+## H42.4｜新調色盤與 24×48 角色更新（CI #79 已通過）
 - HEAD：`b8775f7683522510d72c2160b11487b1a17643be`。
 - 新增：24×48 人物矩陣、八色 Palette Lock、戰鬥邏輯修正、強制 smoke test。
-- CI #78 / `50635414432` 是較早 commit，不能代表此 HEAD；請查最新 Actions 並在新 artifact 產生後補入尺寸與 SHA-256。
+- CI #79 / `50635445182` success；artifact #17369758097，640×360 原圖＋1280×720 預覽。原圖 SHA-256 `e33ad327b8115df70f2c862d35ac61951be5a0fb831e9a12b73efc4e37b28f82`；2× SHA-256 `c15f35cd24df0f56cd293796deff683fe0b51167d54e5a04b91763092cb1683a`；ZIP SHA-256 `00c1c24a4371a9d892ade72a1268eefe7d1d7bd86f21cd755a6f9c069335f4de`。
 - 不得使用舊 H42.3 PNG 冒充 H42.4 新畫面。
 
 ## H42.3｜最新可實際查看的純 2D 偽 3D 戰鬥截圖
