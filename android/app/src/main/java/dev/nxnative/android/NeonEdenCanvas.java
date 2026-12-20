@@ -478,7 +478,8 @@ public final class NeonEdenCanvas extends View {
         // Exploration HUD: one compact health readout, nothing else.
         p.setColor(0x99071320);
         c.drawRoundRect(18f, 17f, 150f, 43f, 9f, 9f, p);
-        p.setColor(0xff344958);        c.drawRoundRect(25f, 25f, 124f, 33f, 4f, 4f, p);
+        p.setColor(0xff344958);
+        c.drawRoundRect(25f, 25f, 124f, 33f, 4f, 4f, p);
         p.setColor(playerHealth > 35f ? 0xff55d9c6 : 0xffef7189);
         c.drawRoundRect(25f, 25f, 25f + 99f * playerHealth / 100f, 33f, 4f, 4f, p);
         p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
@@ -761,7 +762,8 @@ public final class NeonEdenCanvas extends View {
                 dispatchOpen = false; invalidate(); return true;            }
             if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
                 dispatchSelection = Math.max(0, dispatchSelection - 1); invalidate(); return true;
-            }            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
                 dispatchSelection = Math.min(2, dispatchSelection + 1); invalidate(); return true;
             }
             if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) {
@@ -981,7 +983,8 @@ public final class NeonEdenCanvas extends View {
         for (int i = 0; i < 3; i++) {            float rowTop = top + 160f + i * 41f;
             if (x >= left + 14f && x <= left + width - 14f
                     && y >= rowTop && y <= rowTop + 35f) {
-                dispatchSelection = i;                invalidate();
+                dispatchSelection = i;
+                invalidate();
                 return;
             }
         }
