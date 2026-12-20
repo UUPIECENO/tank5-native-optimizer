@@ -1,6 +1,8 @@
 package dev.nxnative.android;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -67,6 +69,7 @@ public final class NeonEdenCanvas extends View {
     private boolean shopOpen;
     private boolean dispatchOpen;
     private boolean mainMenuOpen;
+    private int mainMenuPage;
     private int mainMenuSelection;
     private boolean endingChoiceOpen;
     private int endingSelection;
@@ -831,6 +834,7 @@ public final class NeonEdenCanvas extends View {
 
     private void openMainMenu() {
         mainMenuOpen = true;
+        mainMenuPage = 0;
         mainMenuSelection = 0;
         stickX = 0f;
         stickY = 0f;
@@ -839,6 +843,8 @@ public final class NeonEdenCanvas extends View {
 
     private void closeMainMenu() {
         mainMenuOpen = false;
+        mainMenuPage = 0;
+        mainMenuSelection = 0;
         stickX = 0f;
         stickY = 0f;
         invalidate();
@@ -927,34 +933,73 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void drawMainMenu(Canvas c) {
-        float left = screenW * 0.5f - 126f;
-        float top = screenH * 0.5f - 66f;
+        float left = screenW * 0.5f - 140f;
+        float top = screenH * 0.5f - 102f;
+        String[] labels = mainMenuPage == 0
+                ? new String[] {"生活技能", "返回街區"}
+                : new String[] {"24 小時工作委託", "Switch 遊戲工具箱", "返回上層"};
         p.setColor(0xb9071420);
-        c.drawRoundRect(left - 7f, top - 7f, left + 259f, top + 143f, 15f, 15f, p);
+        c.drawRoundRect(left - 7f, top - 7f, left + 287f, top + 203f, 15f, 15f, p);
         p.setColor(0xf0142232);
-        c.drawRoundRect(left, top, left + 252f, top + 136f, 12f, 12f, p);
+        c.drawRoundRect(left, top, left + 280f, top + 196f, 12f, 12f, p);
         p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
         p.setTextSize(16f);
         p.setColor(0xffd8efee);
-        c.drawText("選單", left + 18f, top + 26f, p);
-        for (int i = 0; i < 2; i++) {
-            float rowTop = top + 42f + i * 42f;
+        c.drawText(mainMenuPage == 0 ? "生活與城市" : "生活技能", left + 18f, top + 27f, p);
+        p.setTextSize(10f);
+        p.setColor(0xff9fb8c6);
+        c.drawText(mainMenuPage == 0 ? "探索、成長與實用服務" : "遊戲是主體，工具是生活的一部分", left + 18f, top + 43f, p);
+        for (int i = 0; i < labels.length; i++) {
+            float rowTop = top + 55f + i * 42f;
             p.setColor(i == mainMenuSelection ? 0xff245065 : 0xff192d40);
-            c.drawRoundRect(left + 10f, rowTop, left + 242f, rowTop + 34f, 7f, 7f, p);
-            p.setTextSize(14f);
+            c.drawRoundRect(left + 10f, rowTop, left + 270f, rowTop + 34f, 7f, 7f, p);
+            p.setTextSize(13.5f);
             p.setColor(i == mainMenuSelection ? 0xfff2ffff : 0xffc5d8e2);
-            c.drawText(i == 0 ? "生活工作板" : "返回街區", left + 22f, rowTop + 22f, p);
+            c.drawText(labels[i], left + 22f, rowTop + 22f, p);
         }
+        p.setTextSize(9f);
+        p.setColor(0xff8ea8b8);
+        c.drawText("方向選擇 · A 確認 · B 返回", left + 18f, top + 185f, p);
     }
 
     private void performMainMenuSelection() {
         if (!mainMenuOpen) return;
+        if (mainMenuPage == 0) {
+            if (mainMenuSelection == 0) {
+                mainMenuPage = 1;
+                mainMenuSelection = 0;
+                invalidate();
+            } else {
+                closeMainMenu();
+            }
+            return;
+        }
+
         if (mainMenuSelection == 0) {
             closeMainMenu();
             openLocalDispatch();
-        } else {
+        } else if (mainMenuSelection == 1) {
             closeMainMenu();
+            openPracticalTools();
+        } else {
+            mainMenuPage = 0;
+            mainMenuSelection = 0;
+            invalidate();
         }
+    }
+
+    private void openPracticalTools() {
+        Context context = getContext();
+        if (!(context instanceof Activity)) {
+            showToast("目前無法開啟實用工具箱。");
+            invalidate();
+            return;
+        }
+        Intent intent = new Intent(context, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.putExtra("open_life_tools", true);
+        context.startActivity(intent);
+        ((Activity) context).finish();
     }
 
     private void drawAction(Canvas c, float x, float y, float r, String label, int ignoredColor) {
@@ -1414,12 +1459,24 @@ public final class NeonEdenCanvas extends View {
         if (mainMenuOpen) {
             if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE
                     || code == KeyEvent.KEYCODE_BUTTON_START || code == KeyEvent.KEYCODE_MENU)) {
-                closeMainMenu();
+                if (mainMenuPage == 1 && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
+                    mainMenuPage = 0;
+                    mainMenuSelection = 0;
+                    invalidate();
+                } else {
+                    closeMainMenu();
+                }
                 return true;
             }
-            if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W
-                    || code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
-                mainMenuSelection = 1 - mainMenuSelection;
+            if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
+                int count = mainMenuPage == 0 ? 2 : 3;
+                mainMenuSelection = (mainMenuSelection + count - 1) % count;
+                invalidate();
+                return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
+                int count = mainMenuPage == 0 ? 2 : 3;
+                mainMenuSelection = (mainMenuSelection + 1) % count;
                 invalidate();
                 return true;
             }
@@ -1514,18 +1571,28 @@ public final class NeonEdenCanvas extends View {
 
         if (mainMenuOpen) {
             if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
-                float left = screenW * 0.5f - 126f;
-                float top = screenH * 0.5f - 66f;
-                if (x >= left + 10f && x <= left + 242f
-                        && y >= top + 42f && y <= top + 76f) {
-                    mainMenuSelection = 0;
-                    performMainMenuSelection();
-                } else if (x >= left + 10f && x <= left + 242f
-                        && y >= top + 84f && y <= top + 118f) {
-                    mainMenuSelection = 1;
-                    performMainMenuSelection();
-                } else if (x < left || x > left + 252f || y < top || y > top + 136f) {
-                    closeMainMenu();
+                float left = screenW * 0.5f - 140f;
+                float top = screenH * 0.5f - 102f;
+                int count = mainMenuPage == 0 ? 2 : 3;
+                boolean hitRow = false;
+                for (int i = 0; i < count; i++) {
+                    float rowTop = top + 55f + i * 42f;
+                    if (x >= left + 10f && x <= left + 270f
+                            && y >= rowTop && y <= rowTop + 34f) {
+                        mainMenuSelection = i;
+                        performMainMenuSelection();
+                        hitRow = true;
+                        break;
+                    }
+                }
+                if (!hitRow && (x < left || x > left + 280f || y < top || y > top + 196f)) {
+                    if (mainMenuPage == 1) {
+                        mainMenuPage = 0;
+                        mainMenuSelection = 0;
+                        invalidate();
+                    } else {
+                        closeMainMenu();
+                    }
                 }
             }
             return true;
