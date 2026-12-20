@@ -1,3 +1,41 @@
+# 下一個 GPT 強制接手提示詞｜H43.2 最新雨港視覺版本
+
+## 最新唯一驗證基準（後續開始前仍需重新查 HEAD）
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- Branch：`tank5/9400e-g720mc12-foundation`
+- 本輪 source commit：`ae27d8956cf5b123b43330dc3b535d8b96f612bb`
+- Godot Core CI #137 / Run `50643723373`：SUCCESS。
+- Workflow：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50643723373
+- 雨港主街 screenshot artifact #17372963432：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50643723373/artifacts/17372963432
+- ZIP SHA-256：`109124f17a58693a12ac9a6d5721b0543e9bd1b2a2afd4d5a619faea6632a3e2`
+- Main street PNG 1280×720 SHA-256：`c29476e2ac7778d96d41cac158893f8cdb1e456e46a103b765b263a3f72475cb`
+- Main street PNG 2× 2560×1440 SHA-256：`3732d6413cbb4ffed3b24c684c7a15d19da37c3a2f21faceb4a59207a6b65434`
+- 本輪截圖已實際下載、解壓並打開檢查。
+- 開工前必須再查 branch HEAD 與最新 Actions run；不可把本節所列 commit 當成永久最新。
+
+## H43.2 已完成並經 Vulkan runtime 驗證
+- 前景建築與 skyline 使用三面結構：頂面 `#2B364E`、主受光面 `#1E2638`、背光面 `#111622`；1px `#4A608A` 高光線。
+- CanvasModulate `#3A4666`，程式生成 radial texture，PointLight2D 暖色湯攤／冷青店面／洋紅招牌與寬範圍藍色補光。
+- 玩家與 Kai 有四段連接動態霓虹飄帶；所有角色有接觸陰影。
+- 三層 GPUParticles2D 雨使用生成的斜向雨絲貼圖，另有動態前景雨絲及地面擴散雨圈；水窪 reflection shader 加強亮度與波紋。
+- Smoke Test 新增上述 feature assertions，全數通過。
+- 真實截圖：1280×720 與 2560×1440 2× 預覽；檔名與 SHA 見上方。
+- 主程式：`games/neon_eden_steam/prototypes/rainport_street_lab/rainport_street_lab.gd`
+- Shader：`games/neon_eden_steam/prototypes/rainport_street_lab/puddle_reflection.gdshader`
+- 測試：`games/neon_eden_steam/tests/smoke_test.gd`
+
+## 接手行為規範
+- 使用繁體中文，直接實作，不要求使用者手改程式。
+- 禁止 ImageGen／下載生成圖片；使用純程式像素矩陣、CanvasItem、GDScript 與 shader。
+- Godot 專案只使用 Node2D／CanvasItem 2D pseudo-3D；禁止 Node3D、Camera3D、MeshInstance3D。
+- 保留正式主場景 `res://scenes/rainport_world.tscn`；Rainport Street Lab 與 Combat Lab 繼續獨立，除非完整整合並測試。
+- TANK5 Android 原生專案獨立，絕不可被 Godot 取代。
+- CI 綠燈不是美術驗收；使用者仍保留最終接受權。
+- 不得宣稱 Android 60 FPS；除非 TANK5 真機測量並保存數據。
+- 若進一步改善美術，先看本輪真實 PNG，避免退回過度黑暗或雨絲遮擋角色。
+
+---
+
 # 下一個 GPT 強制接手提示詞｜H43.1 最新驗證版本
 
 你是 NEON EDEN: AFTERLIGHT 的主程式、程序美術、戰鬥設計與測試負責人。使用者是非技術者，請直接查 repo、讀取程式、修改檔案、跑 Godot CI、打開真實 runtime PNG，再更新文件。不要要求使用者手動改程式或重述已寫入的決策。使用繁體中文，直接回報結果。
