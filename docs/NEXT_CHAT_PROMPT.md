@@ -405,3 +405,10 @@ Global profile API／簽章驗證、派工 UI、派工素材展示、LocalSaveVa
 - 已成功：Validate TANK 5 hardware and NEON EDEN world rules（包含 H29 HybridEconomyRulesJvmTest）；on-device Prepare engine build 亦成功。
 - 最後核對時：完整 Android Gradle APK build in progress；後續 package verification／artifact upload 未完成。不要宣稱 APK 已成功。
 - Quick run #318–#320 因同分支連續文件同步而 cancelled；不視為 build failure 或 success。
+
+
+## H29 最新 CI 更正（2026-12-20）
+- Full Native [run #62](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50607879802) source `689bfab2be71772e8cc836acfb5b48bb70474140`：JVM tests 與 Prepare engine 成功；Gradle APK compile 因 `NeonEdenCanvas` 中 `resourceDisplayName(Resource)` 未定義而失敗，沒有 APK。
+- 已修正呼叫為 `dispatchResourceName(Resource)`，修正 commit `0ea848ace13dd740631040017ac58488535cdc69`。
+- Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) 使用修正後 commit；截至本次更新，H29 JVM tests 和 Prepare engine 已成功，Gradle APK build 正在執行；APK verification／artifact upload 尚未完成。
+- 新聊天開始前須查 run #63 最終結果；不可把 run #62 記成 APK 成功，也不可把 run #63 的進行中狀態當成成功。
