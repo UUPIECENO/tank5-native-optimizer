@@ -1,0 +1,61 @@
+package dev.nxnative.android;
+
+import java.util.Locale;
+
+/**
+ * Exact, conservative hardware identity helpers for the 8849 TANK 5.
+ *
+ * The target is MediaTek Dimensity 9400e (MT6989T-e) with
+ * ARM Immortalis-G720 MC12. Android firmware may expose a shortened
+ * SoC property or only the GPU renderer string; callers must not infer
+ * MC12 from a generic G720 string.
+ */
+final class Tank5DeviceProfile {
+    static final String SOC_CANONICAL = "MT6989T-E";
+    static final String SOC_DISPLAY = "Dimensity 9400e";
+    static final String GPU_FAMILY = "IMMORTALIS-G720";
+    static final String GPU_VARIANT = "MC12";
+    static final String DEVICE_NAME = "8849 TANK 5";
+
+    private Tank5DeviceProfile() {}
+
+    static String normalize(String value) {
+        return value == null ? "" : value.trim().toUpperCase(Locale.ROOT)
+                .replace('_', '-').replace(' ', '-');
+    }
+
+    static boolean isDimensity9400e(String socRaw) {
+        String s = normalize(socRaw);
+        return s.equals("MT6989T-E") || s.equals("MT6989TE")
+                || s.equals("DIMENSITY-9400E");
+    }
+
+    static String friendlySoc(String socRaw) {
+        return isDimensity9400e(socRaw) ? SOC_DISPLAY : "";
+    }
+
+    static boolean isG720(String gpuName) {
+        String g = normalize(gpuName);
+        return g.contains("G720") || g.contains("IMMORTALIS-G720");
+    }
+
+    /** Exact target identity when the OS exposes the SoC; GPU fallback is family-only. */
+    static boolean isTank5Target(String socRaw, String gpuName) {
+        return isDimensity9400e(socRaw) && isG720(gpuName);
+    }
+
+    /** MC12 is reported only when the renderer itself contains an explicit MC12 token. */
+    static boolean reportsMc12(String gpuName) {
+        String g = normalize(gpuName);
+        return isG720(g) && (g.contains("MC12") || g.contains("12-CORE") || g.contains("12CORE"));
+    }
+
+    /** Human-readable identity without inventing an unreported core count. */
+    static String describe(String socRaw, String gpuName) {
+        String soc = friendlySoc(socRaw);
+        String gpu = gpuName == null ? "" : gpuName.trim();
+        if (soc.isEmpty()) soc = socRaw == null ? "" : socRaw.trim();
+        if (gpu.isEmpty()) gpu = "ARM Mali GPU (renderer unavailable)";
+        return (soc.isEmpty() ? "MediaTek SoC (unidentified)" : soc) + " · " + gpu;
+    }
+}
