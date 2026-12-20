@@ -345,3 +345,10 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 > **H25 ICP 收益合規：** 不協助規避法律；不改名儲值、不偽裝捐款、不用境外網站／人頭錢包／拆單規避。早期預設以合規法幣支付銷售房屋／角色服務，營運者用自有資金透過合法可用的合規虛擬資產服務商買入 ICP；玩家商品直接 ICP 付款需台灣律師書面分類後才啟用；不代管玩家預存 ICP。沒有對價的創作者支持可獨立收 ICP。詳見 [ICP 合規營收計畫](NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md)。
 
 本階段僅更新設計規格，不表示中央城、Contract Zero、住宅、官網、Canister 或付款程式已實作。
+
+
+---
+
+> **H28 最新雙世界進度決策：** 全球大世界 progression 會反哺本地世界。Global 職業轉職解鎖對應生活派工；等級逐段提升 Local CRED／普通材料收益；裝備精通解鎖本地工坊圖樣和展示；世界 Boss 勝利解鎖本地記憶研究。派工仍是全帳號 24 小時一次點擊、一次領取，缺席不累積。收益階梯：全球 Lv.1–9=20、Lv.10–24=22、Lv.25–49=24、Lv.50–79=26、Lv.80–100=28 Local CRED；普通材料階段加成最高 +4。詳見 [雙世界架構](NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md)。
+
+> **H28 安全底線：** Global → Local 只解鎖本地內容；Local → Global 不接受任何貨幣、裝備、等級、任務、探索、Boss 或掛機資料。只有純外觀偏好可同步。本地所得永遠不是 ICP／World CRED／NFT，也不能轉成全球資產。LocalProgressionBenefits 必須從已由權威線上服務驗證的全球 profile 建立；本身不是簽章驗證器。
