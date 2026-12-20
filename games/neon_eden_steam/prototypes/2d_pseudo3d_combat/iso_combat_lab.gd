@@ -714,6 +714,29 @@ func _draw_stage() -> void:
 	_draw_wet_surfaces()
 	_draw_street_props()
 
+func _draw_street_props() -> void:
+	# Vending machine with illuminated display and individual product pixels.
+	var vending := _iso(Vector2(-4.1, 0.5))
+	draw_rect(Rect2(vending + Vector2(-10.0, -35.0), Vector2(20.0, 35.0)), Color("#0B0E17"))
+	draw_rect(Rect2(vending + Vector2(-8.0, -32.0), Vector2(16.0, 29.0)), Color("#151B2B"))
+	draw_rect(Rect2(vending + Vector2(-6.0, -28.0), Vector2(12.0, 10.0)), Color("#0D3B4C"))
+	for row in range(3):
+		draw_rect(Rect2(vending + Vector2(-5.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#00F0FF"))
+		draw_rect(Rect2(vending + Vector2(2.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#FFB800"))
+	# Freight crate with stacked iso sides and metal locking ridge.
+	_draw_iso_block(Vector2(4.2, 1.2), 0.85, 0.75, 0.65,
+		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
+	var crate_center := _iso(Vector2(4.2, 1.2))
+	draw_line(crate_center + Vector2(-10.0, -5.0), crate_center + Vector2(10.0, -5.0),
+		Color("#232D42"), 2.0)
+	# Pavement vent grille.
+	var vent := _iso(Vector2(-3.2, -1.6))
+	draw_rect(Rect2(vent + Vector2(-12.0, -4.0), Vector2(24.0, 7.0)), Color("#151B2B"))
+	for fin in range(4):
+		draw_line(vent + Vector2(-9.0 + fin * 6.0, -2.0),
+			vent + Vector2(-9.0 + fin * 6.0, 3.0), Color("#232D42"), 1.0)
+
+
 func _draw_platform_edges() -> void:
 	var corners := PackedVector2Array([
 		_iso(Vector2(-5.0, -5.0)), _iso(Vector2(5.0, -5.0)),
