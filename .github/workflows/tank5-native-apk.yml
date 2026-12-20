@@ -1,4 +1,5 @@
 name: TANK 5 Native APK (full Prepare engine)
+# H36: this workflow also validates the walkable Platform 09 interior and its persistent puzzle state.
 
 on:
   push:
