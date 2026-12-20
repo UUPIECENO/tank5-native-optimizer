@@ -390,45 +390,186 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void drawWorld(Canvas c) {
-        c.drawColor(Color.rgb(6, 12, 25));
-        drawSkyline(c);
+        if (inPlatform09) {
+            drawPlatform09(c);
+        } else {
+            c.drawColor(Color.rgb(6, 12, 25));
+            drawSkyline(c);
 
-        c.save();
-        c.translate(-cameraX * 0.35f, -cameraY * 0.22f);
-        drawDistantSigns(c);
-        c.restore();
+            c.save();
+            c.translate(-cameraX * 0.35f, -cameraY * 0.22f);
+            drawDistantSigns(c);
+            c.restore();
 
-        c.save();
-        c.translate(-cameraX, -cameraY);
+            c.save();
+            c.translate(-cameraX, -cameraY);
 
-        // Wet asphalt and the main street.
-        fill(c, 0, 650, WORLD_W, 1560, Color.rgb(13, 25, 39));
-        fill(c, 0, 905, WORLD_W, 1285, Color.rgb(21, 37, 51));
-        fill(c, 0, 1092, WORLD_W, 1100, Color.rgb(34, 52, 65));
-        fill(c, 0, 1090, WORLD_W, 1095, Color.rgb(0, 220, 210));
-        fill(c, 0, 1275, WORLD_W, 1279, Color.rgb(0, 220, 210));
+            // Wet asphalt and the main street.
+            fill(c, 0, 650, WORLD_W, 1560, Color.rgb(13, 25, 39));
+            fill(c, 0, 905, WORLD_W, 1285, Color.rgb(21, 37, 51));
+            fill(c, 0, 1092, WORLD_W, 1100, Color.rgb(34, 52, 65));
+            fill(c, 0, 1090, WORLD_W, 1095, Color.rgb(0, 220, 210));
+            fill(c, 0, 1275, WORLD_W, 1279, Color.rgb(0, 220, 210));
 
-        drawBuildings(c);
-        drawStreetDetails(c);
-        drawNpc(c, 690, 990, "霧雀", Color.rgb(196, 93, 255));
-        drawNpc(c, 1680, 1000, "季衡", Color.rgb(255, 183, 81));
-        drawNpc(c, 1120, 1000, "黎醫師", Color.rgb(89, 198, 244));
-        drawTerminal(c, 2350, 980);
-        drawFishingSpot(c, 2680, 1390);
-        drawStationEntrance(c, 3740, 915);
-        drawDrone(c, 3240, 1000);
-        drawPlayer(c);
+            drawBuildings(c);
+            drawStreetDetails(c);
+            drawNpc(c, 690, 990, "霧雀", Color.rgb(196, 93, 255));
+            drawNpc(c, 1680, 1000, "季衡", Color.rgb(255, 183, 81));
+            drawNpc(c, 1120, 1000, "黎醫師", Color.rgb(89, 198, 244));
+            drawTerminal(c, 2350, 980);
+            drawFishingSpot(c, 2680, 1390);
+            drawStationEntrance(c, 3740, 915);
+            drawDrone(c, 3240, 1000);
+            drawPlayer(c);
 
-        c.restore();
+            c.restore();
+        }
 
-        // Rain is drawn in screen space so the city keeps moving beneath it.
+        // Rain is drawn in screen space so both areas keep their atmosphere.
         p.setStrokeWidth(1.2f);
-        p.setColor(0x5544bde8);
+        p.setColor(inPlatform09 ? 0x3329b7d8 : 0x5544bde8);
         for (int i = 0; i < 72; i++) {
             float x = (i * 83f + (SystemClock.uptimeMillis() * 0.055f)) % (screenW + 40f);
             float y = (i * 47f + (SystemClock.uptimeMillis() * 0.19f)) % (screenH + 30f);
             c.drawLine(x, y, x - 7f, y + 24f, p);
         }
+    }
+
+    private void drawPlatform09(Canvas c) {
+        c.drawColor(Color.rgb(5, 10, 20));
+        c.save();
+        c.translate(-cameraX, -cameraY);
+
+        fill(c, 0, 0, PLATFORM09_W, PLATFORM09_H, 0xff0a1422);
+        fill(c, 0, 210, PLATFORM09_W, 470, 0xff111e2c);
+        fill(c, 0, 455, PLATFORM09_W, 1190, 0xff1b2936);
+        fill(c, 0, 465, PLATFORM09_W, 469, 0xff36b8b1);
+
+        // Repeated floor plates and the wet rail bed establish an explorable station interior.
+        for (int x = 0; x < PLATFORM09_W; x += 120) {
+            p.setColor((x / 120) % 2 == 0 ? 0xff243747 : 0xff1e3040);
+            c.drawRect(x + 3, 485, x + 116, 1160, p);
+            p.setColor(0x3347d7d0);
+            c.drawRect(x + 3, 490, x + 116, 493, p);
+        }
+        fill(c, 0, 915, PLATFORM09_W, 1060, 0xff0c1723);
+        fill(c, 0, 936, PLATFORM09_W, 942, 0xff718b96);
+        fill(c, 0, 1028, PLATFORM09_W, 1034, 0xff718b96);
+        for (int x = 40; x < PLATFORM09_W; x += 110) {
+            fill(c, x, 928, x + 28, 1040, 0xff253744);
+        }
+
+        // Ceiling ribs, dark glass and warm service lamps.
+        for (int x = 80; x < PLATFORM09_W; x += 240) {
+            fill(c, x, 185, x + 16, 462, 0xff334859);
+            fill(c, x + 16, 215, x + 180, 228, 0xff263a4a);
+            p.setColor(0x553ee7df);
+            c.drawRect(x + 26, 245, x + 174, 249, p);
+            p.setColor(0x66ffb56a);
+            c.drawCircle(x + 90, 295, 7, p);
+        }
+        fill(c, 0, 180, PLATFORM09_W, 194, 0xff3a5361);
+        neonText(c, "PLATFORM 09  /  RAINPORT MEMORY TRANSFER", 420, 154, 26, 0xff66e4db);
+        neonText(c, "列車停駛七分鐘 · 記錄仍在車廂深處", 540, 395, 18, 0xffb7c9d4);
+
+        // Exit hatch and the sealed train carriage.
+        p.setColor(0xff314657);
+        c.drawRoundRect(105, 650, 280, 875, 18, 18, p);
+        p.setColor(0xff55d7cc);
+        c.drawRoundRect(125, 672, 260, 855, 13, 13, p);
+        p.setColor(0xff10202c);
+        c.drawRoundRect(139, 686, 246, 840, 9, 9, p);
+        neonText(c, "出口", 159, 630, 18, 0xff82f0e5);
+
+        p.setColor(0xff253746);
+        c.drawRoundRect(1390, 570, 1780, 960, 34, 34, p);
+        p.setColor(0xff496271);
+        c.drawRoundRect(1410, 592, 1760, 938, 26, 26, p);
+        p.setColor(0xff152635);
+        c.drawRoundRect(1430, 620, 1740, 908, 20, 20, p);
+        for (int x = 1450; x < 1730; x += 70) {
+            p.setColor(0xff2e5264);
+            c.drawRoundRect(x, 640, x + 55, 735, 8, 8, p);
+        }
+        p.setColor(platform09Puzzle.isTrainDoorUnlocked() ? 0xff45e3d0 : 0xff526b78);
+        c.drawRoundRect(1578, 746, 1700, 895, 12, 12, p);
+        neonText(c, platform09Puzzle.isTrainDoorUnlocked() ? "記憶核心已同步" : "車廂封鎖", 1530, 548, 17,
+                platform09Puzzle.isTrainDoorUnlocked() ? 0xff78f2df : 0xff91a6b4);
+
+        drawPlatformRelay(c, 520, 690, 0);
+        drawPlatformRelay(c, 730, 690, 1);
+        drawPlatformRelay(c, 940, 690, 2);
+
+        // The wall chronometer carries the clue: restore the missing seven minutes.
+        p.setColor(0xff142b3a);
+        c.drawRoundRect(1110, 560, 1295, 795, 14, 14, p);
+        p.setColor(0xff4d6876);
+        c.drawRoundRect(1122, 572, 1283, 783, 10, 10, p);
+        p.setColor(0xff091724);
+        c.drawCircle(1202, 666, 64, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(5f);
+        p.setColor(0xff53dcd0);
+        c.drawCircle(1202, 666, 58, p);
+        p.setStyle(Paint.Style.FILL);
+        p.setTextAlign(Paint.Align.CENTER);
+        p.setTextSize(28f);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        p.setColor(0xffd7f4f1);
+        c.drawText(String.format(Locale.ROOT, "00:%02d", platform09Puzzle.getClockMinute()), 1202, 675, p);
+        p.setTextAlign(Paint.Align.LEFT);
+        neonText(c, "七分鐘校準器", 1136, 828, 16, 0xff7de9df);
+
+        drawPlatformMemoryNode(c, 1130, 1000, 0);
+        drawPlatformMemoryNode(c, 1370, 1000, 1);
+        drawPlatformMemoryNode(c, 1500, 520, 2);
+
+        p.setColor(0xff274052);
+        c.drawRoundRect(330, 1010, 920, 1100, 13, 13, p);
+        neonText(c, "舊時刻表：00:00  →  00:07", 365, 1065, 20, 0xffffbd73);
+        neonText(c, "把電力、時間與三段記憶重新接起來", 360, 1138, 16, 0xffb7ccd7);
+        drawPlayer(c);
+        c.restore();
+    }
+
+    private void drawPlatformRelay(Canvas c, float x, float y, int index) {
+        boolean on = (platform09Puzzle.getRelayMask() & (1 << index)) != 0;
+        p.setColor(0xff152a3a);
+        c.drawRoundRect(x - 62, y - 82, x + 62, y + 86, 12, 12, p);
+        p.setColor(0xff385363);
+        c.drawRoundRect(x - 51, y - 71, x + 51, y + 75, 8, 8, p);
+        p.setColor(on ? 0xff56e2c9 : 0xff31414a);
+        c.drawRoundRect(x - 33, y - 48, x + 33, y + 8, 9, 9, p);
+        p.setColor(on ? 0xfff3fffb : 0xff8a9da7);
+        c.drawCircle(x, y - 20, 11, p);
+        p.setTextAlign(Paint.Align.CENTER);
+        p.setTextSize(15f);
+        p.setColor(0xffe5f1f4);
+        c.drawText("電源 " + (char) ('A' + index), x, y + 35, p);
+        p.setTextSize(12f);
+        p.setColor(on ? 0xff79f0dc : 0xff9aaeb9);
+        c.drawText(on ? "ON" : "OFF", x, y + 58, p);
+        p.setTextAlign(Paint.Align.LEFT);
+    }
+
+    private void drawPlatformMemoryNode(Canvas c, float x, float y, int index) {
+        boolean collected = platform09Puzzle.hasMemoryFragment(index);
+        p.setColor(0xff142a3a);
+        c.drawRoundRect(x - 50, y - 56, x + 50, y + 62, 10, 10, p);
+        p.setColor(0xff365365);
+        c.drawRoundRect(x - 40, y - 45, x + 40, y + 50, 8, 8, p);
+        p.setColor(collected ? 0xff5ce2cb : 0xff9a73dc);
+        c.drawCircle(x, y - 4, 18, p);
+        p.setColor(0xff132230);
+        c.drawCircle(x, y - 4, 8, p);
+        p.setTextAlign(Paint.Align.CENTER);
+        p.setTextSize(13f);
+        p.setColor(0xffe6f1f4);
+        c.drawText("記憶 " + (index + 1), x, y + 36, p);
+        p.setTextSize(10f);
+        p.setColor(collected ? 0xff70eedc : 0xffb8c9d4);
+        c.drawText(collected ? "已取回" : "未讀取", x, y + 52, p);
+        p.setTextAlign(Paint.Align.LEFT);
     }
 
     private void drawSkyline(Canvas c) {
@@ -601,6 +742,12 @@ public final class NeonEdenCanvas extends View {
         p.setColor(0xffe6f2f7);
         c.drawText(Math.round(playerHealth) + "%", 141f, 33f, p);
         p.setTextAlign(Paint.Align.LEFT);
+        if (inPlatform09) {
+            p.setTextSize(11f);
+            p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+            p.setColor(0xff8debe2);
+            c.drawText("PLATFORM 09", 18f, 62f, p);
+        }
 
         // Touch controls are only rendered when no physical controller is attached.
         if (!controllerConnected && !shopOpen && !dispatchOpen && !mainMenuOpen) {
