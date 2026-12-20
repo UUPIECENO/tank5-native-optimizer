@@ -13,6 +13,15 @@
 
 # NEON EDEN: AFTERLIGHT — Steam / PC 專案
 
+## H42.2｜真實執行的等角偽 3D 戰鬥原型
+- CI #67 已成功：Godot 專案解析、smoke tests、Rainport 截圖、純 2D 戰鬥截圖與 artifacts 上傳均通過。
+- 戰鬥截圖 artifact #17368773720；640×360 原圖和 1280×720 nearest 2× 預覽。
+- HUD 已移至左上狀態卡、右上戰況卡與底部操作列，中央戰場保留給角色／敵人。
+- 兩種敵人分開站位，初始有紅色攻擊預告。R 重置站位同步更新，CI #68 尚待確認。
+- 使用純 Node2D 和 2D 繪製；正式 Rainport 主場景保持不變。
+- 使用方式和控制鍵見上方原型介紹；完整戰鬥設計見 `../../docs/NEON_EDEN_COMBAT_DESIGN.md`。
+
+
 這是 NEON EDEN 的獨立 Godot 專案，不會取代既有 Android/TANK5 原生版本。
 
 ## 技術決策
