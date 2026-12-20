@@ -23,10 +23,11 @@
 
 ## XCI／NSP 手機遊玩路徑
 
-原始碼已有以下路徑：
+原生程式層已有以下能力，但手機首頁的操作入口仍有缺口：
 
-- NSP／XCI／NSZ／XCZ 的原生匯入介面與 `.nup` 封裝流程。
-- 未壓縮 NSP／XCI 的 direct read／launch 路徑。
+- 原生 JNI 匯入器註解列出 NSP／XCI／NSZ／XCZ → .nup，並有 probe、writeNup、extractExefs。
+- 未壓縮 NSP／XCI 有 direct dump-folder／nsp-direct.tsv 路徑。
+- **目前單一 XCI 檔案尚未完成首頁選檔匯入 UI**；現有 Add game 入口主要是資料夾、.nup 或 .nsp。這列為下一個 P2 開發任務。
 - Android 手機端原生 Prepare engine。
 - 實體控制器、虛擬控制器、每款遊戲控制配置。
 - 以使用者自己的遊戲資料與 `prod.keys` 運作；App 不內附遊戲、金鑰、韌體或 BIOS。
@@ -37,7 +38,8 @@
 
 | 功能 | 目前狀態 |
 |---|---|
-| XCI／NSP／NSZ／XCZ 原生資料路徑 | 程式已有，待 TANK5 真機驗證 |
+| NSP／NSZ／XCZ 原生資料路徑 | 程式已有，待 TANK5 真機驗證 |
+| XCI 原生處理能力 | JNI 層已有；單一 XCI 選檔 UI 尚未完成 |
 | 手機端 Prepare／遊戲管理 | 原生流程已有，待真機驗證 |
 | USB-C／Bluetooth 實體控制器 | 程式已有，待真機驗證 |
 | 實體搖桿接入後自動隱藏虛擬按鍵 | 控制器修改版完整 APK CI 已成功；待 TANK5 真機驗收 |
@@ -107,3 +109,8 @@ Android System Vulkan 為預設；MaliSX2 僅手動測試；PanVK 為實驗性�
 **範圍固定：只開發 8849 TANK 5 Android 手機 App，不開發 Windows／PC 桌面版本。**
 
 最新進度：控制器自動隱藏修改版完整 APK 已於 GitHub Actions run #21 建置成功。下一步為 TANK5 真機安裝與遊戲／搖桿測試，再進入懶人匯入 Wizard 與 zh-TW／en 介面開發。
+
+
+### XCI 單檔匯入缺口
+
+原生匯入器有 XCI API，但 MainActivity 的 Add game UI 目前沒有完整的單一 XCI 選檔與匯入流程。這是已確認的實作缺口，不應宣稱「XCI 已可從首頁直接匯入」。下一階段需完成 SAF 選檔、keys／容量／讀取檢查、原生處理、真實進度／取消／重試，並保留原始檔。
