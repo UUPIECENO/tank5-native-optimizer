@@ -158,3 +158,24 @@ G1 目標不是只有一個會走路的 demo，而是 15–25 分鐘可重玩、
 每次完成階段後，更新本檔首頁的「目前狀態」和末尾的「下一聊天提示詞」，同時更新 README、Progress、Master Prompt、UI spec、Worklog、Handover。保持一份最新權威版本，過期提示詞要標「歷史／已取代」，避免新聊天讀錯。
 
 **接手者第一項工作：讀本檔，然後開始 G1 工程盤點；不要問使用者已經回答過的產品範圍問題。**
+
+
+---
+
+## 9. 收益與 ICP 商業化最新決策（2026-12-20）
+
+先讀 [docs/NEON_EDEN_MONETIZATION_PLAN.md](NEON_EDEN_MONETIZATION_PLAN.md)。目標是讓 NEON EDEN 透過玩家自願購買高品質內容產生真實營收，逐步支應 GPT 訂閱與營運費；不保證收入。
+
+建議 SKU：免費序章／Demo、一次性 Supporter Pack、角色／武器純外觀、公寓裝飾、完成後的故事章節、原創 OST／數位美術集。不賣戰力、不賭博抽卡、不 Play-to-Earn、不發可提款遊戲代幣、不製造 FOMO。
+
+**付款渠道硬規則：**
+- Google Play 版本的數位商品原則上使用 Google Play Billing；不要在 Play build 內放 ICP wallet 外部付款連結，除非符合當時的國別／方案例外並完成註冊。
+- Direct APK 版本才評估玩家自持 ICP 錢包付款，並先完成台灣法規、錢包整合、安全審查和測試網。
+- 共用 SKU／權益服務，但付款驗證器分開。
+- 先商品模型與 mock ledger，再 local replica／test ledger；付款需核對 Ledger、收款 Principal／subaccount、金額、memo、時間、block index，且冪等發貨。
+- 私鑰、助記詞永遠不進 App、repo 或聊天。
+
+ICP cycles 用於 canister compute、storage、messages；需要監控餘額與 freezing threshold，線上功能低餘額降級，離線主線不受影響。DFINITY grants 截至 2026-09-14 論壇回覆仍暫停，不能當成收入來源。
+
+### 下一個聊天的商業任務
+G1 可玩切片優先於錢包和商城。先驗證遊戲好玩與 30–50 位封閉測試者需求，再實作商品／權益 schema、商品頁和 mock payments。只有本機遊戲與退費流程穩定後，才做 ICP 測試網；主網付款須完成法律、商戶帳戶、交易安全、退款、稅務與 cycles 審查。
