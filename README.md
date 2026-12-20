@@ -45,6 +45,13 @@
 
 玩家裝備交易、怪物卡與 Boss 卡市場仍是長期遊戲玩法；第一版先用不兌現 CRED mock market，真實 ICP 交易及平台佣金暫緩。
 
+
+## 城市轉蛋規則｜純遊戲幣，不是付費項目
+
+每座城市的轉蛋機只消耗玩家透過正常遊戲賺取的 CRED。**不出售 CRED、抽數或轉蛋券，不可用 ICP／現金／付費會員／付費通行證／付費禮包間接取得抽數。**轉蛋只提供外觀；城主分成也是不可兌現的遊戲內 CRED。即使是非付費玩法，仍會主動公開獎池、機率與保底，作為公平承諾。
+
+完整規格：[六城轉蛋、外觀衣櫃與臨界強化](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
+
 ## 最新交接入口｜新聊天請先讀這裡
 
 ![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-city-rpg-direction.svg)
