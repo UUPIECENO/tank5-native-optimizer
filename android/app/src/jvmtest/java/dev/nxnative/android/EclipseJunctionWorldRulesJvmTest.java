@@ -23,50 +23,73 @@ public final class EclipseJunctionWorldRulesJvmTest {
                 "only scrapyard is safe during reconstitution");
         check(!rebuilding.isSafeZone(EclipseJunctionWorldState.Zone.UNMOORED_QUARTER),
                 "housing district never becomes sanctuary");
-        check(!rebuilding.canEnterRefireScrapyard(true),
-                "marked boss challenger cannot use sanctuary to escape");
 
         EclipseJunctionWorldState alive = rebuilding.withAuthoritativeSnapshot(
                 "cycle-001", EclipseJunctionWorldState.BossPhase.ALIVE, 2L);
         check(alive.isRefireScrapyardSafe(), "scrapyard remains safe while boss is alive");
-        check(!BossChallengeRules.mayAttackInEclipseJunction(
-                "player-a", "player-b",
-                EclipseJunctionWorldState.Zone.REFIRE_SCRAPYARD,
-                EclipseJunctionWorldState.Zone.REFIRE_SCRAPYARD,
-                alive, false, 100L), "players cannot attack each other in sanctuary");
-        check(BossChallengeRules.mayAttackInEclipseJunction(
-                "player-a", "player-b",
-                EclipseJunctionWorldState.Zone.BOSS_CORE,
-                EclipseJunctionWorldState.Zone.BOSS_CORE,
-                alive, false, 100L), "open central city is PvP outside sanctuary");
 
         BossChallengeRules.Challenge challenge = BossChallengeRules.Challenge.start("cycle-001");
         challenge = challenge.recordBossDamage("first-attacker", alive.getBossPhase());
         check("first-attacker".equals(challenge.getFirstAttackerId()), "first boss attacker recorded");
         challenge = challenge.recordBossDamage("assist-attacker", alive.getBossPhase());
-        check(challenge.isMarked("first-attacker", 200L), "initiator is marked");
-        check(challenge.isMarked("assist-attacker", 200L), "other boss attackers are marked");
-        check(!challenge.isMarked("bystander", 200L), "bystanders are not marked");
-        check(!BossChallengeRules.mayEnterSanctuary(alive, true),
-                "marked boss attackers cannot enter sanctuary");
-        check(BossChallengeRules.mayEnterSanctuary(alive, false),
-                "unmarked players can use the only sanctuary");
+        check(BossChallengeRules.isPublicHuntTarget(challenge, "first-attacker", 200L),
+                "initiator is marked for everyone");
+        check(BossChallengeRules.isPublicHuntTarget(challenge, "assist-attacker", 200L),
+                "players who also damage boss join marked attacker list");
+        check(!BossChallengeRules.isPublicHuntTarget(challenge, "bystander", 200L),
+                "bystanders are not marked");
+        check(!BossChallengeRules.mayEnterSanctuary(
+                alive, challenge, "first-attacker", 200L),
+                "marked boss attacker cannot use sanctuary to escape");
+        check(BossChallengeRules.mayEnterSanctuary(
+                alive, challenge, "bystander", 200L),
+                "unmarked player can use the only sanctuary");
+
+        check(!BossChallengeRules.mayAttackInEclipseJunction(
+                "same-city-hunter", "same-city-bystander", true,
+                EclipseJunctionWorldState.Zone.OUTER_STREETS,
+                EclipseJunctionWorldState.Zone.OUTER_STREETS,
+                alive, challenge, 200L),
+                "same-city PvP stays closed for unmarked players");
+        check(BossChallengeRules.mayAttackInEclipseJunction(
+                "same-city-hunter", "first-attacker", true,
+                EclipseJunctionWorldState.Zone.OUTER_STREETS,
+                EclipseJunctionWorldState.Zone.OUTER_STREETS,
+                alive, challenge, 200L),
+                "same-city players can attack the boss initiator");
+        check(BossChallengeRules.mayAttackInEclipseJunction(
+                "enemy-city-hunter", "bystander", false,
+                EclipseJunctionWorldState.Zone.BOSS_CORE,
+                EclipseJunctionWorldState.Zone.BOSS_CORE,
+                alive, challenge, 200L),
+                "enemy-city players can fight outside sanctuary");
+        check(!BossChallengeRules.mayAttackInEclipseJunction(
+                "hunter", "bystander", false,
+                EclipseJunctionWorldState.Zone.REFIRE_SCRAPYARD,
+                EclipseJunctionWorldState.Zone.REFIRE_SCRAPYARD,
+                alive, challenge, 200L),
+                "no PvP inside active sanctuary");
 
         EclipseJunctionWorldState defeated = alive.withAuthoritativeSnapshot(
                 "cycle-001", EclipseJunctionWorldState.BossPhase.DEFEATED, 3L);
         check(!defeated.isRefireScrapyardSafe(), "scrapyard becomes PvP after boss is defeated");
         check(BossChallengeRules.mayAttackInEclipseJunction(
-                "player-a", "player-b",
+                "same-city-a", "same-city-b", true,
                 EclipseJunctionWorldState.Zone.REFIRE_SCRAPYARD,
                 EclipseJunctionWorldState.Zone.REFIRE_SCRAPYARD,
-                defeated, false, 300L), "scrapyard becomes PvP after boss defeat");
+                defeated, challenge, 300L),
+                "scrapyard becomes PvP after boss defeat");
 
         challenge = challenge.closeAfterBossDefeat(1_000L);
-        check(challenge.isMarkedDuringPostBossWindow("first-attacker", 2_000L),
-                "provoker remains huntable during post-boss loot window");
-        check(!challenge.isMarkedDuringPostBossWindow(
-                "first-attacker", 1_000L + BossChallengeRules.POST_BOSS_HUNT_WINDOW_MS + 1L),
-                "provoker mark expires after public hunt window");
+        check(BossChallengeRules.isPublicHuntTarget(challenge, "first-attacker", 2_000L),
+                "initiator remains publicly huntable during post-boss loot window");
+        check(!BossChallengeRules.isPublicHuntTarget(
+                challenge, "first-attacker",
+                1_000L + BossChallengeRules.POST_BOSS_HUNT_WINDOW_MS + 1L),
+                "boss provoker mark expires after loot window");
+        challenge = challenge.clearExpired(
+                1_000L + BossChallengeRules.POST_BOSS_HUNT_WINDOW_MS + 1L);
+        check(challenge.getMarkedProvokerIds().isEmpty(), "expired marks are cleared");
 
         BossRewardDefinition weapon = new BossRewardDefinition(
                 "zeroheart-chaos-blade",
