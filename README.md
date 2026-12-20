@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/valhall_native_banner.png" alt="Valhall Native — Mali Vulkan Performance" width="100%">
+  <img src="assets/valhall_native_banner.png" alt="TANK5 Native Optimizer — Dimensity 9400e / Immortalis G720" width="100%">
 </p>
 
-# Valhall Native
+# TANK5 Native Optimizer
 
-**Valhall Native** is a 100% free, open-source (**GPL-3.0**) native Android runner focused exclusively on **ARM Mali & Immortalis GPUs** (MediaTek Dimensity/Helio, Google Tensor, Exynos Mali).
+**TANK5 Native Optimizer** is a device-focused Android build based on **Valhall Native** (GPL-3.0), targeting the 8849 TANK 5 with MediaTek Dimensity 9400e / Immortalis-G720. It retains the upstream ARM Mali / Immortalis Vulkan stack while adding exact device identification, safer driver defaults, Traditional Chinese UI vocabulary, a TANK5 launcher identity, and diagnostics for Vulkan / Android thermal / battery state.
 
-It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-oriented UX designed for handhelds and mobile devices without proprietary graphics workarounds.
+The wider Valhall Native engine supports ARM Mali & Immortalis GPUs across MediaTek Dimensity/Helio, Google Tensor and Exynos Mali. TANK5-specific behavior is kept behind the `.tank5` application ID so other variants retain their upstream branding and behavior.
 
 > **Disclaimer:** Valhall Native does **not** include games, cryptographic keys, BIOS, or firmware. Users must provide legally obtained backups and system files from their own hardware. Not affiliated with Arm Ltd.
 
@@ -48,6 +48,18 @@ This fork has a dedicated target lane for the 8849 TANK 5 (Dimensity 9400e / MT6
 The target is currently in **CI bring-up and hardware-identification validation**. G720 MC7/MC8 community reports are not treated as MC12 measurements. Android system Vulkan remains the safe default; custom MaliSX2 is only eligible, not guaranteed, and experimental PanVK is never forced automatically.
 
 See [TANK 5 engineering and validation notes](docs/TANK5_9400E_G720_MC12.md). The `tank5-android.yml` workflow builds a debug launcher/UI APK with a fake pack engine for CI validation; this artifact is not a playable release until the native packer, real build kits and on-device tests are complete.
+
+---
+
+## TANK5-specific behavior
+
+- **Device identity:** recognizes MT6989T-e / MT6989T as Dimensity 9400e, distinguishes MT6989 (Dimensity 9300) and MT6991 (Dimensity 9400), and never infers MC12 from a generic G720 renderer string.
+- **Conservative GPU driver policy:** Android's system Vulkan driver remains the automatic default on TANK 5. The bundled MaliSX2 driver can still be selected manually, but is not automatically installed for BOTW / TOTK / Odyssey until a physical TANK 5 validation run exists.
+- **Evidence-aware diagnostics:** the report separates renderer-reported GPU data from SoC-inferred G720 family, and includes system Vulkan readiness facts, Android thermal status, battery-cell telemetry, supported ABIs and build fingerprint. Battery temperature is not described as GPU-die temperature.
+- **TANK5 identity and UI:** dedicated T5 launcher/in-app emblem, navy/cyan/amber palette, Traditional Chinese localization for common navigation/settings terms, and no Banana Native easter-egg counter/background in the TANK5 variant.
+- **Packaging:** full ARM64 Prepare-engine workflow validates APK signature, package/version metadata, zipalign and all packaged ARM64 ELF PT_LOAD 16 KiB alignment.
+
+Traditional Chinese localization is intentionally incremental: labels present in the translation map are translated; unmatched upstream text may remain English. No physical TANK 5 runtime, game compatibility or performance result is claimed until it has been tested on the device.
 
 ---
 
