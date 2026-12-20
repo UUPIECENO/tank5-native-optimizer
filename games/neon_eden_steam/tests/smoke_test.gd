@@ -141,6 +141,24 @@ func _run_tests() -> void:
 	await process_frame
 	instance.queue_free()
 
+	# Isolated MapleStory 2-style 3D combat prototype: loading it must not replace Rainport.
+	var combat_scene := load("res://prototypes/maple2_style/maple2_combat_prototype.tscn") as PackedScene
+	assert(combat_scene != null, "3D combat prototype scene must load")
+	var combat_instance := combat_scene.instantiate()
+	assert(combat_instance is Node3D, "combat prototype must use a real 3D scene root")
+	get_root().add_child(combat_instance)
+	await process_frame
+	assert(combat_instance.get_node_or_null("Player") != null, "3D prototype creates a player")
+	assert(combat_instance.get_node_or_null("IsometricCombatCamera") != null,
+		"3D prototype creates an isometric camera")
+	assert(combat_instance.get_node_or_null("RAIDER") != null
+		and combat_instance.get_node_or_null("SENTRY") != null,
+		"3D prototype creates two hostile targets")
+	assert(combat_instance.get_node_or_null("CombatHUD") != null,
+		"3D prototype creates a combat HUD")
+	combat_instance.queue_free()
+	await process_frame
+
 	assert(state_node.save_game("user://neon_eden_smoke_test.cfg"), "save should succeed")
 	var reloaded = GameStateScript.new()
 	assert(reloaded.load_game("user://neon_eden_smoke_test.cfg"), "load should succeed")
