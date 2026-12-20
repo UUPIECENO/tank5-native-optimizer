@@ -51,7 +51,7 @@ const SENTINEL_ROWS := [
 	".RRKKKKKKKKRR.",
 	"..RRRRKKRRRR..",
 	".RRRCCCCCCRRR.",
-	".RRCCwwwwCCR R.",
+	".RRCCwwwwCCRRR.",
 	".RRCCCCCCCCRR.",
 	"..RRC....CRR..",
 	".RRR......RRR.",
@@ -203,6 +203,7 @@ func _process(delta: float) -> void:
 	_update_enemies(delta)
 	_update_effects(delta)
 	_update_floaters(delta)
+	_update_rain(delta)
 	_energy = minf(100.0, _energy + delta * 3.2)
 
 	if _overclock_time > 0.0:
@@ -519,6 +520,18 @@ func _update_floaters(delta: float) -> void:
 			_floaters.remove_at(index)
 		else:
 			_floaters[index] = entry
+
+func _update_rain(delta: float) -> void:
+	for index in range(_rain.size()):
+		var drop: Dictionary = _rain[index]
+		var position: Vector2 = drop["pos"]
+		position.y += float(drop["speed"]) * delta
+		position.x += float(drop["speed"]) * delta * 0.12
+		if position.y > VIEW.y + 8.0:
+			position.y = -float(drop["length"])
+			position.x = fposmod(position.x + 137.0, VIEW.x)
+		drop["pos"] = position
+		_rain[index] = drop
 
 
 func _iso(position: Vector2) -> Vector2:
