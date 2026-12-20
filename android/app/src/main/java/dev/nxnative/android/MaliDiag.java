@@ -91,15 +91,15 @@ public final class MaliDiag {
         try {
             Map<String, String> facts = Prefs.driverFacts(c, Recommend.SYSTEM);
             if (facts == null || facts.isEmpty()) {
-                sb.append("Vulkan system driver: readiness data not collected yet\\n");
+                sb.append("Vulkan system driver: readiness data not collected yet\n");
                 return;
             }
-            sb.append("Vulkan system driver: ").append(Readiness.gpu(facts)).append('\\n');
+            sb.append("Vulkan system driver: ").append(Readiness.gpu(facts)).append('\n');
             for (Map.Entry<String, String> entry : new TreeMap<>(facts).entrySet()) {
-                sb.append("  vk.").append(entry.getKey()).append('=').append(entry.getValue()).append('\\n');
+                sb.append("  vk.").append(entry.getKey()).append('=').append(entry.getValue()).append('\n');
             }
         } catch (RuntimeException e) {
-            sb.append("Vulkan system driver: unavailable (").append(e.getClass().getSimpleName()).append(")\\n");
+            sb.append("Vulkan system driver: unavailable (").append(e.getClass().getSimpleName()).append(")\n");
         }
     }
 
@@ -124,21 +124,21 @@ public final class MaliDiag {
                 if (pm != null) {
                     int status = pm.getCurrentThermalStatus();
                     sb.append("Android thermal status: ").append(thermalLabel(status))
-                            .append(" (").append(status).append(")\\n");
+                            .append(" (").append(status).append(")\n");
                 } else {
-                    sb.append("Android thermal status: unavailable\\n");
+                    sb.append("Android thermal status: unavailable\n");
                 }
             } catch (RuntimeException e) {
-                sb.append("Android thermal status: unavailable (").append(e.getClass().getSimpleName()).append(")\\n");
+                sb.append("Android thermal status: unavailable (").append(e.getClass().getSimpleName()).append(")\n");
             }
         } else {
-            sb.append("Android thermal status: API 29+ required\\n");
+            sb.append("Android thermal status: API 29+ required\n");
         }
 
         try {
             Intent battery = c.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
             if (battery == null) {
-                sb.append("Battery telemetry: unavailable\\n");
+                sb.append("Battery telemetry: unavailable\n");
                 return;
             }
             int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
@@ -158,12 +158,12 @@ public final class MaliDiag {
                     .append(" · ").append(stateLabel);
             if (temp != Integer.MIN_VALUE) sb.append(" · cell ").append(String.format(java.util.Locale.ROOT, "%.1f", temp / 10.0)).append(" C");
             if (voltage > 0) sb.append(" · ").append(voltage).append(" mV");
-            sb.append('\\n');
+            sb.append('\n');
         } catch (RuntimeException e) {
-            sb.append("Battery telemetry: unavailable (").append(e.getClass().getSimpleName()).append(")\\n");
+            sb.append("Battery telemetry: unavailable (").append(e.getClass().getSimpleName()).append(")\n");
         }
-        sb.append("CPU logical cores: ").append(Runtime.getRuntime().availableProcessors()).append('\\n');
-        sb.append("Supported ABIs: ").append(String.join(", ", Build.SUPPORTED_ABIS)).append('\\n');
+        sb.append("CPU logical cores: ").append(Runtime.getRuntime().availableProcessors()).append('\n');
+        sb.append("Supported ABIs: ").append(String.join(", ", Build.SUPPORTED_ABIS)).append('\n');
     }
 
     private static File newestLog(File dir) {
