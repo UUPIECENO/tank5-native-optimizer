@@ -95,5 +95,3 @@ jobs:
           path: artifacts/2d-isometric-combat*.png
           if-no-files-found: error
           retention-days: 30
-
-          retention-days: 30
