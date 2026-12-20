@@ -82,3 +82,20 @@ claim_world_drop 驗證 caller Principal、角色存活、區域、拾取距離�
 - Verifiable randomness：https://docs.internetcomputer.org/guides/backends/randomness/
 
 **承諾：唯一 asset_id、唯一 owner、可稽核來源、冪等死亡／拾取／交易，防止正常流程中的雙花與裝備複製；不宣稱絕對不可能遭到任何攻擊。**
+
+
+---
+
+## H25：中央世界狀態與神機錯亂單件噴裝
+
+新增權威狀態：
+- `world_boss_cycle_id`：主線大 Boss 每一輪重組／重生／擊殺的唯一週期識別。
+- `boss_phase`：RECONSTITUTING／ALIVE／ASSAULTED／DEFEATED。
+- `sanctuary_state`：RECLAIMED（回火廢場安全）／OPEN_PVP（全中央城 PvP）。
+- `zone_id`：每個世界區域的 PvP／Safe Zone flags；住宅不能覆蓋伺服器設定。
+- Boss 擊殺 receipt 必須與 `world_boss_cycle_id` 綁定；同一輪只能切換一次安全狀態。
+- Boss 重組週期開始時回火廢場重新開啟；Boss 被六城擊殺後只更新區域旗標，不對住宅／裝備權益做副本操作。
+- 世界掉落 `WORLD_DROP` 仍只引用原 asset_id；中央城 PvP 區域變更不改變裝備 owner。
+
+神機錯亂者的住宅 entitlement、世界安全區、角色職業資格是三種不同權益／狀態，必須在 Canister 資料模型與 API 中分離。
+
