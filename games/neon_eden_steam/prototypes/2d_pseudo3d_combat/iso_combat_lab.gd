@@ -700,17 +700,22 @@ func _draw() -> void:
 
 func _draw_backdrop() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW), Color("#0B0E17"))
+	# Layered harbor haze and denser low-rise facades behind the playfield.
 	for band in range(5):
-		var band_y := 26.0 + float(band) * 19.0
-		draw_line(Vector2(0.0, band_y), Vector2(640.0, band_y),
-			Color("#0D3B4C", 0.13), 1.0)
-	_draw_iso_building(Vector2(-4.8, -4.1), 2.3, 2.2, 3.8,
-		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
-	_draw_iso_building(Vector2(4.8, -4.1), 2.4, 2.2, 3.7,
+		var band_y := 24.0 + float(band) * 18.0
+		draw_line(Vector2(0.0, band_y), Vector2(VIEW.x, band_y),
+			Color("#0D3B4C", 0.12), 1.0)
+	_draw_iso_building(Vector2(-4.8, -3.6), 3.0, 2.1, 3.2,
+		Color("#151B2B"), Color("#151B2B"), Color("#0B0E17"))
+	_draw_iso_building(Vector2(4.8, -3.6), 3.2, 2.2, 3.1,
 		Color("#2A153D"), Color("#151B2B"), Color("#0B0E17"))
-	_draw_iso_building(Vector2(0.0, -5.8), 1.6, 1.4, 3.1,
-		Color("#0D3B4C"), Color("#151B2B"), Color("#0B0E17"))
-
+	_draw_iso_building(Vector2(0.0, -5.6), 2.1, 1.6, 2.8,
+		Color("#151B2B"), Color("#151B2B"), Color("#0B0E17"))
+	# Cable run and warm service lamps along the distant shopfronts.
+	draw_line(Vector2(0.0, 88.0), Vector2(640.0, 88.0), Color("#232D42"), 1.2)
+	for lamp_x in [88.0, 214.0, 426.0, 568.0]:
+		draw_line(Vector2(lamp_x, 88.0), Vector2(lamp_x, 116.0), Color("#232D42"), 1.0)
+		draw_rect(Rect2(lamp_x - 2.0, 114.0, 4.0, 3.0), Color("#FFB800"))
 
 func _draw_stage() -> void:
 	# Continuous Rainport asphalt, with faint 64x32 isometric block joints.
@@ -764,13 +769,24 @@ func _draw_street_props() -> void:
 
 
 func _draw_platform_edges() -> void:
-	var corners := PackedVector2Array([
-		_iso(Vector2(-5.0, -5.0)), _iso(Vector2(5.0, -5.0)),
-		_iso(Vector2(5.0, 5.0)), _iso(Vector2(-5.0, 5.0))
-	])
-	draw_polyline(PackedVector2Array([
-		corners[0], corners[1], corners[2], corners[3], corners[0]
-	]), Color("#232D42", 0.65), 2.0)
+	# No glowing arena border: only a dark curb and interrupted worn edge paint.
+	var curb_left := _iso(Vector2(-5.0, 4.8))
+	var curb_right := _iso(Vector2(5.0, 4.8))
+	draw_line(curb_left, curb_right, Color("#0B0E17"), 5.0)
+	draw_line(curb_left + Vector2(0.0, -2.0), curb_right + Vector2(0.0, -2.0),
+		Color("#232D42", 0.58), 1.0)
+	for marker_index in range(9):
+		var t := 0.06 + float(marker_index) * 0.11
+		var point := curb_left.lerp(curb_right, t)
+		draw_line(point + Vector2(-4.0, -3.0), point + Vector2(4.0, -3.0),
+			Color("#232D42", 0.58), 1.0)
+	# A recessed drain grate at the near edge of the lane.
+	var drain := _iso(Vector2(-1.6, 4.4))
+	draw_colored_polygon(_iso_ellipse(drain, 0.56, 0.22), Color("#0B0E17"))
+	for slot in range(5):
+		var x := drain.x - 12.0 + float(slot) * 6.0
+		draw_line(Vector2(x, drain.y - 2.0), Vector2(x + 1.0, drain.y + 2.0),
+			Color("#232D42"), 1.0)
 
 func _draw_wet_surfaces() -> void:
 	for puddle in [Vector2(-2.8, 2.8), Vector2(3.0, 2.8), Vector2(4.2, -3.0), Vector2(-4.0, 3.6)]:
@@ -799,20 +815,30 @@ func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 	var top: Array[Vector2] = []
 	for point in base:
 		top.append(point - lift)
+	# Solid wall planes with muted metal edges; no glowing VR rooftop diamonds.
 	draw_colored_polygon(PackedVector2Array([base[0], base[1], top[1], top[0]]), left_color)
 	draw_colored_polygon(PackedVector2Array([base[1], base[2], top[2], top[1]]), right_color)
 	draw_colored_polygon(PackedVector2Array([top[0], top[1], top[2], top[3]]), top_color)
 	draw_polyline(PackedVector2Array([top[0], top[1], top[2], top[3], top[0]]),
-		Color("#00F0FF"), 1.0)
+		Color("#232D42"), 1.2)
+	# Horizontal facade courses and roof coping add low-contrast depth cues.
+	for course in range(3):
+		var t := 0.24 + float(course) * 0.22
+		var p1: Vector2 = top[0].lerp(base[0], t)
+		var p2: Vector2 = top[1].lerp(base[1], t)
+		draw_line(p1, p2, Color("#232D42", 0.55), 1.0)
+	draw_line(top[0] + Vector2(0.0, -2.0), top[1] + Vector2(0.0, -2.0),
+		Color("#232D42"), 2.0)
+	# Recessed windows with low-intensity cyan glass.
 	for window_index in range(3):
 		var window_center: Vector2 = top[1].lerp(top[2], 0.22 + float(window_index) * 0.27)
-		draw_rect(Rect2(window_center + Vector2(-2.0, 9.0), Vector2(4.0, 8.0)),
-			Color("#0D3B4C"))
-		draw_rect(Rect2(window_center + Vector2(-1.0, 10.0), Vector2(2.0, 6.0)),
-			Color("#00F0FF"))
+		var window_rect := Rect2(window_center + Vector2(-3.0, 10.0), Vector2(6.0, 12.0))
+		draw_rect(window_rect, Color("#0B0E17"))
+		draw_rect(window_rect.grow(-1.0), Color("#0D3B4C"))
+		draw_line(window_rect.position + Vector2(1.0, 5.0),
+			window_rect.end - Vector2(1.0, 5.0), Color("#232D42"), 1.0)
 	if width > 1.2:
 		_draw_building_modules(base, top, width, depth, height)
-
 
 func _draw_building_modules(base: Array, top: Array[Vector2], width: float,
 		depth: float, height: float) -> void:
