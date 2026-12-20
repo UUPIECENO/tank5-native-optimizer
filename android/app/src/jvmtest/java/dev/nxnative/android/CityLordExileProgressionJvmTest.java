@@ -124,9 +124,10 @@ public final class CityLordExileProgressionJvmTest {
                         "quest-iron-second-receipt", revision++),
                 "one city technology can only be countered once");
 
+        final long finalRevision = revision;
         expectIllegalArgument(() -> state.applyFirstSiegeExile(
                 "another-world", CityLordExileProgression.City.RAINPORT,
-                "cross-world-siege", "guild-x", revision + 2L),
+                "cross-world-siege", "guild-x", finalRevision + 2L),
                 "a siege receipt from another world is rejected");
         expectIllegalArgument(() -> state.applyFirstSiegeExile(
                 world, CityLordExileProgression.City.RAINPORT,
@@ -134,11 +135,11 @@ public final class CityLordExileProgressionJvmTest {
                 "stale world revisions cannot change exile state");
         expectIllegalArgument(() -> state.applyFirstSiegeExile(
                 world, CityLordExileProgression.City.IRONWAKE,
-                "siege-rainport-0001", "guild-harbor", revision + 2L),
+                siege-rainport-0001", "guild-harbor", finalRevision + 2L),
                 "a match id cannot be reused for another city");
         expectIllegalArgument(() -> state.applyHiddenAreaCountermeasure(
-                world, CityLordExileProgression.City.RAINPORT, "quest-iron-countermeasure",
-                revision + 2L),
+                world, CityLordExileProgression.City.RAINPORT, quest-iron-countermeasure",
+                finalRevision + 2L),
                 "a quest receipt cannot be reused for another hidden region");
 
         check(state.getExileRecords().size() == 6,
