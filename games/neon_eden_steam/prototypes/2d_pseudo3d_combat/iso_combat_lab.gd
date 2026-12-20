@@ -264,6 +264,8 @@ func _update_player(delta: float) -> void:
 		movement.y += 1.0
 	if _berserk_time > 0.0:
 		movement *= -1.0
+	if _berserk_time > 0.0:
+		movement *= -1.0
 	if movement.length_squared() > 0.001 and _hp > 0.0:
 		movement = movement.normalized()
 		_facing = movement
