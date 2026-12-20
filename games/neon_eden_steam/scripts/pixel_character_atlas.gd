@@ -1,12 +1,12 @@
 extends RefCounted
 class_name PixelCharacterAtlas
 
-# Original high-density 26x38 hand-authored pixel characters.
+# Original hand-authored 24x48 adult-proportion pixel character matrices; 2x output pixels.
 # Each role has its own silhouette, costume construction and palette.
 # No generated images or external sprite sheets are used.
 
-const WIDTH := 52
-const HEIGHT := 76
+const WIDTH := 48
+const HEIGHT := 96
 const SYMBOLS := ["O", "H", "h", "S", "s", "e", "N", "C", "c", "T", "t",
 	"P", "p", "B", "b", "M", "m", "A", "a", "V", "v"]
 
