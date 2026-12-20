@@ -177,3 +177,20 @@
 6. 每一階段更新預設 main README、開發分支 README、UI spec、WORKLOG 和本 handover 文件；本文件最後一節必須保留最新可直接貼入新聊天的完整提示詞。
 
 不要重問使用者已經確定的產品範圍。自行以安全、可回復、可驗證為原則繼續工作。
+
+
+## 十、本階段最後一次 CI 與交接文件核對（2026-12-20）
+
+- Controller patch 後完整 native APK workflow #21：run `50593002252`，head SHA `bca577d2eeceb753e694a479e9664cf83875126c`。
+- 查核時間：2026-12-20；run 仍為 `in_progress`。Job `156110832441` 已成功完成環境設定、checkout、Java 21、.NET 10、Android SDK/NDK、建置前置工具與 TANK5 hardware identity validation；正在執行 real Android Prepare engine。
+- Gradle 完整 APK build、APK 內含真實 Prepare engine 驗證與 artifact upload 尚未完成；尚無 run #21 artifact。
+- run #21 只基於 controller code patch commit `bca577d...`；後續規格／README／圖片／交接文件提交不影響已 checkout 的 run source。
+- 最新開發分支 HEAD（文件更新前後）：`f2e2630502bb2f86a83b823b006bddb2aa76cf68`。
+- 更新 `docs/CHATGPT_HANDOVER.md`：commit `f2e2630502bb2f86a83b823b006bddb2aa76cf68`；最後新增 G 節，包含真實能力、控制器 patch、多語言現況、CI 狀態與完整下一聊天提示詞。
+- 預設 main 首頁已更新：commit `14e6c9758814a75c06b4966e343fe25b54c98a00`。
+- 分支 README：`da8ad95b55d4e9b014a696c639b0bbd46a04c41d`。
+- 流程圖：`747b080cc96dcaaf90481a75eedd9b571583ef1f`。
+- 產品規格：`c50ec7e101bee9ad4195edbd7989f4daf308ac92`。
+- Worklog 初稿：`8c8c3e2d2a568d2e90aa478d6cafc29d0a25c6bb`。
+
+後續必須先重新查 run #21，不得把「正在建置」寫成成功。若完成 success，核對 artifact 與 APK；若失敗，保存 job logs、找到錯誤、修復並重跑。
