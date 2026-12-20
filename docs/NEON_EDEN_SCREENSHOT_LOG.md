@@ -1,3 +1,13 @@
+## H42.1｜純 2D 偽 3D 戰鬥截圖狀態（2026-12-20）
+- 新增截圖入口：`games/neon_eden_steam/tests/capture_2d_combat_screenshot.gd`
+- 預期 artifact 名稱：`NEON-EDEN-2D-Pseudo3D-Combat-Lab`
+- 預期輸出：`2d-isometric-combat.png` 與 `2d-isometric-combat-2x.png`
+- 輸出真實 PNG 後再填 CI run、artifact ID、尺寸、SHA-256；未產生前不可編造數據。
+- 畫面驗收點：純 2D、等角地磚、角色立體堆疊、前後遮擋、敵人紅色攻擊預告、HUD 清楚、繁體字可讀、角色和敵人尺寸足夠。
+
+
+---
+
 ## H41.1｜美術重做版真實遊戲畫面（2026-12-20）
 
 - 使用者退回 H40.2 畫面後，H41 已重做人物與店面；本次截圖是真實 Godot 4.8 runtime，不是概念稿。
