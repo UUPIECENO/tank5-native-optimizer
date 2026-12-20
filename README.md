@@ -307,7 +307,7 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 
 ### 目前進度（務必如實）
 - G0：原創 2D 開放城市 RPG 設計文件與概念圖已建立。
-- G1-a：Android 入口、Canvas 場景、手動移動、兩位 NPC、終端互動、簡易攻擊與小型本機保存已存在；完整任務、AI、背包、Boss 和正式聲畫未完成。
+- G1-a：Android 入口、Canvas 雨港場景、手動移動、三位 NPC、季衡有限庫存補給攤、黎醫師診所補給支線、簡易攻擊、CRED／藥包／彈藥／轉運票與本機保存已存在；完整任務、敵人 AI、背包、Boss 和正式聲畫仍未完成。
 - ICP：Canister、Internet Identity、社交、商城、收款和收入尚未實作。
 - TANK5 RPG 真機驗收：尚未執行。
 
@@ -331,8 +331,9 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 - [NeonEdenActivity 原始碼](android/app/src/main/java/dev/nxnative/android/NeonEdenActivity.java)
 - [NeonEdenCanvas 原始碼](android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java)
 - [最新可驗證進度](docs/NEON_EDEN_PROGRESS.md)
+- [六城轉蛋／衣櫃／強化規格（純 CRED，不是付費項目）](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
 
-**目前限制：** 美術是 Canvas 幾何佔位圖，只有兩位 NPC 和簡化任務／敵人；完整主線、支線、多解法、Boss AI、背包／裝備／刻印卡、商人市場、音樂音效均未完成。此原型的新 source 尚待成功 APK build；目前沒有真正執行截圖或 TANK5 真機驗收，所以不能把設計圖當實機圖。
+**目前限制：** 美術仍是 Canvas 幾何佔位圖，三位 NPC 和一條診所補給支線屬早期原型；完整主線結局、多解法、NPC 日程、Boss AI、背包物件 ID、裝備／刻印卡、商人職業／商隊、玩家市場、音樂音效均未完成。對應商店／支線 source 已通過完整原生 APK run #30；但仍沒有 App 執行截圖或 TANK5 真機驗收，不能把資訊圖當實機圖。
 
 ## NEON EDEN 如何產生收益
 
