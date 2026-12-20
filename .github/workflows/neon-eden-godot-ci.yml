@@ -63,13 +63,13 @@ jobs:
             --script res://tests/capture_rainport_screenshot.gd -- \
             "$GITHUB_WORKSPACE/artifacts/rainport-world.png"
           test -s artifacts/rainport-world.png
-          file artifacts/rainport-world.png
-          sha256sum artifacts/rainport-world.png
+          file artifacts/rainport-world.png artifacts/rainport-world-4x.png
+          sha256sum artifacts/rainport-world.png artifacts/rainport-world-4x.png
 
       - name: Upload Rainport runtime screenshot
         uses: actions/upload-artifact@v4
         with:
           name: NEON-EDEN-Rainport-Runtime-Screenshot
-          path: artifacts/rainport-world.png
+          path: artifacts/rainport-world*.png
           if-no-files-found: error
           retention-days: 30
