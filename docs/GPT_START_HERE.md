@@ -148,3 +148,11 @@ AI 夥伴的長期學習循環：
 - 夥伴成長要能量測：記憶正確率、任務成功率、修正次數、錯誤復發率、新技能遷移、不確定時是否承認未知、主動問題是否打擾，以及安全違規（目標零）。無證據不報進步數字。
 - ICP 官方 LLM Canister 目前文件列出的模型是 Llama 3.1 8B，輸出上限 1000 tokens，免費只在 initial rollout；不要把它描述為永久免費或足以取代高階推理。ICP 主要負責身份／權限／密文同步索引，模型與本機工具分層。
 - 最新程式 build 狀態仍為 Full Native #117 success 與 Android validation #568 success；這些驗證的是 H37 遊戲首頁／生活技能導航，不是自主學習功能。H38.2 為文件／規格更新，尚未新增 AI runtime。
+
+
+### H38.2 驗證快照更新
+
+- Full Native #117 / `50622441910`：完整成功，含 NEON EDEN／TANK5 世界規則、Native Prepare、ARM64 APK、驗證與 artifact upload。
+- Android validation #568 / `50622675249`：成功，含 Android debug APK build 與 upload。
+- H38.2 文件同步後，Android validation #601 / `50625317760`（head `74f378a`）正在執行；#598 因並行限制取消，不是測試失敗。接手時要查最新 Actions，不可沿用舊狀態。
+- 這些 build 都不等於 Emulator 走關、正式美術合格或 TANK5 真機／手把驗收。
