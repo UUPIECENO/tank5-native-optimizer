@@ -290,7 +290,7 @@ G1 原生可玩切片優先；六城、公會戰、城主稅收與經濟系統�
 - MainActivity.buildHome()：TANK5 首頁已顯示「進入 NEON EDEN」入口。
 - AndroidManifest.xml：已註冊 .NeonEdenActivity。
 - NeonEdenActivity.java：獨立全螢幕 Activity，生命週期會 pause／resume／dispose。
-- NeonEdenCanvas.java：Android Canvas 雨港場景、手動觸控搖桿、D-pad／鍵盤／搖桿軸、兩位固定 NPC、資料終端、簡易任務階段、單一巡邏機械攻擊和小型 SharedPreferences 存檔。
+- NeonEdenCanvas.java：Android Canvas 雨港場景、手動觸控搖桿、D-pad／鍵盤／搖桿軸、三位固定 NPC、資料終端、簡易任務階段、單一巡邏機械攻擊和小型 SharedPreferences 存檔。
 
 **未完成：** 完整任務、第三位 NPC、對話／支線分支、正式地圖、敵人 AI、Boss、背包與真正掉落、職業、行商商店、裝備與卡片、音樂音效、正式美術、Instrumentation、畫面 artifact、TANK5 真機驗收和 ICP。佔位 Canvas art 不是最終美術。
 
@@ -371,3 +371,35 @@ G1 原生可玩切片優先；六城、公會戰、城主稅收與經濟系統�
 - v2 簽章、16 KB zipalign、16 個 ARM64 ELF PT_LOAD 對齊和真實 Prepare assets 驗證通過。
 - 包含現有 G1-a 原型及季衡補給商店／黎醫師診所支線 source。
 - 未做 TANK5 真機操作驗收，亦沒有 screenshot artifact；不可宣稱已真機通過。
+
+
+---
+
+## 最新 source 與 APK 基線校正（2026-12-20）
+
+**目前 G1-a 已包含三位 NPC、有限庫存商店、診所補給支線與 CRED 小型經濟。** 主要新增 source commit：e4be15319f1fb57324ef553c017efd9380914de2。
+
+### 已實際寫入 NeonEdenCanvas
+- 霧雀：主線線索。
+- 季衡：有限庫存補給攤，醫療包 35 CRED、彈藥包 25 CRED、街區轉運票 60 CRED。
+- 黎醫師：診所補給支線；購買醫療包後交付，獲 55 CRED。
+- 主線資料終端調查給 80 CRED；巡邏機械原型回收給 12 CRED。
+- 可使用醫療包、彈藥；CRED、物資和商店庫存有 SharedPreferences 原型保存。
+- 這是 Canvas prototype 功能，不是完整正式商店／行商師／物品資料庫。
+
+### 最新 Full Native CI
+- Run #30：50600319048，成功：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048
+- Source commit：e4be15319f1fb57324ef553c017efd9380914de2
+- Artifact ID：17355757397
+- Artifact ZIP：118,999,783 bytes；SHA-256 53ac425d8b3fb3288e5a66670b59d2c173255e75dcb6eef69cf8be39c3a1051e
+- APK：142,093,874 bytes；SHA-256 ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da
+- package dev.nxnative.android.tank5；versionCode 100200；versionName 0.1.2；arm64-v8a。
+- 真實 Prepare engine、zipalign 16 KB、apksigner、16 個 ARM64 ELF PT_LOAD 對齊 0x4000 全通過。
+- Debug APK，未做 TANK5 真機驗收，沒有 screenshot artifact。
+- run #159 是較早 UI-only fake-pack debug build；不能把它當 Full Native 最新 APK。run #160 已取消。
+
+### 下一個工程步驟
+1. 以 run #30 APK 做 TANK5 真機啟動／觸控／手把／音訊／商店和支線驗收；若簽章衝突先保護既有 App 資料。
+2. 加 instrumentation screenshot tests，保存雨港、NPC 對話、商店、診所支線 PNG；emulator 與真機標示分開。
+3. 完成主線目標與結局、地圖／碰撞、正式 inventory、敵人 AI 和真正 Boss。
+4. 再逐步實作 CRED-only 城市轉蛋、永久外觀衣櫃、+9 臨界強化和六城城主攻城。
