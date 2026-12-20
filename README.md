@@ -13,6 +13,34 @@
 
 </div>
 
+---
+
+# 最新開發交接 H21｜2026-12-20
+
+**新聊天請先從以下文件接手（所有連結明確指向唯一開發分支）：**
+
+- [唯一完整下一聊天提示詞 H21](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [最新交接紀錄 H21](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [可驗證進度看板 H21](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+- [H21 工作紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/WORKLOG/2026-12-20-neon-eden-h21-handover-verification.md)
+- [遊戲實際畫面證據紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SCREENSHOT_LOG.md)
+
+## NEON EDEN：AFTERLIGHT 最新真實狀態
+
+- **方向：**以《Cyberpunk 2077》的開放城市沉浸感、角色自由構築和任務自由度作為高層次標竿，重新創作成原創 2D 斜俯視／等角 2.5D Android RPG；不移植、不拆包、不複製原作受版權保護內容。
+- **已存在原始碼：**G1-a 獨立 NeonEdenActivity／Canvas、雨港手動移動、三位 NPC、資料終端、補給商店、診所支線、簡易巡邏機械與本機存檔。
+- **目前限制：**Canvas 美術仍是幾何佔位；完整 15–25 分鐘 G1-b 章節、正式 sprite／動畫、敵人 AI／Boss、正式物品系統都未完成。
+- **APK CI：**[Full Native run #30 成功](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)，source commit e4be15319f1fb57324ef553c017efd9380914de2，artifact 17355757397，0.1.2 ARM64 Debug。CI 成功不代表 TANK5 真機驗收。
+- **真實遊戲畫面：**目前沒有 Android 執行 screenshot PNG，也沒有 TANK5 真機截圖；首頁 SVG 是資訊圖，不是遊戲截圖。
+
+## 使用者已確認的玩法硬規則
+
+玩家手動探索、不做自動走路或掛機；劇情導師與試煉解鎖職業，包含行商師；怪物有特色刻印卡、Boss 卡極稀有；六城各有特色 Boss、公會攻城與城主制度；裝備沒有耐久、修理、折舊或死亡掉落；城市轉蛋與 +1～+12 強化只用遊玩取得的 CRED，絕不直接或間接付費；+9 以上可能爆裂單件裝備，已登錄衣櫃的外觀保留，成功後出現薄型發光膜。
+
+**收益目前優先採 X 推廣＋玩家自願直接 ICP 支持**，不經遊戲代收、不抽佣、不提供遊戲權益回饋。尚無已核驗收款資料或實際 ICP 收入。
+
+
+
 
 
 
