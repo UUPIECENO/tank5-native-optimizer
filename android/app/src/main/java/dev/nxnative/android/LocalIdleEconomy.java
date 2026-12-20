@@ -12,13 +12,21 @@ public final class LocalIdleEconomy {
     public static final int LOCAL_CRED_PER_CYCLE = 20;
 
     public enum Resource {
-        NONE, SCRAP, HERB, COURIER_STAMP
+        NONE, SCRAP, HERB, COURIER_STAMP, DATA_SHARD, RELIC_DUST,
+        MECH_PART, BIO_SAMPLE, ANOMALY_FRAGMENT, MEMORY_ECHO
     }
 
     public enum JobType {
         SALVAGE_RUN(Resource.SCRAP, 4),
         ROOFTOP_GARDEN(Resource.HERB, 4),
-        NEIGHBORHOOD_COURIER(Resource.COURIER_STAMP, 2);
+        NEIGHBORHOOD_COURIER(Resource.COURIER_STAMP, 2),
+        MERCHANT_CARAVAN(Resource.COURIER_STAMP, 5),
+        NIGHT_RELIC_SURVEY(Resource.RELIC_DUST, 2),
+        SIGNAL_CALIBRATION(Resource.DATA_SHARD, 3),
+        MECH_WORKSHOP(Resource.MECH_PART, 5),
+        GLASSHOUSE_RESEARCH(Resource.BIO_SAMPLE, 5),
+        ANOMALY_STUDY(Resource.ANOMALY_FRAGMENT, 1),
+        BOSS_MEMORY_RESEARCH(Resource.MEMORY_ECHO, 2);
 
         private final Resource resource;
         private final int resourcePerCycle;
@@ -94,17 +102,25 @@ public final class LocalIdleEconomy {
 
     private LocalIdleEconomy() {}
 
-    /**
-     * First tap starts the 24-hour cycle. A later tap before completion only
-     * returns the countdown. At/after 24 hours it grants exactly one cycle,
-     * then begins a fresh cycle using selectedJob.
-     */
     public static Result tap(State state, JobType selectedJob, long nowEpochMs) {
-        if (state == null || selectedJob == null) {
-            throw new IllegalArgumentException("state and selected job are required");
+        return tap(state, selectedJob, nowEpochMs, LocalProgressionBenefits.starter());
+    }
+
+    /**
+     * First tap starts the 24-hour cycle. At/after 24 hours it grants exactly
+     * one completed cycle and starts the next cycle. Benefits must originate
+     * from the authenticated canonical global profile, not local save values.
+     */
+    public static Result tap(State state, JobType selectedJob, long nowEpochMs,
+                             LocalProgressionBenefits benefits) {
+        if (state == null || selectedJob == null || benefits == null) {
+            throw new IllegalArgumentException("state, selected job and benefits are required");
         }
         if (nowEpochMs < 0L) {
             throw new IllegalArgumentException("time must not be negative");
+        }
+        if (!benefits.isJobUnlocked(selectedJob)) {
+            throw new IllegalArgumentException("job is not unlocked by canonical progression");
         }
 
         if (!state.active) {
@@ -126,9 +142,11 @@ public final class LocalIdleEconomy {
 
         // Never bank missed cycles: even after several days, pay only once.
         JobType completedJob = state.activeJob;
+        int resourceAmount = benefits.getLocalResourceAmount(
+                completedJob.resourcePerCycle);
         State next = new State(true, nowEpochMs, selectedJob);
         return result(next, true, true, false, CYCLE_DURATION_MS,
-                LOCAL_CRED_PER_CYCLE, completedJob.resource, completedJob.resourcePerCycle);
+                benefits.getLocalCredPerCycle(), completedJob.resource, resourceAmount);
     }
 
     private static Result result(State state, boolean started, boolean claimed,
