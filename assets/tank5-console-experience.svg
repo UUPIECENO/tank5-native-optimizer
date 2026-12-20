@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="title desc">
+<title id="title">TANK5 Native Optimizer — XCI NSP、控制器與多語言體驗藍圖</title>
+<desc id="desc">TANK5 手機端遊戲匯入與執行流程、實體控制器自動隱藏虛擬按鍵、多語言與懶人引導流程。圖中清楚區分既有程式、剛完成的程式修改與尚待實機驗證及開發項目。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b17"/><stop offset=".55" stop-color="#10142a"/><stop offset="1" stop-color="#080b18"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#34e7ff"/><stop offset="1" stop-color="#7cfff0"/></linearGradient>
+  <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#39245f"/><stop offset="1" stop-color="#7953ba"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <style>
+    text{font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif}
+    .card{fill:#11172a;stroke:#293653;stroke-width:2}
+    .sub{fill:#0c1223;stroke:#344765;stroke-width:1.4}
+    .h{fill:#e8f8ff;font-size:26px;font-weight:700}
+    .k{fill:#8ba8c3;font-size:17px}
+    .body{fill:#d9e9f8;font-size:19px}
+    .small{fill:#9eb6cd;font-size:15px}
+    .cyan{fill:#34e7ff}
+    .amber{fill:#ffb45c}
+    .pink{fill:#ff6f91}
+    .green{fill:#8df5c2}
+    .tag{font-size:15px;font-weight:700;letter-spacing:.8px}
+    .line{stroke:#34e7ff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .mutedline{stroke:#5b718e;stroke-width:2;fill:none;stroke-dasharray:7 8}
+  </style>
+</defs>
+<rect width="1600" height="1180" rx="28" fill="url(#bg)"/>
+<path d="M0 170H1600M0 1144H1600" stroke="#24405b" opacity=".65"/>
+<g opacity=".14" stroke="#34e7ff"><path d="M60 0V1180M1540 0V1180M0 230H1600M0 950H1600"/><path d="M0 0L1600 1180M1600 0L0 1180"/></g>
+<text x="70" y="78" fill="#34e7ff" font-size="18" font-weight="700" letter-spacing="4">8849 TANK 5 · DIMENSITY 9400E · ANDROID ONLY</text>
+<text x="70" y="137" fill="#f2fbff" font-size="46" font-weight="800">從遊戲檔案到掌上主機體驗</text>
+<text x="72" y="174" class="k">TANK5 Native Optimizer · Cyberpunk Forge / 產品功能與真實進度</text>
+<g transform="translate(1070 55)">
+  <rect width="175" height="42" rx="21" fill="#10352f" stroke="#8df5c2"/><text x="87" y="27" text-anchor="middle" class="tag green">原生程式已有</text>
+  <rect x="187" width="175" height="42" rx="21" fill="#342817" stroke="#ffb45c"/><text x="274" y="27" text-anchor="middle" class="tag amber">待 TANK5 實測</text>
+  <rect x="374" width="145" height="42" rx="21" fill="#2b1b47" stroke="#a88bff"/><text x="446" y="27" text-anchor="middle" class="tag" fill="#d4c2ff">規劃開發</text>
+</g>
+
+<!-- Import pipeline -->
+<rect class="card" x="64" y="220" width="1472" height="330" rx="24"/>
+<text x="98" y="270" class="h">01 / XCI・NSP 手機端匯入與遊玩</text>
+<text x="98" y="302" class="k">不是單純改副檔名：原生匯入器會讀取遊戲容器、檢查所需資料，再建立遊戲執行所需的封裝或採直接讀取路徑。</text>
+<g transform="translate(96 338)">
+  <rect class="sub" width="235" height="122" rx="16"/>
+  <text x="117" y="42" text-anchor="middle" class="h cyan">XCI / NSP</text>
+  <text x="117" y="72" text-anchor="middle" class="body">NSZ / XCZ</text>
+  <text x="117" y="101" text-anchor="middle" class="small">使用者合法取得的備份</text>
+  <path class="line" d="M246 61H280m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="290" width="245" height="122" rx="16"/>
+  <text x="412" y="39" text-anchor="middle" class="h">資料檢查</text>
+  <text x="412" y="71" text-anchor="middle" class="body">遊戲 / 更新 / DLC</text>
+  <text x="412" y="101" text-anchor="middle" class="small">使用者自己的 prod.keys</text>
+  <path class="line" d="M546 61H580m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="590" width="245" height="122" rx="16"/>
+  <text x="712" y="39" text-anchor="middle" class="h cyan">原生處理</text>
+  <text x="712" y="71" text-anchor="middle" class="body">.nup 建立 / 直接讀取</text>
+  <text x="712" y="101" text-anchor="middle" class="small">壓縮格式走適當轉換路徑</text>
+  <path class="line" d="M846 61H880m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="890" width="245" height="122" rx="16"/>
+  <text x="1012" y="39" text-anchor="middle" class="h">Prepare</text>
+  <text x="1012" y="71" text-anchor="middle" class="body">相容資料與 Shader</text>
+  <text x="1012" y="101" text-anchor="middle" class="small">顯示階段、進度、取消與錯誤</text>
+  <path class="line" d="M1146 61H1180m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="1190" width="245" height="122" rx="16" stroke="#8df5c2"/>
+  <text x="1312" y="39" text-anchor="middle" class="h green">遊戲啟動</text>
+  <text x="1312" y="71" text-anchor="middle" class="body">遊戲庫 / 存檔</text>
+  <text x="1312" y="101" text-anchor="middle" class="small">TANK5 真機相容性逐款驗證</text>
+</g>
+<g transform="translate(98 480)">
+  <circle cx="9" cy="0" r="7" fill="#8df5c2"/><text x="28" y="6" class="small">程式碼已有：NSP / XCI / NSZ / XCZ → .nup，並有直接 NSP / XCI 路徑。</text>
+  <circle cx="830" cy="0" r="7" fill="#ffb45c"/><text x="850" y="6" class="small">仍待：實體 TANK5 安裝、合法檔案匯入、實際遊玩與逐款效能測試。</text>
+</g>
+
+<!-- Controller -->
+<rect class="card" x="64" y="580" width="710" height="315" rx="24"/>
+<text x="98" y="630" class="h">02 / 實體搖桿與虛擬按鍵</text>
+<text x="98" y="662" class="k">目標：接上 USB-C / Bluetooth 控制器，遊戲畫面不再被虛擬按鍵擋住。</text>
+<g transform="translate(100 700)">
+  <rect class="sub" width="180" height="90" rx="14"/>
+  <text x="90" y="34" text-anchor="middle" class="h cyan">控制器接入</text>
+  <text x="90" y="63" text-anchor="middle" class="small">偵測並分配玩家</text>
+  <path class="line" d="M190 45H224m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="235" width="200" height="90" rx="14" stroke="#8df5c2"/>
+  <text x="335" y="34" text-anchor="middle" class="h green">Auto 自動隱藏</text>
+  <text x="335" y="63" text-anchor="middle" class="small">按鍵不遮住遊戲畫面</text>
+  <path class="line" d="M445 45H479m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="490" width="180" height="90" rx="14"/>
+  <text x="580" y="34" text-anchor="middle" class="h">斷線恢復</text>
+  <text x="580" y="63" text-anchor="middle" class="small">最後一支控制器離線</text>
+</g>
+<text x="100" y="830" class="body">顯示模式：<tspan class="cyan" font-weight="700">Auto</tspan> 自動　·　<tspan font-weight="700">On</tspan> 永遠顯示　·　<tspan font-weight="700">Off</tspan> 永遠隱藏</text>
+<text x="100" y="859" class="small">也有按鍵配置、大小、透明度、位置、左右手、每款遊戲版面與閒置自動隱藏設定。</text>
+
+<!-- Localization -->
+<rect class="card" x="810" y="580" width="726" height="315" rx="24"/>
+<text x="846" y="630" class="h">03 / 多國語言與真正的人性化</text>
+<text x="846" y="662" class="k">App 介面語言和 Switch 遊戲內語言必須分開控制。</text>
+<g transform="translate(846 698)">
+  <rect class="sub" width="300" height="145" rx="14"/>
+  <text x="24" y="38" class="body cyan" font-weight="700">App 介面語言</text>
+  <text x="24" y="70" class="body">繁體中文優先</text>
+  <text x="24" y="99" class="small">English / 日本語 / 한국어</text>
+  <text x="24" y="124" class="small">Español / Français / Deutsch / Português</text>
+  <rect class="sub" x="320" width="334" height="145" rx="14"/>
+  <text x="344" y="38" class="body cyan" font-weight="700">遊戲內語言</text>
+  <text x="344" y="70" class="body">依遊戲支援語言自動選擇</text>
+  <text x="344" y="99" class="small">可手動指定；不支援時清楚提示</text>
+  <text x="344" y="124" class="small">不把遊戲語言當作 App 翻譯</text>
+</g>
+<text x="846" y="870" class="small"><tspan class="amber" font-weight="700">目前：</tspan>英文底稿與部分西班牙文資源；繁中 App 介面尚未完整，需逐頁在地化與校稿。</text>
+
+<!-- Easy flow -->
+<rect class="card" x="64" y="925" width="1472" height="190" rx="24"/>
+<text x="98" y="975" class="h">04 / 懶人模式：少問術語，多給正確下一步</text>
+<g transform="translate(98 1002)">
+  <rect x="0" y="0" width="270" height="62" rx="13" fill="#12323a" stroke="#34e7ff"/>
+  <text x="135" y="25" text-anchor="middle" class="body">① 自動辨識 TANK5</text><text x="135" y="48" text-anchor="middle" class="small">檢查硬體與 Vulkan</text>
+  <path class="line" d="M280 31H315m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="325" width="270" height="62" rx="13"/><text x="460" y="25" text-anchor="middle" class="body">② 選取遊戲檔案</text><text x="460" y="48" text-anchor="middle" class="small">檢查金鑰、版本與更新</text>
+  <path class="line" d="M605 31H640m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="650" width="270" height="62" rx="13"/><text x="785" y="25" text-anchor="middle" class="body">③ 一鍵 Prepare</text><text x="785" y="48" text-anchor="middle" class="small">進度透明、可取消、可重試</text>
+  <path class="line" d="M930 31H965m-12 -10l12 10-12 10"/>
+  <rect class="sub" x="975" width="270" height="62" rx="13"/><text x="1110" y="25" text-anchor="middle" class="body">④ 一鍵遊玩</text><text x="1110" y="48" text-anchor="middle" class="small">控制器與安全畫面自動設定</text>
+  <path class="line" d="M1255 31H1290m-12 -10l12 10-12 10"/>
+  <rect x="1300" width="100" height="62" rx="13" fill="#332414" stroke="#ffb45c"/><text x="1350" y="37" text-anchor="middle" class="body amber">⑤ 救援</text>
+</g>
+<text x="100" y="1094" class="small">簡單模式先給「現在狀態／代表什麼／下一步」；專業資訊可展開。診斷優先本機處理，不自動上傳遊戲檔、金鑰或私人資料。</text>
+</svg>
