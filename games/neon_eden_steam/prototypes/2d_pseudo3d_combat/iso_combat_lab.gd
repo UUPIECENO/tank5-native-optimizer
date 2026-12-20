@@ -95,7 +95,11 @@ func _ready() -> void:
 	_font = _create_font()
 	_build_sprite_textures()
 	_seed_rain()
-	_spawn_enemy(Vector2(2.2, -0.6), "raider", 72.0, "街區獵犬")
+	_spawn_enemy(Vector2(1.55, 2.35), "raider", 72.0, "街區獵犬")
+	_enemies[0]["state"] = "windup"
+	_enemies[0]["timer"] = 0.92
+	_enemies[0]["cooldown"] = 1.5
+	_enemies[0]["attack_dir"] = Vector2(-1.0, 0.0)
 	_spawn_enemy(Vector2(-3.5, -2.8), "sentinel", 116.0, "鎮暴機兵")
 	set_process(true)
 	queue_redraw()
