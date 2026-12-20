@@ -238,7 +238,8 @@ public final class NeonEdenCanvas extends View {
         lastFrameMs = now;
         if (running) update(dt);
         canvas.save();
-        canvas.scale(density, density);        updateCamera();
+        canvas.scale(density, density);
+        updateCamera();
         drawWorld(canvas);
         canvas.restore();
 
@@ -759,7 +760,8 @@ public final class NeonEdenCanvas extends View {
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
         if (dispatchOpen) {
             if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
-                dispatchOpen = false; invalidate(); return true;            }
+                dispatchOpen = false; invalidate(); return true;
+            }
             if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
                 dispatchSelection = Math.max(0, dispatchSelection - 1); invalidate(); return true;
             }
