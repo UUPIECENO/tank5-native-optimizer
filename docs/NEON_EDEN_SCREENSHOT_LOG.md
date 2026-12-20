@@ -47,3 +47,15 @@ G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App
 - `assets/neon-eden-city-rpg-direction.svg`：玩法架構示意圖。
 - `assets/neon-eden-revenue-architecture.svg`：自願支持／付款渠道示意圖。
 - `assets/neon-eden-progress-dashboard.svg`：目前進度資訊圖。
+
+
+---
+
+## 六城與經濟系統的畫面證據（2026-12-20）
+
+以下均尚無實機圖，因為相關 UI／功能尚未實作：
+- 六城總覽、城市 Boss、攻城地圖與三階段攻城 HUD。
+- 城主財政面板、NPC 商店稅率調整、城市基金／公會城庫／城主津貼。
+- CRED 來源／消耗圖表、稀有物品供給、掉落表版本和 Boss 保底進度。
+- 裝備永久擁有的紀錄頁（來源、徽記、改造歷史、刻印），且 UI 不應出現耐久條或修理按鈕。
+- 城主與公會稅收相關畫面均為遊戲內不可兌現 CRED，不應顯示 ICP 錢包連結。
