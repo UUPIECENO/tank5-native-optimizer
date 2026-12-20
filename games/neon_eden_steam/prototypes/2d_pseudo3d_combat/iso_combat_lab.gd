@@ -11,123 +11,43 @@ class HighResolutionCombatHUD extends Control:
 	var font: Font
 
 	func _ready() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		font = SystemFont.new()
-		font.font_names = PackedStringArray(["Microsoft JhengHei", "Noto Sans CJK TC", "PingFang TC", "Microsoft YaHei", "Arial"])
-		font.allow_system_fallback = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_build_sprite_textures()
+	_seed_rain()
+	var hud_layer := CanvasLayer.new()
+	hud_layer.name = "HighResolutionHUDLayer"
+	hud_layer.layer = 20
+	add_child(hud_layer)
+	var hud := HighResolutionCombatHUD.new()
+	hud.name = "HighResolutionCombatHUD"
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud_layer.add_child(hud)
+	_hud_overlay = hud
+	_spawn_enemy(Vector2(2.0, 2.1), "raider", 72.0, "街區獵犬")
+	_enemies[0]["state"] = "windup"
+	_enemies[0]["timer"] = 0.92
+	_enemies[0]["cooldown"] = 1.5
+	_enemies[0]["attack_dir"] = Vector2(-1.0, 0.0)
+	_spawn_enemy(Vector2(4.5, -1.8), "sentinel", 116.0, "鎮暴機兵")
+	set_process(true)
+	queue_redraw()
+	_update_high_resolution_hud()
 
-	func set_combat_data(hp_value: float, energy_value: float, labels: Array[Dictionary]) -> void:
-		hp_ratio = clampf(hp_value, 0.0, 1.0)
-		energy_ratio = clampf(energy_value, 0.0, 1.0)
-		enemy_labels = labels.duplicate(true)
-		queue_redraw()
 
-	func _draw() -> void:
-		# Two hairline meters only; no panels, status cards or control strip.
-		draw_rect(Rect2(14.0, 14.0, 116.0, 3.0), Color("#0B0E17"))
-		draw_rect(Rect2(14.0, 14.0, 116.0 * hp_ratio, 3.0), Color("#FF0055"))
-		draw_rect(Rect2(14.0, 21.0, 116.0, 2.0), Color("#0B0E17"))
-		draw_rect(Rect2(14.0, 21.0, 116.0 * energy_ratio, 2.0), Color("#00F0FF"))
-		for enemy in enemy_labels:
-			var center: Vector2 = enemy["screen_pos"]
-			var title := String(enemy["title"])
-			var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12).x
-			draw_string(font, Vector2(center.x - width * 0.5, center.y - 82.0), title,
-				HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color("#00F0FF"))
-			var hp_bar := Rect2(center.x - 25.0, center.y - 75.0, 50.0, 3.0)
-			draw_rect(hp_bar, Color("#0B0E17"))
-			draw_rect(Rect2(hp_bar.position, Vector2(50.0 * float(enemy["hp_ratio"]), 3.0)), Color("#FF0055"))
-			var break_bar := Rect2(center.x - 25.0, center.y - 70.0, 50.0, 2.0)
-			draw_rect(break_bar, Color("#151B2B"))
-			draw_rect(Rect2(break_bar.position, Vector2(50.0 * float(enemy["stagger_ratio"]), 2.0)), Color("#FFB800"))
-
-const VIEW := Vector2(640.0, 360.0)
-const ISO_X := 32.0 # 64 px wide isometric diamond tile
-const ISO_Y := 16.0 # 32 px tall isometric diamond tile
-const PLAYER_SPEED := 3.35
-const COMBO_WINDOW := 0.78
-const ATTACK_RANGE := 2.25
-const SKILL_RANGE := 3.7
-
-# Palette lock: every generated sprite pixel uses one of the eight approved colors.
-const PLAYER_PALETTE := {
-	"O": Color("#0B0E17"), "H": Color("#151B2B"), "h": Color("#232D42"),
-	"S": Color("#FFB800"), "s": Color("#151B2B"), "e": Color("#0B0E17"),
-	"N": Color("#232D42"), "C": Color("#0D3B4C"), "c": Color("#0B0E17"),
-	"T": Color("#00F0FF"), "t": Color("#00F0FF"), "P": Color("#151B2B"),
-	"p": Color("#0B0E17"), "B": Color("#0B0E17"), "b": Color("#232D42"),
-	"M": Color("#00F0FF"), "m": Color("#0D3B4C"), "A": Color("#FFB800"),
-	"a": Color("#2A153D"), "V": Color("#2A153D"), "v": Color("#151B2B")
-}
-const ENEMY_PALETTE := {
-	".": Color(0, 0, 0, 0),
-	"o": Color("#0B0E17"), "r": Color("#2A153D"), "R": Color("#FF0055"),
-	"k": Color("#151B2B"), "K": Color("#232D42"), "g": Color("#FF0055"),
-	"G": Color("#FF0055"), "m": Color("#FFB800"), "M": Color("#FFB800"),
-	"c": Color("#0D3B4C"), "C": Color("#00F0FF"), "w": Color("#00F0FF")
-}
-const RAIDER_ROWS := [
-	".....rrrr.....",
-	"...rrRRRRrr...",
-	"..rRKKKKKKRr..",
-	".rRKKGGGGKKRr.",
-	".RRKKGGGGKKRR.",
-	"..RRRKKKKRRR..",
-	".RRRmmmmmmRRR.",
-	".RRmMmmmmMmRR.",
-	".RRmmmmmmmmRR.",
-	"..RmmR..RmmR..",
-	".RRR......RRR.",
-	".RR........RR.",
-	"rr...........rr"
-]
-const SENTINEL_ROWS := [
-	"....rrrrrr....",
-	"..rrRRRRRRrr..",
-	".rRKKKKKKKKRr.",
-	".RRKGGGGGGKRR.",
-	".RRKKKKKKKKRR.",
-	"..RRRRKKRRRR..",
-	".RRRCCCCCCRRR.",
-	".RRCCwwwwCCRRR.",
-	".RRCCCCCCCCRR.",
-	"..RRC....CRR..",
-	".RRR......RRR.",
-	"RRR........RRR",
-	".............."
-]
-
-var _player_pos := Vector2(0.0, 2.4)
-var _facing := Vector2(1.0, -0.2)
-var _player_textures: Array[Texture2D] = []
-var _player_left_textures: Array[Texture2D] = []
-var _enemy_textures: Dictionary = {}
-var _enemies: Array[Dictionary] = []
-var _effects: Array[Dictionary] = []
-var _floaters: Array[Dictionary] = []
-var _rain: Array[Dictionary] = []
-var _hud_overlay: Control
-
-var _hp := 100.0
-var _energy := 100.0
-var _instability := 16.0
-var _combo := 0
-var _combo_timer := 0.0
-var _attack_cd := 0.0
-var _dodge_cd := 0.0
-var _invulnerable := 0.0
-var _cleave_cd := 0.0
-var _pulse_cd := 0.0
-var _overclock_time := 0.0
-var _berserk_time := 0.0
-var _berserk_tick := 0.0
-var _kills := 0
-var _time := 0.0
-var _shake := 0.0
-var _message := ""
-var _message_time := 0.0
-
+func _update_high_resolution_hud() -> void:
+	if _hud_overlay == null:
+		return
+	var labels: Array[Dictionary] = []
+	for enemy in _enemies:
+		if bool(enemy["dead"]):
+			continue
+		labels.append({
+			"screen_pos": _iso(Vector2(enemy["pos"])),
+			"title": String(enemy["title"]),
+			"hp_ratio": float(enemy["hp"]) / maxf(1.0, float(enemy["max_hp"])),
+			"stagger_ratio": float(enemy["stagger"]) / 100.0
+		})
+	_hud_overlay.call("set_combat_data", _hp / 100.0, _energy / 100.0, labels)
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -144,14 +64,73 @@ func _ready() -> void:
 	queue_redraw()
 
 
-func _create_font() -> Font:
-	var system_font := SystemFont.new()
-	system_font.font_names = PackedStringArray([
-		"Microsoft JhengHei", "Noto Sans CJK TC", "PingFang TC",
-		"Microsoft YaHei", "Arial"
-	])
-	return system_font
+func _build_sprite_textures() -> void:
+	for frame_index in range(4):
+		var texture := PixelCharacterAtlas.build_texture("player", float(frame_index), PLAYER_PALETTE)
+		if texture == null:
+			continue
+		_player_textures.append(texture)
+		var left_image := texture.get_image()
+		left_image.flip_x()
+		_player_left_textures.append(ImageTexture.create_from_image(left_image))
+	_enemy_textures["raider"] = _build_humanoid_enemy_texture(false)
+	_enemy_textures["sentinel"] = _build_humanoid_enemy_texture(true)
 
+
+func _pixel_rect(image: Image, x: int, y: int, width: int, height: int, tint: Color) -> void:
+	image.fill_rect(Rect2i(x * 2, y * 2, width * 2, height * 2), tint)
+
+
+func _build_humanoid_enemy_texture(heavy: bool) -> Texture2D:
+	var image := Image.create(48, 96, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var armor := Color("#232D42") if heavy else Color("#2A153D")
+	var shadow := Color("#0B0E17")
+	var trim := Color("#FF0055") if heavy else Color("#00F0FF")
+	# Human-sized head and narrow neck.
+	_pixel_rect(image, 7, 0, 10, 10, shadow)
+	_pixel_rect(image, 9, 1, 6, 7, armor)
+	_pixel_rect(image, 10, 5, 6, 2, trim)
+	_pixel_rect(image, 10, 9, 4, 3, Color("#151B2B"))
+	# Torso, plated chest and angular shoulder silhouette.
+	_pixel_rect(image, 5, 11, 14, 16, shadow)
+	_pixel_rect(image, 7, 12, 10, 13, armor)
+	_pixel_rect(image, 9, 14, 6, 7, Color("#151B2B"))
+	_pixel_rect(image, 10, 16, 4, 2, trim)
+	# Separate arms, elbow joints and gauntlets.
+	_pixel_rect(image, 2, 12, 5, 13, shadow)
+	_pixel_rect(image, 3, 14, 3, 9, armor)
+	_pixel_rect(image, 1, 23, 4, 8, Color("#151B2B"))
+	_pixel_rect(image, 17, 12, 5, 13, shadow)
+	_pixel_rect(image, 18, 14, 3, 9, armor)
+	_pixel_rect(image, 19, 23, 4, 8, Color("#151B2B"))
+	_pixel_rect(image, 2, 28, 3, 3, trim)
+	_pixel_rect(image, 19, 28, 3, 3, trim)
+	# Long split coat, exposed belt and leg gap.
+	_pixel_rect(image, 6, 24, 5, 14, shadow)
+	_pixel_rect(image, 7, 25, 3, 12, armor)
+	_pixel_rect(image, 13, 24, 5, 14, shadow)
+	_pixel_rect(image, 14, 25, 3, 12, Color("#151B2B"))
+	_pixel_rect(image, 8, 27, 8, 2, Color("#FFB800") if heavy else trim)
+	# Two long armored legs and independent boots.
+	_pixel_rect(image, 7, 35, 5, 9, shadow)
+	_pixel_rect(image, 8, 36, 3, 7, Color("#151B2B"))
+	_pixel_rect(image, 13, 35, 5, 9, shadow)
+	_pixel_rect(image, 14, 36, 3, 7, armor)
+	_pixel_rect(image, 6, 43, 7, 5, shadow)
+	_pixel_rect(image, 7, 44, 5, 3, armor)
+	_pixel_rect(image, 13, 43, 7, 5, shadow)
+	_pixel_rect(image, 14, 44, 5, 3, armor)
+	if heavy:
+		_pixel_rect(image, 2, 11, 6, 5, Color("#232D42"))
+		_pixel_rect(image, 16, 11, 6, 5, Color("#232D42"))
+		_pixel_rect(image, 8, 38, 3, 3, Color("#FF0055"))
+		_pixel_rect(image, 14, 38, 3, 3, Color("#FF0055"))
+	else:
+		_pixel_rect(image, 5, 2, 3, 5, Color("#2A153D"))
+		_pixel_rect(image, 18, 18, 4, 5, Color("#00F0FF"))
+		_pixel_rect(image, 19, 20, 2, 1, Color("#FFB800"))
+	return ImageTexture.create_from_image(image)
 
 func _build_sprite_textures() -> void:
 	for frame_index in range(4):
