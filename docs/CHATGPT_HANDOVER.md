@@ -1053,3 +1053,59 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 ## G. 下一聊天商業交接提示
 
 請先讀 `docs/NEXT_CHAT_PROMPT.md` 與 `docs/NEON_EDEN_MONETIZATION_PLAN.md`。最新決策：先 G1 可玩內容與玩家測試，商品 schema／mock payment 次之，ICP test ledger 再後，主網最後。絕不能先做 Play 版內 ICP 付款連結；Play／Direct build 要渠道隔離。所有價格與收入數字都是假設，不能宣稱已賺到錢。每個階段都需更新首頁、Progress、Master Prompt、UI spec、Worklog、Handover、NEXT_CHAT_PROMPT、圖解和下一聊天完整提示詞。
+
+
+---
+
+# H13. 2026-12-20 — 本機修改、原始碼保密與收益權益保護
+
+## 本次使用者提出的風險
+
+使用者指出玩家可以修改本機遊戲，可能繞過付費並影響收入。這是有效風險，已正式加入收益策略和新聊天提示詞。
+
+## 最新查核：GitHub 可見性
+
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- 查核日期：2026-12-20
+- GitHub API 回報 visibility：**Public**
+- 意味著訪客可以查看目前 repo 的公開程式碼和文件。
+- 建議正式商業化前改為 Private，但尚未執行，因為變更 repo visibility 需使用者明確同意。
+- GitHub 官方說明：改成 Private 不會把先前 public forks 變成 Private，也不會刪掉已下載 copies：https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+
+## 重要技術現實
+
+1. APK 發到玩家手機後，技術能力足夠的人可能反編譯、patch、重簽 APK、修改存檔或攔截本機驗證；沒有 100% 不可破解的 Android DRM。
+2. 把 GitHub repo 改成 Private 只能限制未來原始碼存取，不能阻止玩家修改已發佈 APK，也不會收回既有副本。
+3. 純離線客戶端無法同時做到「永遠完全離線」與「絕對不可繞過付費驗證」。設計要誠實取捨。
+4. 混淆、資產加密、簽章、完整性檢查可增加修改成本；不能宣稱百分之百防破解。
+
+## 決定採用的收益保護架構
+
+- 付費權益由後端／Canister 權威資料庫核定，絕不信任本機存檔旗標、APK 布林值或前端付款 callback。
+- Play build：purchase token 送安全後端驗證 Google Play Developer API；只有 PURCHASED 才發權益，PENDING 不發；後端處理退款、撤銷和重複通知。可評估 Play Integrity appIntegrity verdict。
+- Direct APK／ICP build：玩家自持錢包簽署，後端／Canister 核對 Ledger、收款方、金額、memo、block index 後發 entitlement；使用後端簽署的短期／可續期權益票據，App 只含驗簽公鑰，簽章私鑰不在 APK。
+- 已買斷的單機內容可離線；已驗證購買可快取權益票據並提供合理寬限期。票據過期時不刪存檔、不鎖免費核心遊戲，提示重新連線更新權益。
+- 線上世界、好友、公會、交易、排行榜、世界 Boss、賽季、伺服器任務結果由 Canister／後端作唯一權威；不相信本機金幣、戰利品、排名或付費旗標。
+- Release signing key、ICP 管理金鑰、Google service account 和所有 secret 放在受限的安全儲存／CI secrets，不進公開 repo 或 APK。
+- R8／資源混淆、資產包加密、App signature、Play Integrity 是分層防護，不是絕對保證。
+
+官方技術依據：
+- Google Play Billing purchase verification：https://developer.android.com/google/play/billing/security
+- Play Billing backend：https://developer.android.com/google/play/billing/backend
+- Play Integrity：https://developer.android.com/google/play/integrity/overview
+
+## 本階段文件狀態
+
+- `docs/NEON_EDEN_MONETIZATION_PLAN.md` 第 14 節新增本機修改威脅模型、Private repo、Play／ICP 權益核驗、離線票據、線上權威資料和反作弊分層。
+- `docs/NEXT_CHAT_PROMPT.md` 加入不可繞過付費權益的工程規則。
+- 待同步更新首頁、progress、Master Prompt、worklog 和商業 UI 規格。
+
+## 下一階段工程任務
+
+1. 保持目前免費離線核心內容，避免將每次啟動綁死在網路。
+2. 建立 ProductCatalog／OrderService／PurchaseVerifier／EntitlementService／AuditLog 的資料模型。
+3. 先用 mock purchases 測重複付款、退款、pending、取消、重放和離線票據過期。
+4. 對 Play 與 Direct APK 使用不同 purchase verifier，共享 entitlement authority。
+5. 線上經濟、排行榜、社交與世界 Boss 只讀寫後端權威狀態。
+6. 安全測試與付費商品法規確認完成前不啟用真錢付款。
+7. 私人 repo 的變更仍需使用者明確同意；不可擅自修改 visibility。
