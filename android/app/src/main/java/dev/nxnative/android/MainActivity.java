@@ -326,6 +326,14 @@ public final class MainActivity extends Activity {
         // PEANUTS end
         content.addView(dev.peanuts.ui.Library.homeHeader(Ui.header(this, Ui.badge(this, 44), AppBrand.title(), Prefs.buildId(), trailing)));   // the build identifier under the title (Prefs.buildId, the part of the overlay's build tag after the app's name), so a screenshot of Home names its build; Settings › About has the full tag   // PEANUTS: rebrand; homeHeader: the build line is no focus stop
         dev.peanuts.ui.BottomScreen.home(this, () -> page(true));   // PEANUTS: bottom screen (dev.peanuts.ui.BottomScreen)
+        if (AppBrand.isTank5()) {
+            Ui.add(content, Ui.section(this, "NEON EDEN · AFTERLIGHT"), Ui.SECTION_GAP);
+            LinearLayout rpg = settingsCard(content);
+            rpg.addView(new Ui.Setting(this, "🌆", "進入 NEON EDEN：霓虹伊甸",
+                    v -> startActivity(new Intent(this, NeonEdenActivity.class)))
+                    .value("原生 2D 探索原型 · 手動移動、NPC 互動、任務線索與戰鬥測試")
+                    .chevron(this).view);
+        }
         Ondevice.attach(this, content, content.getChildCount());   // a game being prepared and its progress (hidden when there is none)
         fixGap(content, Ui.GAP);
         gameBox = new LinearLayout(this);
