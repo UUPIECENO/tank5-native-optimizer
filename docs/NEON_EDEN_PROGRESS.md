@@ -1,6 +1,6 @@
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
-<badge>Godot CI #79：SUCCESS</badge>
+**Godot CI #79：SUCCESS**
 
 - CI run：[`50635445182`](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50635445182)
 - 驗證的程式 commit：`b8775f7683522510d72c2160b11487b1a17643be`
@@ -45,7 +45,7 @@ CI 所有步驟均成功：Godot 4.8 import、核心 smoke tests、Rainport runt
 - H42.3 戰鬥 artifact #`17369925782`： [下載真實遊戲截圖 ZIP](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634981683/artifacts/17369925782)，包含 640×360 原圖與 1280×720 nearest 預覽；artifact SHA-256 `5bb7ee64d302c9a19b9b530f01271f92dd74e75a8432e69bf21177db40d0e428`。
 - 已實際打開 1280×720 PNG 檢查：等角場地、玩家、兩種敵人、HP／能量／失控 HUD、敵人攻擊預告可見；這是可操作開發原型，不是最終美術驗收。
 - H42.4 目前程式 HEAD：`b8775f7683522510d72c2160b11487b1a17643be`。
-- CI #78 / run `50635414432` 是較早 commit `0c319c6f9cfce2b98f44251b2a7919e7c6c2322b` 的執行，當時仍 in_progress；它**不包含**後續 smoke test commit `b8775f7...`。必須查詢最新 Actions，確認有沒有為 HEAD 建立新 run；不可將 #78 當作 HEAD 驗證結果。
+- CI #79 / run `50635445182` 已成功，驗證程式 commit `b8775f7683522510d72c2160b11487b1a17643be`，包含 import、smoke tests、Rainport 與戰鬥 runtime 截圖；artifact #17369758097。CI #78 已取消，僅為歷史。
 
 ## 尚未完成／不可宣稱完成
 - Rainport 環境繪圖仍有大量舊色碼，尚未完成全場景 Palette Lock；目前只先鎖定角色／敵人 ImageTexture。
