@@ -1,0 +1,55 @@
+name: NEON EDEN Rainport Visual Capture
+
+on:
+  push:
+    branches:
+      - tank5/9400e-g720mc12-foundation
+    paths:
+      - "games/neon_eden_steam/**"
+      - ".github/workflows/neon-eden-rainport-visual.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install virtual display and software OpenGL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0
+
+      - name: Download official Godot 4.8 stable
+        run: |
+          curl -L --fail --retry 3 -o godot.zip https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+          ./Godot_v4.8-stable_linux.x86_64 --version
+
+      - name: Import project resources
+        run: |
+          ./Godot_v4.8-stable_linux.x86_64 --headless --editor --path games/neon_eden_steam --quit
+
+      - name: Capture real Rainport runtime frame
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          mkdir -p artifacts
+          xvfb-run -a ./Godot_v4.8-stable_linux.x86_64             --path games/neon_eden_steam             --rendering-method gl_compatibility             --rendering-driver opengl3             --resolution 1280x720             --script res://tests/capture_rainport_screenshot.gd --             "$GITHUB_WORKSPACE/artifacts/rainport-world.png"
+          test -s artifacts/rainport-world.png
+          file artifacts/rainport-world.png
+          sha256sum artifacts/rainport-world.png
+
+      - name: Upload Rainport screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEON-EDEN-Rainport-Visual-Capture
+          path: artifacts/rainport-world.png
+          if-no-files-found: error
+          retention-days: 30
