@@ -630,50 +630,45 @@ func _draw_backdrop() -> void:
 
 
 func _draw_stage() -> void:
-	for x in range(-5, 6):
-		for z in range(-5, 6):
+	# Rainport asphalt block paving: no glowing VR grid.
+	for x in range(-6, 7):
+		for z in range(-6, 7):
 			var center := _iso(Vector2(x, z))
-			var tile_color := Color("#151B2B") if (x + z) % 2 == 0 else Color("#232D42")
-			if (x * 7 + z * 11) % 11 == 0:
-				tile_color = Color("#0D3B4C")
-			var diamond := PackedVector2Array([
-				center + Vector2(ISO_X, 0.0),
-				center + Vector2(0.0, ISO_Y),
-				center - Vector2(ISO_X, 0.0),
-				center - Vector2(0.0, ISO_Y)
+			var tile := PackedVector2Array([
+				center + Vector2(ISO_X, 0.0), center + Vector2(0.0, ISO_Y),
+				center - Vector2(ISO_X, 0.0), center - Vector2(0.0, ISO_Y)
 			])
-			draw_colored_polygon(diamond, tile_color)
-			draw_polyline(PackedVector2Array([
-				diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]
-			]), Color("#0D3B4C"), 0.7)
-			if (x * 3 + z * 5) % 17 == 0:
-				draw_line(center + Vector2(-7.0, 1.0), center + Vector2(7.0, -1.0),
-					Color(0.24, 0.81, 0.82, 0.24), 1.0)
+			var base := Color("#151B2B") if (x + z) % 3 != 0 else Color("#0B0E17")
+			draw_colored_polygon(tile, base)
+			draw_line(tile[0], center + Vector2(0.0, 2.0),
+				Color("#232D42", 0.18), 0.8)
+			if (x * 7 + z * 3) % 5 == 0:
+				draw_line(center + Vector2(-11.0, 2.0), center + Vector2(-4.0, -1.0),
+					Color("#0B0E17", 0.72), 1.0)
 	_draw_platform_edges()
 	_draw_wet_surfaces()
-
+	_draw_street_props()
 
 func _draw_platform_edges() -> void:
 	var corners := PackedVector2Array([
 		_iso(Vector2(-5.0, -5.0)), _iso(Vector2(5.0, -5.0)),
 		_iso(Vector2(5.0, 5.0)), _iso(Vector2(-5.0, 5.0))
 	])
-	draw_polyline(PackedVector2Array([
-		corners[0], corners[1], corners[2], corners[3], corners[0]
-	]), Color("#00F0FF"), 2.0)
-	for point in corners:
-		draw_circle(point, 2.7, Color("#00F0FF"))
-
+	draw_polyline(corners, Color("#232D42", 0.65), 2.0, true)
 
 func _draw_wet_surfaces() -> void:
 	for puddle in [Vector2(-2.8, 2.8), Vector2(3.0, 2.8), Vector2(4.2, -3.0)]:
 		var center := _iso(puddle)
 		var ripple := 0.5 + 0.5 * sin(_time * 2.1 + puddle.x)
-		draw_colored_polygon(_iso_ellipse(center, 0.66, 0.28),
-			Color("#0D3B4C", 0.12 + ripple * 0.08))
-		draw_polyline(_iso_ellipse(center, 0.42 + ripple * 0.12, 0.16),
-			Color("#00F0FF", 0.36), 1.0)
-
+		draw_colored_polygon(_iso_ellipse(center, 0.72, 0.32), Color("#0B0E17", 0.96))
+		draw_colored_polygon(_iso_ellipse(center, 0.48, 0.18), Color("#151B2B", 0.92))
+		for stripe in range(3):
+			var width := 9.0 + float((stripe * 3) % 5)
+			var y := center.y - 2.0 + float(stripe * 2)
+			var offset := sin(_time * 1.4 + float(stripe)) * 2.0
+			draw_line(Vector2(center.x - width + offset, y),
+				Vector2(center.x + width + offset, y + 0.4),
+				Color("#00F0FF" if stripe % 2 == 0 else "#FF0055", 0.18 + ripple * 0.18), 1.0)
 
 func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 		top_color: Color, left_color: Color, right_color: Color) -> void:
@@ -740,6 +735,23 @@ func _draw_building_modules(base: Array, top: Array[Vector2], width: float,
 	draw_line(sign_pos + Vector2(-11.0, 0.0), sign_pos + Vector2(11.0, 0.0),
 		Color("#FF0055"), 1.0)
 	draw_circle(sign_pos + Vector2(18.0, 4.0), 2.0, Color("#FFB800"))
+
+
+func _draw_street_props() -> void:
+	var vending := _iso(Vector2(-4.1, 0.5))
+	draw_rect(Rect2(vending + Vector2(-10.0, -35.0), Vector2(20.0, 35.0)), Color("#0B0E17"))
+	draw_rect(Rect2(vending + Vector2(-8.0, -32.0), Vector2(16.0, 29.0)), Color("#151B2B"))
+	draw_rect(Rect2(vending + Vector2(-6.0, -28.0), Vector2(12.0, 10.0)), Color("#0D3B4C"))
+	for row in range(3):
+		draw_rect(Rect2(vending + Vector2(-5.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#00F0FF"))
+		draw_rect(Rect2(vending + Vector2(2.0, -14.0 + row * 5.0), Vector2(4.0, 3.0)), Color("#FFB800"))
+	_draw_iso_block(Vector2(4.2, 1.2), 0.85, 0.75, 0.65,
+		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
+	var vent := _iso(Vector2(-3.2, -1.6))
+	draw_rect(Rect2(vent + Vector2(-12.0, -4.0), Vector2(24.0, 7.0)), Color("#151B2B"))
+	for fin in range(4):
+		draw_line(vent + Vector2(-9.0 + fin * 6.0, -2.0),
+			vent + Vector2(-9.0 + fin * 6.0, 3.0), Color("#232D42"), 1.0)
 
 
 func _draw_telegraphs() -> void:
@@ -829,50 +841,40 @@ func _draw_player() -> void:
 	if _player_textures.is_empty():
 		return
 	var frame_index := posmod(floori(_time * 10.0), _player_textures.size())
-	var texture: Texture2D = _player_left_textures[frame_index] \
-		if _facing.x < -0.25 else _player_textures[frame_index]
+	var texture: Texture2D = _player_left_textures[frame_index] if _facing.x < -0.25 else _player_textures[frame_index]
 	var center := _iso(_player_pos)
-	var size := Vector2(42.0, 62.0)
-	var base := center - Vector2(size.x * 0.5, size.y - 4.0)
+	var size := Vector2(48.0, 96.0)
+	var base := center - Vector2(size.x * 0.5, size.y - 2.0)
 	draw_colored_polygon(_iso_ellipse(center + Vector2(0.0, 1.0), 0.58, 0.23),
 		Color(0.005, 0.015, 0.025, 0.65))
 	StackedPixelSprite.draw_stacked_texture(
 		self, texture, base - Vector2(1.5, 1.5), 3,
-		Vector2(1.0, 1.0), Color("#172532"), 0.80
+		Vector2(1.0, 1.0), Color("#151B2B"), 0.80
 	)
 	draw_texture_rect(texture, Rect2(base, size), false)
 	if _invulnerable > 0.0:
-		draw_arc(center - Vector2(0.0, 28.0), 31.0, 0.0, TAU, 40,
-			Color(0.4, 0.82, 1.0, 0.8), 1.5)
+		draw_arc(center - Vector2(0.0, 42.0), 31.0, 0.0, TAU, 40,
+			Color("#00F0FF", 0.55), 1.5)
 	if _overclock_time > 0.0:
-		draw_arc(center - Vector2(0.0, 28.0), 34.0, _time * 2.0, _time * 2.0 + 4.8,
-			36, Color("#ffad72"), 2.0)
+		draw_arc(center - Vector2(0.0, 42.0), 34.0, _time * 2.0, _time * 2.0 + 4.8,
+			36, Color("#FFB800"), 2.0)
 	if _berserk_time > 0.0:
-		draw_arc(center - Vector2(0.0, 28.0), 37.0, -_time * 4.0, -_time * 4.0 + 5.2,
-			36, Color("#ff4774"), 3.0)
-
+		draw_arc(center - Vector2(0.0, 42.0), 37.0, -_time * 4.0, -_time * 4.0 + 5.2,
+			36, Color("#FF0055"), 3.0)
 
 func _draw_enemy(index: int) -> void:
 	var enemy: Dictionary = _enemies[index]
-	var kind := String(enemy["kind"])
-	var texture := _enemy_textures[kind] as Texture2D
+	var texture := _enemy_textures[String(enemy["kind"])] as Texture2D
 	var center := _iso(Vector2(enemy["pos"]))
-	var size := Vector2(46.0, 48.0) if kind == "raider" else Vector2(50.0, 52.0)
+	var size := Vector2(48.0, 96.0)
 	var base := center - Vector2(size.x * 0.5, size.y - 2.0)
 	draw_colored_polygon(_iso_ellipse(center + Vector2(0.0, 2.0), 0.66, 0.26),
 		Color(0.005, 0.012, 0.02, 0.72))
-	var tint := Color("#fff0f4") if float(enemy["flash"]) > 0.0 else Color("#17212e")
+	var tint := Color("#FFB800") if float(enemy["flash"]) > 0.0 else Color("#151B2B")
 	StackedPixelSprite.draw_stacked_texture(
 		self, texture, base - Vector2(2.0, 1.0), 3, Vector2(1.0, 1.0), tint, 0.84
 	)
 	draw_texture_rect(texture, Rect2(base, size), false)
-	var title_y := center.y - size.y - 27.0
-	_draw_text(Vector2(center.x - 45.0, title_y), String(enemy["title"]), 10, Color("#ffd6e1"))
-	_draw_bar(Rect2(center.x - 25.0, title_y + 13.0, 50.0, 4.0),
-		float(enemy["hp"]) / float(enemy["max_hp"]), Color("#ff678d"), false)
-	_draw_bar(Rect2(center.x - 25.0, title_y + 19.0, 50.0, 2.5),
-		float(enemy["stagger"]) / 100.0, Color("#65e4d5"), false)
-
 
 func _draw_effects() -> void:
 	for effect in _effects:
