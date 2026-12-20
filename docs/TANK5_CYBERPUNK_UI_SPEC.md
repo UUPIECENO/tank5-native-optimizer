@@ -518,3 +518,33 @@ TANK5 Native Optimizer 是 **Android 手機端 Switch 原生遊戲執行與管�
 3. 建立完整 zh-TW／en App UI 字串資源；App 語言與 Switch 遊戲語言分離。
 4. 將狀態、下一步、錯誤解釋和救援呈現成 Cyberpunk Forge 資訊卡；不顯示虛構進度或效能數字。
 
+
+
+## 12. XCI 單檔匯入的實際 UI 缺口與實作要求
+
+### 12.1 底層能力與使用者入口必須分開
+
+- dev.peanuts.importer.Native 的 JNI 介面註解列出 NSP／XCI／NSZ／XCZ → .nup，並提供 probe、writeNup、extractExefs 等原生入口。
+- dev.peanuts.build.NspDirect 的 direct 路徑是建立在已準備好的 dump folder／nsp-direct.tsv manifest 上；不是一個已完成的單檔 Android 選檔頁。
+- 目前 MainActivity.addGame() 對使用者呈現的是資料夾、.nup 或 NSP Box .nsp 選項；Nup.extOf() 目前只識別 .nup 與 .nsp。
+
+**結論：** 原生層有 XCI 處理能力，但目前首頁單一 XCI 檔案匯入流程未完成。不得在 UI／README 對外宣稱使用者已可直接選一個 XCI 檔案完成匯入。
+
+### 12.2 XCI 匯入 Wizard 必須完成的工作
+
+1. 在「加入遊戲」新增明確的 XCI 選項，使用 Android Storage Access Framework，不要求新手先授予廣泛檔案權限。
+2. 顯示檔案名稱、大小、可讀性、來源位置；檢查可用空間和暫存空間，若資訊不可取得需清楚標示。
+3. 檢查使用者自己的 keys 是否可讀；App 不提供或下載 keys。
+4. 根據原生能力選擇 .nup 建置或 direct extraction；向新手只顯示「建立手機遊戲資料」或「直接讀取」等白話說明，技術細節可展開。
+5. 大型檔案處理需有真實階段、可計算時才顯示百分比、取消、重試與失敗原因。
+6. 任何暫存／複製必須先檢查空間，使用 .part 原子完成策略，取消或失敗清除暫存但絕不刪除使用者原始 XCI。
+7. 完成後加入遊戲庫，顯示下一步 Prepare／Play 狀態；相容性仍須逐款驗證。
+8. 在檔案來源為雲端串流、無法 random access 或 SAF 權限無法持續時，給出具體替代方式，不可靜默失敗。
+
+### 12.3 驗收標準
+
+- 從首頁可直接選擇一個合法 XCI 檔案，不需改副檔名或手動解壓。
+- 檢查 keys、空間與讀取權限後才開始處理。
+- 能辨識檔案、產生可管理的遊戲項目，且 Prepare／啟動路徑有清楚狀態。
+- 使用者取消或處理失敗時原始 XCI 保持完整；暫存資料有清理策略。
+- 以 TANK5 真機實測至少一個合法 XCI；另行驗證畫面、音訊、控制器、存檔與長時間穩定性。
