@@ -155,15 +155,20 @@ func _run_tests() -> void:
 	assert(combat_packed != null, "2D isometric combat lab scene must load")
 	var combat_instance := combat_packed.instantiate() as Node2D
 	assert(combat_instance != null, "combat lab must use a Node2D root")
+	get_root().add_child(combat_instance)
+	await process_frame
 	var combat_status: Dictionary = combat_instance.call("get_demo_status")
 	assert(String(combat_status["renderer"]) == "2D", "combat lab must use pure 2D rendering")
 	assert(String(combat_status["projection"]) == "isometric_pseudo_3d",
 		"combat lab must use isometric pseudo-3D projection")
 	assert(int(combat_status["stack_layers"]) >= 3, "combat lab uses sprite stacking")
+	assert(int(combat_status["active_enemies"]) == 2, "combat lab initializes both enemy archetypes")
 	assert(Array(combat_status["combat_features"]).has("telegraph")
+		and Array(combat_status["combat_features"]).has("precision_dodge")
 		and Array(combat_status["combat_features"]).has("berserk"),
-		"combat lab contains warning telegraphs and cyberpsychosis")
-	combat_instance.free()
+		"combat lab contains telegraphs, precision dodge and cyberpsychosis")
+	combat_instance.queue_free()
+	await process_frame
 
 	assert(state_node.save_game("user://neon_eden_smoke_test.cfg"), "save should succeed")
 	var reloaded = GameStateScript.new()
