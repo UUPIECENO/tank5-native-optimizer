@@ -65,7 +65,7 @@ G1-a 原始碼已有三位 NPC、季衡補給商店（有限庫存醫療包／�
 - [G1 工程盤點](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_ENGINEERING_AUDIT.md)
 - [run #30 完整原生 APK CI](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
 - [下一聊天完整交接提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
-- [H19 最新交接](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [H20 最新交接](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
 
 ## 最新交接入口｜新聊天請先讀這裡
 
@@ -80,7 +80,7 @@ G1-a 原始碼已有三位 NPC、季衡補給商店（有限庫存醫療包／�
 - [X＋ICP 自願支持模式](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md)
 - [真實遊戲圖片／截圖證據](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SCREENSHOT_LOG.md)
 [收益策略與 ICP 商業化報告](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_MONETIZATION_PLAN.md)
-- [最新 H19 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [最新 H20 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
 - [原創 2D 開放城市 RPG 詳細設計](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
 - [可驗證進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
 
