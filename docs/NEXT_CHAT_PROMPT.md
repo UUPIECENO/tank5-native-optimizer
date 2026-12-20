@@ -461,3 +461,31 @@ Global profile API／簽章驗證、派工 UI、派工素材展示、LocalSaveVa
 3. 設計攻城三階段與 Boss NPC 支援技能，不讓 NPC 自動一擊決定勝負。
 4. 建立權威 Global Guild／Faction membership、City Treasury、daily dividend snapshot／payout Canister；全陣營一 Principal 一份。
 5. 才接入中央隱藏區與反攻 UI、城市返城劇情、分紅通知和 CRED 錢包 UI。
+
+
+---
+
+# H31 接手覆蓋：遊戲視覺方向、六城特色職業與生活技能
+
+先讀本文件、NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md、NEON_EDEN_PROGRESS.md、CHATGPT_HANDOVER.md。H31 新增正式視覺與職業基準，commit ba9c4bb98d23f0c954c006f26ccd58ccae3ada46。
+
+## 使用者最新不可違反規則
+1. 創角只有肉身人類；沒有職業義肢與職業能力。
+2. 六城特色職業要經導師劇情與試煉轉職，轉職才開始義肢改造。
+3. 想轉成別城特色職業，必須親自偷渡到該城並完成特殊轉職任務。
+4. 隱藏職業神機錯亂者只能由未轉職、未改造的肉身人類，在中央 ZEROHEART 接取；已轉職者不可接。
+5. 神機錯亂者以過度義體改造換取極高戰力，累積神經失序與瘋狂風險；沿用既定死亡懲罰：戰鬥等級回 Lv.1、技能／階位／共鳴／過載歸零，每次最多隨機噴一件合格穿戴裝備。
+6. 六城職業、三技能樹、職業義肢、生活專長均已列在 H31 視覺職業規格。
+7. H30 城主 Boss 叛逃、中央科技隱藏區、六城全流亡後開啟神機錯亂者公會反攻、原城主 NPC 隨軍攻打、成功後返城恢復 Boss／城主身分、全體合資格神機錯亂者平均分配淨 CRED 的規則維持不變。
+
+## H31 文件
+- docs/NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md
+
+## 下一步工程任務
+1. 先核對目前 branch HEAD 與 H30/H31 Actions；不得將舊 CI 成功誤報成新 commit 驗證。
+2. 盤點 NeonEdenCanvas、NeonEdenActivity、現有素材與 H29 派工 UI，保留既有功能。
+3. 將 H31 視覺規格轉為實際可用的 tilemap／sprite sheet／動畫資產規格，先完成雨港 G1-b 一個可玩垂直切片。
+4. 做出角色肉身→第一次轉職→義肢外觀改造的真實 UI 與遊戲流程；跨城偷渡和隱藏職業先以任務狀態機測試。
+5. 不要先做六套空殼職業畫面；先完成一個職業完整可玩的戰鬥、技能、互動與生活技能。
+6. 概念圖必須標示「概念設計／非實機畫面」；只有 Emulator／真機 capture 才能列為遊戲截圖。
+7. 同步 README、Progress、Handover、Next prompt、Worklog；列明真實 commit、測試結果、APK artifact 與未完成項目。
