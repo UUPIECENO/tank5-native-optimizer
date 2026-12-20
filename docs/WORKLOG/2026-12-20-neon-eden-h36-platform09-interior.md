@@ -90,3 +90,13 @@
 - CI 再次確認 `Platform09InteriorPuzzleJvmTest: PASS`、APK v2 signature verified、16 個 ARM64 native libraries 的 PT_LOAD alignment 全部 `0x4000`，package/version/ABI 核對成功。
 - Android validation #506 / ID `50619130842` 因 concurrency cancel-in-progress 在 SDK 階段取消，不是測試失敗。Full Native #111 已完成主要完整驗證。
 - 沒有 Android Emulator／adb，也沒有 8849 TANK 5 實機畫面／手把驗收；不可宣稱遊戲已在真機完整跑通。
+
+
+## H36.3 使用者實際畫面驗收失敗（2026-12-20）
+
+- 使用者安裝 H36.2 APK 後回傳實際 1080×498 遊戲畫面。人物為簡單圓形／長方形，背景只有深色底、雨線與水平線，沒有高細節城市環境和正式角色 sprite。
+- 使用者明確表達不接受目前美術與內容。此截圖被記錄為品質驗收失敗，不能作為概念藝術或合格遊戲畫面。
+- 承認先前把 Debug 技術原型描述成完整可玩遊戲是不準確的。CI 的編譯和 JVM 測試成功不等同實際遊戲品質通過。
+- 新增 `docs/NEON_EDEN_H36_VISUAL_ACCEPTANCE_FAILURE.md`，列出不合格原因和重新驗收條件；`docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md` 加入高細節純 2D 像素街區、正式角色 sprite、完整環境及場景遮擋的硬性門檻。
+- README、Progress、Next Chat Prompt、Handover、Screenshot Log、UI Spec 及 main README 已更新 H36.3，將 H36.2 降級標示為「Android 操作骨架／規則驗證技術原型」，不再作為完成遊戲交付。
+- 下一階段停止只擴充資料模型的進度展示；優先交付一個真正有細節的雨港街區和正式玩家／NPC sprite，並在真實 APK 畫面驗收後再擴展。
