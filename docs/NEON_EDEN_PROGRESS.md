@@ -1,3 +1,35 @@
+# H42.8｜角色比例、HUD、雨港主街、HDR 靜態快取驗證（2026-12-20）
+
+**Godot CI #125 / Run 50640170514：SUCCESS**  
+Source commit：91b52165321ba75dbbc8221725650ef2ab4d2b07  
+驗證內容：Godot 4.8 Import、Smoke Test、正式 Rainport runtime、純 2D 等角戰鬥 runtime、主街 runtime screenshot 與 artifacts 上傳全部成功。
+
+## 本輪交付
+- 人物／敵人 24×48 邏輯矩陣，48×96 ImageTexture，成人修長比例、人形敵人剪影。
+- 戰鬥 HUD 刪除左右大面板與底部按鍵說明；CanvasLayer 僅保留左上 HP／Energy 細條和敵人細資訊。
+- 正式 Rainport 刪除地點／等級／線索／資源大面板；CanvasLayer 僅保留 HP 細條和互動訊息，舊存檔 schema 3 遷移補 hp=100。
+- 新增獨立 Rainport 主街場景，含熱湯攤、診所、資料終端、玩家＋兩位 NPC、貨箱、販賣機、通風口。
+- 64×32 等角地磚、暗瀝青、FastNoiseLite 水窪、倒影 Shader、三層雨粒子、蒸氣、PointLight2D、WorldEnvironment Glow。
+- 靜態街景在 _ready 烘焙為 RGBAH ImageTexture；runtime capture 確認 RAINPORT_STATIC_BACKGROUND_CACHE_OK。
+- Mobile/Vulkan/HDR2D；三套 PNG 擷取程式使用 RGBA8 + linear_to_srgb，避免 HDR 線性紋理轉 PNG 偏暗。
+
+## 最新實際畫面
+- 主街 #17371104609：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371104609
+- 戰鬥 #17371293846：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371293846
+- 正式 Rainport #17371244890：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371244890
+- 三份均為 1280×720 原圖＋2560×1440 2×預覽。
+- PNG SHA256 和 artifact digest 詳見 docs/NEON_EDEN_SCREENSHOT_LOG.md。
+
+## 尚未通過的驗收
+- 使用者最終美術驗收仍待確認。
+- Android 實機 60 FPS 未量測。
+- 正式 Rainport 舊場景尚需完整 Palette Lock 色碼稽核。
+- 完整八方向角色動畫、武器／晶片／Boss／處決仍待開發。
+
+下一步：查最新 HEAD/CI → 打開最新 PNG → 精修主街密度及地面反射 → 正式 Rainport palette audit → 角色方向／戰鬥內容 → Android profile。
+
+---
+
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
 **Godot CI #79：SUCCESS**
