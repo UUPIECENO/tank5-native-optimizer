@@ -22,7 +22,7 @@
 | 完整主支線、多解法和城市後果 | 尚未完成 | 只有早期原型線索和一條短支線 |
 | 正式敵人 AI／Boss | 尚未完成 | 目前為簡易巡邏機械原型 |
 | 正式物品 ID／背包資料庫 | 尚未完成 | 目前是簡易 CRED／物資數量 |
-| 六城／Boss／攻城／城主財政 | 只有設計規格 | 未接入遊戲 |
+| 六城原城主流亡／反攻／返城／均分 | H30 Java 領域模型與 JVM 測試已新增；Actions 待驗證 | CityLordExileProgression；多人伺服器／Boss AI／Canister／UI 未完成 |
 | Bio-Trace 怪物卡／Boss 卡 | 只有設計規格 | 未接入裝備系統 |
 | 行商師完整職業／劇情轉職 | 只有設計規格 | 季衡目前是簡易補給 NPC |
 | 六城 CRED 轉蛋／衣櫃／+1～+12 強化 | 只有設計規格 | 未接入 Canvas |
@@ -258,3 +258,24 @@ ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售�
 - [Debug signing 與本機存檔安全說明](TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)。Run #30 舊 APK 憑證 SHA-256 為 `572d931622595501dce7fb0dc717aebbe4a59eeddfac87d1c17fd2f20c36e56e`；H29 Run #63 APK 憑證 SHA-256 為 `c9e4116cef8fe821a8358467f42c96e4721e296dafa97588b4e4f1538196d4a9`，已確認不同。
 - 若裝置已安裝 Run #30／其他簽章的同 package，Android 可能拒絕覆蓋安裝。**不要解除安裝或清除資料**；H29 Keystore 加密存檔尚無跨安裝匯出／還原功能。
 - H29 APK 是 Debug build；固定 Release signing key 和 GitHub Secrets 尚未配置。
+
+
+---
+
+# H30：六城原城主隨軍反攻與全陣營 CRED 均分（規則模型新增，CI 待驗證）
+
+完整循環：六城原城主 Boss NPC 首次被攻陷後逃到 ZEROHEART，提供城市科技並開中央隱藏區；六位全部流亡後，神機錯亂者公會反攻模式才解鎖；反攻時原城主 Boss NPC 以友軍身分親自上戰場；成功後原城主回城恢復 Boss／城主身份；奪回城市的淨 CRED 由全體合資格神機錯亂者帳號平均分配。
+
+| 新增規則模型 | 驗證狀態 |
+|---|---|
+| 六城流亡計數與六城門檻 | JVM 測試已寫，H30 Actions 待完成 |
+| 反攻必須是 GLITCHED 陣營公會 | JVM 測試已寫，H30 Actions 待完成 |
+| 原城主 Boss NPC 出現在反攻戰場並站在神機錯亂者側 | JVM 測試已寫，H30 Actions 待完成 |
+| 反攻失敗撤回 ZEROHEART | JVM 測試已寫，H30 Actions 待完成 |
+| 反攻成功原城主返城恢復 Boss／城主身分 | JVM 測試已寫，H30 Actions 待完成 |
+| 全體神機錯亂者均分淨 CRED，不按公會加權 | JVM 測試已寫，H30 Actions 待完成 |
+| payout ID 冪等、餘額結轉、資格快照防重播 | JVM 測試已寫，H30 Actions 待完成 |
+
+尚未實作：真實多人攻城、Boss 戰鬥 AI／動作、世界公會與陣營身分、會員資格 snapshot Canister、城市 Treasury／Dividend Canister、城市分紅 UI。不可假裝已上線。本地存檔不會產生城主返城或陣營分紅事件。
+
+[H30 完整規格](NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md) · [H30 工作紀錄](WORKLOG/2026-12-20-neon-eden-h30-city-lord-return-revolt.md)

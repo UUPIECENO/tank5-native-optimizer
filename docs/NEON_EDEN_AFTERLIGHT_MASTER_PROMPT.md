@@ -374,3 +374,7 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 
 
 [H29 Debug 簽章與本機存檔安全](TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)；Run #30 與 Run #63 APK 的 signer 憑證不同，若手機已有舊測試版，不得直接解除安裝或清除資料。固定 Release key 尚未配置。
+
+
+## H30 城主流亡／反攻／返城／全陣營均分覆蓋
+使用者已指定：六城原城主為原有 Boss NPC；首次失敗流亡中央城並強化 ZEROHEART、開隱藏區；六位全叛逃才開神機錯亂者公會反攻；反攻時原城主 Boss NPC 在戰場與神機錯亂者並肩攻打；成功後同一 NPC 回城恢復城市 Boss／城主；奪回城的淨 CRED 由全體合資格神機錯亂者帳號平均分享，不限勝利公會。失敗則原城主撤回 ZEROHEART。詳見 [H30 規格](NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md)。H30 Java domain model／JVM tests 已加入，CI 待核驗；多人 AI／公會／Canister／分紅 UI 未完成。

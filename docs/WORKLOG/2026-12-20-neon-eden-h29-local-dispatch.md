@@ -56,3 +56,6 @@ CI → Emulator／PNG → Global profile API／Canister integration → 職業�
 - APK：`dev.nxnative.android.tank5` / 0.1.2 / versionCode 100200 / arm64-v8a / 142,143,026 bytes。
 - #62 的單一 `resourceDisplayName` 方法引用錯誤已修正為 `dispatchResourceName`，#63 重新完整建置成功。
 - Emulator PNG 與 TANK5 真機驗收仍未完成。
+
+
+H30 新階段細節請見 `WORKLOG/2026-12-20-neon-eden-h30-city-lord-return-revolt.md`；該檔案記錄六城 Boss 流亡、隨軍反攻、返城和全陣營均分規則。

@@ -351,3 +351,17 @@ G1 後續加入職業導師與行商師的第一段劇情，再加怪物刻印�
 - 全球等級逐段提高本地 24 小時派工收益 20／22／24／26／28 Local CRED，普通材料加成最高 +4；全帳號一天仍只結算一輪。
 
 本地經濟不連接全球貨幣。所有本地 CRED、素材、裝備和故事進度都無法上鏈、兌 ICP、進全球市場或建立 World CRED。
+
+
+---
+
+## H30：六城城主流亡與神機錯亂者反攻（Java domain model 已新增）
+
+- 六城 Boss NPC 即原城主；第一次被攻陷後逃往 ZEROHEART，移植城市科技並開啟對應中央城隱藏區。
+- 六位城主全部流亡後，才解鎖神機錯亂者公會反攻模式。
+- 每場反攻由原城主 Boss NPC 親自加入神機錯亂者攻擊方；仍是 NPC Boss，不是玩家控制寵物。
+- 反攻失敗，原城主撤回中央城；成功，原城主回到本城恢復 Boss／城主 NPC 身分。隱藏區與歷史科技移植紀錄保留；被奪回城市的技術不再強化 ZEROHEART 下一場終局戰。
+- 奪回城市的可分配淨 CRED 由全體合資格神機錯亂者 Principal／帳號均分，與參戰／勝利公會無關；營運成本與公共準備金先扣，整數餘額結轉，不可兌換 ICP 或提領。
+- 新增 `CityLordExileProgression` 與 `CityLordExileProgressionJvmTest`；這是領域規則模型，線上公會、Boss AI、多人大世界、Canister、UI 尚未完成。
+
+詳見 [H30 城主返城與陣營反攻規格](NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md)。

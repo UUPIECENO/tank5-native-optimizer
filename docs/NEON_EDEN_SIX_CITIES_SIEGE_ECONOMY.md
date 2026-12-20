@@ -328,3 +328,17 @@ ICP 收款首版逐筆 wallet-signed transfer，由 Canister／後端核對 ledg
 隱藏轉職 Contract Zero：新角色由六城出生地出發且未完成一般職業轉職，手動探索到 Boss 核心找到無標記委託並完成試煉。不得用付費跳過。
 
 ICP 商品銷售的收款路線以 [合規營收方案](NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md) 為準；不可偽裝捐款、改名儲值或規避監管。
+
+
+---
+
+## H30：城主 Boss 流亡、隨軍反攻、返城與全陣營均分（Java rules model 已新增；Actions 待驗證）
+
+六城原城主即六位原有城市 Boss NPC。首次被公會攻陷後，原城主 Boss NPC 不會死亡，而是逃往中央城 ZEROHEART，將城市獨有科技模組移植給 ZEROHEART，並開啟該城對應中央城隱藏區。六位城主全部流亡後，才永久解鎖神機錯亂者陣營公會反攻模式。
+
+神機錯亂者公會攻打流亡城時，該城原城主 Boss NPC 親自出現在戰場，站在神機錯亂者攻擊方，使用自己的 Boss 技能協助攻城，但仍是 NPC、不能被玩家控制，也不能作為友軍掉落來源。反攻失敗時，原城主撤回 ZEROHEART；成功時，同一位原城主回到自己的城市，恢復原本城市 Boss／城主 NPC 身分。中央城隱藏區與科技移植歷史不會被回收；城市奪回後該科技不再強化 ZEROHEART 的下一場終局戰。
+
+### 全陣營城市淨收益分配
+城市奪回並恢復營運後，先扣除城市營運成本與公共準備金，再將可分配淨 CRED 交給全球資格快照中的全體神機錯亂者帳號平均分配。每個 Principal／帳號只算一份，勝利公會、會長、參戰玩家沒有額外倍數。整數餘額結轉下一期，唯一 payout ID 冪等，沒有 ICP／現金兌換或提領。
+
+實作：`CityLordExileProgression.java` 與 `CityLordExileProgressionJvmTest.java`；詳細狀態機、分配例子及尚未完成的線上服務見 [城主返城與陣營反攻規格](NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md)。GitHub Actions 新提交結果待完成；多人攻城或分紅尚未上線。

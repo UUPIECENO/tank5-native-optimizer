@@ -1785,3 +1785,19 @@ H25 完成世界、遊戲規則、收入方案與交接文件更新；沒有新�
 - [Debug signing 與本機存檔安全說明](TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)。Run #30 舊 APK 憑證 SHA-256 為 `572d931622595501dce7fb0dc717aebbe4a59eeddfac87d1c17fd2f20c36e56e`；H29 Run #63 APK 憑證 SHA-256 為 `c9e4116cef8fe821a8358467f42c96e4721e296dafa97588b4e4f1538196d4a9`，已確認不同。
 - 若裝置已安裝 Run #30／其他簽章的同 package，Android 可能拒絕覆蓋安裝。**不要解除安裝或清除資料**；H29 Keystore 加密存檔尚無跨安裝匯出／還原功能。
 - H29 APK 是 Debug build；固定 Release signing key 和 GitHub Secrets 尚未配置。
+
+
+---
+
+# H30 交接 — 六城城主 Boss 流亡、隨軍反攻、返城與全陣營均分
+
+本階段規格與原始碼：
+- `CityLordExileProgression.java`：六城首次流亡、六位全流亡後開公會反攻、原城主 Boss NPC 加入神機錯亂者攻擊方、反攻失敗撤回、成功返城恢復 Boss／城主身分、全陣營 CRED 淨收益平均分配。
+- `CityLordExileProgressionJvmTest.java`：測試六城門檻、Guild faction guard、NPC ally、failed siege retreat、successful return、faction-wide dividend equal share、carry remainder、idempotency、stale／cross-world events。
+- 新增完整規格：[NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md](NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md)。
+
+使用者確定流程：六城原城主 Boss 首次被攻陷後逃到中央城 ZEROHEART，移植科技並開隱藏區；六位全流亡才開神機錯亂者公會反攻；反攻時原城主 Boss NPC 與神機錯亂者並肩作戰；成功後同一原城主回城恢復 Boss／城主身分；失敗則撤回中央城；奪回城市的淨 CRED 由全體合資格神機錯亂者帳號平均分配，不限參戰公會。
+
+技術狀態：H30 Java domain model + JVM test 已提交並觸發 Full Native CI。該測試尚未確認最終成功；多人攻城、Boss AI、Guild/Principal 服務、Canister、Treasury／Dividend 與 UI 都尚未實作。CRED 是遊戲內貨幣，不是 ICP 或現金，不可提領。
+
+下一步先驗證 H30 CI，再建立原城主 Boss ally battle profile、攻城流程事件，以及全球會員快照與分紅 Canister。

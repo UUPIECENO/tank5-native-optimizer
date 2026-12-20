@@ -142,3 +142,12 @@
 - APK：`dev.nxnative.android.tank5` / 0.1.2 / versionCode 100200 / arm64-v8a / 142,143,026 bytes。
 - #62 的單一 `resourceDisplayName` 方法引用錯誤已修正為 `dispatchResourceName`，#63 重新完整建置成功。
 - Emulator PNG 與 TANK5 真機驗收仍未完成。
+
+
+---
+
+## H30 城主反攻：尚無運行畫面
+
+- H30 新增 Java 領域規則和 JVM 測試，尚未新增 Android Canvas 視覺介面或多人攻城場景。
+- 目前沒有六城 Boss 隨軍反攻的 Android PNG、模擬器畫面或真機畫面。
+- 後續 UI／場景原型只能在實際 App 執行並截圖後列為遊戲畫面；概念 SVG／示意圖需清楚標示。

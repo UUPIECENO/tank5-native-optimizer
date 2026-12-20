@@ -503,3 +503,11 @@ H28 已新增 LocalProgressionBenefits Java domain model、更新 LocalIdleEcono
 - [Debug signing 與本機存檔安全說明](TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)。Run #30 舊 APK 憑證 SHA-256 為 `572d931622595501dce7fb0dc717aebbe4a59eeddfac87d1c17fd2f20c36e56e`；H29 Run #63 APK 憑證 SHA-256 為 `c9e4116cef8fe821a8358467f42c96e4721e296dafa97588b4e4f1538196d4a9`，已確認不同。
 - 若裝置已安裝 Run #30／其他簽章的同 package，Android 可能拒絕覆蓋安裝。**不要解除安裝或清除資料**；H29 Keystore 加密存檔尚無跨安裝匯出／還原功能。
 - H29 APK 是 Debug build；固定 Release signing key 和 GitHub Secrets 尚未配置。
+
+
+## H30：六城城主 Boss 返城與神機錯亂者反攻
+
+- [H30 城主流亡、隨軍反攻、返城與全陣營均分規格](docs/NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md)
+- [H30 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h30-city-lord-return-revolt.md)
+
+六城原城主 Boss 首次被攻陷後流亡中央城、移植技術並開隱藏區；六位全流亡後解鎖神機錯亂者公會反攻，原城主 Boss NPC 親自隨軍攻城。成功後同一 Boss NPC 回城恢復城主身分；城市淨 CRED 由全體合資格神機錯亂者帳號均分。H30 目前是 Java rules/test，Actions 待驗證，並非已上線多人攻城。
