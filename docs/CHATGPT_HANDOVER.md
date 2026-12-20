@@ -1607,3 +1607,51 @@ H24 是規格與交接文件階段。**沒有建立官網、沒有部署 Caniste
 6. 真實收 ICP 前確認《虛擬資產服務法》最新施行狀態、台灣網路遊戲契約、消費者退款與 Google Play 分流。
 
 **H24 結論：住宅和 ICP 收入成為正式產品方向，但目前只有設計和文件，沒有真實收款或房屋功能。**
+
+
+---
+
+# H25. 2026-12-20 — 交界廢都、動態安全區、第七份無主委託與 ICP 合規營收
+
+## 使用者最新世界規則
+- 神機錯亂者住宅不屬六城領土，位於六城之間的中央中立城市。
+- 中央城市名稱：交界廢都 Eclipse Junction。
+- 中央城唯一安全區是回火廢場；主線大 Boss 重組／重生期間開啟安全。Boss 被六城勢力擊殺後安全解除，中央城全面 PvP；下一輪 Boss 重組重新開啟安全。
+- 房屋、住宅內部、店舖和道路都不是安全區；購屋不能免戰或防噴裝。
+- 隱藏職業要求從六城出生地保持未完成一般職業轉職，親自手動直闖大 Boss 核心，找到無標記的「第七份無主委託 Contract Zero」並完成試煉。
+
+## H25 原創世界命名
+- 中央主線 Boss：原初機神・零心 The First Engine: ZEROHEART。
+- 神機錯亂專屬住宅：失序居留帶 The Unmoored Quarter；先完成 Contract Zero 取得身份，再以帳號權益購買。
+- 「神機錯亂者」是最新官方職業稱呼；舊文件的「零界行者」只是早期暫名，程式／UI 不可混用。
+- 中央城唯一動態安全區：回火廢場。住宅不是安全區。
+
+## ICP 收益合規方案
+- 明確拒絕以改名儲值、捐款偽裝商品、境外網站、人頭錢包、拆單或代收方式規避法律。
+- 早期預設路線：官網透過合規法幣支付銷售住宅／角色服務；營運者完成履約、費用與稅務後，以自身資金透過當時合法可用的合規虛擬資產服務商買入 ICP，轉入營運者自有 treasury wallet。
+- 玩家商品直接 ICP 付款，只在台灣律師書面判斷實際流程的法規分類、必要資格及平台規範後才啟用。
+- 首版不做玩家 ICP 預存、代管、交換或提款。
+- 無對價自願 ICP 支持可獨立列出，不附帶住宅、角色、道具、CRED 或任何遊戲權益，不能用捐款包裝商品銷售。
+- Google Play 版遵守 Play Billing；Direct APK／官網付款分流，不能用外部網站規避 Play policy。
+- 台灣《虛擬資產服務法》於 2026-07-22 公布，法規資料庫當前標示施行日由行政院另定；行政院 2026-12-18 表示預計 2027 Q1 上路。正式施行日期仍要以後續行政院公告為準。
+
+## H25 新增文件
+- docs/NEON_EDEN_ECLIPSE_JUNCTION_NEUTRAL_CITY.md
+- docs/NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md
+- assets/neon-eden-eclipse-junction-state.svg
+- docs/WORKLOG/2026-12-20-neon-eden-h25-neutral-city-compliance.md
+
+同步更新：docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md、docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md、docs/NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md、docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md、docs/NEXT_CHAT_PROMPT.md、docs/NEON_EDEN_PROGRESS.md、docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md、docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md、docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md、docs/TANK5_CYBERPUNK_UI_SPEC.md、docs/NEON_EDEN_SCREENSHOT_LOG.md。
+
+## H25 實作狀態
+H25 完成世界、遊戲規則、收入方案與交接文件更新；沒有新增 Android gameplay source、官網程式、ICP Canister、真實付款、APK 或新實機截圖。交界廢都、Boss state machine、Contract Zero、神機錯亂住宅、ICP 付款均未實作。
+
+## 下階段工程順序
+1. 建立 central city world map／zone flags／Boss cycle state machine 型別與單元測試。
+2. 加入回火廢場唯一安全區的權威狀態轉換與客戶端視覺警示。
+3. 建立 Contract Zero 任務狀態機和六城不同出生線索；要求未轉職狀態、手動探索與 Boss 核心觸發。
+4. 建立神機錯亂角色 state 與每次死亡最多噴一件穿戴裝備的伺服器權威流程。
+5. ICP canonical asset ledger 先本機／local replica 測試；官網先做 mock UI，不接主網資金。
+6. 收款前取得台灣律師書面意見並完成消費者契約、退款、稅務、Play／Direct APK 分流。
+
+**H25 結論：中央中立城成為六城以外的 PvP／主線 Boss 核心；神機錯亂者住宅在中央城且不提供安全；ICP 收益改為合法可持續路線，不使用規避監管的包裝。**
