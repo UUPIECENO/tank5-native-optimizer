@@ -1,3 +1,5 @@
+**戰鬥設計必讀：** [NEON_EDEN_COMBAT_DESIGN.md](NEON_EDEN_COMBAT_DESIGN.md)。它是目前純 2D 偽 3D 戰鬥的完整設計依據。
+
 # H42.1｜NEON EDEN 戰鬥方向重整：純 2D 偽 3D 等角動作戰鬥（2026-12-20）
 
 ## 這次做了什麼
