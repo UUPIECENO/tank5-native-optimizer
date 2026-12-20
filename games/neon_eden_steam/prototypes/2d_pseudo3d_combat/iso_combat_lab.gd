@@ -170,14 +170,68 @@ func _update_high_resolution_hud() -> void:
 	_hud_overlay.call("set_combat_data", _hp / 100.0, _energy / 100.0, labels)
 
 
-func _create_font() -> Font:
-	var system_font := SystemFont.new()
-	system_font.font_names = PackedStringArray([
-		"Microsoft JhengHei", "Noto Sans CJK TC", "PingFang TC",
-		"Microsoft YaHei", "Arial"
-	])
-	return system_font
+func _build_sprite_textures() -> void:
+	for frame_index in range(4):
+		var texture := PixelCharacterAtlas.build_texture("player", float(frame_index), PLAYER_PALETTE)
+		if texture == null:
+			continue
+		_player_textures.append(texture)
+		var left_image := texture.get_image()
+		left_image.flip_x()
+		_player_left_textures.append(ImageTexture.create_from_image(left_image))
+	_enemy_textures["raider"] = _build_humanoid_enemy_texture(false)
+	_enemy_textures["sentinel"] = _build_humanoid_enemy_texture(true)
 
+
+func _pixel_rect(image: Image, x: int, y: int, width: int, height: int, tint: Color) -> void:
+	image.fill_rect(Rect2i(x * 2, y * 2, width * 2, height * 2), tint)
+
+
+func _build_humanoid_enemy_texture(heavy: bool) -> Texture2D:
+	var image := Image.create(48, 96, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var armor := Color("#232D42") if heavy else Color("#2A153D")
+	var shadow := Color("#0B0E17")
+	var trim := Color("#FF0055") if heavy else Color("#00F0FF")
+	_pixel_rect(image, 7, 0, 10, 10, shadow)
+	_pixel_rect(image, 9, 1, 6, 7, armor)
+	_pixel_rect(image, 10, 5, 6, 2, trim)
+	_pixel_rect(image, 10, 9, 4, 3, Color("#151B2B"))
+	_pixel_rect(image, 5, 11, 14, 16, shadow)
+	_pixel_rect(image, 7, 12, 10, 13, armor)
+	_pixel_rect(image, 9, 14, 6, 7, Color("#151B2B"))
+	_pixel_rect(image, 10, 16, 4, 2, trim)
+	_pixel_rect(image, 2, 12, 5, 13, shadow)
+	_pixel_rect(image, 3, 14, 3, 9, armor)
+	_pixel_rect(image, 1, 23, 4, 8, Color("#151B2B"))
+	_pixel_rect(image, 17, 12, 5, 13, shadow)
+	_pixel_rect(image, 18, 14, 3, 9, armor)
+	_pixel_rect(image, 19, 23, 4, 8, Color("#151B2B"))
+	_pixel_rect(image, 2, 28, 3, 3, trim)
+	_pixel_rect(image, 19, 28, 3, 3, trim)
+	_pixel_rect(image, 6, 24, 5, 14, shadow)
+	_pixel_rect(image, 7, 25, 3, 12, armor)
+	_pixel_rect(image, 13, 24, 5, 14, shadow)
+	_pixel_rect(image, 14, 25, 3, 12, Color("#151B2B"))
+	_pixel_rect(image, 8, 27, 8, 2, Color("#FFB800") if heavy else trim)
+	_pixel_rect(image, 7, 35, 5, 9, shadow)
+	_pixel_rect(image, 8, 36, 3, 7, Color("#151B2B"))
+	_pixel_rect(image, 13, 35, 5, 9, shadow)
+	_pixel_rect(image, 14, 36, 3, 7, armor)
+	_pixel_rect(image, 6, 43, 7, 5, shadow)
+	_pixel_rect(image, 7, 44, 5, 3, armor)
+	_pixel_rect(image, 13, 43, 7, 5, shadow)
+	_pixel_rect(image, 14, 44, 5, 3, armor)
+	if heavy:
+		_pixel_rect(image, 2, 11, 6, 5, Color("#232D42"))
+		_pixel_rect(image, 16, 11, 6, 5, Color("#232D42"))
+		_pixel_rect(image, 8, 38, 3, 3, Color("#FF0055"))
+		_pixel_rect(image, 14, 38, 3, 3, Color("#FF0055"))
+	else:
+		_pixel_rect(image, 5, 2, 3, 5, Color("#2A153D"))
+		_pixel_rect(image, 18, 18, 4, 5, Color("#00F0FF"))
+		_pixel_rect(image, 19, 20, 2, 1, Color("#FFB800"))
+	return ImageTexture.create_from_image(image)
 
 func _build_sprite_textures() -> void:
 	for frame_index in range(4):
