@@ -1,3 +1,14 @@
+## H35：Rainport 第一章源碼進度與證據界線（2026-12-20）
+- 已提交 Canvas 程式：極簡 HUD、主選單、外接控制器偵測、釣魚點、三種主線證據來源、第 09 號月台及四種結局選單。
+- 任務狀態 model 和 JVM test 已建立並納入 Android workflow。
+- **CI 尚未完成**：Full Native #95（50615919199）in_progress，停在 .NET SDK setup；validation #429（50615919169）in_progress，停在 checkout（最後查詢快照，接手需重查）。
+- 尚無本次版本 Emulator 實際 PNG／影片；尚無 TANK5 真機畫面。不得把任何概念稿當成遊戲實際截圖。
+- Canvas 畫面仍含幾何人物與場景佔位畫法；正式高精度 2D sprite／tilemap／動畫尚未完成。
+- 下一次實機取證要截：探索 HUD、港邊釣魚、診所／商人／終端線索、第 09 號月台和四種結局、重開遊戲後任務狀態。
+
+
+---
+
 # H34.2 CI 失敗根因與修正（2026-12-20）
 
 - Full Native run #83（ID `50614475295`）最終 `failure`；失敗發生在 `Validate TANK 5 hardware and NEON EDEN world rules` 的 `CityLordExileProgressionJvmTest`，沒有進入原生 Prepare／Gradle APK build。
