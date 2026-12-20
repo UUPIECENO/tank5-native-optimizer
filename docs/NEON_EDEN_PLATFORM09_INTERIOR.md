@@ -1,4 +1,4 @@
-> **最新 CI（2026-12-20）：** Full Native #110 / ID `50618158235` 已完整 success；APK artifact #17362907938（App 0.1.2）已上傳，`Platform09InteriorPuzzleJvmTest` PASS、APK v2 簽章有效，16 個 ARM64 函式庫均符合 16 KB 對齊。Android validation #476 因並行取消，不算失敗或通過。尚無 Emulator／TANK 5 實機畫面證據。
+> **最新 CI（2026-12-20）：** Full Native #111 / ID `50619130863` 已完整 success；H36.2 APK artifact #17362949876（App 0.1.2）已上傳。`Platform09InteriorPuzzleJvmTest: PASS`、APK v2 簽章有效、16 個 ARM64 函式庫均符合 16 KB 對齊。Android validation #506 因並行取消，不算失敗或通過。尚無 Emulator／TANK 5 實機畫面證據。
 
 # 第 09 號月台：失蹤的七分鐘
 
