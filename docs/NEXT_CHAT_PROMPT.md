@@ -1,26 +1,15 @@
-# H36.1 最新交付｜第 09 號月台關卡、APK 成功與美術方向鎖定（2026-12-20）
+# H36.2 最新狀態｜第 09 號月台操作修正與新 APK 驗證中（2026-12-20）
 
-- **完整建置已成功：** Full Native #110 / run ID `50618158235`；13 個工作步驟全數成功，包含世界規則驗證、原生 Prepare 引擎、ARM64 APK 編譯、APK 內容／簽章／原生函式庫對齊檢查與 artifact 上傳。
-- **新 APK 已可下載：** [GitHub Actions artifact #17362907938](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50618158235/artifacts/17362907938)。Artifact 名稱 `TANK5-Native-Optimizer-Full-APK`，壓縮檔 119,063,131 bytes；有效期限至 2027-01-19。
-- **APK 資訊：** `dev.nxnative.android.tank5`；versionName `0.1.2`、versionCode `100200`；僅包含 `arm64-v8a`，檔案 142,224,946 bytes（約 135.6 MiB）。
-- **APK SHA-256：** `9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`。
-- **Artifact ZIP SHA-256：** `eb883824ea2e75c3b17d55f67fc873b09a3b2e5d09d6f3aa68fdd2bd69e244ed`。
-- **CI 驗證證據：** `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 shared libraries 的 PT_LOAD alignment 全部為 `0x4000`（16 KB）；APK package/version/ABI 核對成功。
-- **Android validation #476 / ID `50618158142`：** 因並行 workflow cancel-in-progress 在 SDK 階段取消，不是失敗；也不算通過。完整驗證證據以 Full Native #110 的成功結果為準。
-- **月台新內容：** 可走動的獨立室內、A/C 電源接通與 B 斷開、00:07 時鐘、三段記憶片段、車廂封鎖與四面碰撞、實際穿越列車到深處記憶核心，再選四種結局。加密存檔 v5 兼容 v3／v4。
-- **使用者最新美術決策：** 2026-12-20 提供的畫面參考圖正式成為主美術最高優先級基準。不得再只按泛用「賽博龐克」描述自行決定另一種畫風；角色、場景、道具、光影及 UI 都需統一追隨該圖的鏡頭、比例、色彩、輪廓和細節密度。詳細規格：[NEON EDEN 美術方向基準](docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md)。
-- **尚未完成的實機證據：** 本輪工作環境沒有 Android Emulator／adb，故尚無遊戲啟動截圖或完整走關影片；也尚未在 8849 TANK 5 USB-C／Bluetooth 手把實測。Canvas 幾何佔位仍待正式美術資產替換。
-- **重要素材限制：** 使用者參考圖尚未存入 GitHub 素材目錄；若新聊天無法讀取原始附件，不可杜撰圖片細節或擅自改風格，需重新取得圖片後再做精準色票／比例取樣。
+- **已成功的基線建置：** Full Native #110 / ID `50618158235` 完整成功，artifact #17362907938；此為 0.1.2 H36.1 APK，尚未包含本輪最新的小修正。
+- **最新程式修正：** commit `723ddd7a38087bc75d7f37ae053c3ca26d2b38b6`。月台出生點移出出口互動範圍，避免首次 A 互動誤觸返回；觸控模式新增 Y 醫療包按鈕，與實體手把 Y 保持一致。
+- **最新完整 APK 工作流程：** Full Native #111 / ID `50619130863`，目前 `in_progress`；尚未完成規則測試、Prepare、APK build、verification 和 upload。
+- **最新 Android validation：** #506 / ID `50619130842`，目前 `in_progress`；結果尚未確認。
+- **可用但較舊的 H36.1 APK：** artifact #17362907938，package `dev.nxnative.android.tank5`，versionName `0.1.2`、ARM64；APK SHA-256 `9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`。它有月台室內、解謎及列車流程，但不含 H36.2 出生點與觸控 Y 鍵修正；請等 #111 成功後再用新 artifact。
+- **H36.1 CI 已驗證：** `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 函式庫均為 16 KB PT_LOAD alignment（`0x4000`）。#111 必須重新完成同樣檢查。
+- **美術方向已鎖定：** 使用者 2026-12-20 提供的畫面參考圖是主美術最高優先級；規格見 `docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md`。原圖尚未存入 repo，若新聊天無法讀取附件，必須重新取得，不得杜撰畫面細節。
+- **仍未完成的證據：** 沒有 Android Emulator／adb 遊戲截圖或影片，也沒有 8849 TANK 5 USB-C／Bluetooth 手把真機驗收；目前 Canvas 幾何佔位仍待正式美術替換。
 
 固定交接規則：每次聊天結束都更新本首頁、NEON_EDEN_PROGRESS、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、工作紀錄與截圖證據紀錄，並回讀確認。
-
-## H36.1 之後下一步（不得重複做已完成項目）
-
-1. 直接使用本輪 H36 APK artifact `17362907938`／APK SHA-256 `9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`；先確認簽章與既有安裝資料安全，再在 Android Emulator 或 8849 TANK 5 實機啟動。不要把 #97 的舊 APK 當 H36。
-2. 實際測試啟動首頁的「進入 NEON EDEN」入口，完整走雨港證據、月台入口、三路電源、00:07、三段記憶、列車碰撞、車廂移動、四結局、存檔重載。記錄截圖／影片及崩潰 log；未實測前不能稱可完整遊玩。
-3. 測試實體 USB-C／Bluetooth 控制器 A 互動、B 返回／取消、X／肩鍵攻擊、Y 醫療、Start／Menu；連線時觸控隱藏、斷線恢復另作真機驗收。
-4. 按 [美術方向基準](NEON_EDEN_ART_DIRECTION_REFERENCE.md) 使用使用者 2026-12-20 參考圖。圖像原件尚未進 repo；若新聊天不能讀取原始附件，先重新取得圖片，絕不杜撰細節。先做同一風格的角色／街景／月台／列車／UI 對照板，再做正式 sprite 與 tilemap，替換 Canvas 幾何佔位。
-5. 保持純 2D；不製作 3D／2.5D，不混用不同美術包。原始碼、JVM、APK build、Emulator、TANK 5 真機五個驗證層級分開記錄。
 
 ---
 
