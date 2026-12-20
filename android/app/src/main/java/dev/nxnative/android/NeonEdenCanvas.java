@@ -29,7 +29,7 @@ import java.util.Locale;
 public final class NeonEdenCanvas extends View {
     private static final float WORLD_W = 4200f;
     private static final float WORLD_H = 1800f;
-    private static final float PLATFORM09_W = 1800f;
+    private static final float PLATFORM09_W = 2700f;
     private static final float PLATFORM09_H = 1300f;
     private static final float WALK_SPEED = 285f;
     private static final float PLAYER_RADIUS = 26f;
@@ -343,8 +343,15 @@ public final class NeonEdenCanvas extends View {
         float ny = playerY + velocityY * dt;
 
         if (inPlatform09) {
-            playerX = clamp(nx, 90f, PLATFORM09_W - 90f);
-            playerY = clamp(ny, 430f, PLATFORM09_H - 90f);
+            nx = clamp(nx, 90f, PLATFORM09_W - 90f);
+            ny = clamp(ny, 430f, PLATFORM09_H - 90f);
+            // The closed carriage bulkhead is physically solid until all three station systems align.
+            if (!platform09Puzzle.isTrainDoorUnlocked()
+                    && nx > 1685f && nx < 1835f && ny > 560f && ny < 970f) {
+                nx = playerX;
+            }
+            playerX = nx;
+            playerY = ny;
         } else {
             // A simple walkable street belt. Building blocks are solid boundaries.
             nx = clamp(nx, 74f, WORLD_W - 74f);
@@ -481,20 +488,36 @@ public final class NeonEdenCanvas extends View {
         c.drawRoundRect(139, 686, 246, 840, 9, 9, p);
         neonText(c, "出口", 159, 630, 18, 0xff82f0e5);
 
+        // The carriage is a walkable continuation of the station, not just a choice popup.
         p.setColor(0xff253746);
-        c.drawRoundRect(1390, 570, 1780, 960, 34, 34, p);
+        c.drawRoundRect(1780, 555, 2635, 1000, 38, 38, p);
         p.setColor(0xff496271);
-        c.drawRoundRect(1410, 592, 1760, 938, 26, 26, p);
-        p.setColor(0xff152635);
-        c.drawRoundRect(1430, 620, 1740, 908, 20, 20, p);
-        for (int x = 1450; x < 1730; x += 70) {
-            p.setColor(0xff2e5264);
-            c.drawRoundRect(x, 640, x + 55, 735, 8, 8, p);
+        c.drawRoundRect(1800, 575, 2615, 980, 30, 30, p);
+        p.setColor(0xff132433);
+        c.drawRoundRect(1820, 595, 2595, 960, 24, 24, p);
+        for (int x = 1840; x < 2580; x += 125) {
+            p.setColor(0xff2a4d5d);
+            c.drawRoundRect(x, 618, x + 96, 700, 8, 8, p);
+            p.setColor(0xff405b6a);
+            c.drawRoundRect(x + 8, 782, x + 104, 860, 11, 11, p);
+            p.setColor(0xff273d4d);
+            c.drawRoundRect(x + 15, 862, x + 97, 901, 7, 7, p);
         }
+        p.setColor(0xff58d7cb);
+        c.drawRect(1800, 740, 1810, 900, p);
         p.setColor(platform09Puzzle.isTrainDoorUnlocked() ? 0xff45e3d0 : 0xff526b78);
-        c.drawRoundRect(1578, 746, 1700, 895, 12, 12, p);
-        neonText(c, platform09Puzzle.isTrainDoorUnlocked() ? "記憶核心已同步" : "車廂封鎖", 1530, 548, 17,
-                platform09Puzzle.isTrainDoorUnlocked() ? 0xff78f2df : 0xff91a6b4);
+        if (platform09Puzzle.isTrainDoorUnlocked()) {
+            c.drawRect(1697, 760, 1712, 900, p);
+            c.drawRect(1808, 760, 1823, 900, p);
+            neonText(c, "車門已開", 1690, 540, 16, 0xff78f2df);
+        } else {
+            c.drawRoundRect(1697, 742, 1823, 908, 12, 12, p);
+            neonText(c, "車廂封鎖", 1700, 540, 17, 0xff91a6b4);
+        }
+        neonText(c, "失蹤乘客座位", 1980, 735, 19, 0xffa8d2d8);
+        neonText(c, "被刪除的身份仍留在座椅上", 1910, 928, 15, 0xff9db4c0);
+        drawTerminal(c, 2460, 820);
+        neonText(c, "最終記憶核心", 2390, 940, 17, 0xff7de9df);
 
         drawPlatformRelay(c, 520, 690, 0);
         drawPlatformRelay(c, 730, 690, 1);
@@ -1149,9 +1172,19 @@ public final class NeonEdenCanvas extends View {
             return;
         }
 
-        if (distance(playerX, playerY, 1640f, 820f) < 190f) {
+        if (distance(playerX, playerY, 1755f, 820f) < 190f) {
             if (!platform09Puzzle.isTrainDoorUnlocked()) {
                 showDialogue("車廂封鎖尚未解除。電源相位、00:07 校準與三段乘客記憶，缺一不可。");
+            } else {
+                showToast("車門已開。走進車廂，看看那些被刪除的座位。");
+            }
+            invalidate();
+            return;
+        }
+
+        if (distance(playerX, playerY, 2460f, 820f) < 190f) {
+            if (!platform09Puzzle.isTrainDoorUnlocked()) {
+                showDialogue("記憶核心沒有供電。先完成月台的三組修復。");
             } else if (rainportMission.getEnding() == null) {
                 endingChoiceOpen = true;
                 endingSelection = 0;
@@ -1160,13 +1193,13 @@ public final class NeonEdenCanvas extends View {
                 dialogue = "";
                 dialogueUntil = 0L;
             } else {
-                showDialogue("你已經決定這段記憶的去向。車廂深處仍有尚未解讀的影像。");
+                showDialogue("你已經決定這段記憶的去向。座椅上的乘客殘像仍在慢慢淡去。");
             }
             invalidate();
             return;
         }
 
-        showDialogue("這裡沒有自動導航。沿著月台走，檢查電源櫃、時鐘與三個記憶匣。");
+        showDialogue("沿著月台走，檢查三路電源、00:07 時鐘與記憶匣；車門打開後，親自走進列車深處。");
     }
 
     private void interactFishingSpot() {
