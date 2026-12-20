@@ -1,3 +1,14 @@
+# H33 最新進度覆蓋：純 2D 人物方向與控制器優先極簡 HUD（2026-12-20）
+
+- 最新需求：人物要有《Cyberpunk 2077》成熟賽博龐克人物氣質，但改為原創純 2D；UI 再減少、操作簡單直觀、支援實體搖桿、不要常駐大量提示。
+- 已完成：本聊天產生一張 2D 霓虹城市概念圖，確認視覺方向可往成熟賽博龐克人物、等角 2D 城市推進。這是概念稿，不是遊戲實機畫面或程式資產。
+- 新增規格：探索畫面至少 90% 留給世界；地圖預設收起；技能列僅戰鬥／主動呼叫時顯示；取消常駐任務卡、距離數字、資源列表、按鍵圖例、派工入口、漂浮提示；互動最多一個短提示。
+- 控制器：USB-C／Bluetooth；左搖桿移動、A 互動／確認、B 返回、Start／Menu 選單；控制器連線後預設隱藏虛擬控制，斷線恢復；選單支援搖桿焦點；攻擊與技能可自訂。
+- 尚未完成：上述 HUD 改造尚未進入 Android 原始碼；尚未完成控制器切換的 Emulator／TANK5 真機驗收；純 2D 正式 sprite、tilemap、動畫尚未完成。
+- 工程下一步：先盤點並實作 Canvas HUD 減法與 controller-first 切換，再建立 2D sprite／tilemap pipeline；保留原生 Switch 工具、G1-a 任務與 H29 派工。
+
+[最新完整交接與實作順序](docs/NEXT_CHAT_PROMPT.md) · [極簡 HUD 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md) · [概念圖／實機截圖證據界線](docs/NEON_EDEN_SCREENSHOT_LOG.md)
+
 # H32 最新交接首頁（2026-12-20）— 純 2D × 生活探索
 
 **使用者最新決定：** NEON EDEN 採純 2D，不做 3D／2.5D。美術參考 RO、Tree of Savior 的 2D RPG 角色與場景細節，以及 Fallout 2 的等角構圖和廢土環境敘事。HUD 必須精簡，拒絕免洗手遊式滿版 UI。
