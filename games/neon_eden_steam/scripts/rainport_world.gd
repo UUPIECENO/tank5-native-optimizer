@@ -392,6 +392,7 @@ func _draw_street_plane() -> void:
 		_world_line(float(x), 120, float(x + 8), 128, Color("#58645e"), 1.0)
 		_world_line(float(x + 8), 128, float(x + 32), 128, Color("#253b43"), 1.0)
 	_world_rect(0, 129, WORLD_WIDTH, 51, Color("#101c28"))
+	_draw_ground_dual_grid()
 	_world_rect(0, 129, WORLD_WIDTH, 2, Color("#263e48"))
 	# Asphalt pixel grain, sparse and deterministic.
 	for i in range(150):
