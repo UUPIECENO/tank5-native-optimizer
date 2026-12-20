@@ -24,6 +24,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-tank5-${{ hashFiles('android/app/**/*.gradle*', 'android/app/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-tank5-
+
       - name: Set up Java 21
         uses: actions/setup-java@v5
         with:
@@ -66,7 +76,21 @@ jobs:
         working-directory: android/app
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug -PnxGames=01007EF00011E000 -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 Native Optimizer" -PnxPackEngine=fake -PnxGenericHost=true -PnxVersion=0.1.0
+          set +e
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt $attempt/3"
+            ./gradlew --no-daemon --stacktrace --max-workers=2 assembleDebug -PnxGames=01007EF00011E000 -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 Native Optimizer" -PnxPackEngine=fake -PnxGenericHost=true -PnxVersion=0.1.0 2>&1 | tee "$RUNNER_TEMP/tank5-gradle-build.log"
+            status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then exit 0; fi
+            if ! grep -Eqi 'HTTP 429|status code 429|Too Many Requests' "$RUNNER_TEMP/tank5-gradle-build.log"; then
+              exit "$status"
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Maven rate limit detected; retrying after backoff."
+              sleep $((attempt * 30))
+            fi
+          done
+          exit 1
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
 
