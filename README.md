@@ -1,3 +1,12 @@
+# H34.1 最新 CI 狀態校正（2026-12-20）
+
+- Full Native APK run #83（ID `50614475295`）：最新查詢仍為 `in_progress`；Job 正在安裝 native build prerequisites，尚未進入 NEON EDEN／APK 編譯步驟，不能宣稱通過。
+- TANK5 validation run #389（ID `50614475380`）：已變為 `completed / cancelled`；驗證 job 在 Android SDK 安裝步驟遭取消，沒有完成 NEON EDEN 規則測試。不可把它寫成 pending 或 success。
+- 這兩個狀態是本次最新查詢快照；接手時要重新查 GitHub Actions，不得假設仍是同一狀態。
+- 新增雨港 G1-b 第一章關卡設計：[第七分鐘失蹤](NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md)。文件定義三種調查路徑、四種處理結局、NPC／生活系統後果及驗收條件；目前只是設計，遊戲程式尚未實作。
+
+最新工作文件（開發分支）：[下一聊天提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md) · [極簡 HUD／美術規格](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/TANK5_CYBERPUNK_UI_SPEC.md) · [雨港 G1-b 關卡設計](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md) · [工作交接](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+
 # H34 最新進度（2026-12-20）— 極簡 HUD 已進 Android 原始碼
 
 - **已提交 Android 程式修改**：`NeonEdenCanvas.java` 的探索 HUD 已縮到小型生命值；移除常駐任務卡、資源清單、標題橫幅、派工按鈕、說明文字。
