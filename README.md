@@ -11,6 +11,19 @@
 
 </div>
 
+## 最新交接入口｜新聊天請先讀這裡
+
+![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](assets/neon-eden-city-rpg-direction.svg)
+
+**下一個 ChatGPT 聊天請先讀 [NEXT_CHAT_PROMPT.md](docs/NEXT_CHAT_PROMPT.md)。** 這份文件整理固定平台、唯一分支、完整 RPG 方向、真實開發狀態、最新 APK CI 證據、下一階段 G1 任務及每階段強制交接清單，避免只讀到過期歷史章節。
+
+- [最新完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [最新交接紀錄 H11](docs/CHATGPT_HANDOVER.md)
+- [原創開放城市 RPG 設計規格](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
+- [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md)
+- [本階段工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-open-city-rpg-pivot.md)
+
+
 ---
 
 ![TANK5 掌上主機體驗流程](assets/tank5-console-experience.svg)
@@ -195,6 +208,7 @@
 
 ### 可直接接手的完整文件
 - [完整 RPG 產品企劃＋下一聊天開發主提示詞](NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md)
+- [下一個聊天的獨立完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
 - [Steam 高評價作品設計研究與任務藍圖](NEON_EDEN_STEAM_DESIGN_RESEARCH.md)
 - [ICP／DFINITY 全球共用世界與收益架構](NEON_EDEN_ICP_ARCHITECTURE.md)
 - [實際完成／未完成進度看板與 G1 驗收](NEON_EDEN_PROGRESS.md)
