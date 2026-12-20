@@ -356,3 +356,18 @@ G1 原生可玩切片優先；六城、公會戰、城主稅收與經濟系統�
 - 仍自願公開獎池、機率、保底和重複品處理，作公平性承諾。
 - 數位發展部官方說明將相關機率揭露義務限於直接／間接付費的機會型商品；官方處理注意事項列明非付費取得者得不揭露該項機率。本專案仍主動揭露：https://law.moda.gov.tw/LawContent.aspx?id=GL000018 、 https://www.gamerating.org.tw/Message/MessageView?GroupName=%E6%94%BF%E4%BB%A4%E5%AE%A3%E5%B0%8E&itemid=2530&mid=6&page=0
 - 若未來增加任何付費取得 CRED／抽數／抽券路徑，必須先重新完成法規與平台政策審查，不得自行新增。
+
+
+---
+
+## 16. 最新可下載 APK（2026-12-20）
+
+最新已完成的完整原生 Android APK 是 run #30：
+- https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048
+- Source commit `e4be15319f1fb57324ef553c017efd9380914de2`
+- Artifact ID `17355757397`
+- APK SHA-256 `ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da`
+- 版本 `0.1.2` Debug、ARM64。
+- v2 簽章、16 KB zipalign、16 個 ARM64 ELF PT_LOAD 對齊和真實 Prepare assets 驗證通過。
+- 包含現有 G1-a 原型及季衡補給商店／黎醫師診所支線 source。
+- 未做 TANK5 真機操作驗收，亦沒有 screenshot artifact；不可宣稱已真機通過。
