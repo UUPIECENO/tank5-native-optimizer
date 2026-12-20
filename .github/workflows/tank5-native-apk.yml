@@ -83,6 +83,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y zsh ninja-build cmake clang lld build-essential zlib1g-dev libssl-dev libicu-dev libkrb5-dev python3 python3-pip
 
+      - name: Install fontTools for Nintendo button-icon font
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tank5-python-deps"
+          python3 -m pip install --disable-pip-version-check --retries 5 --timeout 45 --target "$RUNNER_TEMP/tank5-python-deps" fonttools
+          echo "PYTHONPATH=$RUNNER_TEMP/tank5-python-deps${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+          PYTHONPATH="$RUNNER_TEMP/tank5-python-deps" python3 -c "from fontTools.ttLib import TTFont; print('fontTools ready')"
+
       - name: Validate TANK 5 hardware identity
         run: |
           mkdir -p "$RUNNER_TEMP/tank5-test"
