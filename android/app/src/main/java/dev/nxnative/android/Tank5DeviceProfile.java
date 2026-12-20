@@ -26,7 +26,7 @@ final class Tank5DeviceProfile {
 
     static boolean isDimensity9400e(String socRaw) {
         String s = normalize(socRaw);
-        return s.equals("MT6989T-E") || s.equals("MT6989TE")
+        return s.equals("MT6989T-E") || s.equals("MT6989TE") || s.equals("MT6989T")
                 || s.equals("DIMENSITY-9400E");
     }
 
