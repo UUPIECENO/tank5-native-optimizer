@@ -41,25 +41,11 @@ public final class BossChallengeRules {
             return new Challenge(bossCycleId, null, Collections.<String>emptySet(), Long.MAX_VALUE, false);
         }
 
-        public String getBossCycleId() {
-            return bossCycleId;
-        }
-
-        public String getFirstAttackerId() {
-            return firstAttackerId;
-        }
-
-        public Set<String> getMarkedProvokerIds() {
-            return markedProvokerIds;
-        }
-
-        public long getMarkExpiresAtMs() {
-            return markExpiresAtMs;
-        }
-
-        public boolean isClosed() {
-            return closed;
-        }
+        public String getBossCycleId() { return bossCycleId; }
+        public String getFirstAttackerId() { return firstAttackerId; }
+        public Set<String> getMarkedProvokerIds() { return markedProvokerIds; }
+        public long getMarkExpiresAtMs() { return markExpiresAtMs; }
+        public boolean isClosed() { return closed; }
 
         public boolean isMarked(String playerId, long nowMs) {
             return !closed && playerId != null && markedProvokerIds.contains(playerId)
@@ -67,9 +53,7 @@ public final class BossChallengeRules {
         }
 
         public Challenge recordBossDamage(String playerId, EclipseJunctionWorldState.BossPhase phase) {
-            if (closed) {
-                throw new IllegalStateException("boss challenge is closed");
-            }
+            if (closed) throw new IllegalStateException("boss challenge is closed");
             if (phase != EclipseJunctionWorldState.BossPhase.ALIVE) {
                 throw new IllegalStateException("boss cannot be attacked outside ALIVE phase");
             }
@@ -82,18 +66,12 @@ public final class BossChallengeRules {
             return new Challenge(bossCycleId, first, next, Long.MAX_VALUE, false);
         }
 
-        /**
-         * When the boss is defeated, all marked attackers remain huntable for
-         * a short public loot-contest window, then the marks expire.
-         */
+        /** Keep all provokers publicly huntable during the post-boss loot contest. */
         public Challenge closeAfterBossDefeat(long nowMs) {
             if (nowMs < 0L) throw new IllegalArgumentException("nowMs must not be negative");
             return new Challenge(
-                    bossCycleId,
-                    firstAttackerId,
-                    markedProvokerIds,
-                    nowMs + POST_BOSS_HUNT_WINDOW_MS,
-                    true);
+                    bossCycleId, firstAttackerId, markedProvokerIds,
+                    nowMs + POST_BOSS_HUNT_WINDOW_MS, true);
         }
 
         public boolean isMarkedDuringPostBossWindow(String playerId, long nowMs) {
@@ -108,39 +86,40 @@ public final class BossChallengeRules {
         }
     }
 
+    public static boolean isPublicHuntTarget(Challenge challenge, String playerId, long nowMs) {
+        return challenge != null
+                && (challenge.isMarked(playerId, nowMs)
+                || challenge.isMarkedDuringPostBossWindow(playerId, nowMs));
+    }
+
     /**
-     * In Eclipse Junction every zone outside the active Refire Scrapyard
-     * sanctuary is open PvP. The boss-provoker mark additionally allows
-     * attacks against same-city allies and prevents marked players from
-     * entering the sanctuary while the mark is active.
+     * In Eclipse Junction, enemy-city players may fight outside the one
+     * active sanctuary. A boss provoker can additionally be attacked by
+     * same-city players. Marked provokers cannot enter the sanctuary.
      */
     public static boolean mayAttackInEclipseJunction(
             String attackerId,
             String defenderId,
+            boolean sameFaction,
             EclipseJunctionWorldState.Zone attackerZone,
             EclipseJunctionWorldState.Zone defenderZone,
             EclipseJunctionWorldState world,
-            boolean defenderMarkedProvoker,
+            Challenge challenge,
             long nowMs) {
         if (attackerId == null || defenderId == null || attackerId.equals(defenderId)) return false;
         if (attackerZone == null || defenderZone == null || world == null) return false;
 
-        boolean attackerSafe = world.isSafeZone(attackerZone);
-        boolean defenderSafe = world.isSafeZone(defenderZone);
-        if (attackerSafe || defenderSafe) {
-            // A marked provoker is not allowed in the sanctuary, so sanctuary
-            // protection cannot be used to evade the public challenge.
-            return false;
-        }
-        // Outside the one active sanctuary, the neutral city is open PvP.
-        // The explicit marker is retained for bounty UI and cross-faction
-        // challenge tracking, including same-city participants.
+        if (world.isSafeZone(attackerZone) || world.isSafeZone(defenderZone)) return false;
+        if (sameFaction && !isPublicHuntTarget(challenge, defenderId, nowMs)) return false;
         return true;
     }
 
     public static boolean mayEnterSanctuary(
             EclipseJunctionWorldState world,
-            boolean bossProvokerMarked) {
-        return world != null && world.canEnterRefireScrapyard(bossProvokerMarked);
+            Challenge challenge,
+            String playerId,
+            long nowMs) {
+        boolean marked = isPublicHuntTarget(challenge, playerId, nowMs);
+        return world != null && world.canEnterRefireScrapyard(marked);
     }
 }
