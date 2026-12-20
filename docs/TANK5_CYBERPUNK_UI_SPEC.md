@@ -1,3 +1,16 @@
+# H32 NEON EDEN 覆蓋：純 2D、極簡 HUD、生活感
+
+本 UI 規格原先面向整個 TANK5 Native Optimizer。以下只覆蓋 NEON EDEN RPG 畫面，不改動原有 Switch Native 工具 UI 的既有資訊架構。
+
+- NEON EDEN 使用純 2D 等角／斜俯視 tilemap、手繪背景和 2D sprite。不得使用 3D 模型、3D 場景、3D camera、3D UI，也不稱 2.5D。
+- 美術參考 RO／Tree of Savior 的 2D RPG 角色、怪物、場景細節，以及 Fallout 2 的等角 2D 構圖和廢土環境敘事，全部原創。
+- 遊戲探索 HUD 極簡，至少 80% 畫面保留給世界。生命／必要狀態和小型可收合地圖是常駐資訊上限；互動只在附近顯示。
+- 不顯示常駐大標題、版本資訊、所有資源數字、多條任務卡、每日任務清單、派工大按鈕或操作說明。
+- 生活技能透過世界物件操作：魚點、採集點、溫室、料理台、工坊、營火、樂器、寵物和攤位。靠近才出現單一互動提示。
+- 24 小時派工移至「生活」選單／世界工作板；不得常駐佔據遊戲 HUD。
+- 互動面板和生活介面只在操作時開啟，完成後返回玩家原本位置和場景。
+- 完整生活玩法見 `docs/NEON_EDEN_H32_LIVING_WORLD_LIFE.md`；實際工程盤點見 `docs/NEON_EDEN_H32_PROJECT_AUDIT_AND_HANDOVER.md`。
+
 # TANK5 Native Optimizer — Cyberpunk Forge 手機端產品與介面規格
 
 > **產品範圍鎖定：Android 手機 App。** 本專案只打造 8849 TANK 5／Dimensity 9400e 專屬的手機端工具與原生遊戲執行體驗，不開發 Windows 工作台、PC 版 Switch Native Studio 或跨平台桌面產品。
