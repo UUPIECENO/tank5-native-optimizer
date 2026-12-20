@@ -304,3 +304,14 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 - https://www.gamerating.org.tw/Message/MessageView?GroupName=%E6%94%BF%E4%BB%A4%E5%AE%A3%E5%B0%8E&itemid=2530&mid=6&page=0
 
 若未來新增任何直接／間接付費取得 CRED、抽數或抽券的路徑，必須先重新進行法規與平台政策審查。
+
+
+---
+
+## 最新 G1-a 真實程式與 APK 基線（2026-12-20）
+
+目前 source 已不只兩位 NPC。最新 Canvas 原型有霧雀、季衡、黎醫師；季衡有有限庫存醫療包／彈藥／轉運票商店，黎醫師有「診所補給」支線，包含 CRED 購買和任務報酬。詳細以 [NEON_EDEN_ENGINEERING_AUDIT.md](NEON_EDEN_ENGINEERING_AUDIT.md) 為準。
+
+對應 Full Native APK run #30（50600319048）成功，artifact 17355757397；包含真實 Prepare engine、ARM64、16 KB zipalign／ELF、APK signature 檢查。它是 Debug APK，尚未 TANK5 真機驗收，也沒有 screenshot PNG。
+
+新聊天不要重做商店／診所支線；先做 run #30 真機驗收和 instrumentation screenshot，再完成 G1-b 主線、地圖、背包、敵人 AI 和 Boss。
