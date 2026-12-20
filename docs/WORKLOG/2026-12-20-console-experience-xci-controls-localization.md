@@ -268,3 +268,13 @@ Run #21 `50593002252` 再查時已通過「Build the real Android Prepare engine
 - 其餘 Home、Settings、Game Settings、控制器、Vulkan、Recovery、Update 仍有英文硬編碼字串。
 - 完整 zh-TW／en locale 選擇器與全 App 翻譯尚未完成。
 - 真機 XCI／NSP 與控制器測試尚未完成。
+
+
+### CI 狀態修正（2026-12-20，後續查核）
+
+- 原 run #22（50593885433）因連續 push concurrency 被取消，不能視為成功或失敗的程式測試。
+- run #23（50593888676）已透過 rerun workflow job 重新啟動。
+- 最新查核：TANK5 hardware identity validation success；正在建置真實 Android Prepare engine；完整 APK build、APK 靜態驗證及 Artifact upload 尚未完成。
+- 單一 XCI 首頁選檔匯入仍是缺口。JNI 匯入器與 LibraryScanner 有 XCI 原生能力，但 MainActivity Add game UI 尚未整合。
+- 現有 .nsp picker 使用 Nup／Nsp reader，主要接受 NSP Box plaintext NSP；不能宣稱任意加密 NSP 都能從該入口直接匯入。
+- 最新交接已追加 H9／H10，包含 XCI SAF Wizard 的端到端任務與下一聊天完整提示詞。
