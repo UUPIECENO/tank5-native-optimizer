@@ -346,3 +346,19 @@ NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市�
 六城之間新增中央中立城交界廢都。主線大 Boss 重組／重生期間，回火廢場是中央城唯一安全區；Boss 被六城擊殺後安全解除，整座中央城全面 PvP。神機錯亂者的失序居留帶設於中央城，不是安全區。隱藏職業需新角色未轉職直闖 Boss 核心，尋找第七份無主委託 Contract Zero。
 
 **ICP 收益採合規設計，不規避監管：**早期以合規法幣支付販售服務，再由營運者透過合規渠道購買 ICP；玩家直接 ICP 商品付款須律師書面確認後才啟用。官網、Canister 與真實收款目前尚未實作。
+
+
+---
+
+# 最新 H28 交接｜Global 成長反哺 Local 生活
+
+開發分支詳細文件：
+- [H28 下一聊天完整提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [H28 進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+- [雙世界跨進度架構](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md)
+- [本地存檔安全](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_LOCAL_SAVE_SECURITY.md)
+- [完整聊天交接](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+
+![Global to Local progression（非遊戲實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-global-local-progression.svg)
+
+全球職業、等級、裝備精通和 Boss 勝利會解鎖更多本地工作、研究和工坊圖樣；本地每日收益最高 28 Local CRED，每 24 小時一次。Local CRED、裝備和進度不可轉成 World CRED、ICP 或鏈上資產。H28 已新增 Java 規則模型與 JVM tests；global profile 驗證和實際 UI 尚未完成。
