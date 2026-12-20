@@ -63,7 +63,7 @@
 
 ## 最新 Full Native APK 建置證據
 
-<badge color="success">Run #30：CI 成功</badge>
+**Run #30：CI 成功（完整 ARM64 Debug APK 建置）。**
 
 - Workflow：[TANK5 Native APK run #30](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
 - Run ID：50600319048；Job ID：156133624825；狀態 success。
