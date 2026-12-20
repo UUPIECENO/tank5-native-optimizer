@@ -494,8 +494,12 @@ func _reset_encounter() -> void:
 	_combo = 0
 	_combo_timer = 0.0
 	_kills = 0
-	_spawn_enemy(Vector2(2.2, -0.6), "raider", 72.0, "街區獵犬")
-	_spawn_enemy(Vector2(-3.5, -2.8), "sentinel", 116.0, "鎮暴機兵")
+	_spawn_enemy(Vector2(2.0, 2.1), "raider", 72.0, "街區獵犬")
+	_enemies[0]["state"] = "windup"
+	_enemies[0]["timer"] = 0.92
+	_enemies[0]["cooldown"] = 1.5
+	_enemies[0]["attack_dir"] = Vector2(-1.0, 0.0)
+	_spawn_enemy(Vector2(4.5, -1.8), "sentinel", 116.0, "鎮暴機兵")
 	_show_message("戰鬥測試重置")
 
 
