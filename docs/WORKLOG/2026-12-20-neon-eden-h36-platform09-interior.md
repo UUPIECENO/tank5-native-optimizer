@@ -76,3 +76,17 @@
 - 觸控模式增加 Y 醫療包按鈕，與實體手把 Y 使用醫療包一致；觸控 B 返回、X 攻擊保留。
 - Full Native #111 / ID `50619130863`：第 9 步世界規則驗證 success，第 10 步原生 Prepare 引擎 success，第 11 步完整 APK 打包仍 in_progress。Android validation #506 / ID `50619130842` 因同組 workflow concurrency 在 SDK 階段被取消（不是測試失敗）。
 - H36.1 artifact #17362907938 不包含上述兩項修正；應等 #111 成功後使用新 artifact。H36.1 的 APK 仍保留為先前版本與回退參照。
+
+
+## H36.2 最終建置與交付（2026-12-20）
+
+- Full Native #111 / ID `50619130863` 已完整成功；13 個步驟全數通過。
+- 新增操作修正程式 commit：`723ddd7a38087bc75d7f37ae053c3ca26d2b38b6`。出生點改為 `(400,780)`，離開口互動距離；觸控 Y 鍵可使用醫療包。
+- 新 Artifact ID：`17362949876`；URL：`https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50619130863/artifacts/17362949876`。
+- APK package `dev.nxnative.android.tank5`，versionName `0.1.2`，versionCode `100200`，ABI `arm64-v8a`，APK 大小 `142224946` bytes。
+- APK SHA-256：`f2b9001e24270cf7e9f6c5bea109209056558495b68f162c76244f147dd3b255`。
+- Artifact ZIP SHA-256：`718502c7bc4590e743e5b322215b5f72c550effa423a6bacbadeecb6a7777fb6`。
+- 本地下載 ZIP 後核對 APK sidecar SHA-256，與 APK 實際 SHA 一致；ZIP SHA 亦與 GitHub artifact digest 一致。
+- CI 再次確認 `Platform09InteriorPuzzleJvmTest: PASS`、APK v2 signature verified、16 個 ARM64 native libraries 的 PT_LOAD alignment 全部 `0x4000`，package/version/ABI 核對成功。
+- Android validation #506 / ID `50619130842` 因 concurrency cancel-in-progress 在 SDK 階段取消，不是測試失敗。Full Native #111 已完成主要完整驗證。
+- 沒有 Android Emulator／adb，也沒有 8849 TANK 5 實機畫面／手把驗收；不可宣稱遊戲已在真機完整跑通。
