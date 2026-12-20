@@ -215,7 +215,7 @@ ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售�
 ## H29 尚未完成
 
 - 全球 Principal／Internet Identity／Canister 尚未建立，Global profile API 未接入；因此 H29 UI 現在只開放 Starter 三種工作，不能說全球等級已經提高當前收益。
-- 新 H29 Java 測試與完整 APK CI 尚待新提交的 GitHub Actions 結果。
+- H29 JVM rules tests 已在 Full Native #62 與 #63 通過；#62 APK compile 曾因一處方法名稱不一致失敗，已在 `0ea848ac` 修正；#63 的 Prepare engine 已通過，APK Gradle build 正在執行。
 - 沒有 H29 Android Emulator 執行截圖，也沒有 TANK5 真機截圖或測試。
 - Canvas 正式美術、完整 G1-b 章節、六城／中央城完整地圖、Boss AI、多人伺服器仍未完成。
 
@@ -229,3 +229,12 @@ ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售�
 - **on-device Prepare engine 已成功建置。**
 - **完整 Android Gradle APK build 仍在執行中**；package validation 和 artifact upload 尚未開始。此時不能說 H29 完整 APK 成功。
 - Quick validation #318–#320 因同分支後續提交而取消；quick #321 另行執行但不是 Full Native APK 證據。
+
+
+## H29 Full Native 建置修正狀態（2026-12-20）
+
+- 上一輪 Full Native [run #62](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50607879802)（source `689bfab2be71772e8cc836acfb5b48bb70474140`）已通過 H29 JVM rules tests 與真正 Prepare engine build，但在 `compileDebugJavaWithJavac` 因 `NeonEdenCanvas` 呼叫未定義的 `resourceDisplayName(Resource)` 失敗；沒有 APK artifact。
+- 已修正為現有 `dispatchResourceName(Resource)`，修正 source commit：`0ea848ace13dd740631040017ac58488535cdc69`。
+- 新 Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) 使用修正後 commit；已再次通過 Validate TANK5／NEON EDEN JVM tests，Prepare engine build 成功。
+- **最後查詢時完整 Android Gradle APK build 正在執行中**；APK verification 與 artifact upload 尚未完成。不要將其描述為已成功或已可下載。
+- Emulator screenshot 與 TANK5 真機測試仍未完成。
