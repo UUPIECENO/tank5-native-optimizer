@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111e"/><stop offset="1" stop-color="#21112f"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1600" height="1080" rx="30" fill="url(#bg)"/>
+<text x="800" y="58" text-anchor="middle" font-size="34" fill="#e9f7ff" font-family="sans-serif" font-weight="700">NEON EDEN｜六城環繞交界廢都</text>
+<text x="800" y="92" text-anchor="middle" font-size="18" fill="#94b3c7" font-family="sans-serif">H25 世界結構示意｜非遊戲實機畫面｜尚未實作</text>
+<g font-family="sans-serif" text-anchor="middle">
+<g><rect x="70" y="155" width="360" height="150" rx="18" fill="#102b40" stroke="#3bc9da" stroke-width="3"/><text x="250" y="205" fill="#76edf4" font-size="25" font-weight="700">雨港市 Rainport</text><text x="250" y="247" fill="#e5f7ff" font-size="17">潮汐自由港｜出生陣營</text></g>
+<g><rect x="620" y="125" width="360" height="150" rx="18" fill="#2b2118" stroke="#f69b4b" stroke-width="3"/><text x="800" y="175" fill="#ffbb75" font-size="25" font-weight="700">鐵潮城 Ironwake</text><text x="800" y="217" fill="#fff0de" font-size="17">熔爐工團｜出生陣營</text></g>
+<g><rect x="1170" y="155" width="360" height="150" rx="18" fill="#211d3a" stroke="#b48fff" stroke-width="3"/><text x="1350" y="205" fill="#cdb0ff" font-size="25" font-weight="700">冠霧城 Crownmist</text><text x="1350" y="247" fill="#f0eaff" font-size="17">天衡企業邦｜出生陣營</text></g>
+<g><rect x="70" y="760" width="360" height="150" rx="18" fill="#142e29" stroke="#70d6a0" stroke-width="3"/><text x="250" y="810" fill="#92f0b9" font-size="25" font-weight="700">玻璃庭 Glassgarden</text><text x="250" y="852" fill="#eafff1" font-size="17">共生研究庭｜出生陣營</text></g>
+<g><rect x="620" y="800" width="360" height="150" rx="18" fill="#312819" stroke="#e3bd69" stroke-width="3"/><text x="800" y="850" fill="#ffdf91" font-size="25" font-weight="700">灰潮城 Ashenwake</text><text x="800" y="892" fill="#fff6e5" font-size="17">灰潮互助會｜出生陣營</text></g>
+<g><rect x="1170" y="760" width="360" height="150" rx="18" fill="#251c38" stroke="#d181ff" stroke-width="3"/><text x="1350" y="810" fill="#e0adff" font-size="25" font-weight="700">失訊城 Nullsignal</text><text x="1350" y="852" fill="#f6eaff" font-size="17">零訊地下網｜出生陣營</text></g>
+<path d="M430 230 L600 410 M800 275 L800 355 M1170 230 L1000 410 M430 830 L600 660 M800 800 L800 690 M1170 830 L1000 660" stroke="#657f98" stroke-width="3" stroke-dasharray="10 9" fill="none"/>
+<rect x="485" y="345" width="630" height="350" rx="28" fill="#101d2d" stroke="#e5a04f" stroke-width="4" filter="url(#glow)"/>
+<text x="800" y="392" fill="#ffc47b" font-size="28" font-weight="700">交界廢都 Eclipse Junction</text>
+<text x="800" y="424" fill="#cbdce9" font-size="18">不屬於六城｜六城玩家互為敵人｜中央 PvP 世界</text>
+<rect x="665" y="455" width="270" height="92" rx="14" fill="#273c35" stroke="#80dfb1" stroke-width="3"/>
+<text x="800" y="492" fill="#a2f4c2" font-size="22" font-weight="700">回火廢場</text>
+<text x="800" y="522" fill="#e5faeb" font-size="15">唯一動態安全區</text>
+<rect x="565" y="570" width="470" height="86" rx="14" fill="#3a1830" stroke="#e96d9e" stroke-width="3"/>
+<text x="800" y="605" fill="#ff9bc1" font-size="22" font-weight="700">原初機神・零心</text>
+<text x="800" y="633" fill="#f5d6e5" font-size="15">主線世界 Boss／神機錯亂隱藏任務核心</text>
+<rect x="1130" y="430" width="395" height="250" rx="22" fill="#1d1833" stroke="#cf8bff" stroke-width="3"/>
+<text x="1327" y="472" fill="#e2b6ff" font-size="24" font-weight="700">失序居留帶</text>
+<text x="1327" y="515" fill="#eee2ff" font-size="17">神機錯亂專屬住宅區</text>
+<text x="1327" y="552" fill="#b9a5d0" font-size="15">房屋是帳號權益，不是安全區</text>
+<text x="1327" y="585" fill="#ffb5c4" font-size="15">Boss 被六城擊殺後全面 PvP</text>
+<text x="1327" y="630" fill="#b9a5d0" font-size="15">ICP 住宅權益待法規／付款實作</text>
+<path d="M1115 550 L1130 550" stroke="#d79dff" stroke-width="4"/>
+<text x="800" y="1000" fill="#9fb3c5" font-size="17">Boss 重組／重生：回火廢場短暫啟動安全｜Boss 被擊殺：安全解除、中央城全面 PvP</text>
+<text x="800" y="1034" fill="#728ba0" font-size="14">中央城與動態安全狀態為設計示意，不代表已部署線上世界服務</text>
+</g></svg>
