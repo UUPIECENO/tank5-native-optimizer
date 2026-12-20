@@ -38,6 +38,13 @@
 - G1：Android 原生 RPG Activity／Renderer、可玩地圖、戰鬥、任務、Boss 尚未實作。
 - 實機圖片：目前仍沒有 NEON EDEN RPG 實機截圖；本圖是設計資訊圖，不能當成遊戲畫面。
 
+
+## 第一階段收入模式｜X 推廣＋ICP 自願直接支持
+
+**目前優先不是玩家市場抽佣，而是開發者在 X 分享真實遊戲進度，喜歡作品的玩家自願用自己的 ICP 錢包直接支持開發者自有錢包。** 不由遊戲代收、不託管、不代轉、不抽佣、不提供遊戲內商品／徽章／裝備回饋。收款地址需先核驗主網、格式和控制權，並完成小額測試才可公開；目前尚未有已驗證收款地址或入帳數據。
+
+玩家裝備交易、怪物卡與 Boss 卡市場仍是長期遊戲玩法；第一版先用不兌現 CRED mock market，真實 ICP 交易及平台佣金暫緩。
+
 ## 最新交接入口｜新聊天請先讀這裡
 
 ![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-city-rpg-direction.svg)
@@ -45,7 +52,12 @@
 **下一個 ChatGPT 聊天請先讀獨立完整提示詞：** [NEXT_CHAT_PROMPT.md](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)。裡面包含固定產品範圍、最新 RPG 方向、已完成／未完成、CI 證據、下一階段 G1 任務和每階段強制交接清單，避免新聊天只讀到過期歷史資訊。
 
 - [最新交接提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
-- [收益策略與 ICP 商業化報告](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_MONETIZATION_PLAN.md)
+- 
+- [完整遊戲系統規格（職業、行商、刻印、六城）](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md)
+- [六城領主戰、城主稅收與反通膨經濟](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
+- [X＋ICP 自願支持模式](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md)
+- [真實遊戲圖片／截圖證據](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SCREENSHOT_LOG.md)
+[收益策略與 ICP 商業化報告](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_MONETIZATION_PLAN.md)
 - [最新 H12 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
 - [原創 2D 開放城市 RPG 詳細設計](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
 - [可驗證進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
