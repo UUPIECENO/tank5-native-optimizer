@@ -1,3 +1,12 @@
+# H34.1 最新 CI 狀態校正（2026-12-20）
+
+- Full Native APK run #83（ID `50614475295`）：最新查詢仍為 `in_progress`；Job 正在安裝 native build prerequisites，尚未進入 NEON EDEN／APK 編譯步驟，不能宣稱通過。
+- TANK5 validation run #389（ID `50614475380`）：已變為 `completed / cancelled`；驗證 job 在 Android SDK 安裝步驟遭取消，沒有完成 NEON EDEN 規則測試。不可把它寫成 pending 或 success。
+- 這兩個狀態是本次最新查詢快照；接手時要重新查 GitHub Actions，不得假設仍是同一狀態。
+- 新增雨港 G1-b 第一章關卡設計：[第七分鐘失蹤](NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md)。文件定義三種調查路徑、四種處理結局、NPC／生活系統後果及驗收條件；目前只是設計，遊戲程式尚未實作。
+
+[雨港 G1-b 第一章關卡規格](NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md)
+
 ## H34 美術品質升級：2077 氣質的原創純 2D（2026-12-20）
 - 不再採用粗糙低解析像素小人或幾何色塊作最終人物。角色改為**高精緻度 2D 手繪／數位繪製 sprite**：成熟成人比例、可信的頭身與四肢、清楚五官、髮絲分束、服裝層次、縫線／磨損、材質反光、義體機構與小型識別細節。
 - 風格目標是成熟賽博龐克動畫電影的角色設計，將《Cyberpunk 2077》的氣質重新創作成可逐格播放的 2D 角色；不可複製原作角色、服裝、Logo、介面或美術素材。
