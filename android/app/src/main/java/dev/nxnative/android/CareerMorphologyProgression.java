@@ -609,7 +609,8 @@ public final class CareerMorphologyProgression {
         if (broke) {
             character.neuralScars++;
             character.breakdownSeconds = 12;
-            character.psychosisLoad = Math.max(60, character.permanentInstabilityFloor + 25);
+            character.psychosisLoad = Math.max(PsychosisStage.FRACTURE.getMin(),
+                    character.permanentInstabilityFloor + 25);
             character.resonance = 0;
             character.overdriveCharge = 0;
         }
