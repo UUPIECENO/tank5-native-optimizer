@@ -107,3 +107,13 @@
 - 確認 Google Play 與 Direct APK 分開遵循各自政策。
 
 **結論：先用法幣合規銷售遊戲服務，再由營運者透過合規渠道取得 ICP，是早期預設；直接 ICP 付款只在律師和監管分類允許後啟用。這不是法律漏洞，而是把收入和資產保管風險分離。**
+
+
+## 8. 官方資料來源（2026-12-20 查核）
+
+- 《虛擬資產服務法》全國法規資料庫（公布日、施行狀態、第 6、7 條）：https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163
+- 行政院 2026-12-18 新聞稿（預計 2027 年第一季上路）：https://www.ey.gov.tw/Page/9277F759E41CCD91/7d25bf8b-50e4-44b0-bad9-6cf6c8862e00
+- Google Play Payments policy：https://support.google.com/googleplay/android-developer/answer/10281818?hl=en
+- 網路連線遊戲服務定型化契約應記載及不得記載事項：https://www.ey.gov.tw/File/C27658C15073FF69#page=1
+
+> 本文件是產品架構和風險盤點，不是律師意見；正式上線前必須以當時生效法規、最終子法、主管機關解釋及律師書面意見重新確認。
