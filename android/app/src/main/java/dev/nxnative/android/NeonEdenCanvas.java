@@ -523,6 +523,8 @@ public final class NeonEdenCanvas extends View {
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             int index = e.getActionIndex();
             int id = e.getPointerId(index);
+            x = e.getX(index) / density;
+            y = e.getY(index) / density;
             if (x < screenW * 0.46f && y > screenH * 0.53f && joystickPointer == -1) {
                 joystickActive = true;
                 joystickPointer = id;
