@@ -1,3 +1,23 @@
+## H34：極簡探索 HUD 與控制器優先（2026-12-20）
+- 原始碼：`android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java`。
+- Source commit：`d8cefea1c10fdd2e0eefd55dafb9aa2ac18ef5b2`。
+- `drawHud()` 已改為探索畫面只顯示小型生命值；移除常駐遊戲標題、任務目標卡、CRED／醫療包／彈藥／轉運票數字列、24H 派工按鈕和底部操作說明。
+- 觸控模式保留透明移動圓盤與 A／B／X 簡單圖示；小型右上選單圖示開啟生活派工面板。觸控按鈕 hitbox 已同步調整。
+- 新增實體控制器來源檢查：遍歷 Android InputDevice，排除 virtual device，辨識 SOURCE_GAMEPAD／SOURCE_JOYSTICK；偵測到實體控制器時隱藏虛擬移動盤與觸控動作按鈕，並忽略一般世界觸控控制。既有 KeyEvent／Joystick 軸輸入保留。
+- Start／Menu 目前仍直接開啟本地生活派工面板；完整主選單與生活選單導覽仍未製作。對話／toast 只在玩家互動或系統事件後短暫出現。
+- 不改動存檔格式、G1-a 任務流程或 LocalDispatchLedger。此修改尚未證明 USB／Bluetooth 真機自動隱藏行為已通過。
+- CI：完整 ARM64 APK run #83（ID `50614475295`）目前 in_progress；NEON EDEN validation #389（ID `50614475380`）目前 pending。等待最新狀態確認前，不得宣稱成功。
+- 沒有 Emulator PNG、影片或 TANK5 真機截圖。人物與城鎮仍是 Canvas 幾何佔位美術，尚無正式 2D sprite／tilemap。
+
+## H34 美術品質升級：2077 氣質的原創純 2D（2026-12-20）
+- 不再採用粗糙低解析像素小人或幾何色塊作最終人物。角色改為**高精緻度 2D 手繪／數位繪製 sprite**：成熟成人比例、可信的頭身與四肢、清楚五官、髮絲分束、服裝層次、縫線／磨損、材質反光、義體機構與小型識別細節。
+- 風格目標是成熟賽博龐克動畫電影的角色設計，將《Cyberpunk 2077》的氣質重新創作成可逐格播放的 2D 角色；不可複製原作角色、服裝、Logo、介面或美術素材。
+- 世界場景採高完成度等角／斜俯視 2D 背景與分層 sprite：建築結構有前後遮擋、窗內生活、招牌、潮濕地面反射、雨霧、冷暖光源和有辨識度的街區陳設。不要用大量隨機霓虹字代替環境設計。
+- 角色必須在縮小到手機實際遊戲尺寸時仍能讀懂輪廓、服裝和動作；特寫肖像可另用高精度 2D 立繪。兩者共用同一角色設計稿與色彩設定。
+- 正式資產規格：透明背景 PNG／WebP sprite atlas；方向、動作、影格順序以 manifest 描述；來源檔保留分層（例如 Krita／OpenRaster／PSD），輸出由可重複的 asset build 產生。每張圖有授權與來源紀錄。
+- 優先完成玩家、霧雀、季衡、黎醫師、巡邏機械五組可辨識角色；玩家至少待機、行走、跑步、互動、攻擊、受擊六種動作。不可先做大量低品質 NPC。
+- 本條是品質門檻與資產製作規格，不代表目前 Android 專案已經擁有正式 sprite；現有 Canvas 仍有幾何佔位人物。
+
 # NEON EDEN：AFTERLIGHT — H32 專案實際盤點與交接
 
 日期：2026-12-20  
