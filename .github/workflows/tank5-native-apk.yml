@@ -103,6 +103,7 @@ jobs:
             android/app/src/main/java/dev/nxnative/android/BossRewardDefinition.java \
             android/app/src/jvmtest/java/dev/nxnative/android/EclipseJunctionWorldRulesJvmTest.java \
             android/app/src/main/java/dev/nxnative/android/LocalIdleEconomy.java \
+            android/app/src/main/java/dev/nxnative/android/LocalProgressionBenefits.java \
             android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java \
             android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java \
             android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java
