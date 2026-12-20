@@ -86,7 +86,9 @@ final class Tank5DeviceProfile {
      * device has passed real Vulkan/gameplay validation. Manual driver selection remains available.
      */
     static boolean allowAutomaticMaliSx2(String manufacturer, String model, String socRaw, String gpuName) {
-        return !isTank5Model(manufacturer, model) && !isTank5Target(socRaw, gpuName);
+        // The exact 9400e SoC alone is sufficient to keep this device out of the auto-driver path,
+        // even if a firmware build exposes a stale or conflicting renderer string.
+        return !isTank5Model(manufacturer, model) && !isDimensity9400e(socRaw);
     }
 
     /** Human-readable identity without inventing an unreported core count. */
