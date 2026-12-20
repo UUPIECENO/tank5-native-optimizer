@@ -1,0 +1,160 @@
+# 下一個 ChatGPT 聊天 — 唯一接手提示詞（2026-12-20）
+
+> **請把這份文件當成目前最高優先級交接入口。** 先讀完再開始工作。它是給下一個新聊天直接使用的操作提示，不是宣傳文案。若舊文件與本文件衝突，以本文件最新決策為準；若程式碼與文件狀態不一致，先查 GitHub 實際內容和 CI，再更正文件。
+
+## 1. 你接手的是什麼
+
+- GitHub：`UUPIECENO/tank5-native-optimizer`
+- 唯一開發分支：`tank5/9400e-g720mc12-foundation`
+- Android package：`dev.nxnative.android.tank5`
+- 裝置：8849 TANK 5，MediaTek Dimensity 9400e，Arm Immortalis-G720；**MC12 只有在 renderer／driver 明確提供證據時才能確認**。
+- 平台限制：只開發 Android 手機 App；禁止開發 Windows／PC／桌面版或跨平台產品。
+- 使用者是程式初學者，不要叫他手動改程式、跑命令列、拆 ZIP 或重傳整個大型 repo。能透過已授權 GitHub 工具完成的工作直接完成。
+- 回覆使用繁體中文，直接、實際、清楚；不可捏造完成狀態、測試結果、效能、玩家數或收入。
+
+## 2. 原有 TANK5 原生工具不可被破壞
+
+本專案原本是 Valhall Native／Peanuts Native 的 TANK5 Android 原生 Switch 遊戲平台。保留既有：
+- 遊戲資料匯入、Library、Prepare、Build、GameActivity 和原生執行環境。
+- XCI／NSP／NSZ／XCZ 原生 JNI 能力和檔案處理。
+- Vulkan readiness、driver safety、diagnostic、recovery、per-game 設定。
+- USB-C／Bluetooth 實體控制器與虛擬按鍵 AutoHide。
+- 存檔、設定、更新和既有安全／復原流程。
+
+已知缺口：
+- 原生 JNI 有 XCI probe／writeNup／extractExefs 路徑，但首頁單一 XCI SAF 選檔匯入流程尚未完成。
+- 現有 .nsp picker 主要支援 NSP Box plaintext NSP，不能宣稱任意加密 NSP 都能匯入。
+- 首頁只有第一批 zh-TW 新手字串，並非全 App 繁中完成。
+- 控制器 AutoHide 曾有完整 CI artifact，但 USB-C／Bluetooth TANK5 真機驗收尚未完成。
+
+## 3. 最新 RPG 產品決策（不可改回早期刷怪 RPG）
+
+產品名：**NEON EDEN：AFTERLIGHT（霓虹伊甸：殘光）**。
+原創城市：**Vesper 霧環城**。
+
+使用者否決了早期偏向普通刷怪、固定三職業的 RPG 草案。最新方向是：以成熟開放城市賽博龐克 RPG 的城市沉浸、角色自由、任務分支與生活感為品質標竿，重新創作一款 TANK5 Android 原生 2D 遊戲。
+
+**重要版權邊界：不是 Cyberpunk 2077 官方移植、非官方重製或原作轉檔。** 不拆包、不抽取、不轉換原作資產；不複製其程式碼、角色、城市、派系、任務、台詞、音樂、音效、模型、貼圖、UI 或品牌。所有遊戲內容必須原創或有明確授權。只借鑑高層次設計原則。
+
+### 玩法要求
+
+- 2D 斜俯視／等角 2.5D、橫向手機優先；不是陽春平面刷怪場景。
+- 連接式開放街區，可進入街道、室內、商店、住宅、屋頂、地下交通和工業設施。
+- 城市有 NPC 日程、人物關係、街區事件、派系、人脈、聲望、警戒、監控、交通、停電和社區變化。
+- 重要任務至少兩種解法：潛行、駭入、交涉／交易、槍械或近戰；結果必須改變人物、派系、商店、街區或後續任務。
+- 不固定職業。體能、反射、技術、神經、交涉、義體、技能與裝備共同構築近戰／槍手／駭客／潛行／混合玩法。
+- 即時 2D 槍械／近戰、掩體、視線、彈藥、裝填、裝置、駭入與警戒；Boss 有前搖、反制和階段機制。
+- 玩家有可互動公寓／工作間：睡眠存檔、收納、武器與義體改裝、電台、訊息、收藏、夥伴。
+- 原創街區：雨港下層、冠環商務層、灰潮住宅帶、鐵潮工業區、玻璃穹頂區、失訊地下網。
+- 原創派系：城務協議局、灰潮互助會、零號診所、靜電電台、鏡面董事會。
+- 原創視差雨城、精細角色與武器動畫、光影、粒子、環境音、Dark Synth／Industrial Electronic 配樂和獨立音效。
+- 操作必須適合 TANK5 觸控及 USB-C／Bluetooth 控制器；接上成功分配的控制器後沿用 AutoHide。
+- 離線主線必須可玩。ICP 不能成為進入單機內容的前置條件。
+
+## 4. ICP／DFINITY 與收入目標
+
+本機玩法穩定之後，才逐步加入自願 Internet Identity、角色雲端同步、好友、公會、全球委託／世界事件、排行榜與賽季。即時走位、碰撞、攻擊每幀留在手機；ICP 用於身份、持久狀態、社群、全球事件和付款權益。
+
+收入設計：免費本體；玩家自願明碼購買外觀、武器造型、服裝、夥伴外觀、公寓裝飾、原聲帶、完整劇情章節。不能賣戰力、賭博抽卡、遊玩提款或承諾獲利。營收目標是逐步支應 GPT 訂閱與必要營運成本，**絕對不能保證一定賺錢**。
+
+付款先在 ICP 測試網，驗證收款方、金額、memo／order reference、唯一 Ledger block index、防重放、冪等交付、少付、錯帳戶、取消和退款後，才能考慮主網。cycles 由營運者準備並監控。私鑰、助記詞、恢復資料、未驗證收款資料不得放進公開 repo、APK 或前端。不要把使用者之前提供的候選 64 位字串直接認定成 Principal 或 ICP Ledger 收款帳戶；需唯讀核驗格式、控制權和小額測試，而且不得把私密資料寫進公開文件。
+
+## 5. 目前真實進度
+
+### 設計文件
+
+已建立／更新：
+- `docs/NEON_EDEN_CITY_RPG_DIRECTION.md`：最新開放城市 RPG 規格、街區、派系、義體、任務、UI、G1 與版權紅線。
+- `assets/neon-eden-city-rpg-direction.svg`：概念架構圖，明確標記非遊戲截圖。
+- `docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md`：完整主提示詞和每階段更新規則。
+- `docs/NEON_EDEN_PROGRESS.md`：可驗證里程碑。
+- `docs/NEON_EDEN_ICP_ARCHITECTURE.md`：ICP／DFINITY 設計基線。
+- `docs/NEON_EDEN_STEAM_DESIGN_RESEARCH.md`：高評價作品設計研究。
+- `docs/TANK5_CYBERPUNK_UI_SPEC.md`：原生 App 和 RPG UI 規格。
+- `docs/WORKLOG/2026-12-20-neon-eden-open-city-rpg-pivot.md`：本次方向修正紀錄。
+- `docs/CHATGPT_HANDOVER.md`：歷史交接與 H11 最新完整交接。
+
+### RPG 程式狀態
+
+**只有 G0 企劃／規格／圖解文件。G1–G9 未完成。**
+- RPG Activity／Renderer／真正可玩場景：未實作。
+- 城市地圖、碰撞、角色、戰鬥、槍械、潛行、駭入：未實作。
+- NPC、派系、任務分支、城市後果、公寓、存檔：未實作。
+- 正式原創 sprite／動畫／音樂／音效：未完成。
+- Internet Identity、Canister、好友、公會、全球事件：未實作。
+- ICP Ledger 商城、付款、主網和收入：未實作，目前沒有 RPG ICP 收入。
+- TANK5 真機 RPG 測試：未執行。
+
+### 已知原生 APK CI 基線（不是 RPG build）
+
+- Run #23：`50593888676`
+- URL：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676
+- Source commit：`1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d`
+- Job：`156114232480`，主要建置步驟均成功。
+- Artifact ID：`17353201880`
+- Artifact 名稱：`TANK5-Native-Optimizer-Full-APK`
+- ZIP 大小：118,988,128 bytes
+- ZIP digest：`sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9`
+- Package：`dev.nxnative.android.tank5`
+- 它是 Debug APK，不是正式 Release；CI success 不等於 TANK5 真機驗收，也不表示 RPG 已存在。
+- 此 artifact 的原始建置 source commit 是 zh-TW 第一批程式修改的 commit，不包含本次 RPG 文件變更。
+
+## 6. 下一階段 G1 — 直接動手，不要再只寫企劃
+
+### 第一輪：先查工程底層
+1. 讀 `AGENTS.md`、`PEANUTS.md`、`README.md`、本檔、`docs/CHATGPT_HANDOVER.md` 最後一節、RPG direction、progress、UI spec 和最新 WORKLOG。
+2. 查唯一開發分支最新 HEAD，確認各文件和 source code 實際狀態；查最新 Actions，不要使用過期 CI 狀態。
+3. 檢查 Android Activity lifecycle、Gradle、theme、renderer／Surface、assets、input、touch、controller、storage、save、test 和現有依賴。
+4. 比較現有技術與可行的原生 Android 2D renderer。先提出工程決策記錄，再用最小可測試方案實作；不得未檢查就引入大型框架。
+5. 確認 NEON EDEN 與 Switch Native 功能完全分離；原本匯入／Prepare／執行流程不得被 RPG 改壞。
+
+### 第二輪：雨港下層 G1 可玩垂直切片
+
+G1 目標不是只有一個會走路的 demo，而是 15–25 分鐘可重玩、可存檔的任務：
+- 連接街道、夜食攤、診所、住宅、屋頂和能源站。
+- 至少 3 位有名字、對話、立場和簡單日程的 NPC。
+- 主線「第七分鐘失蹤」與至少 2 條不同玩法支線。
+- 至少一個任務有潛行／駭入／交涉／戰鬥兩種以上有效解法，結果可見。
+- 近戰／槍械／駭入初始構築，至少兩種義體且有取捨。
+- 至少兩種敵人行為與一個有前搖、反制、階段機制的 Boss。
+- 報酬、裝備、情報、派系／警戒變化、公寓／工作間存檔和改裝入口。
+- 基本原創視差場景、動畫、環境音／戰鬥音效；不以空白方塊冒充正式畫面。
+- 觸控和 Android 實體控制器均可操作。
+- 原子存檔、版本號、重開還原、取消／離開和錯誤恢復。
+
+### 第三輪：驗收
+- 編寫可測試邏輯與 Android 單元／儀器測試。
+- 執行完整 full-native ARM64 APK workflow，確認原本 Prepare assets、簽章、zipalign 和 16 KB ELF。
+- 若可執行 UI／instrumentation，保存實際截圖；概念 SVG 不得當作實機圖。
+- TANK5 真機測試獨立列出：觸控、控制器、音訊、畫面、存檔、效能和至少長時間穩定性。沒有裝置測試證據就寫未測。
+
+## 7. 每個階段的零遺漏交接制度（強制）
+
+每個有意義的階段完成或暫停前，**同一個開發分支必須完成以下所有項目**：
+
+1. **GitHub 首頁 README**：詳細說明新增功能、玩家入口、操作流程、介面或示意圖、實際完成度、限制和下一步。
+2. **Progress 看板**：逐項分開「企劃／程式已寫／測試通過／CI 通過／真機驗收／ICP 部署／實際收入」。
+3. **Master Prompt**：同步最新需求、最新設計決策、工程紅線和下一階段命令。
+4. **Handover**：記錄日期、branch、source commit、修改檔案、實際測試證據、CI run／artifact、失敗和未完成事項、下一聊天完整提示詞。
+5. **Worklog**：新增一份階段工作紀錄，保留決策原因和做過的工作。
+6. **UI spec 與架構圖**：更新操作畫面、資訊層級和模組關係。概念圖必須標註「設計示意，非實機截圖」。
+7. **下一聊天專用提示檔**：更新 `docs/NEXT_CHAT_PROMPT.md`，不得只寫「請繼續」；要讓另一個聊天不需要使用者重講需求。
+8. **回讀驗證**：更新後重新從 GitHub 讀回所有文件，確認檔案存在、連結正確、狀態沒有矛盾、舊資訊已標為歷史。
+9. **APK／真機／ICP 證據**：有產出時記錄 run ID、artifact ID、hash、package/version、簽章、16 KB、裝置測試、Canister ID、Ledger 交易等；沒有產出就明確寫未執行。
+10. **聊天結尾交接**：回覆使用者時附首頁、進度、工作紀錄、提示詞和交接連結，清楚列已完成與未完成。不能把計畫說成完成。
+
+每次階段交接的建議標題：
+- S0：工程盤點與技術選型
+- S1：原生遊戲入口與 renderer 骨架
+- S2：雨港下層場景與玩家操作
+- S3：任務／NPC／多解法
+- S4：戰鬥／義體／Boss
+- S5：公寓／裝備／存檔
+- S6：聲畫／效能／真機驗收
+- S7+：ICP 全球互通與商業化
+
+## 8. 本檔版本規則
+
+每次完成階段後，更新本檔首頁的「目前狀態」和末尾的「下一聊天提示詞」，同時更新 README、Progress、Master Prompt、UI spec、Worklog、Handover。保持一份最新權威版本，過期提示詞要標「歷史／已取代」，避免新聊天讀錯。
+
+**接手者第一項工作：讀本檔，然後開始 G1 工程盤點；不要問使用者已經回答過的產品範圍問題。**
