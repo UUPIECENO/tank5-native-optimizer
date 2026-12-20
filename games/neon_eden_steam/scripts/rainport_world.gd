@@ -76,6 +76,8 @@ var _targets: Array[Dictionary] = [
 
 
 func _ready() -> void:
+	scale = Vector2(2.0, 2.0)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_game_state = get_node_or_null("/root/GameState")
 	if _game_state == null:
 		_game_state = GameStateScript.new()
@@ -568,12 +570,13 @@ func _draw_sprite(position_world: Vector2, role: String, animation_phase: float)
 		return
 	var base := Vector2(round(position_world.x) - 13.0 - _camera_x,
 		round(position_world.y) - 38.0)
-	# Broad soft pixel shadow, two extrusion slices, then the hand-authored face.
+	# High-density 52x76 source is rendered at half local size; root transform
+	# maps it to the original world footprint without losing native pixel detail.
 	draw_rect(Rect2(Vector2(base.x + 4.0, base.y + 36.0), Vector2(18.0, 3.0)),
 		Color(0.015, 0.025, 0.04, 0.68))
 	StackedPixelSprite.draw_stacked_texture(self, texture, base, 2,
-		Vector2(1.0, 1.0), Color("#17222b"))
-	draw_texture(texture, base)
+		Vector2(0.5, 0.5), Color("#17222b"), 0.5)
+	draw_texture_rect(texture, Rect2(base, Vector2(26.0, 38.0)), false)
 
 
 func _draw_ground_dual_grid() -> void:
