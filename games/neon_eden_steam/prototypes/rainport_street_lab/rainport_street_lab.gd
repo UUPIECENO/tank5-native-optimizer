@@ -269,7 +269,7 @@ func _draw_harbor_silhouette() -> void:
 		var y := float(band * 19)
 		draw_rect(Rect2(0.0, y, VIEW.x, 20.0),
 			[Color("#0B0E17"), Color("#151B2B"), Color("#0B0E17"),
-				Color("#2A153D"), Color("#0B0E17")][band])
+				Color("#151B2B"), Color("#0B0E17")][band])
 	for index in range(10):
 		var x := float(index * 72 - 15)
 		var width := float(32 + (index * 13) % 34)
@@ -355,7 +355,7 @@ func _draw_puddle_highlights() -> void:
 				segment_left + 8.0 + float((row * 5) % 9))
 			draw_line(Vector2(segment_left, center.y + dy),
 				Vector2(segment_right, center.y + dy + 0.4),
-				Color(tint, 0.25 + 0.1 * sin(_time + row)), 1.0)
+				tint * (1.3 * (0.25 + 0.1 * sin(_time + row))), 1.0)
 		draw_line(center + Vector2(-5.0, 8.0), center + Vector2(11.0, 8.0),
 			Color("#232D42", 0.36), 1.0)
 
@@ -443,7 +443,7 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 	var antenna: Vector2 = top[0].lerp(top[1], 0.52)
 	draw_line(antenna, antenna + Vector2(0.0, -20.0), Color("#232D42"), 2.0)
 	var pulse := 1.0 if sin(_time * 4.2) > 0.0 else 0.18
-	draw_circle(antenna + Vector2(0.0, -21.0), 2.0, Color("#FF0055", pulse))
+	draw_circle(antenna + Vector2(0.0, -21.0), 2.0, Color("#FF0055") * (1.35 * pulse))
 
 
 func _draw_repair_building() -> void:
@@ -554,7 +554,7 @@ func _draw_props_and_terminal() -> void:
 	draw_rect(Rect2(vending + Vector2(-6.0, -40.0), Vector2(12.0, 12.0)), Color("#0D3B4C"))
 	for item in range(3):
 		draw_rect(Rect2(vending + Vector2(-5.0 + (item % 2) * 7.0,
-			-24.0 + floori(float(item) / 2.0) * 7.0), Vector2(4.0, 4.0)), Color("#00F0FF"))
+			-24.0 + floori(float(item) / 2.0) * 7.0), Vector2(4.0, 4.0)), Color("#00F0FF") * 1.3)
 	draw_rect(Rect2(vending + Vector2(3.0, 14.0), Vector2(3.0, 2.0)), Color("#FFB800"))
 
 
