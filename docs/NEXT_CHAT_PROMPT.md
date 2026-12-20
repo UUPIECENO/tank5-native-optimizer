@@ -1,3 +1,37 @@
+# H34 最新工程交接：極簡 HUD 已改入 Android 原始碼（2026-12-20）
+
+**這一節優先於本檔更早的 H33／H32 方向與狀態。** 使用者要求：持續完成遊戲、純 2D、人物要有成熟《Cyberpunk 2077》氣質但必須重畫、UI 少而直覺，能用實體搖桿，畫面不要堆滿提示。
+
+## 最新已提交程式
+- 分支：`tank5/9400e-g720mc12-foundation`
+- NEON EDEN HUD／控制器程式提交：`d8cefea1c10fdd2e0eefd55dafb9aa2ac18ef5b2`
+- 主要檔案：`android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java`
+- 探索 UI 已縮成小型生命值；常駐任務卡、資源數字列、標題橫幅、派工按鈕和操作說明已移除。
+- 無實體控制器時顯示低干擾虛擬搖桿與 A／B／X 圖示；右上小型選單開啟本地派工；有實體 SOURCE_GAMEPAD／SOURCE_JOYSTICK 裝置時隱藏虛擬控制。
+- 控制器按鍵及搖桿軸輸入沿用現有 KeyEvent／MotionEvent 路徑；Shop／派工面板仍保留觸控／控制器操作。
+- 這是 Android source 修改；還未代表成功編譯、模擬器執行或 TANK5 真機測試。
+
+## CI 最新狀態
+- Full Native APK run #83 / ID `50614475295`：目前 in_progress。
+- NEON EDEN validation #389 / ID `50614475380`：目前 pending。
+- 必須讀最新 Actions 結果與 logs，先修正 build／規則問題；不要沿用舊 APK。
+- 尚無 Emulator 遊戲 PNG／錄影或 8849 TANK5 真機截圖。
+
+## 美術品質新規格
+- 不用粗糙低解析像素小人或幾何色塊當正式美術。方向是成熟賽博龐克 2D 數位繪製／手繪 sprite，成人比例、精細臉部、髮絲、衣料層次、義體結構、材質反光與明確輪廓。
+- 場景是高完成度等角／斜俯視 2D 背景與分層 sprite；雨水反射、霓虹冷暖光、建築前後遮擋和街區生活細節要有設計，不用隨機招牌填滿畫面。
+- 肖像立繪與遊戲內小尺寸 sprite 使用同一角色設計稿；手機縮小後也要看得清人物輪廓和動作。
+- 先完成玩家與四個核心 NPC／敵人，再擴大素材數量。保留來源檔、透明 atlas、manifest、授權紀錄。
+- 純 2D 是硬限制：不使用 3D 模型、3D 場景或 2.5D。
+
+## 下一階段必做
+1. 查 run #83 和 #389 的最終狀態；若失敗，讀失敗 job log 並修復。Run 成功只代表其實際包含的 CI 檢查，不能當作真機驗收。
+2. 以 emulator 真實執行 NEON EDEN，截取目前 HUD 畫面；檢查不同解析度／橫向螢幕／小螢幕比例與 hitbox。
+3. 測試 USB-C／Bluetooth 控制器連線、隱藏觸控、斷線恢復； emulator 結果與 TANK5 真機結果分開記錄。
+4. 將 Start／Menu 由目前直接打開 24H 派工，整理為極簡主選單；生活派工只藏在「生活」頁，不可成為主入口。
+5. 開始正式純 2D sprite／tilemap pipeline，替換 Canvas 幾何人物；不破壞 Switch Native 核心、G1-a 任務、存檔和本地帳本。
+6. 每個聊天結束更新 README、Progress、Next Chat Prompt、Handover、Master Prompt、UI Spec、Screenshot Log、Worklog 並回讀驗證。
+
 # H33 最新接手覆蓋：2077 氣質純 2D 人物 × 搖桿優先極簡 UI（2026-12-20）
 
 **本節優先於所有舊畫面方向。** 使用者最新補充：UI 要更少、更直觀、可用實體搖桿，不要一堆提示常駐畫面。
