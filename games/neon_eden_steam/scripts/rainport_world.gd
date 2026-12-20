@@ -506,57 +506,58 @@ func _build_character_textures() -> void:
 
 
 func _character_palette(role: String) -> Dictionary:
+	# All ImageTexture pixels use the locked eight-color NEON EDEN palette.
 	var palette := {
-		"O": Color("#10151d"), "H": Color("#202733"), "h": Color("#596575"),
-		"S": Color("#d7a17f"), "s": Color("#956653"), "e": Color("#171c25"),
-		"N": Color("#3c464c"), "C": Color("#285d66"), "c": Color("#173c49"),
-		"T": Color("#5da99f"), "t": Color("#b2e4d0"), "P": Color("#334052"),
-		"p": Color("#1b2937"), "B": Color("#202833"), "b": Color("#788987"),
-		"M": Color("#83e5d2"), "m": Color("#5a8084"), "A": Color("#c58d5c"),
-		"a": Color("#815440"), "V": Color("#4d4055"), "v": Color("#2c2937")
+		"O": Color("#0B0E17"), "H": Color("#151B2B"), "h": Color("#232D42"),
+		"S": Color("#FFB800"), "s": Color("#2A153D"), "e": Color("#0B0E17"),
+		"N": Color("#232D42"), "C": Color("#0D3B4C"), "c": Color("#151B2B"),
+		"T": Color("#00F0FF"), "t": Color("#00F0FF"), "P": Color("#151B2B"),
+		"p": Color("#0B0E17"), "B": Color("#0B0E17"), "b": Color("#232D42"),
+		"M": Color("#00F0FF"), "m": Color("#0D3B4C"), "A": Color("#FFB800"),
+		"a": Color("#2A153D"), "V": Color("#2A153D"), "v": Color("#151B2B")
 	}
 	match role:
 		"player":
-			palette["H"] = Color("#1b2534")
-			palette["C"] = Color("#286d75")
-			palette["c"] = Color("#17434e")
-			palette["T"] = Color("#448f8e")
-			palette["t"] = Color("#a5e4d5")
-			palette["M"] = Color("#7bf4dc")
-			palette["m"] = Color("#4c8f91")
-			palette["A"] = Color("#d6a166")
+			palette["H"] = Color("#151B2B")
+			palette["C"] = Color("#0D3B4C")
+			palette["c"] = Color("#151B2B")
+			palette["T"] = Color("#00F0FF")
+			palette["t"] = Color("#00F0FF")
+			palette["M"] = Color("#00F0FF")
+			palette["m"] = Color("#0D3B4C")
+			palette["A"] = Color("#FFB800")
 		"kai":
-			palette["H"] = Color("#2a2022")
-			palette["h"] = Color("#8a5740")
-			palette["C"] = Color("#435c7b")
-			palette["c"] = Color("#273d59")
-			palette["T"] = Color("#ba704d")
-			palette["t"] = Color("#e8ae7a")
-			palette["A"] = Color("#d18b51")
-			palette["M"] = Color("#84c8c1")
+			palette["H"] = Color("#232D42")
+			palette["h"] = Color("#0D3B4C")
+			palette["C"] = Color("#2A153D")
+			palette["c"] = Color("#151B2B")
+			palette["T"] = Color("#FF0055")
+			palette["t"] = Color("#FF0055")
+			palette["A"] = Color("#FFB800")
+			palette["M"] = Color("#00F0FF")
 		"auntie":
-			palette["H"] = Color("#4b2a29")
-			palette["h"] = Color("#936046")
-			palette["C"] = Color("#a95746")
-			palette["c"] = Color("#6d3940")
-			palette["T"] = Color("#d7a052")
-			palette["t"] = Color("#f2d69d")
-			palette["P"] = Color("#604657")
-			palette["p"] = Color("#3c3143")
-			palette["A"] = Color("#e0ae6a")
-			palette["M"] = Color("#7fd0b3")
+			palette["H"] = Color("#2A153D")
+			palette["h"] = Color("#151B2B")
+			palette["C"] = Color("#FF0055")
+			palette["c"] = Color("#2A153D")
+			palette["T"] = Color("#FFB800")
+			palette["t"] = Color("#FFB800")
+			palette["P"] = Color("#2A153D")
+			palette["p"] = Color("#151B2B")
+			palette["A"] = Color("#FFB800")
+			palette["M"] = Color("#00F0FF")
 		"doctor":
-			palette["H"] = Color("#373b43")
-			palette["h"] = Color("#82898a")
-			palette["C"] = Color("#d5dfd5")
-			palette["c"] = Color("#819d9c")
-			palette["T"] = Color("#e8e9d7")
-			palette["t"] = Color("#ffffff")
-			palette["P"] = Color("#52616b")
-			palette["p"] = Color("#303e4b")
-			palette["A"] = Color("#c75e67")
-			palette["M"] = Color("#73d5ca")
-			palette["m"] = Color("#4a9292")
+			palette["H"] = Color("#232D42")
+			palette["h"] = Color("#0D3B4C")
+			palette["C"] = Color("#232D42")
+			palette["c"] = Color("#151B2B")
+			palette["T"] = Color("#00F0FF")
+			palette["t"] = Color("#00F0FF")
+			palette["P"] = Color("#151B2B")
+			palette["p"] = Color("#0B0E17")
+			palette["A"] = Color("#FF0055")
+			palette["M"] = Color("#FFB800")
+			palette["m"] = Color("#0D3B4C")
 	return palette
 
 
