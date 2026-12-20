@@ -16,11 +16,14 @@ import android.widget.Toast;
 import java.util.Map;
 
 /**
- * TANK 5 field-test dashboard. This screen deliberately reports observed values separately
- * from SoC-derived values and never changes the selected Vulkan driver automatically.
+ * TANK 5 field-test dashboard.
+ *
+ * The first screen is written for ordinary phone owners: it explains what to do first,
+ * keeps raw hardware evidence visible, and never changes the selected Vulkan driver
+ * automatically. Advanced diagnostics remain one tap away.
  */
 public final class Tank5ControlActivity extends Activity {
-    private TextView identity, gpu, memory, driver, vulkan, thermal, policy;
+    private TextView quickStatus, identity, gpu, memory, driver, vulkan, thermal, healthHint, policy;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -31,8 +34,16 @@ public final class Tank5ControlActivity extends Activity {
         Ui.add(page, Ui.header(this, Ui.back(this, v -> finish()),
                 "TANK5 專用控制中心", "Dimensity 9400e · Immortalis-G720", null), 0);
 
+        LinearLayout welcome = Ui.card(this);
+        Ui.add(welcome, Ui.heading(this, "先確認手機狀態，再開始遊戲"), 0);
+        quickStatus = Ui.body(this, "正在檢查 TANK5 硬體資訊…");
+        Ui.add(welcome, quickStatus, 10);
+        Ui.add(welcome, Ui.small(this,
+                "這個控制中心是給 TANK 5 使用的。第一次使用，建議先完成 Vulkan 檢查，再執行圖形自我測試；確認結果後才加入遊戲。"), 8);
+        Ui.add(page, welcome, 12);
+
         LinearLayout deviceCard = Ui.card(this);
-        Ui.add(deviceCard, Ui.heading(this, "裝置與硬體"), 0);
+        Ui.add(deviceCard, Ui.heading(this, "手機與晶片"), 0);
         identity = Ui.body(this, "正在讀取裝置識別…");
         gpu = Ui.small(this, "");
         memory = Ui.small(this, "");
@@ -42,7 +53,7 @@ public final class Tank5ControlActivity extends Activity {
         Ui.add(page, deviceCard, 12);
 
         LinearLayout graphicsCard = Ui.card(this);
-        Ui.add(graphicsCard, Ui.heading(this, "圖形與驅動"), 0);
+        Ui.add(graphicsCard, Ui.heading(this, "遊戲圖形環境"), 0);
         driver = Ui.body(this, "");
         vulkan = Ui.small(this, "");
         policy = Ui.small(this, "");
@@ -52,31 +63,35 @@ public final class Tank5ControlActivity extends Activity {
         Ui.add(page, graphicsCard, 12);
 
         LinearLayout healthCard = Ui.card(this);
-        Ui.add(healthCard, Ui.heading(this, "即時系統狀態"), 0);
+        Ui.add(healthCard, Ui.heading(this, "手機即時狀態"), 0);
         thermal = Ui.body(this, "");
+        healthHint = Ui.small(this, "");
         Ui.add(healthCard, thermal, 10);
+        Ui.add(healthCard, healthHint, 8);
         Ui.add(healthCard, Ui.small(this,
-                "注意：Android 熱狀態與電池溫度不是 GPU 晶片溫度。"), 8);
+                "提醒：Android 熱狀態與電池溫度不是 GPU 晶片本身的溫度，不能拿來當作 GPU die 溫度。"), 8);
         Ui.add(page, healthCard, 12);
 
         LinearLayout actions = Ui.card(this);
-        Ui.add(actions, Ui.heading(this, "測試工具"), 0);
-        Ui.add(actions, Ui.button(this, "重新整理硬體資訊", Ui.Kind.TONAL, v -> refresh()), 10);
-        Ui.add(actions, Ui.button(this, "執行完整 Vulkan 相容性檢查", Ui.Kind.PRIMARY,
-                v -> startActivity(new Intent(this, ReadinessActivity.class))), 8);
-        Ui.add(actions, Ui.button(this, "執行圖形自我測試", Ui.Kind.TONAL,
+        Ui.add(actions, Ui.heading(this, "建議依序完成這兩項檢查"), 0);
+        Ui.add(actions, Ui.small(this,
+                "① Vulkan 檢查：確認系統圖形驅動、API 與必要功能是否可用。\n② 圖形自我測試：確認基本圖形輸出是否正常。\n完成後可分享報告，方便針對 TANK 5 分析。"), 8);
+        Ui.add(actions, Ui.button(this, "① 開始 Vulkan 相容性檢查", Ui.Kind.PRIMARY,
+                v -> startActivity(new Intent(this, ReadinessActivity.class))), 10);
+        Ui.add(actions, Ui.button(this, "② 執行圖形自我測試", Ui.Kind.TONAL,
                 v -> startActivity(new Intent(this, SelftestActivity.class))), 8);
+        Ui.add(actions, Ui.button(this, "重新整理手機資訊", Ui.Kind.QUIET, v -> refresh()), 8);
         Ui.add(actions, Ui.pair(this,
                 Ui.button(this, "複製診斷報告", Ui.Kind.QUIET, v -> copyReport()),
                 Ui.button(this, "分享診斷報告", Ui.Kind.QUIET, v -> shareReport())), 8);
         Ui.add(page, actions, 12);
 
         LinearLayout note = Ui.card(this);
-        Ui.add(note, Ui.heading(this, "目前的安全最佳化策略"), 0);
+        Ui.add(note, Ui.heading(this, "安全設定與使用說明"), 0);
         Ui.add(note, Ui.body(this,
-                "預設使用 Android 系統 Vulkan 驅動。MaliSX2 保留手動測試入口，但在 TANK 5 完成實機遊戲驗證前，不會自動強制切換；PanVK 不會自動啟用。"), 8);
+                "目前先使用 Android 系統 Vulkan 驅動。MaliSX2 僅保留手動測試；在 TANK 5 完成真機遊戲驗證前，不會自動切換。PanVK 屬於實驗性驅動，不會自動啟用。"), 8);
         Ui.add(note, Ui.small(this,
-                "本版本包含真正的手機端 Prepare 引擎。遊戲能否成功建置與執行，仍取決於遊戲版本、對應 Build Kit、合法取得的遊戲資料，以及實際 Vulkan 相容性。"), 8);
+                "本 App 包含手機端原生 Prepare 引擎，但每款遊戲仍須有相符的支援設定與合法遊戲資料。雲端 APK 建置成功不等於該遊戲已在 TANK 5 通過實測。"), 8);
         Ui.add(page, note, 12);
 
         GpuGl.probe(this, this::refresh);
@@ -95,12 +110,20 @@ public final class Tank5ControlActivity extends Activity {
                     Build.MANUFACTURER, Build.MODEL, chip.socRaw);
             String summary = Tank5DeviceProfile.diagnosticSummary(
                     Build.MANUFACTURER, Build.MODEL, chip.socRaw, chip.gpuName);
-            identity.setText((target ? "已辨識為 TANK 5 目標平台" : "尚未確認為 TANK 5")
+            quickStatus.setText(target
+                    ? "已辨識到 TANK 5／Dimensity 9400e 目標平台。建議先完成下方兩項檢查，再開始調整遊戲設定。"
+                    : "目前尚未完整確認這台裝置是 TANK 5。仍可執行診斷，但請先核對裝置型號與 SoC 資訊。");
+            identity.setText((target ? "目標裝置：已辨識" : "目標裝置：尚未確認")
                     + "\n" + summary);
+
             String renderer = chip.gpuName == null || chip.gpuName.isEmpty()
-                    ? "尚未取得 GLES renderer；G720 僅由 SoC 規格推定"
-                    : "Renderer 回報：" + chip.gpuName;
-            gpu.setText(renderer + "\nGPU 分級：" + chip.tier.en
+                    ? "Renderer：系統尚未提供 GLES 名稱；G720 家族只能由 9400e SoC 資訊推定"
+                    : "Renderer 實際回報：" + chip.gpuName;
+            String coreEvidence = Tank5DeviceProfile.reportsMc12(chip.gpuName)
+                    ? "MC12：Renderer 有明確回報"
+                    : "MC12：尚未由 Renderer 明確回報（不以規格推定冒充實測）";
+            gpu.setText(renderer + "\n" + coreEvidence
+                    + "\nGPU 分級：" + chip.tier.en
                     + " · ARM GPU：" + (chip.armGpu ? "是" : "未確認"));
             memory.setText("記憶體：" + (chip.ramMb > 0
                     ? chip.availMb + " MiB 可用 / " + chip.ramMb + " MiB 總計"
@@ -110,18 +133,20 @@ public final class Tank5ControlActivity extends Activity {
             driver.setText("目前選用驅動：" + (selected == null ? "Android 系統 Vulkan" : selected.label()));
             Map<String, String> facts = Prefs.driverFacts(this, Recommend.SYSTEM);
             vulkan.setText(facts == null || facts.isEmpty()
-                    ? "Vulkan 詳細資料：尚未收集。請執行「完整 Vulkan 相容性檢查」。"
+                    ? "Vulkan 詳細資料：尚未收集。請先執行上方 Vulkan 檢查。"
                     : "系統 Vulkan：" + Readiness.gpu(facts));
             policy.setText(target
-                    ? "TANK5 建議：先保留 System 驅動；完成實測前不自動切換 MaliSX2。"
-                    : "建議：先執行硬體與 Vulkan 檢查，再依實際結果選擇驅動。");
+                    ? "建議：先保留 System 驅動；真機測試完成前，不自動切換 MaliSX2 或 PanVK。"
+                    : "建議：先完成硬體與 Vulkan 檢查，再依實際結果選擇驅動。");
 
             PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
-            String heat = pm == null || Build.VERSION.SDK_INT < 29
-                    ? "熱狀態：無法取得"
-                    : "Android 熱狀態：" + thermalLabel(pm.getCurrentThermalStatus());
+            int thermalStatus = pm == null || Build.VERSION.SDK_INT < 29
+                    ? -1 : pm.getCurrentThermalStatus();
+            String heat = thermalStatus < 0
+                    ? "Android 熱狀態：系統未提供"
+                    : "Android 熱狀態：" + thermalLabel(thermalStatus);
             int batteryTemp = Integer.MIN_VALUE;
-            android.content.Intent battery = registerReceiver(null,
+            Intent battery = registerReceiver(null,
                     new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));
             if (battery != null) batteryTemp = battery.getIntExtra(
                     BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
@@ -130,9 +155,24 @@ public final class Tank5ControlActivity extends Activity {
                         "%.1f°C", batteryTemp / 10.0);
             }
             thermal.setText(heat);
+            healthHint.setText(thermalHint(thermalStatus));
         } catch (RuntimeException e) {
+            quickStatus.setText("讀取手機資訊時發生問題，請複製診斷報告以便檢查。");
             identity.setText("讀取裝置資訊時發生問題：" + e.getClass().getSimpleName());
         }
+    }
+
+    private static String thermalHint(int status) {
+        if (status >= PowerManager.THERMAL_STATUS_SEVERE) {
+            return "目前系統回報高熱狀態。建議先停止高負載測試、讓手機降溫，再繼續。";
+        }
+        if (status >= PowerManager.THERMAL_STATUS_MODERATE) {
+            return "手機溫度已有上升。進行長時間遊戲測試前，請留意效能是否下降並適度休息。";
+        }
+        if (status >= 0) {
+            return "目前系統熱狀態未回報中度以上警示；這不代表 GPU 溫度已被直接量測。";
+        }
+        return "此系統沒有提供 Android 熱狀態資訊；請留意手機實際溫度與系統警示。";
     }
 
     private static String thermalLabel(int status) {
