@@ -2,6 +2,8 @@
 
 ![TANK5 Cyberpunk Forge](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/tank5-cyberpunk-overview.svg)
 
+![掌上主機體驗流程](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/tank5-console-experience.svg)
+
 # TANK5 原生最佳化器
 ### TANK5 Native Optimizer · Cyberpunk Forge
 
@@ -72,7 +74,7 @@ App 介面語言和遊戲內語言分開。繁體中文與英文優先，後續�
 
 ## 最近一次成功的完整原生 APK CI
 
-- [GitHub Actions run #17](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50591993983)（2026-12-20，完整 ARM64 APK、原生 Prepare engine 驗證與 artifact upload 成功）
+- [GitHub Actions run #17](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50591993983)（控制器修改前成功） · [run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)（控制器修改後重建；最後查核時仍在進行）
 - Artifact ID：`17352770412`
 - Artifact ZIP SHA-256：`4dd657c8ef13c72c29402b72c1d5bebdbdd41693782baef031c8d51f0d11442e`（不是 APK 本體 SHA-256）
 - 注意：這是本階段控制器接入自動隱藏修改之前的成功建置；更新後的新 APK 必須等待新 CI 完成。
