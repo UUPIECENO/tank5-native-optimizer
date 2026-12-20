@@ -932,34 +932,58 @@ public final class NeonEdenCanvas extends View {
         invalidate();
     }
 
+    private int mainMenuItemCount() {
+        return mainMenuPage == 0 ? 2 : 3;
+    }
+
+    private float mainMenuRowHeight() {
+        return Math.min(34f, Math.max(20f, (screenH - 92f - (mainMenuItemCount() - 1) * 6f)
+                / mainMenuItemCount()));
+    }
+
+    private float mainMenuPanelHeight() {
+        return 42f + mainMenuItemCount() * mainMenuRowHeight()
+                + (mainMenuItemCount() - 1) * 6f + 24f;
+    }
+
+    private float mainMenuPanelTop() {
+        return Math.max(6f, (screenH - mainMenuPanelHeight()) * 0.5f);
+    }
+
+    private float mainMenuRowTop(int index) {
+        return mainMenuPanelTop() + 42f + index * (mainMenuRowHeight() + 6f);
+    }
+
     private void drawMainMenu(Canvas c) {
         float left = screenW * 0.5f - 140f;
-        float top = screenH * 0.5f - 102f;
+        float top = mainMenuPanelTop();
+        float height = mainMenuPanelHeight();
+        float rowHeight = mainMenuRowHeight();
         String[] labels = mainMenuPage == 0
                 ? new String[] {"生活技能", "返回街區"}
                 : new String[] {"24 小時工作委託", "Switch 遊戲工具箱", "返回上層"};
         p.setColor(0xb9071420);
-        c.drawRoundRect(left - 7f, top - 7f, left + 287f, top + 203f, 15f, 15f, p);
+        c.drawRoundRect(left - 7f, top - 6f, left + 287f, top + height + 5f, 15f, 15f, p);
         p.setColor(0xf0142232);
-        c.drawRoundRect(left, top, left + 280f, top + 196f, 12f, 12f, p);
+        c.drawRoundRect(left, top, left + 280f, top + height, 12f, 12f, p);
         p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
         p.setTextSize(16f);
         p.setColor(0xffd8efee);
-        c.drawText(mainMenuPage == 0 ? "生活與城市" : "生活技能", left + 18f, top + 27f, p);
-        p.setTextSize(10f);
-        p.setColor(0xff9fb8c6);
-        c.drawText(mainMenuPage == 0 ? "探索、成長與實用服務" : "遊戲是主體，工具是生活的一部分", left + 18f, top + 43f, p);
-        for (int i = 0; i < labels.length; i++) {
-            float rowTop = top + 55f + i * 42f;
-            p.setColor(i == mainMenuSelection ? 0xff245065 : 0xff192d40);
-            c.drawRoundRect(left + 10f, rowTop, left + 270f, rowTop + 34f, 7f, 7f, p);
-            p.setTextSize(13.5f);
-            p.setColor(i == mainMenuSelection ? 0xfff2ffff : 0xffc5d8e2);
-            c.drawText(labels[i], left + 22f, rowTop + 22f, p);
-        }
+        c.drawText(mainMenuPage == 0 ? "生活與城市" : "生活技能", left + 18f, top + 23f, p);
         p.setTextSize(9f);
+        p.setColor(0xff9fb8c6);
+        c.drawText(mainMenuPage == 0 ? "探索、成長與實用服務" : "遊戲是主體，工具是生活的一部分", left + 18f, top + 36f, p);
+        for (int i = 0; i < labels.length; i++) {
+            float rowTop = mainMenuRowTop(i);
+            p.setColor(i == mainMenuSelection ? 0xff245065 : 0xff192d40);
+            c.drawRoundRect(left + 10f, rowTop, left + 270f, rowTop + rowHeight, 7f, 7f, p);
+            p.setTextSize(Math.min(13.5f, Math.max(10.5f, rowHeight * 0.42f)));
+            p.setColor(i == mainMenuSelection ? 0xfff2ffff : 0xffc5d8e2);
+            c.drawText(labels[i], left + 22f, rowTop + rowHeight * 0.68f, p);
+        }
+        p.setTextSize(8f);
         p.setColor(0xff8ea8b8);
-        c.drawText("方向選擇 · A 確認 · B 返回", left + 18f, top + 185f, p);
+        c.drawText("方向選擇 · A 確認 · B 返回", left + 18f, top + height - 8f, p);
     }
 
     private void performMainMenuSelection() {
@@ -1572,20 +1596,22 @@ public final class NeonEdenCanvas extends View {
         if (mainMenuOpen) {
             if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
                 float left = screenW * 0.5f - 140f;
-                float top = screenH * 0.5f - 102f;
-                int count = mainMenuPage == 0 ? 2 : 3;
+                float top = mainMenuPanelTop();
+                float height = mainMenuPanelHeight();
+                float rowHeight = mainMenuRowHeight();
+                int count = mainMenuItemCount();
                 boolean hitRow = false;
                 for (int i = 0; i < count; i++) {
-                    float rowTop = top + 55f + i * 42f;
+                    float rowTop = mainMenuRowTop(i);
                     if (x >= left + 10f && x <= left + 270f
-                            && y >= rowTop && y <= rowTop + 34f) {
+                            && y >= rowTop && y <= rowTop + rowHeight) {
                         mainMenuSelection = i;
                         performMainMenuSelection();
                         hitRow = true;
                         break;
                     }
                 }
-                if (!hitRow && (x < left || x > left + 280f || y < top || y > top + 196f)) {
+                if (!hitRow && (x < left || x > left + 280f || y < top || y > top + height)) {
                     if (mainMenuPage == 1) {
                         mainMenuPage = 0;
                         mainMenuSelection = 0;
