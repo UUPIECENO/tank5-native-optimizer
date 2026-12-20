@@ -242,6 +242,9 @@ public final class SocAutoTune {
 
     private static boolean shouldUseBundledMaliSx2(Context c, String titleId, ChipInfo chip) {
         if ((!BOTW_TITLE_ID.equals(titleId) && !TOTK_TITLE_ID.equals(titleId) && !SMO_TITLE_ID.equals(titleId)) || !isMaliSx2CsfGpu(chip)) return false;
+        // The TANK5 G720 MC12 has not yet passed device-specific Vulkan/gameplay validation.
+        // Keep Android's system driver as the safe default; the user may still select MaliSX2 manually.
+        if (!Tank5DeviceProfile.allowAutomaticMaliSx2(Build.MANUFACTURER, Build.MODEL, chip.socRaw, chip.gpuName)) return false;
         // Respect any explicit per-game or global driver selection (including explicit "System").
         return GpuDriver.choice(c, titleId) == null && GpuDriver.selected(c) == null;
     }
