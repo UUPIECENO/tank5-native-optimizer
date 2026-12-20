@@ -422,3 +422,24 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 
 ## 玩法重要修訂
 零界行者每次死亡最多隨機噴出一件當時穿戴的合格裝備，直接落在地圖上供人爭奪；背包和倉庫不噴。這取代舊版「死亡箱整包掉落」設計。普通職業仍不噴裝。原資產以 ICP 唯一 asset_id 移轉，不能複製。
+
+
+---
+
+# 最新交接 H25｜交界廢都與 ICP 合規收益
+
+- [H25 下一聊天完整提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [H25 完整交接紀錄](docs/CHATGPT_HANDOVER.md)
+- [H25 可驗證進度](docs/NEON_EDEN_PROGRESS.md)
+- [交界廢都、Boss 動態安全區與 Contract Zero](docs/NEON_EDEN_ECLIPSE_JUNCTION_NEUTRAL_CITY.md)
+- [ICP 合規營收計畫](docs/NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md)
+- [神機錯亂者、六城 PvP 與單件噴裝](docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)
+- [中央城住宅與六城住宅](docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md)
+- [ICP 唯一裝備資產帳本](docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md)
+- [H25 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h25-neutral-city-compliance.md)
+
+![交界廢都世界架構示意（非實機截圖）](assets/neon-eden-eclipse-junction-state.svg)
+
+**H25 設計更新：**六城之間新增不屬任何陣營的交界廢都。唯一安全區回火廢場在主線 Boss 重組／重生期間啟動；Boss 被六城擊殺後，安全解除，中央城全面 PvP。神機錯亂者專屬住宅在中央城失序居留帶，不是安全區。隱藏轉職需未轉職新角色親自從出生地闖入 Boss 核心找到「第七份無主委託 Contract Zero」。
+
+**ICP 收益更新：**不規避法律。早期預設以合規法幣支付銷售住宅／角色服務，再由營運者透過合規渠道用自有資金購買 ICP；直接 ICP 商品付款需律師書面分類後才開啟；首版不代管玩家預存 ICP。以上均為設計，官網、Canister 和收款尚未實作。
