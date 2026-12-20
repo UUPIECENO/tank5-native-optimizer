@@ -371,3 +371,6 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 - APK：`dev.nxnative.android.tank5` / 0.1.2 / versionCode 100200 / arm64-v8a / 142,143,026 bytes。
 - #62 的單一 `resourceDisplayName` 方法引用錯誤已修正為 `dispatchResourceName`，#63 重新完整建置成功。
 - Emulator PNG 與 TANK5 真機驗收仍未完成。
+
+
+[H29 Debug 簽章與本機存檔安全](TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)；Run #30 與 Run #63 APK 的 signer 憑證不同，若手機已有舊測試版，不得直接解除安裝或清除資料。固定 Release key 尚未配置。
