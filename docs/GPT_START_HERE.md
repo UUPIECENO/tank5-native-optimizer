@@ -1,3 +1,47 @@
+## H39 接手更新｜Steam／PC Godot 專案與程式化美術（2026-12-20）
+
+**最新開發分支：** `tank5/9400e-g720mc12-foundation`  
+**最新遊戲入口：** `games/neon_eden_steam/project.godot`  
+**最新主場景：** `games/neon_eden_steam/scenes/rainport_world.tscn`
+
+### 本輪產品決策
+- NEON EDEN 是主產品，Steam／PC 版是一條正式收入路線。先做獨立一次性買斷 2D RPG，免費 Demo 供玩家試玩；遊戲核心不依賴訂閱、雲端 API 或 NFT。
+- Android/TANK5 原生工具與 XCI／NSP Prepare 保留在原專案「生活技能／實用工具」中，不混進 Steam RPG。
+- 遊戲內商城抽獎只能用正常遊玩取得的遊戲幣，獎勵以各城特色外觀為主；強化爆炸只消耗遊戲內道具，禁止付費抽卡、付費抽券與 Pay-to-Win。
+- AI 隨行夥伴和跨裝置生活服務是後續延伸，不是第一版出售遊戲的必要依賴。
+
+### 程式化美術決策（不使用圖像額度）
+- 使用 Godot 4.8 stable／GDScript，純 2D。
+- 場景和角色以手工像素矩陣、角色專屬 palette、程式材質、雨、燈光、反射、前後景遮擋和逐格動畫繪製；不是簡單圓形／矩形佔位。
+- 程式化預覽已在對話中產生，但尚未整合成 repo 圖片；正式 runtime 畫面仍需擷取和驗收。
+- 原始參考圖尚未放進 repo；如果當前聊天無法讀到原圖，沿用 `docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md`，不得宣稱已精確匹配原圖。
+
+### 首個垂直切片內容
+- 雨港「消失的七分鐘」：三項線索（relay log／cargo manifest／clinic record）、季衡／余姨／黎醫師對話、公開證據／保護診所兩個結局。
+- 活動：夜釣／打撈廢料、修復發電機、買熱湯、賣魚；體力、經驗、升級、NPC 關係、遊戲時間和 ConfigFile 本機存檔。
+- 操作：WASD／方向鍵移動；E 對話／調查；F 釣魚；R 修理；T 買熱湯；V 賣魚；1／2 選結局；F5 存檔；F9 讀檔。
+- 代碼入口：`games/neon_eden_steam/scripts/rainport_world.gd`、`game_rules.gd`、`game_state.gd`；測試 `tests/smoke_test.gd`。
+
+### CI／證據
+- commit `96001583affe9aeff5d5db37a59a7d7c0570a1e2) 的 Godot Core CI #1 / run ID `50626518629` success：Godot 4.8 stable 下載、專案解析、核心 smoke test 全通過。這是第一批邏輯／存檔測試，不是目前新雨港場景走關驗收。
+- 同 commit TANK 5 validation #615 success。
+- 新的可操作場景和文件更新後要重新查最新 Godot CI。明確區分：解析／單元測試／場景執行／實際截圖／完整走關／真機手把。
+- H36.2 Android 畫面被判定美術與內容不合格；不得重新稱為完整遊戲。
+
+### 必讀文件新增
+- `docs/STEAM_RELEASE_AND_REVENUE_ROADMAP.md)
+- `docs/NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE.md)
+- `games/neon_eden_steam/README.md)
+
+### 本聊天下一步
+1. 查本提交後的 Godot Core CI；修正任何 GDScript／場景錯誤直至測試成功。
+2. 啟動雨港場景實際截圖，核對 UI／角色／場景，再增加四方向角色動畫和室內。
+3. 補更完整 tile／場景模組和可測試的碰撞、互動範圍、存檔往返。
+4. 做成一段至少 30–60 分鐘、有探索和角色選擇後果的 Demo 內容，再研究市場定價。
+5. 每次聊天結束更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、MASTER_PROMPT、Progress、Screenshot Log、Worklog，並回讀確認。
+
+---
+
 # GPT_START_HERE.md — NEON EDEN 專案接手入口
 
 - **H38.2 驗證狀態校正：** Android validation #601 / `50625317760` 在 Android SDK 安裝階段因後續文件提交造成的 workflow concurrency 而 cancelled，沒有進入 APK 編譯步驟；這不是程式測試失敗。#117 Full Native 與 #568 Android validation 仍是目前可確認的應用程式原始碼建置成功證據。下一個 GPT 必須重新查最新 Actions，不可把 cancelled 當作 pass 或 fail。

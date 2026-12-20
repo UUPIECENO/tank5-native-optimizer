@@ -1,3 +1,43 @@
+# H39 下一位 GPT 直接執行提示詞（2026-12-20）
+
+你正在接手 NEON EDEN: AFTERLIGHT。不要要求使用者重述需求或編輯程式。使用者已授權你自主決策，偏好繁體中文、直接結果和少問問題。
+
+## 第一優先：檢查並接續 Steam 版遊戲
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- 分支：`tank5/9400e-g720mc12-foundation`
+- Godot 專案：`games/neon_eden_steam/project.godot`
+- 主場景：`games/neon_eden_steam/scenes/rainport_world.tscn`
+- 先查 branch HEAD、最新 Godot Core CI，再讀 `docs/GPT_START_HERE.md`、`docs/STEAM_RELEASE_AND_REVENUE_ROADMAP.md`、`docs/NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE.md`、`docs/NEON_EDEN_H36_VISUAL_ACCEPTANCE_FAILURE.md`。
+
+## 使用者已經做出的決策
+- 遊戲是主體；Steam PC 遊戲為正式收入渠道；採一次性買斷＋免費 Demo。
+- 先完成離線 2D RPG；AI 夥伴、ICP 同步和 AI 生活工具後續再做，不可讓第一版依賴雲端訂閱。
+- 美術可全部用程式製作，不必消耗任何圖像生成額度。用手工像素矩陣、色板、材質、動畫和 2D 分層，不要退回圓頭方身體佔位。
+- 保留高細節純 2D 像素城市風格；不得 3D／2.5D。原始參考圖未存 repo，如果看不到附件就遵循既有文字規範，不可宣稱精準匹配。
+- Android/TANK5 既有功能保留；XCI／NSP Prepare 是生活技能工具，不是 Steam RPG 的主體。
+- 商城轉蛋只消耗遊戲內賺取的貨幣，特色外觀為主；禁止付費抽卡、付費抽券與 Pay-to-Win。
+
+## 已建置內容（必須先驗證）
+- 初始 Godot CI #1 / `50626518629` success，驗證官方 Godot 4.8 下載、匯入解析與當時的核心規則 smoke tests。
+- Rainport scene / `scripts/rainport_world.gd` 是新加入的可操作場景；本次提交後 CI 尚待查結果，不能把初始 #1 當作它的驗證。
+- 控制：WASD/方向鍵、E、F、R、T、V、1、2、F5、F9。
+- 第一案：relay log／cargo manifest／clinic record 三線索；公開證據或保護診所兩結局；釣魚／打撈／修理／熱湯／經濟／NPC 關係／存檔。
+- 初始程式化畫面示範只屬對話中的視覺方向預覽，非 repo 資產、非 runtime 截圖。
+
+## 立即執行
+1. 查最新 commit 與 CI，修正所有 parse/test error；不要只看 workflow 名稱。
+2. 取得實際 runtime 畫面，核對解析度、字體、HUD、角色大小、互動距離和地圖行走區。
+3. 改善像素 sprite：四方向逐格動畫、頭髮／外套／義肢／背包／鞋靴，NPC 具有明顯不同輪廓。
+4. 將場景分拆成可重用 tiles／模組；完成室內、診所、貨櫃、夜市、舊信號塔；加入碰撞和 NPC 日程。
+5. 完整走過首案兩條分支，測試存檔與讀檔；不要只驗證資料結構。
+6. 建立 Steam Demo 前，先完成可反覆遊玩的首章，然後做控制器、Steam Deck 和語言測試。
+7. 不要提前付 Steam Direct Fee；先完成能公開的 Demo 和商店素材再進 Steamworks。
+
+## 交接規則
+每次結束都更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、MASTER_PROMPT、Progress、Screenshot Log 與 Worklog，讀回驗證。不可把文件規格說成已實作；不可把 CI success 說成美術或遊戲品質通過。
+
+---
+
 # H38.2 新增決策｜AI 會主動學習、提問，並與主人一起成長（2026-12-20）
 
 **給人類看的進度：** 這個 AI 夥伴將像一起成長的學習搭檔。它會累積經驗、了解主人已確認的偏好、主動發現未知、提出有價值的問題、研究授權資料、在安全環境練習技能，並用下一次任務證明是否進步。它也會幫主人學新知，保留雙方共同學習的進度。這不是只有聊天記錄同步，也不是假裝 AI 已有人的意識。

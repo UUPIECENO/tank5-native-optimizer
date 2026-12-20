@@ -2,6 +2,7 @@ extends SceneTree
 
 const GameRules = preload("res://scripts/game_rules.gd")
 const GameStateScript = preload("res://scripts/game_state.gd")
+const RainportScene = preload("res://scenes/rainport_world.tscn")
 
 func _initialize() -> void:
 	call_deferred("_run_tests")
@@ -55,6 +56,14 @@ func _run_tests() -> void:
 	var saved_state: Dictionary = GameRules.migrate_save({"schema_version": 1, "level": 2})
 	assert(saved_state["schema_version"] == 2, "save schema migration")
 	assert(saved_state.has("companion"), "migration adds future companion profile")
+
+	var packed_scene := load("res://scenes/rainport_world.tscn") as PackedScene
+	assert(packed_scene != null, "Rainport playable scene must load")
+	var instance := packed_scene.instantiate()
+	assert(instance != null, "Rainport scene must instantiate")
+	get_root().add_child(instance)
+	await process_frame
+	instance.queue_free()
 
 	assert(state_node.save_game("user://neon_eden_smoke_test.cfg"), "save should succeed")
 	var reloaded = GameStateScript.new()
