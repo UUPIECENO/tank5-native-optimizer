@@ -112,14 +112,17 @@ jobs:
             android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java \
             android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java \
             android/app/src/main/java/dev/nxnative/android/RainportMissingSevenMission.java \
+            android/app/src/main/java/dev/nxnative/android/Platform09InteriorPuzzle.java \
             android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java \
-            android/app/src/jvmtest/java/dev/nxnative/android/RainportMissingSevenMissionJvmTest.java
+            android/app/src/jvmtest/java/dev/nxnative/android/RainportMissingSevenMissionJvmTest.java \
+            android/app/src/jvmtest/java/dev/nxnative/android/Platform09InteriorPuzzleJvmTest.java
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.Tank5DeviceProfileJvmTest
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.EclipseJunctionWorldRulesJvmTest
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.CityLordExileProgressionJvmTest
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.CareerMorphologyProgressionJvmTest
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.HybridEconomyRulesJvmTest
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.RainportMissingSevenMissionJvmTest
+          java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.Platform09InteriorPuzzleJvmTest
 
       - name: Build the real Android Prepare engine
         env:
