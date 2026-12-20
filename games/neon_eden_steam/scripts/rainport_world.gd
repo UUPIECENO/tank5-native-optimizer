@@ -19,6 +19,7 @@ var _dual_grid_texture: ImageTexture
 var _water_canvas_texture: CanvasTexture
 var _harbor_lights: Array[PointLight2D] = []
 var _harbor_light_world_positions: Array[Vector2] = []
+var _character_textures: Dictionary = {}
 
 const PLAYER_ROWS := [
 	"...HHHHHH....",
@@ -60,8 +61,8 @@ var _camera_x := 0.0
 var _rain_phase := 0.0
 var _walk_phase := 0.0
 var _is_moving := false
-var _message := "雨港的雨下得比平常更久。找出監控消失的七分鐘。"
-var _message_timer := 5.0
+var _message := ""
+var _message_timer := 0.0
 var _random := RandomNumberGenerator.new()
 
 var _targets: Array[Dictionary] = [
@@ -85,6 +86,7 @@ func _ready() -> void:
 	_camera_x = clampf(player_position.x - SCREEN_WIDTH * 0.5, 0.0, WORLD_WIDTH - SCREEN_WIDTH)
 	_dual_grid_texture = ImageTexture.create_from_image(DualGridTerrain.build_atlas(8))
 	_water_canvas_texture = ProceduralNormalMap.build_water_canvas_texture(48, 16)
+	_build_character_textures()
 	_create_harbor_lights()
 	set_process(true)
 	queue_redraw()
@@ -153,123 +155,304 @@ func _draw() -> void:
 
 
 func _draw_environment() -> void:
-	draw_rect(Rect2(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT), Color("#081321"))
-	# Distant harbor skyline.
+	# A layered rain-soaked port street: skyline, harbor, facades, shopfronts, road.
+	draw_rect(Rect2(0.0, 0.0, SCREEN_WIDTH, SCREEN_HEIGHT), Color("#08111d"))
+	_draw_skyline()
+	_draw_repair_shop()
+	_draw_night_market()
+	_draw_clinic()
+	_draw_cargo_dock()
+	_draw_overhead_cables()
+	_draw_street_plane()
+
+
+func _draw_skyline() -> void:
+	# Distant high-rise silhouettes and the harbor crane establish depth.
+	for band in range(5):
+		_world_rect(0.0, float(band * 13), WORLD_WIDTH, 14.0,
+			[Color("#0b1927"), Color("#0d1f2d"), Color("#102332"),
+				Color("#132a36"), Color("#17313b")][band])
+	for i in range(10):
+		var bx := float(i * 68 - 10)
+		var width := float(40 + (i * 17) % 25)
+		var height := float(28 + (i * 19) % 33)
+		var roof_y := 67.0 - height
+		_world_polygon([
+			Vector2(bx, roof_y + 5.0), Vector2(bx + width - 7.0, roof_y),
+			Vector2(bx + width, roof_y + 6.0), Vector2(bx + 7.0, roof_y + 12.0)
+		], Color("#18303d"))
+		_world_rect(bx + 5.0, roof_y + 10.0, width - 12.0, height - 4.0, Color("#102432"))
+		_world_rect(bx + 5.0, roof_y + 10.0, 2.0, height - 4.0, Color("#294351"))
+		for wy in range(3):
+			for wx in range(3):
+				var lit := (i * 5 + wx * 3 + wy * 7) % 5 != 0
+				if lit:
+					var window_color := Color("#36505a") if (i + wy) % 3 != 0 else Color("#87664f")
+					_world_rect(bx + 11.0 + float(wx * 11), roof_y + 16.0 + float(wy * 9),
+						3.0, 4.0, window_color)
+		_world_rect(bx + width - 7.0, roof_y + 7.0, 2.0, height, Color("#071722"))
+	# Distant cranes, gantry beams and stacked harbor lights.
+	_world_rect(42.0, 31.0, 2.0, 37.0, Color("#40505a"))
+	_world_rect(36.0, 31.0, 70.0, 2.0, Color("#40505a"))
+	_world_line(42.0, 33.0, 83.0, 69.0, Color("#344c59"), 1.0)
+	_world_line(103.0, 33.0, 103.0, 69.0, Color("#344c59"), 1.0)
+	_world_rect(85.0, 28.0, 20.0, 3.0, Color("#53636a"))
+	_world_rect(104.0, 34.0, 1.0, 24.0, Color("#53636a"))
+	_world_line(0.0, 73.0, WORLD_WIDTH, 73.0, Color("#47707a"), 1.0)
+	_world_line(0.0, 77.0, WORLD_WIDTH, 77.0, Color("#1f4855"), 1.0)
+	for x in [28.0, 117.0, 336.0, 520.0, 604.0]:
+		_world_rect(x, 67.0, 2.0, 8.0, Color("#d49b67"))
+		_world_rect(x - 2.0, 66.0, 6.0, 2.0, Color("#f0bd82"))
+
+
+func _draw_repair_shop() -> void:
+	# Weathered repair shop, with a visible side wall and layered roof edge.
+	_world_polygon([Vector2(137, 60), Vector2(155, 52), Vector2(155, 111), Vector2(137, 119)],
+		Color("#0c202a"))
+	_world_rect(5, 62, 137, 55, Color("#223d47"))
+	_world_rect(8, 66, 130, 47, Color("#294954"))
+	_world_polygon([Vector2(4, 63), Vector2(18, 54), Vector2(158, 54), Vector2(143, 63)],
+		Color("#385560"))
+	_world_rect(8, 62, 134, 3, Color("#77918b"))
+	_world_rect(8, 65, 134, 2, Color("#152c37"))
+	_draw_wall_texture(10, 69, 126, 41, 1)
+	# Top mezzanine windows and vent.
+	_draw_window(18, 73, 28, 17, Color("#b87553"))
+	_draw_window(52, 73, 28, 17, Color("#55a4a1"))
+	_draw_window(86, 73, 28, 17, Color("#bb8c5f"))
+	_world_rect(120, 71, 12, 7, Color("#142b36"))
+	for i in range(4):
+		_world_rect(122, 72 + i * 2, 8, 1, Color("#536c70"))
+	# Roller shutter with individual slats and caution corners.
+	_world_rect(16, 94, 46, 19, Color("#101d29"))
+	_world_rect(18, 96, 42, 15, Color("#40535a"))
+	for y in range(98, 111, 3):
+		_world_line(19, float(y), 59, float(y), Color("#647578"), 1.0)
+	_world_rect(18, 96, 2, 15, Color("#8a7658"))
+	_world_rect(58, 96, 2, 15, Color("#8a7658"))
+	_world_rect(23, 105, 6, 2, Color("#e2ad64"))
+	# Tool bay: pegboard, hanging tools, welding sparks and workbench.
+	_world_rect(70, 95, 60, 18, Color("#132631"))
+	_world_rect(73, 98, 54, 12, Color("#1a313b"))
+	for x in [78, 90, 102, 114]:
+		_world_rect(x, 98, 2, 7, Color("#8e9a85"))
+		_world_rect(x - 2, 103, 6, 1, Color("#c28e5e"))
+	_world_rect(72, 108, 55, 3, Color("#b27a51"))
+	_world_rect(82, 89, 22, 4, Color("#182e38"))
+	_world_rect(84, 90, 3, 5, Color("#d28b55"))
+	_world_rect(96, 90, 2, 4, Color("#62c6b7"))
+	# Sign frame and lettering panel.
+	_world_rect(18, 58, 116, 12, Color("#0c2632"))
+	_world_rect(20, 59, 112, 9, Color("#174b55"))
+	_world_rect(20, 59, 112, 1, Color("#75d5c8"))
+	_world_text(28, 66, "TIDE / REPAIR", Color("#d6eee0"), 8)
+	# Exterior power box, pipes and a practical wall lamp.
+	_world_rect(136, 78, 4, 36, Color("#101b24"))
+	_world_rect(137, 81, 2, 12, Color("#69827d"))
+	_world_rect(133, 94, 7, 12, Color("#495f60"))
+	_world_rect(135, 96, 3, 3, Color("#63d1bc"))
+	_world_rect(12, 83, 3, 30, Color("#52676a"))
+	_world_rect(10, 82, 7, 2, Color("#94a18e"))
+	_world_rect(127, 72, 5, 3, Color("#f2b879"))
+
+
+func _draw_night_market() -> void:
+	# Warm center piece: deep shop interior, awning, lanterns, counters and wares.
+	_world_polygon([Vector2(327, 55), Vector2(350, 48), Vector2(350, 115), Vector2(327, 120)],
+		Color("#241f2b"))
+	_world_rect(163, 57, 168, 61, Color("#332c35"))
+	_world_rect(168, 62, 158, 52, Color("#4a3940"))
+	_world_polygon([Vector2(160, 61), Vector2(176, 49), Vector2(346, 49), Vector2(330, 61)],
+		Color("#60434a"))
+	_world_rect(176, 50, 151, 4, Color("#dcaa77"))
+	_world_rect(174, 55, 154, 3, Color("#241f2b"))
+	_draw_wall_texture(171, 64, 153, 48, 2)
+	# Recessed interior with shelves and individually lit jars.
+	_world_rect(178, 73, 139, 38, Color("#151c29"))
+	_world_rect(183, 77, 129, 30, Color("#352b31"))
+	_world_rect(183, 83, 129, 2, Color("#b36e50"))
+	_world_rect(183, 84, 129, 1, Color("#e4a46c"))
+	for x in [190, 208, 229, 250, 271, 292]:
+		_world_rect(x, 88, 7, 10, Color("#68504a"))
+		_world_rect(x + 1, 86, 5, 3, Color("#d39b61"))
+		_world_rect(x + 2, 91, 3, 4, Color("#e2c18c"))
+		_world_rect(x + 2, 96, 3, 1, Color("#513d3a"))
+	# Signboard with bilingual shop identity and a proper frame.
+	_world_rect(193, 57, 110, 15, Color("#141e29"))
+	_world_rect(196, 59, 104, 11, Color("#673b43"))
+	_world_rect(196, 59, 104, 1, Color("#f1c184"))
+	_world_rect(196, 69, 104, 1, Color("#9b6b57"))
+	_world_text(207, 67, "潮 汐 夜 市", Color("#ffe0a8"), 8)
+	# Individually cut awning panels with scalloped lower edges.
 	for i in range(9):
-		var bx := float(i * 78)
-		var height := float(34 + (i * 19) % 32)
-		_world_rect(bx, 72.0 - height, 70.0, height, Color("#0d2231"))
-		_world_rect(bx + 5.0, 69.0 - height, 59.0, 3.0, Color("#193747"))
-		for wx in range(0, 4):
-			for wy in range(0, 3):
-				if (i * 7 + wx * 3 + wy * 5) % 4 != 0:
-					_world_rect(bx + 10.0 + float(wx * 13), 46.0 - height + float(wy * 8),
-						4.0, 5.0, Color("#284a56"))
-	# Rooflines, antennas and overhead signal cables.
+		var ax := 169.0 + float(i * 18)
+		var stripe := Color("#b85f4d") if i % 2 == 0 else Color("#50404a")
+		_world_rect(ax, 73, 18, 8, stripe)
+		_world_rect(ax + 1, 73, 16, 1, Color("#e4a16b"))
+		_world_polygon([Vector2(ax, 81), Vector2(ax + 18, 81),
+			Vector2(ax + 15, 86), Vector2(ax + 9, 88), Vector2(ax + 3, 86)], stripe)
+		_world_rect(ax + 7, 83, 2, 2, Color("#efc78e"))
+	# Serving counter: layered wood top, steel edge, stools and food trays.
+	_world_rect(171, 103, 156, 11, Color("#1a222b"))
+	_world_rect(171, 102, 156, 3, Color("#9a6249"))
+	_world_rect(171, 101, 156, 2, Color("#e0a36e"))
+	for x in [180, 211, 244, 276, 308]:
+		_world_rect(x, 94, 10, 6, Color("#57443e"))
+		_world_rect(x + 1, 95, 8, 2, Color("#e2b57b"))
+		_world_rect(x + 2, 97, 6, 2, Color("#8d5945"))
+	# Steam vents, hanging lanterns, paper tags and overhead wiring.
+	for x in [187.0, 246.0, 316.0]:
+		_world_line(x, 70, x, 78, Color("#97745f"), 1.0)
+		_world_rect(x - 3, 77, 7, 7, Color("#a95f45"))
+		_world_rect(x - 1, 78, 3, 5, Color("#ffe0a0"))
+		_world_rect(x - 4, 76, 9, 1, Color("#f7bd76"))
+	_world_rect(236, 90, 2, 6, Color("#d9d2b5"))
+	_world_rect(234, 92, 6, 2, Color("#d9d2b5"))
+	_world_line(300, 53, 315, 69, Color("#88756b"), 1.0)
+	_world_rect(311, 67, 6, 8, Color("#d8a66f"))
+
+
+func _draw_clinic() -> void:
+	# Cool medical facade with recessed doors, translucent windows and pipework.
+	_world_polygon([Vector2(511, 63), Vector2(532, 55), Vector2(532, 116), Vector2(511, 120)],
+		Color("#10232e"))
+	_world_rect(357, 61, 155, 56, Color("#233f4a"))
+	_world_rect(362, 66, 146, 47, Color("#315862"))
+	_world_polygon([Vector2(355, 63), Vector2(371, 54), Vector2(527, 54), Vector2(511, 63)],
+		Color("#3d6068"))
+	_world_rect(371, 58, 138, 3, Color("#9ad9d2"))
+	_draw_wall_texture(367, 66, 137, 46, 3)
+	# Upper translucent windows.
+	_draw_window(372, 75, 42, 22, Color("#75bcb8"))
+	_draw_window(421, 75, 38, 22, Color("#8bc9bd"))
+	_draw_window(466, 75, 34, 22, Color("#679f9f"))
+	# Entrance with a lit glass door and side transom.
+	_world_rect(375, 100, 43, 15, Color("#0e1e2b"))
+	_world_rect(378, 102, 37, 12, Color("#397a7c"))
+	_world_rect(380, 103, 15, 10, Color("#69a9a2"))
+	_world_rect(398, 103, 14, 10, Color("#244c5b"))
+	_world_rect(396, 103, 1, 11, Color("#c2ddd0"))
+	_world_rect(409, 107, 2, 2, Color("#e3c389"))
+	# Medical cross, status strips and a narrow illuminated sign.
+	_world_rect(469, 59, 33, 11, Color("#102f3d"))
+	_world_rect(482, 60, 5, 9, Color("#d66f75"))
+	_world_rect(479, 63, 11, 3, Color("#d66f75"))
+	_world_rect(490, 63, 8, 2, Color("#b4ebe0"))
+	_world_rect(490, 67, 8, 1, Color("#b4ebe0"))
+	# Exterior medical waste box and emergency conduit.
+	_world_rect(488, 101, 14, 13, Color("#182e39"))
+	_world_rect(490, 103, 10, 9, Color("#6b8a83"))
+	_world_rect(493, 105, 4, 2, Color("#d06d71"))
+	_world_rect(501, 78, 3, 37, Color("#708d87"))
+	_world_rect(499, 77, 7, 2, Color("#a3c4b6"))
+
+
+func _draw_cargo_dock() -> void:
+	# Corrugated cargo container with perspective end panel and locking bars.
+	_world_polygon([Vector2(626, 70), Vector2(640, 64), Vector2(640, 116), Vector2(626, 120)],
+		Color("#182b36"))
+	_world_rect(529, 66, 99, 52, Color("#304954"))
+	_world_rect(534, 71, 88, 42, Color("#45616a"))
+	_world_rect(534, 71, 88, 2, Color("#87948a"))
+	_world_rect(534, 111, 88, 2, Color("#1a2b35"))
+	for x in range(538, 621, 8):
+		_world_rect(float(x), 74, 2, 34, Color("#71817d"))
+		_world_rect(float(x) + 2.0, 74, 1, 34, Color("#334c57"))
+	_world_rect(542, 79, 71, 2, Color("#9b9b81"))
+	_world_rect(542, 101, 71, 2, Color("#8b927c"))
+	_world_rect(542, 83, 2, 16, Color("#283f4c"))
+	_world_rect(610, 83, 2, 16, Color("#283f4c"))
+	_world_rect(549, 87, 50, 10, Color("#283e48"))
+	_world_text(556, 95, "N-17 / COLD", Color("#f0c58a"), 7)
+	# Corner castings, security seal and hanging chain.
+	for x in [531, 620]:
+		_world_rect(x, 67, 5, 6, Color("#9a9b82"))
+		_world_rect(x, 110, 5, 7, Color("#9a9b82"))
+	_world_rect(602, 99, 4, 9, Color("#d26d61"))
+	_world_line(604, 108, 612, 119, Color("#b69b78"), 1.0)
+
+
+func _draw_overhead_cables() -> void:
 	for x in [46.0, 118.0, 203.0, 329.0, 452.0, 588.0]:
-		_world_rect(x, 30.0, 2.0, 18.0, Color("#355463"))
-		_world_rect(x - 5.0, 33.0, 12.0, 1.0, Color("#355463"))
-	_world_line(0.0, 76.0, WORLD_WIDTH, 58.0, Color("#254455"), 1.0)
-	_world_line(0.0, 79.0, WORLD_WIDTH, 61.0, Color("#132f40"), 1.0)
+		_world_rect(x, 25, 2, 29, Color("#566d72"))
+		_world_rect(x - 5, 30, 12, 2, Color("#566d72"))
+		_world_rect(x - 1, 51, 4, 2, Color("#8c8b76"))
+	_world_line(x + 1, 30, x + 1, 33, Color("#c6a078"), 1.0)
+	_world_line(0, 45, WORLD_WIDTH, 54, Color("#273e4a"), 1.0)
+	_world_line(0, 48, WORLD_WIDTH, 57, Color("#152d3b"), 1.0)
+	_world_line(0, 51, WORLD_WIDTH, 61, Color("#203946"), 1.0)
 
-	# Street-level facades: workshop, night market, clinic, cargo dock.
-	_world_rect(0.0, 59.0, 153.0, 58.0, Color("#142d3b"))
-	_world_rect(5.0, 64.0, 143.0, 48.0, Color("#1b3944"))
-	for y in [72.0, 88.0, 104.0]:
-		_world_line(5.0, y, 148.0, y, Color("#244650"), 1.0)
-	for x in [20.0, 54.0, 88.0, 122.0]:
-		_world_line(x, 64.0, x, 113.0, Color("#203c47"), 1.0)
-	_world_rect(12.0, 85.0, 40.0, 27.0, Color("#081a27"))
-	_world_rect(15.0, 88.0, 34.0, 21.0, Color("#253e46"))
-	for y in [91.0, 96.0, 101.0, 106.0]:
-		_world_line(15.0, y, 49.0, y, Color("#50656a"), 1.0)
-	_world_rect(59.0, 76.0, 76.0, 35.0, Color("#091b28"))
-	_world_rect(63.0, 80.0, 68.0, 27.0, Color("#1b5860"))
-	_world_line(96.0, 80.0, 96.0, 107.0, Color("#6a9390"), 1.0)
-	_world_rect(68.0, 84.0, 5.0, 10.0, Color("#d38b5e"))
-	_world_rect(82.0, 91.0, 5.0, 11.0, Color("#52c4b4"))
-	_world_rect(113.0, 84.0, 7.0, 12.0, Color("#c86f62"))
-	_world_rect(25.0, 63.0, 112.0, 13.0, Color("#103a46"))
-	_world_rect(25.0, 62.0, 112.0, 2.0, Color("#5ccdc0"))
-	_world_text(34.0, 72.0, "TIDE REPAIR", Color("#b4f3df"), 8)
 
-	# Auntie Yu's night market.
-	_world_rect(160.0, 54.0, 191.0, 63.0, Color("#2b303b"))
-	_world_rect(169.0, 66.0, 174.0, 47.0, Color("#392e32"))
-	_world_rect(180.0, 58.0, 151.0, 19.0, Color("#572c37"))
-	_world_rect(180.0, 58.0, 151.0, 2.0, Color("#e0a36c"))
-	_world_text(211.0, 72.0, "AUNTIE YU", Color("#ffd39b"), 9)
-	for x in range(0, 9):
-		var ax := 170.0 + float(x * 19)
-		var stripe := Color("#b9664d") if x % 2 == 0 else Color("#51434b")
-		_world_rect(ax, 79.0, 18.0, 9.0, stripe)
-	_world_line(168.0, 88.0, 344.0, 88.0, Color("#d4a176"), 2.0)
-	_world_rect(173.0, 91.0, 164.0, 22.0, Color("#181f29"))
-	for x in [185.0, 215.0, 247.0, 279.0, 310.0]:
-		_world_rect(x, 96.0, 5.0, 4.0, Color("#c58d58"))
-		_world_rect(x + 2.0, 101.0, 3.0, 5.0, Color("#e5b779"))
-	_world_rect(169.0, 109.0, 174.0, 6.0, Color("#8d5943"))
-	_world_line(170.0, 109.0, 343.0, 109.0, Color("#e0ac75"), 1.0)
-	# Hanging lanterns.
-	for x in [190.0, 246.0, 319.0]:
-		_world_line(x, 77.0, x, 84.0, Color("#8d7060"), 1.0)
-		_world_rect(x - 3.0, 83.0, 7.0, 7.0, Color("#e3a063"))
-		_world_rect(x - 1.0, 84.0, 3.0, 5.0, Color("#ffe0a0"))
-
-	# Clinic and its cool window light.
-	_world_rect(357.0, 60.0, 164.0, 57.0, Color("#152f3d"))
-	_world_rect(366.0, 68.0, 146.0, 45.0, Color("#1c414d"))
-	_world_rect(375.0, 77.0, 48.0, 35.0, Color("#091a27"))
-	_world_rect(379.0, 81.0, 40.0, 27.0, Color("#245560"))
-	_world_rect(430.0, 78.0, 75.0, 32.0, Color("#081b29"))
-	_world_rect(434.0, 82.0, 67.0, 24.0, Color("#1f656c"))
-	_world_line(467.0, 82.0, 467.0, 106.0, Color("#81a8a0"), 1.0)
-	_world_rect(443.0, 88.0, 16.0, 10.0, Color("#152a34"))
-	_world_rect(447.0, 91.0, 8.0, 1.0, Color("#a1f0d9"))
-	_world_rect(450.0, 87.0, 2.0, 8.0, Color("#a1f0d9"))
-	_world_rect(379.0, 61.0, 126.0, 14.0, Color("#103b49"))
-	_world_rect(379.0, 60.0, 126.0, 2.0, Color("#5ccdc9"))
-	_world_text(389.0, 70.0, "PIER 07 CLINIC", Color("#b3f4ec"), 8)
-	# Medical cross, block-built in pixel style.
-	_world_rect(492.0, 63.0, 4.0, 10.0, Color("#cf6f71"))
-	_world_rect(489.0, 66.0, 10.0, 4.0, Color("#cf6f71"))
-	# Dock cargo containers.
-	_world_rect(528.0, 65.0, 112.0, 52.0, Color("#243b49"))
-	_world_rect(535.0, 72.0, 98.0, 42.0, Color("#39525a"))
-	for x in range(0, 7):
-		_world_line(540.0 + float(x * 14), 74.0, 540.0 + float(x * 14), 112.0,
-			Color("#53666a"), 1.0)
-	_world_rect(545.0, 81.0, 78.0, 2.0, Color("#a0a184"))
-	_world_rect(545.0, 100.0, 78.0, 2.0, Color("#a0a184"))
-	_world_text(557.0, 94.0, "N-17", Color("#f0c17e"), 10)
-
-	# Shared sidewalk, road and wet asphalt.
-	_world_rect(0.0, 116.0, WORLD_WIDTH, 12.0, Color("#23343b"))
-	_world_line(0.0, 117.0, WORLD_WIDTH, 117.0, Color("#63787a"), 1.0)
-	_world_rect(0.0, 128.0, WORLD_WIDTH, 52.0, Color("#0b1723"))
-	_draw_ground_dual_grid()
-	for y in [137.0, 155.0, 174.0]:
-		_world_line(0.0, y, WORLD_WIDTH, y - 2.0, Color("#1d303b"), 1.0)
-	for x in range(0, int(WORLD_WIDTH), 44):
-		_world_line(float(x), 128.0, float(x - 5), 180.0, Color("#152a36"), 1.0)
-	# Rainwater reflections, deliberately broken into pixel strips.
+func _draw_street_plane() -> void:
+	# Sidewalk slabs, curb cuts, wet asphalt, drains and reflective road paint.
+	_world_rect(0, 116, WORLD_WIDTH, 13, Color("#3c4b4c"))
+	_world_rect(0, 116, WORLD_WIDTH, 2, Color("#8b9486"))
+	_world_rect(0, 119, WORLD_WIDTH, 1, Color("#1b3039"))
+	for x in range(0, int(WORLD_WIDTH), 32):
+		_world_line(float(x), 120, float(x + 8), 128, Color("#58645e"), 1.0)
+		_world_line(float(x + 8), 128, float(x + 32), 128, Color("#253b43"), 1.0)
+	_world_rect(0, 129, WORLD_WIDTH, 51, Color("#101c28"))
+	_world_rect(0, 129, WORLD_WIDTH, 2, Color("#263e48"))
+	# Asphalt pixel grain, sparse and deterministic.
+	for i in range(150):
+		var gx := float((i * 37 + 13) % int(WORLD_WIDTH))
+		var gy := float(133 + (i * 17) % 43)
+		var grain := Color("#192a35") if i % 3 != 0 else Color("#263e47")
+		_world_rect(gx, gy, 1.0 + float(i % 4), 1.0, grain)
+	# Drain channel and repeating iron grates.
+	_world_rect(0, 157, WORLD_WIDTH, 4, Color("#07131d"))
+	_world_rect(0, 157, WORLD_WIDTH, 1, Color("#49616a"))
+	for x in range(4, int(WORLD_WIDTH), 14):
+		_world_rect(float(x), 158, 2, 3, Color("#354e58"))
+	# Manhole, lane markings, and puddle reflections with broken highlights.
+	_world_rect(58, 143, 28, 8, Color("#080f19"))
+	_world_rect(61, 144, 22, 5, Color("#293d47"))
+	_world_rect(64, 145, 16, 2, Color("#52656a"))
+	_world_rect(66, 149, 12, 1, Color("#162d39"))
 	for x in [26.0, 112.0, 196.0, 285.0, 373.0, 482.0, 556.0]:
-		var reflect := Color("#2b8890") if int(x) % 2 == 0 else Color("#8b5057")
-		_world_rect(x, 145.0 + float(int(x) % 5), 32.0, 2.0, reflect)
-		_world_rect(x + 8.0, 149.0 + float(int(x) % 4), 18.0, 1.0, Color("#1f4852"))
-	# Street furniture and pipes.
+		var reflect := Color("#2d8b91") if int(x) % 2 == 0 else Color("#a05b60")
+		_world_rect(x, 145.0 + float(int(x) % 5), 21.0, 1.0, reflect)
+		_world_rect(x + 9.0, 149.0 + float(int(x) % 4), 13.0, 1.0, Color("#35636a"))
+		_world_rect(x + 3.0, 152.0, 4.0, 1.0, Color("#8eb2a8"))
+	# Bollards, street bins, signal boxes and lamp bases.
 	for x in [16.0, 159.0, 348.0, 526.0, 622.0]:
-		_world_rect(x, 106.0, 3.0, 26.0, Color("#647b79"))
-		_world_rect(x - 2.0, 105.0, 7.0, 3.0, Color("#a28b68"))
+		_world_rect(x, 105, 4, 28, Color("#293d46"))
+		_world_rect(x - 2, 104, 8, 3, Color("#9d9b7e"))
+		_world_rect(x, 109, 2, 16, Color("#617674"))
 	for x in [22.0, 146.0, 352.0, 544.0, 600.0]:
-		_world_rect(x, 120.0, 12.0, 10.0, Color("#4b4038"))
-		_world_rect(x + 2.0, 122.0, 8.0, 6.0, Color("#84634b"))
-		_world_line(x + 2.0, 123.0, x + 10.0, 127.0, Color("#ae885f"), 1.0)
-	# Generator box at the repair shop.
-	_world_rect(88.0, 101.0, 18.0, 25.0, Color("#294750"))
-	_world_rect(91.0, 105.0, 12.0, 9.0, Color("#0a1c26"))
-	_world_rect(94.0, 108.0, 5.0, 2.0, Color("#72d7b2"))
-	_world_rect(92.0, 118.0, 10.0, 4.0, Color("#8d9d8b"))
+		_world_rect(x, 120, 12, 10, Color("#342f30"))
+		_world_rect(x + 2, 122, 8, 6, Color("#8a654b"))
+		_world_rect(x + 3, 123, 5, 1, Color("#d0a06b"))
+	# Rain streaks begin behind the playable actors and continue through foreground.
+func _draw_wall_texture(x: float, y: float, width: float, height: float, seed: int) -> void:
+	for row in range(0, int(height), 7):
+		for column in range(0, int(width), 13):
+			var index := (column * 3 + row * 5 + seed * 11) % 9
+			if index == 0 or index == 5:
+				_world_rect(x + float(column), y + float(row), 5, 1, Color("#52666a"))
+			elif index == 2:
+				_world_rect(x + float(column) + 2.0, y + float(row) + 2.0, 2, 2, Color("#182f3b"))
+			elif index == 7:
+				_world_rect(x + float(column) + 5.0, y + float(row) + 1.0, 3, 1, Color("#9a7058"))
+
+
+func _draw_window(x: float, y: float, width: float, height: float, glow: Color) -> void:
+	_world_rect(x, y, width, height, Color("#0b1722"))
+	_world_rect(x + 2.0, y + 2.0, width - 4.0, height - 4.0, Color("#28505b"))
+	_world_rect(x + 3.0, y + 3.0, width - 6.0, height - 7.0, glow)
+	_world_rect(x + 3.0, y + 3.0, width - 6.0, 1, Color("#c0d6be"))
+	_world_rect(x + 3.0, y + height - 5.0, width - 6.0, 1, Color("#182f3c"))
+	_world_rect(x + width * 0.5, y + 2.0, 1, height - 4.0, Color("#203d4a"))
+	_world_rect(x + 2.0, y + height * 0.63, width - 4.0, 1, Color("#203d4a"))
+	_world_rect(x + 4.0, y + 4.0, maxf(2.0, width * 0.18), 1, Color("#d6d8b0"))
+
+
+func _world_polygon(points: Array, color: Color) -> void:
+	var screen_points := PackedVector2Array()
+	for point in points:
+		var world_point: Vector2 = point
+		screen_points.append(Vector2(world_point.x - _camera_x, world_point.y))
+	draw_colored_polygon(screen_points, color)
 
 
 func _draw_depth_sorted_entities() -> void:
@@ -310,48 +493,87 @@ func _draw_evidence_marker(clue_id: String, position_world: Vector2) -> void:
 			_world_line(x - 2.0, y + 7.0, x + 2.0, y + 7.0, Color("#738b83"), 1.0)
 
 
-func _draw_sprite(position_world: Vector2, role: String, animation_phase: float) -> void:
-	var rows: Array = PixelCharacterAtlas.get_frame(role, animation_phase)
-	if rows.is_empty():
-		return
+func _build_character_textures() -> void:
+	for role in PixelCharacterAtlas.roles():
+		var frames: Array = []
+		var palette := _character_palette(String(role))
+		for frame_index in range(4):
+			frames.append(PixelCharacterAtlas.build_texture(String(role), float(frame_index), palette))
+		_character_textures[String(role)] = frames
+
+
+func _character_palette(role: String) -> Dictionary:
 	var palette := {
-		"H": Color("#26313c"), "S": Color("#d6a487"), "E": Color("#20242a"),
-		"C": Color("#246d70"), "T": Color("#9ad8c5"), "P": Color("#344354"),
-		"B": Color("#151e29"), "M": Color("#73d9ca"), "A": Color("#ddb987"),
-		"N": Color("#202a31")
+		"O": Color("#10151d"), "H": Color("#202733"), "h": Color("#596575"),
+		"S": Color("#d7a17f"), "s": Color("#956653"), "e": Color("#171c25"),
+		"N": Color("#3c464c"), "C": Color("#285d66"), "c": Color("#173c49"),
+		"T": Color("#5da99f"), "t": Color("#b2e4d0"), "P": Color("#334052"),
+		"p": Color("#1b2937"), "B": Color("#202833"), "b": Color("#788987"),
+		"M": Color("#83e5d2"), "m": Color("#5a8084"), "A": Color("#c58d5c"),
+		"a": Color("#815440"), "V": Color("#4d4055"), "v": Color("#2c2937")
 	}
 	match role:
+		"player":
+			palette["H"] = Color("#1b2534")
+			palette["C"] = Color("#286d75")
+			palette["c"] = Color("#17434e")
+			palette["T"] = Color("#448f8e")
+			palette["t"] = Color("#a5e4d5")
+			palette["M"] = Color("#7bf4dc")
+			palette["m"] = Color("#4c8f91")
+			palette["A"] = Color("#d6a166")
 		"kai":
-			palette = {
-				"H": Color("#202b3a"), "S": Color("#bd866e"), "E": Color("#20242a"),
-				"C": Color("#586c86"), "T": Color("#a1c2cc"), "P": Color("#293747"),
-				"B": Color("#151c27"), "M": Color("#74c8c1"), "A": Color("#bca27d"),
-				"N": Color("#29343c")
-			}
+			palette["H"] = Color("#2a2022")
+			palette["h"] = Color("#8a5740")
+			palette["C"] = Color("#435c7b")
+			palette["c"] = Color("#273d59")
+			palette["T"] = Color("#ba704d")
+			palette["t"] = Color("#e8ae7a")
+			palette["A"] = Color("#d18b51")
+			palette["M"] = Color("#84c8c1")
 		"auntie":
-			palette = {
-				"H": Color("#56362d"), "S": Color("#d8a77d"), "E": Color("#302626"),
-				"C": Color("#a15e4c"), "T": Color("#f0c18a"), "P": Color("#594b48"),
-				"B": Color("#22212a"), "M": Color("#d5a46a"), "A": Color("#f1d09d"),
-				"N": Color("#593e36")
-			}
+			palette["H"] = Color("#4b2a29")
+			palette["h"] = Color("#936046")
+			palette["C"] = Color("#a95746")
+			palette["c"] = Color("#6d3940")
+			palette["T"] = Color("#d7a052")
+			palette["t"] = Color("#f2d69d")
+			palette["P"] = Color("#604657")
+			palette["p"] = Color("#3c3143")
+			palette["A"] = Color("#e0ae6a")
+			palette["M"] = Color("#7fd0b3")
 		"doctor":
-			palette = {
-				"H": Color("#39434b"), "S": Color("#d7ae90"), "E": Color("#252b31"),
-				"C": Color("#d2ddd6"), "T": Color("#67b7b1"), "P": Color("#334650"),
-				"B": Color("#19252d"), "M": Color("#9ce5d5"), "A": Color("#e7d8bc"),
-				"N": Color("#33454a")
-			}
-	var base_x := int(round(position_world.x)) - 8
-	var base_y := int(round(position_world.y)) - 21
-	StackedPixelSprite.draw_stacked(self, rows, palette,
-		Vector2(float(base_x) - _camera_x, float(base_y)), 0, 2, 1.0)
-	# Character-specific silhouette accents.
-	if role == "player":
-		_world_rect(float(base_x + 13), float(base_y + 10), 2.0, 4.0, Color("#71e1ce"))
-		_world_rect(float(base_x + 14), float(base_y + 11), 1.0, 1.0, Color("#f4e6b2"))
-	elif role == "doctor":
-		_world_rect(float(base_x + 11), float(base_y + 9), 2.0, 2.0, Color("#d86e75"))
+			palette["H"] = Color("#373b43")
+			palette["h"] = Color("#82898a")
+			palette["C"] = Color("#d5dfd5")
+			palette["c"] = Color("#819d9c")
+			palette["T"] = Color("#e8e9d7")
+			palette["t"] = Color("#ffffff")
+			palette["P"] = Color("#52616b")
+			palette["p"] = Color("#303e4b")
+			palette["A"] = Color("#c75e67")
+			palette["M"] = Color("#73d5ca")
+			palette["m"] = Color("#4a9292")
+	return palette
+
+
+func _draw_sprite(position_world: Vector2, role: String, animation_phase: float) -> void:
+	if not _character_textures.has(role):
+		return
+	var frames: Array = _character_textures[role]
+	var frame_index := posmod(floori(animation_phase), frames.size())
+	var texture := frames[frame_index] as Texture2D
+	if texture == null:
+		return
+	var base := Vector2(round(position_world.x) - 13.0 - _camera_x,
+		round(position_world.y) - 38.0)
+	# Broad soft pixel shadow, two extrusion slices, then the hand-authored face.
+	draw_rect(Rect2(Vector2(base.x + 4.0, base.y + 36.0), Vector2(18.0, 3.0)),
+		Color(0.015, 0.025, 0.04, 0.68))
+	StackedPixelSprite.draw_stacked_texture(self, texture, base, 2,
+		Vector2(1.0, 1.0), Color("#17222b"))
+	draw_texture(texture, base)
+
 
 func _draw_ground_dual_grid() -> void:
 	if _dual_grid_texture == null:
@@ -411,30 +633,25 @@ func _draw_rain() -> void:
 
 
 func _draw_hud() -> void:
-	draw_rect(Rect2(5, 4, 204, 22), Color(0.025, 0.06, 0.10, 0.94))
-	draw_rect(Rect2(5, 4, 204, 22), Color("#477e83"), false, 1.0)
-	_screen_text(Vector2(10, 13), "RAINPORT  /  PIER 07", Color("#bde9df"), 7)
-	_screen_text(Vector2(10, 22), "%s   CREDITS %d   ENERGY %d" % [
-		_game_state.get_clock_text(), int(_game_state.data.get("credits", 0)),
-		int(_game_state.data.get("energy", 0))], Color("#8fc6bd"), 6)
+	# Keep the world visible; only essential navigation/status survives.
+	draw_rect(Rect2(5, 4, 112, 17), Color(0.025, 0.055, 0.085, 0.88))
+	draw_rect(Rect2(5, 4, 112, 17), Color("#496f76"), false, 1.0)
+	_screen_text(Vector2(10, 15), "雨港  /  PIER 07", Color("#d7eee1"), 7)
+	draw_rect(Rect2(272, 4, 43, 17), Color(0.025, 0.055, 0.085, 0.88))
+	draw_rect(Rect2(272, 4, 43, 17), Color("#496f76"), false, 1.0)
+	_screen_text(Vector2(278, 15), "LV %d" % int(_game_state.data.get("level", 1)),
+		Color("#dfc28f"), 7)
 	var clue_count := (_game_state.data.get("evidence", []) as Array).size()
-	draw_rect(Rect2(250, 4, 65, 22), Color(0.025, 0.06, 0.10, 0.94))
-	draw_rect(Rect2(250, 4, 65, 22), Color("#477e83"), false, 1.0)
-	_screen_text(Vector2(255, 13), "CLUES %d/3" % clue_count, Color("#f0c78f"), 7)
-	_screen_text(Vector2(255, 22), "LV %d" % int(_game_state.data.get("level", 1)), Color("#9ed5ca"), 6)
-
-	draw_rect(Rect2(5, 29, 310, 13), Color(0.02, 0.05, 0.09, 0.88))
-	_screen_text(Vector2(10, 38), _game_state.get_objective_text(), Color("#d5e6d9"), 6)
-
-	if _message_timer > 0.0:
-		draw_rect(Rect2(13, 145, 294, 17), Color(0.02, 0.05, 0.09, 0.92))
-		draw_rect(Rect2(13, 145, 294, 17), Color("#4f9795"), false, 1.0)
-		_screen_text(Vector2(19, 156), _message, Color("#f0dfc0"), 6)
-
-	var controls := "WASD/ARROWS MOVE  E TALK/SEARCH  F FISH  R REPAIR  T SOUP  V SELL  F5 SAVE  F9 LOAD"
-	_screen_text(Vector2(6, 177), controls, Color("#9ab7b7"), 5)
-	if String(_game_state.data.get("case_status", "")) == "decision":
-		_screen_text(Vector2(190, 55), "1 PUBLISH   2 PROTECT", Color("#ffe0aa"), 7)
+	_screen_text(Vector2(10, 176), "線索 %d/3   CRED %d" % [
+		clue_count, int(_game_state.data.get("credits", 0))], Color("#b3cec7"), 6)
+	if _message_timer > 0.0 and not _message.is_empty():
+		draw_rect(Rect2(12, 145, 296, 25), Color(0.015, 0.035, 0.055, 0.94))
+		draw_rect(Rect2(12, 145, 296, 25), Color("#568f8b"), false, 1.0)
+		var first_line := _message.substr(0, 34)
+		var second_line := _message.substr(34, 34) if _message.length() > 34 else ""
+		_screen_text(Vector2(19, 156), first_line, Color("#f1dfc1"), 7)
+		if not second_line.is_empty():
+			_screen_text(Vector2(19, 165), second_line, Color("#d5e3d6"), 7)
 
 
 func _create_ui_font() -> Font:
