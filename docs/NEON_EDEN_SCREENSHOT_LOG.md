@@ -1,3 +1,13 @@
+# H43.3｜CC0 素材目錄建立後的 Godot CI 重驗（2026-12-21）
+
+- CI #147 / Run 50685351812：SUCCESS；觸發 source commit `2620c531af5efd8fe82f876b116c352bc4549e4e`（新增素材目錄／文件，沒有場景程式改動）。
+- Import、Smoke Test、正式 Rainport、Combat、Rainport Main Street Vulkan captures 與三份 artifact upload 全部成功。
+- Main Street artifact #17389389925：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50685351812/artifacts/17389389925
+- 本輪沒有外部 PNG 素材，因此截圖仍是 H43.2 程序幾何版本；不能當作 CC0 素材替換驗收。
+- 最新交接文件在本次後續 docs commit 中更新；開工前必須重新查 branch HEAD。
+
+---
+
 # H43.2｜雨港主街三面體、動態光照與雨夜效果升級（2026-12-20）
 
 **Godot Core CI #137：SUCCESS**
