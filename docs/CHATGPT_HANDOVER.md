@@ -1741,3 +1741,13 @@ H25 完成世界、遊戲規則、收入方案與交接文件更新；沒有新�
 
 ### 可直接貼到新聊天的接手提示詞
 接手 NEON EDEN：AFTERLIGHT／TANK5 Android 專案。請先讀 `docs/NEXT_CHAT_PROMPT.md`、本文件最後的 H29 區塊、`docs/NEON_EDEN_PROGRESS.md` 及 `docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md`。唯一工作分支 `tank5/9400e-g720mc12-foundation`。先核對分支 HEAD 和 H29 Actions。H29 新增本地派工 UI、LocalDispatchLedger、AndroidLocalSaveVault slot、story_world encrypted save migration，Global profile API 尚未接入，Starter-only，CI／APK／截圖狀態需以新 run 查核。不可聲稱已真機測試，不可把本地 CRED 或本地修改同步成任何鏈上資產。只開發 Android，不破壞 Switch Native 原有功能，使用繁體中文、直接透過 GitHub 修改，不要求使用者手動改碼。
+
+
+## H29 CI 即時進度 — Full Native run #62
+
+- URL：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50607879802
+- Source commit：`689bfab2be71772e8cc836acfb5b48bb70474140`
+- 已成功：Android SDK／NDK、native prerequisites、fontTools、TANK5 hardware + NEON EDEN JVM validation（包括 H29 派工帳本／24 小時／加密 payload tests）、真正 on-device Prepare engine build。
+- 最後查詢時完整 Android Gradle APK build 正在執行，package verification 與 artifact upload 尚未完成。
+- 因此目前狀態應標示「H29 JVM tests + Prepare engine passed；Full APK pending」，不是 APK completed。
+- Quick workflow #318–#320 cancelled 由同 branch push concurrency 引起；不能把取消當成測試失敗。

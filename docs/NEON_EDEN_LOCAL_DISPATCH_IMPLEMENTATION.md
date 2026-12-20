@@ -56,7 +56,7 @@ Full Native workflow 會編譯／執行：
 - Hybrid economy tests：24 小時單輪、不補發多輪、帳本序列化還原、Local CRED 和素材領取、時鐘倒退不發獎、損壞 payload 拒絕、AES-GCM 密文篡改及錯誤金鑰拒絕。
 - 完整 Android ARM64 Debug APK build、原生 Prepare engine 與原有 package validation（由 Full Native workflow 執行）。
 
-H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不是 H29 新程式的測試證據**。H29 必須等新提交觸發的 workflow 回報後再更新 CI 結果。
+H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不是 H29 新程式的測試證據**。H29 Full Native run #62 已確認 JVM rules validation 與真正 on-device Prepare engine step 成功；完整 Android Gradle APK build 尚待完成，不能當成 APK 成功。
 
 ## 6. 下一階段
 

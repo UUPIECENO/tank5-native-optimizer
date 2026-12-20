@@ -398,3 +398,10 @@ Global profile API／簽章驗證、派工 UI、派工素材展示、LocalSaveVa
 3. 建立權威 Global profile snapshot API／Canister query 和驗證；線上資料無效或離線時退回 Starter。
 4. 將 Global 職業、等級、Boss 勝利和裝備精通接入本地派工解鎖，所有 bonus 受 H28 hard cap 限制。
 5. 然後再做職業生活活動、工坊圖樣和本地素材用途；不能先加入本地到全球的經濟橋。
+
+
+## H29 Actions 進度更新（2026-12-20）
+- Full Native run #62： [50607879802](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50607879802)，source `689bfab2be71772e8cc836acfb5b48bb70474140`。
+- 已成功：Validate TANK 5 hardware and NEON EDEN world rules（包含 H29 HybridEconomyRulesJvmTest）；on-device Prepare engine build 亦成功。
+- 最後核對時：完整 Android Gradle APK build in progress；後續 package verification／artifact upload 未完成。不要宣稱 APK 已成功。
+- Quick run #318–#320 因同分支連續文件同步而 cancelled；不視為 build failure 或 success。
