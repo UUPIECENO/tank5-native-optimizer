@@ -28,9 +28,9 @@ func _run_tests() -> void:
 	var kai_frame: Array = PixelCharacterAtlas.get_frame("kai", 0.0)
 	var auntie_frame: Array = PixelCharacterAtlas.get_frame("auntie", 0.0)
 	var doctor_frame: Array = PixelCharacterAtlas.get_frame("doctor", 0.0)
-	assert(player_frame.size() == 76 and player_walk.size() == 76,
-		"player sprite has a high-density 26x38 frame")
-	assert(String(player_frame[0]).length() == 52, "character pixel atlas uses 26-pixel width")
+	assert(player_frame.size() == 96 and player_walk.size() == 96,
+		"player sprite uses a 24x48 adult-proportion matrix")
+	assert(String(player_frame[0]).length() == 48, "character pixel atlas uses 24-pixel width")
 	assert(player_frame != player_walk, "player walk frames are distinct")
 	assert(PixelCharacterAtlas.get_frame("player", 2.0) != player_walk,
 		"multi-frame movement cycle contains another pose")
@@ -38,17 +38,17 @@ func _run_tests() -> void:
 		"NPC silhouettes are distinct")
 	assert(PixelCharacterAtlas.get_frame("unknown").is_empty(), "unknown sprite role safely returns empty")
 	var sprite_palette := {
-		"O": Color("#10151d"), "H": Color("#202733"), "h": Color("#596575"),
-		"S": Color("#d7a17f"), "s": Color("#956653"), "e": Color("#171c25"),
-		"N": Color("#3c464c"), "C": Color("#285d66"), "c": Color("#173c49"),
-		"T": Color("#5da99f"), "t": Color("#b2e4d0"), "P": Color("#334052"),
-		"p": Color("#1b2937"), "B": Color("#202833"), "b": Color("#788987"),
-		"M": Color("#83e5d2"), "m": Color("#5a8084"), "A": Color("#c58d5c"),
-		"a": Color("#815440"), "V": Color("#4d4055"), "v": Color("#2c2937")
+		"O": Color("#0B0E17"), "H": Color("#151B2B"), "h": Color("#232D42"),
+		"S": Color("#FFB800"), "s": Color("#151B2B"), "e": Color("#0B0E17"),
+		"N": Color("#232D42"), "C": Color("#0D3B4C"), "c": Color("#0B0E17"),
+		"T": Color("#00F0FF"), "t": Color("#00F0FF"), "P": Color("#151B2B"),
+		"p": Color("#0B0E17"), "B": Color("#0B0E17"), "b": Color("#232D42"),
+		"M": Color("#00F0FF"), "m": Color("#0D3B4C"), "A": Color("#FFB800"),
+		"a": Color("#2A153D"), "V": Color("#2A153D"), "v": Color("#151B2B")
 	}
 	var character_texture := PixelCharacterAtlas.build_texture("player", 0.0, sprite_palette)
-	assert(character_texture != null and character_texture.get_width() == 52
-		and character_texture.get_height() == 76, "high-density character texture builds")
+	assert(character_texture != null and character_texture.get_width() == 48
+		and character_texture.get_height() == 96, "24x48 high-density character texture builds")
 
 	var dual_grid_atlas := DualGridTerrain.build_atlas(8)
 	assert(dual_grid_atlas.get_width() == 32 and dual_grid_atlas.get_height() == 64,
