@@ -176,6 +176,26 @@ func _run_tests() -> void:
 	combat_instance.queue_free()
 	await process_frame
 
+	# Standalone procedural Rainport main-street scene: 2D art and effects are built in _ready().
+	var street_packed := load("res://prototypes/rainport_street_lab/rainport_street_lab.tscn") as PackedScene
+	assert(street_packed != null, "Rainport main street art lab scene must load")
+	var street_instance := street_packed.instantiate() as Node2D
+	assert(street_instance != null, "Rainport street lab must be a Node2D scene")
+	get_root().add_child(street_instance)
+	await process_frame
+	var street_status: Dictionary = street_instance.call("get_demo_status")
+	assert(String(street_status["renderer"]) == "2D", "Rainport street lab is pure 2D")
+	assert(String(street_status["projection"]) == "isometric_2_to_1", "Rainport street uses 2:1 isometric projection")
+	assert(Vector2i(street_status["tile_size"]) == Vector2i(64, 32), "street paving uses 64x32 isometric tiles")
+	assert(int(street_status["weather_layers"]) == 3, "three parallax rain particle layers are present")
+	assert(int(street_status["npc_count"]) == 2 and bool(street_status["player_present"]), "player and two NPCs are present")
+	assert(bool(street_status["hot_soup_stall"]) and bool(street_status["data_terminal"]), "street includes soup stall and data terminal")
+	assert(String(street_status["puddle_noise"]) == "FastNoiseLite" and bool(street_status["reflection_shader"]), "noise puddle mask and reflection shader are created")
+	assert(bool(street_status["world_environment_glow"]), "WorldEnvironment glow is configured")
+	street_instance.queue_free()
+	await process_frame
+	print("SMOKE_RAINPORT_STREET_LAB_PASS")
+
 	assert(state_node.save_game("user://neon_eden_smoke_test.cfg"), "save should succeed")
 	var reloaded = GameStateScript.new()
 	assert(reloaded.load_game("user://neon_eden_smoke_test.cfg"), "load should succeed")
