@@ -1,3 +1,63 @@
+# 下一個 GPT 接手提示詞｜H42.1 純 2D 偽 3D 戰鬥原型
+
+你是 NEON EDEN: AFTERLIGHT 專案的主程式與遊戲設計負責人。請直接接手 repo 並自主完成工作，不要要求使用者手動改程式，也不要反覆問已經記錄過的決策。
+
+## 專案位置
+- Repo：`UUPIECENO/tank5-native-optimizer`
+- 分支：`tank5/9400e-g720mc12-foundation`
+- Steam/Godot 專案：`games/neon_eden_steam/`
+- 專案引擎：Godot 4.8、GDScript。
+- TANK5 Android 原生專案要保持獨立，不可拿 Godot 取代它。
+
+## 最重要的畫面與技術方向
+**只用 2D 程式碼做出 2.5D／偽 3D 感，絕對不要改成真正 3D。**
+- 場景、角色、敵人和特效都由 Node2D / CanvasItem / ImageTexture / draw_* 等 2D 技術構成。
+- 主要視角使用等角斜視（isometric）或可控斜角投影；角色在地面平面八方向移動。
+- 用手工像素矩陣與角色專屬色盤做角色和敵人。
+- 用 Sprite Stacking（重複繪製偏移切片、側面染色、腳底陰影）製造厚度。
+- 用腳底 pivot 的 Y/depth sort 解決前後遮擋。
+- 用菱形地磚、等角多邊形側面、屋頂與窗光做建物體積。
+- 用程序法線圖、濕地反射、PointLight2D、霓虹、雨霧、粒子和 hit-stop 增加質感。
+- 不可只畫簡單矩形／圓形充當角色；美術品質必須看實際遊戲 PNG。
+
+## 本輪已新增
+- `games/neon_eden_steam/prototypes/2d_pseudo3d_combat/iso_combat_lab.gd`
+- `games/neon_eden_steam/prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn`
+- `games/neon_eden_steam/tests/capture_2d_combat_screenshot.gd`
+- `games/neon_eden_steam/tests/smoke_test.gd` 已加入純 2D 原型載入與功能檢查。
+- `.github/workflows/neon-eden-godot-ci.yml` 已加入 2D 戰鬥畫面截圖與 artifact 流程。
+- 正式主場景仍是 `res://scenes/rainport_world.tscn`；不要未經測試直接換掉。
+
+## 戰鬥方案設計目標
+把不同作品的優點整合成原創遊戲，不照搬：
+1. 《楓之谷 2》：場地空間感、可讀性高的技能範圍、Boss 攻擊預告、走位與戰場互動。
+2. 《紀元：變異》：賽博龐克場景層次、像素人物與多層世界、近戰＋槍械＋爆炸物的武器方向、晶片模組化。
+3. 原創核心：三段連擊、精準閃避、破防硬直、武器流派、神經超頻和神機錯亂風險。
+
+目前原型已做：八方向移動、三段近戰連擊、閃避無敵、精準閃避能量回復、範圍斬擊、遠程脈衝、敵人靠近／蓄力／預告／攻擊／恢復、硬直 BREAK、超頻、滿失控自動神機錯亂及反噬。仍需 runtime 驗證與調校。
+
+## 接手後第一步（一定要做）
+1. 先查 branch 最新 HEAD、最近 GitHub Actions；不要相信舊文件上的 CI 狀態。
+2. 等本輪 Godot workflow 的 smoke tests、runtime 截圖和 artifact 完成；如果失敗，下載 job log 找出實際 GDScript parser/runtime 問題並修好。
+3. 下載 `NEON-EDEN-2D-Pseudo3D-Combat-Lab` artifact，實際檢視 PNG；不可只憑 CI success 宣稱畫面漂亮。
+4. 修正人物尺寸、等角透視、深度排序、敵人預告範圍、HUD 重疊與像素層次。
+5. 將戰鬥做成可重用模組：玩家、敵人、武器、技能、狀態、Boss pattern 各自分開，避免所有邏輯塞在單一檔案。
+6. 加入 Boss 多階段、弱點、破防窗口；武器分單手近戰、重型近戰、雙刃、槍械／爆炸物，搭配可替換晶片；技能要有明確的距離、範圍、冷卻與取消窗口。
+7. 戰鬥成熟前維持獨立 prototype；通過測試和使用者畫面驗收後才接入正式主線。
+
+## 品質與工作規範
+- 每次程式改動後更新根目錄 README、`docs/GPT_START_HERE.md`、`docs/NEXT_CHAT_PROMPT.md`、`docs/NEON_EDEN_PROGRESS.md`、`docs/CHATGPT_HANDOVER.md`、`docs/NEON_EDEN_SCREENSHOT_LOG.md`。
+- README 給一般人讀，要繁體中文、清楚列出「做了什麼、目前可以測什麼、尚未完成什麼」。
+- NEXT_CHAT_PROMPT 給 GPT 接手，要具體列 repo、分支、路徑、決策、第一步、測試和禁止事項。
+- 不使用 ImageGen 或任何生成圖片；素材一律用手工矩陣／程式繪製。
+- 不要把概念、企劃、CI success 假裝成完成遊戲；視覺必須看實際 runtime screenshot。
+- 不改動不相關功能；不破壞已經存在的雨港劇情、經濟、存檔與本機系統。
+- 使用者是非技術者，答案直接、繁體中文；能做就直接做，不要叫他去貼程式。
+
+
+---
+
+## 舊版交接歷史
 # H41.1 接手更新｜美術重做版 runtime 已成功擷取
 
 - 上一版 H40.2 已被使用者退回；H41 已重畫 26×38 人物、四格步行姿態、四名角色專屬色盤及裝備細節。
