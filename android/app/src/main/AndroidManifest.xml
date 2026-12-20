@@ -183,6 +183,11 @@
             android:screenOrientation="sensorLandscape"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />
+        <!-- TANK5 device-specific field diagnostics and test dashboard -->
+        <activity
+            android:name=".Tank5ControlActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Banana" />
         <!-- The readiness check (ReadinessActivity), in a process of its own: it loads a host and the GPU driver to ask Vulkan what the phone has -->
         <activity
             android:name=".ReadinessActivity"
