@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://prototypes/2d_pseudo3d_combat/iso_combat_lab.gd" id="1"]
+
+[node name="Isometric2DCombatLab" type="Node2D"]
+script = ExtResource("1")
