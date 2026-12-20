@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FF0A1020</color>
-    <color name="bn_bg">#FF0A1020</color>
-    <color name="bn_card">#FF121E32</color>
-    <color name="bn_card_stroke">#FF263B55</color>
-    <color name="bn_tint">#FF132C43</color>
-    <color name="bn_banana">#FF22D3EE</color>
-    <color name="bn_banana_deep">#FF0795B2</color>
-    <color name="bn_on_banana">#FF061522</color>
-    <color name="bn_text">#FFEAF6FF</color>
-    <color name="bn_text_2">#FF9FB8CC</color>
-    <color name="bn_accent">#FFFFB54A</color>
-    <color name="bn_leaf">#FF15506A</color>
-    <color name="bn_on_leaf">#FFEAFBFF</color>
-    <color name="bn_danger">#FFFF8A75</color>
-    <color name="bn_danger_tint">#FF3D2024</color>
-    <color name="bn_warn_tint">#FF3C301B</color>
+    <!-- TANK5 Cyberpunk Forge palette: midnight navy, electric cyan, ultraviolet and amber. -->
+    <color name="ic_launcher_background">#FF080B18</color>
+    <color name="bn_bg">#FF080B18</color>
+    <color name="bn_card">#FF11172A</color>
+    <color name="bn_card_stroke">#FF293653</color>
+    <color name="bn_tint">#FF17213A</color>
+    <color name="bn_banana">#FF34E7FF</color>
+    <color name="bn_banana_deep">#FF1399BC</color>
+    <color name="bn_on_banana">#FF04111C</color>
+    <color name="bn_text">#FFF0F7FF</color>
+    <color name="bn_text_2">#FFA9B8D2</color>
+    <color name="bn_accent">#FFFFB45C</color>
+    <color name="bn_leaf">#FF39245F</color>
+    <color name="bn_on_leaf">#FFF3EBFF</color>
+    <color name="bn_danger">#FFFF6F91</color>
+    <color name="bn_danger_tint">#FF3C1B35</color>
+    <color name="bn_warn_tint">#FF3D2A19</color>
 </resources>
