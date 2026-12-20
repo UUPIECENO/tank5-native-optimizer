@@ -325,3 +325,24 @@ NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市�
 ![六城住宅與 ICP 功能解鎖設計圖（非遊戲實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-housing-districts.svg)
 
 六城各有永久私人住宅，玩家在 NEON EDEN Nexus 登入後可用 ICP 一次購買，解鎖城市生活、收藏與社交功能；不賣戰力、不給 Boss 掉率或 PvP 優勢。首版採逐筆錢包付款、Ledger block 核驗；網站、Canister、房屋 UI 和真實收款目前都尚未實作。
+
+
+---
+
+# 最新開發交接 H25｜交界廢都、Contract Zero 與合規 ICP 收益
+
+**最新文件位於唯一開發分支：**
+- [H25 下一聊天完整提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [H25 完整交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [H25 進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
+- [交界廢都／Boss 動態安全區／第七份無主委託](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_ECLIPSE_JUNCTION_NEUTRAL_CITY.md)
+- [ICP 合規營收方案](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_ICP_REVENUE_COMPLIANCE_PLAN.md)
+- [六城 PvP 與神機錯亂者](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)
+- [中央城與六城住宅規格](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md)
+- [ICP 防裝備複製架構](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md)
+
+![交界廢都世界結構示意（非實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-eclipse-junction-state.svg)
+
+六城之間新增中央中立城交界廢都。主線大 Boss 重組／重生期間，回火廢場是中央城唯一安全區；Boss 被六城擊殺後安全解除，整座中央城全面 PvP。神機錯亂者的失序居留帶設於中央城，不是安全區。隱藏職業需新角色未轉職直闖 Boss 核心，尋找第七份無主委託 Contract Zero。
+
+**ICP 收益採合規設計，不規避監管：**早期以合規法幣支付販售服務，再由營運者透過合規渠道購買 ICP；玩家直接 ICP 商品付款須律師書面確認後才啟用。官網、Canister 與真實收款目前尚未實作。
