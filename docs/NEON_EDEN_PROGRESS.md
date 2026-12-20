@@ -251,3 +251,10 @@ ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售�
 - 已確認包含 Prepare engine 的 ARM64 libraries 與 `assets/pack/python.zip`、`tools.zip`、`version.txt`。16 個 ARM64 shared libraries 通過 16 KiB LOAD alignment。
 - #62 曾因一處方法引用錯誤而 compile failure；已改為既有 `dispatchResourceName(Resource)`，#63 重建成功。
 - **仍未完成：**Android Emulator 真正啟動／UI screenshot、8849 TANK 5 真機安裝／操作／控制器／長時間穩定性驗收。這是 Debug build，並非 Release／Google Play 發行版。
+
+
+## H29 安裝前簽章／存檔警告
+
+- [Debug signing 與本機存檔安全說明](TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)。Run #30 舊 APK 憑證 SHA-256 為 `572d931622595501dce7fb0dc717aebbe4a59eeddfac87d1c17fd2f20c36e56e`；H29 Run #63 APK 憑證 SHA-256 為 `c9e4116cef8fe821a8358467f42c96e4721e296dafa97588b4e4f1538196d4a9`，已確認不同。
+- 若裝置已安裝 Run #30／其他簽章的同 package，Android 可能拒絕覆蓋安裝。**不要解除安裝或清除資料**；H29 Keystore 加密存檔尚無跨安裝匯出／還原功能。
+- H29 APK 是 Debug build；固定 Release signing key 和 GitHub Secrets 尚未配置。
