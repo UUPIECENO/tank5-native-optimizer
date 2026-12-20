@@ -75,7 +75,7 @@ G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App
 重新盤點已確認：
 - MainActivity 有 NEON EDEN 入口。
 - NeonEdenActivity 會建立 NeonEdenCanvas。
-- NeonEdenCanvas 有 Canvas 雨港場景、手動移動、兩位 NPC、終端互動、簡易任務線索和巡邏機械攻擊。
+- NeonEdenCanvas 目前最新 source 有 Canvas 雨港場景、手動移動、三位 NPC（霧雀／季衡／黎醫師）、終端互動、季衡有限庫存補給攤、黎醫師診所補給支線、簡易巡邏機械攻擊和本機 CRED／庫存保存。
 
 **但尚無實際 App 執行後保存的 NEON EDEN screenshot PNG。** 現有進度 SVG 是資訊圖，不是遊戲畫面；Canvas 程式畫出的佔位背景也不應被截圖規範當成最終遊戲美術。
 
@@ -138,3 +138,14 @@ G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App
 ## 最新源碼／APK 狀態（2026-12-20）
 
 G1-a source 已新增三位 NPC、季衡有限庫存補給攤、黎醫師診所補給支線和 CRED／物資存檔。對應 full-native APK workflow run #30 成功（source commit e4be15319f1fb57324ef553c017efd9380914de2），但目前**尚無真正 App 執行 screenshot PNG artifact**，也沒有 TANK5 真機截圖。下一步用 run #30 Debug APK 在 emulator instrumentation 和 TANK5 真機擷取畫面，並清楚區分兩種裝置。
+
+
+---
+
+## H19 當前截圖證據狀態（2026-12-20）
+
+- 最新 prototype source：e4be15319f1fb57324ef553c017efd9380914de2。
+- 最新完整 native APK run #30：50600319048，成功；artifact 17355757397。
+- APK 已完成 CI 封裝與靜態驗證；但尚無 Android emulator 執行截圖 PNG，也沒有 TANK5 真機 screenshot。
+- G1-a 畫面內容已有三 NPC、補給商店、診所支線、CRED／物品 HUD；下一步用真實 APK 由 UI/instrumentation test 擷取。
+- 本檔早期兩位 NPC 描述為 source 早期快照；最新以 H19／Engineering Audit 為準。
