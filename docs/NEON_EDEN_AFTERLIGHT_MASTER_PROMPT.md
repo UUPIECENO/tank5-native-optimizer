@@ -1,3 +1,18 @@
+# H42.4｜戰鬥原型與美術規格強制更新（2026-12-20）
+
+NEON EDEN 必須維持純 2D GDScript／CanvasItem 技術，但允許使用 2:1 等角投影、Sprite Stacking、腳底深度排序、2D 法線／光影、程序霧氣與雨水，達成 2D 偽 3D 空間效果。絕不加入真正 3D 節點或模型。
+
+- 使用者指定八色 Palette Lock：`#0B0E17`、`#151B2B`、`#232D42`、`#0D3B4C`、`#2A153D`、`#00F0FF`、`#FF0055`、`#FFB800`；只允許規定的約 15% 明暗階調。
+- 角色像素矩陣 24×48，成人修長比例；建築以 64×32 等角 tile 和分層模組建構。
+- H42.4 已將角色矩陣改為 24×48（ImageTexture 48×96），角色圖集開始採 Palette Lock。
+- H42.4 Godot CI #79 / run `50635445182` success；artifact #`17369758097` 含 640×360 戰鬥原圖及 1280×720 預覽。PNG SHA-256：`e33ad327b8115df70f2c862d35ac61951be5a0fb831e9a12b73efc4e37b28f82`、`c15f35cd24df0f56cd293796deff683fe0b51167d54e5a04b91763092cb1683a`。
+- 戰鬥邏輯已修正神機錯亂反轉、精準閃避、擊退方向和 reset 冷卻；Smoke test 不再允許失敗後繼續。
+- 尚未完成：全場景 palette lock、64×32 建築模組、八方向完整動作、武器晶片、Boss、手把與商業美術驗收。
+
+每個工作階段必須更新 README、GPT handover 和真實 screenshot log；不得把企劃或 CI 成功冒充完成遊戲。
+
+---
+
 # H39 Steam／程式化像素美術執行更新（2026-12-20）
 
 NEON EDEN 是純 2D 原創像素 RPG。Steam PC 版採 Godot 4.8，獨立專案在 `games/neon_eden_steam/`。所有美術可由程式確定性生成，不依賴 AI 生圖額度：手工角色像素矩陣、獨立 palette、像素材質、建築 tile、雨、霓虹光、濕地反射、遮擋與逐格動畫。
