@@ -170,7 +170,7 @@
 
 <badge color="success">G1-a 原生互動原型源碼已存在</badge> <badge color="warning">G1-b 完整垂直切片尚未完成</badge>
 
-**目前不再是只有 G0 文件：G1-a 已有 TANK5 Home 入口、獨立 NeonEdenActivity、NeonEdenCanvas 雨港場景、手動移動、三位 NPC、資料終端、簡易巡邏機械攻擊／本機存檔。** 但這只是互動原型，不是完整垂直切片；完整主線、支線、第三位 NPC、正式地圖／碰撞、敵人 AI、Boss、背包／掉落、聲畫、職業／行商、刻印卡／市場與 ICP 功能仍未完成。詳見 [G1 原生原型工程盤點](NEON_EDEN_ENGINEERING_AUDIT.md)。
+**目前不再是只有 G0 文件：G1-a 已有 TANK5 Home 入口、獨立 NeonEdenActivity、NeonEdenCanvas 雨港場景、手動移動、三位 NPC、資料終端、簡易巡邏機械攻擊／本機存檔。** 但這只是互動原型，不是完整垂直切片；完整主線結局、更多支線、多解法、NPC 日程／記憶、正式地圖／碰撞、敵人 AI、Boss、正式背包／掉落、聲畫、職業／行商進階、刻印卡／市場與 ICP 功能仍未完成。詳見 [G1 原生原型工程盤點](NEON_EDEN_ENGINEERING_AUDIT.md)。
 
 因此目前**沒有真正 NEON EDEN RPG 實機遊戲截圖**。以下只有概念／架構／進度資訊圖：
 - [城市玩法架構示意圖](../assets/neon-eden-city-rpg-direction.svg) — 非遊戲截圖。
@@ -260,7 +260,7 @@
 
 **已存在程式：** 首頁入口、獨立 Activity、Canvas 雨港街區、手動移動、鏡頭、簡單碰撞、三位固定 NPC（霧雀、季衡、黎醫師）、資料終端、兩段主線線索、巡邏機械攻擊、季衡有限庫存補給商店、黎醫師診所補給支線、CRED／藥包／彈藥／轉運票、SharedPreferences 保存玩家位置／任務、敵人、貨幣與庫存。
 
-**還沒通過驗證：** 商人商店／診所支線 source 已由 full-native APK run #30 成功建置；尚無 emulator screenshot artifact；尚未 TANK5 真機驗收。Run #23 的舊 APK 不包含這批原型。run #25 取消；run #159 UI-only debug build success 但 source 較舊；run #30 full-native success for current merchant/clinic source.
+**尚未通過的驗收：** run #30 完整原生 APK build 已成功；但尚無 emulator screenshot artifact，尚未 TANK5 真機驗收。run #23 是更舊 source；run #25 已取消；run #159 是較早 UI-only fake-pack debug build；run #30 才是包含商店／診所支線的完整 native APK。
 
 ![G1 原生原型進度圖（不是遊戲畫面）](../assets/neon-eden-progress-dashboard.svg)
 
