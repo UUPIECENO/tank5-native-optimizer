@@ -49,9 +49,9 @@ func _capture_rainport() -> void:
 		return
 
 	var preview_path := output_path.get_basename() + "-2x.png"
-	var enlarged := image.duplicate()
+	var enlarged: Image = image.duplicate()
 	enlarged.resize(image.get_width() * 2, image.get_height() * 2, Image.INTERPOLATE_NEAREST)
-	var preview_error := enlarged.save_png(preview_path)
+	var preview_error: int = enlarged.save_png(preview_path)
 	if preview_error != OK:
 		push_error("Could not save 2x preview: %s" % error_string(preview_error))
 		world.queue_free()
