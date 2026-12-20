@@ -1,3 +1,5 @@
+- 完整戰鬥規格見 `../../docs/NEON_EDEN_COMBAT_DESIGN.md`；目前等角偽 3D 戰鬥仍為獨立測試場景。
+
 ## H42.1｜最新戰鬥原型（純 2D 偽 3D）
 - 另增獨立測試場景 `prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn`；不是 3D 專案，也沒有使用 Node3D。
 - 用等角菱形地板、斜面建物、PixelCharacterAtlas 角色、手工像素敵人、StackedPixelSprite 厚度切片、腳底排序、程序積水與雨線製造立體視覺。
