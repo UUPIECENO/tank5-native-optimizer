@@ -355,6 +355,10 @@ public final class MainActivity extends Activity {
                     v -> StorageUi.dialog(this))
                     .value("管理工具產生的暫存與舊檔，不碰遊戲存檔")
                     .chevron(this).view);
+            tools.addView(new Ui.Setting(this, "🌆", "返回 NEON EDEN",
+                    v -> startActivity(new Intent(this, NeonEdenActivity.class)))
+                    .value("回到你的城市、夥伴與冒險")
+                    .chevron(this).view);
 
             lifeToolsAnchor = Ui.section(this, "Switch 遊戲庫 · 匯入／準備／啟動");
             Ui.add(content, lifeToolsAnchor, Ui.SECTION_GAP);
