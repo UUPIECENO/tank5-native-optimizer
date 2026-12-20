@@ -484,10 +484,9 @@ public final class MainActivity extends Activity {
         }
         StringBuilder ids = new StringBuilder();   // the games this build includes, so a player can tell whether it has theirs (Profile.missing points here)
         for (Profile p : Profile.all()) ids.append("\n· ").append(p.name).append(" (").append(p.titleId).append(")");
-        String basedOn = !BuildConfig.NX_PEANUTS_ID.isEmpty()   // PEANUTS: the fork credits Banana Native and its maker first (a Peanuts build, whatever its -PnxAppId)
-                ? "Valhall Native is a Mali-focused fork of Peanuts Native and Banana Native by moceure (GPL-3.0), based on nxnative by seedds. Not affiliated with Arm Ltd. Companions run on the Eden Duo runtime. LSFG from Eden (GPL-3.0)."
-                : "Based on nxnative by seedds. LSFG from Eden (GPL-3.0).";
-        TextView t = Ui.small(this, "Games in this app:" + ids + "\n\n" + basedOn + (BuildConfig.NX_LSFG ? "" : " Built without LSFG."));   // PEANUTS: basedOn above
+        String basedOn = AppBrand.about();
+        TextView t = Ui.small(this, I18n.t("Games in this app:", "Juegos incluidos:") + ids + "\n\n" + basedOn
+                + (BuildConfig.NX_LSFG ? "" : " Built without LSFG."));
         t.setTextIsSelectable(true);
         Ui.add(about, t, 10);
         refreshSettings();
