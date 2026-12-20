@@ -716,3 +716,92 @@ Cyberpunk Forge 色彩語言：午夜藍黑、電光青、紫光、琥珀提示�
 8. 每一個有意義階段更新 main README、開發分支 README、UI spec、worklog、handover 與完整下一聊天提示詞。
 
 使用繁體中文，使用者不是程式設計師；能透過 GitHub 完成的工作直接完成，不要詢問已知產品範圍，不要捏造測試結果。
+
+
+---
+
+# H9. 最新交接（2026-12-20）— zh-TW 新手入口與 XCI 匯入缺口
+
+> 本節為最新權威接手資訊。保留前面章節作歷史，不可用較舊提示覆蓋本節。
+
+## 最新程式提交
+- I18n.java：2519b587590cfbd532774355427dc2a60540003b。
+- MainActivity.java：1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d。
+- 已為首頁空遊戲卡、加入遊戲類型選擇加入第一批繁體中文：資料夾、.nup／.nsp、All files access 權限說明與步驟標籤。
+- 原生檔案選擇器、GameCopy、PickedNup、gamePicked、Prepare 流程未重寫；這不是完整 zh-TW 翻譯。
+
+## 最新 CI
+- Full native APK run #23：50593888676。
+- URL：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676
+- Source commit：1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d。
+- 已 rerun cancelled run #22 job。最近查核狀態：in_progress；TANK5 hardware identity validation 已成功，正在建置真正 Android Prepare engine；Gradle APK、封裝驗證、Artifact upload 尚未完成。
+- 沒有這次 zh-TW 程式修改的 APK Artifact；不得提供 run #21 APK 冒充新版本。
+- Hardware validation run #61 曾被取消，尚未完成該次獨立 workflow。
+
+## XCI／NSP 能力的精確狀態（重要）
+
+### 原生底層已有
+- dev.peanuts.importer.Native 的 JNI API 有 probe、writeNup、extractExefs，註解列出 NSP／XCI／NSZ／XCZ → .nup。
+- LibraryScanner 的根資料夾掃描支援 .nsp／.xci／.nsz／.xcz／.nup，使用 importer probe 讀出 title ID、app ID、kind、version、name。
+- GameSheet／Build pipeline 已有 raw NSP／XCI direct build 或先匯入 .nup 的路徑；未壓縮檔案可檢查 direct path，壓縮內容須走 import。
+- NspDirect.canDirect 會檢查壓縮格式／.ncz 內容與 manifest 不允許的路徑字元。
+
+### 手機首頁操作缺口
+- MainActivity 的 Add game 現有入口主要是資料夾、.nup 或 NSP Box 的 .nsp；單一 .xci SAF 選檔與匯入流程尚未接上。
+- MainActivity 的 .nsp picker 走 Nup／Nsp reader，這個路徑主要讀 NSP Box 產生的 plaintext NSP；不要宣稱任意加密 NSP 都能從此入口直接匯入。
+- 因此「原生 JNI 有 XCI 能力」不等於「使用者目前能從首頁選一個 XCI 就完成匯入並遊玩」。
+- 這是下一個 P2 的高優先缺口，README 已明確揭露。
+
+## 下一階段：真正完成 XCI 單檔匯入
+1. 追蹤 LibraryScanner、Library、GamePagePort、GameSheet、BuildPipeline、NspDirect、Native.probe／writeNup／extractExefs 的端到端呼叫關係。
+2. 新增首頁 Add game 的 XCI 選檔入口，使用 Android SAF；先確認本機檔案是否能 random-access。不要把 cloud provider pipe 當成可隨機讀取檔案。
+3. 檢查 prod.keys 是否存在及可讀；以 Native.probe 取得標題、版本與 base/update/DLC 分類；不在 UI thread 讀取大型檔案。
+4. 顯示容量預估、direct／.nup 建議、原始檔保留方式；不默默複製大型 XCI。
+5. 需要 staging copy 時，顯示真實進度、取消、剩餘空間、重試；中斷只清理本 App 自己的暫存，不動原始檔。
+6. 將掃描結果接入既有 Game／GamePage／GameSheet，不能只加副檔名而留下空白卡或不可 Build 的卡。
+7. 為檔案辨識、title ID、keys 缺失、空間不足、取消／重試加入可測試的純 Java 邏輯與 JVM tests。
+8. 執行完整 native APK CI，驗證 16 KB alignment、signature、Prepare assets；再真機測試合法 XCI。
+
+## 其他產品要求
+- 只開發 8849 TANK 5 Android App，不開發 Windows／PC。
+- TANK5 Dimensity 9400e／Immortalis-G720；MC12 只有 driver 明確回報才可確認。
+- controller AutoHide patch 已在 run #21 APK 成功建置，但尚未真機驗收。
+- zh-TW 第一批程式修改已提交；全 App zh-TW／en、日韓等語言及手動 locale 選擇尚未完成。
+- 使用者要求 Cyberpunk Forge 真實可操作 UI、懶人流程、多國語言、實體搖桿接入自動隱藏觸控鍵。
+- GPT 式診斷先本機規則與 log parser，不依賴付費 API；不默默上傳 ROM／keys／存檔。
+
+## H10. 下一個新聊天完整提示詞
+
+你接手 TANK5 Native Optimizer。先讀最新 GitHub 分支 README、docs/TANK5_CYBERPUNK_UI_SPEC.md、最新 WORKLOG、docs/CHATGPT_HANDOVER.md 最後一節；查最新分支 HEAD 和 Actions，不要要求使用者重新解釋或上傳 ZIP。
+
+Repository：https://github.com/UUPIECENO/tank5-native-optimizer
+唯一分支：tank5/9400e-g720mc12-foundation
+產品：只做 8849 TANK 5 Android 手機端，禁止 Windows／PC 桌面版。
+Package：dev.nxnative.android.tank5。
+
+最新程式：
+- I18n.java commit 2519b587590cfbd532774355427dc2a60540003b。
+- MainActivity.java commit 1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d。
+- 首頁空遊戲卡與加入遊戲類型選擇已開始支援繁體中文；全 App 翻譯未完成。
+
+CI：
+- run #23：50593888676，URL https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676。
+- 最近狀態：TANK5 identity 已成功，正在建置 Android Prepare engine；尚無新 APK artifact。先查最新狀態。
+- run #21 成功 APK（controller AutoHide patch）Artifact ID 17352433479，APK SHA-256 728afb3cf98462d871ae63d82d69588f4297029d29d38bf22cc6fa95e0135733；但它不含最新 zh-TW UI 修改，是 debug build，不是 Release。
+
+核心功能目標：
+- 使用者自己的 XCI／NSP／NSZ／XCZ 匯入、檢查、Prepare、啟動遊戲。
+- JNI Native 有 probe／writeNup／extractExefs；LibraryScanner 支援掃描 XCI；GameSheet／Build pipeline 有 direct／.nup 路徑。
+- 重要缺口：MainActivity Add game 尚未接上單一 XCI SAF 選檔匯入；.nsp picker 主要走 NSP Box plaintext reader，不可宣稱任意加密 NSP 可直接用。
+- 下一步優先完成 XCI 單檔 SAF Wizard，整合 LibraryScanner／GamePage／GameSheet；keys、空間、random access、direct／.nup、真實進度、取消、重試及保留原始檔。
+- Controller AutoHide 已在 run #21 APK；實體 USB-C／Bluetooth 真機測試未完成。
+- App zh-TW／en 優先，其後 ja／ko／zh-CN／es／fr／de／pt-BR；App locale 與遊戲內語言分開。
+- GPT 式診斷先本機規則／log parser，不強制付費 API、不默默上傳 ROM／keys／存檔。
+
+安全規範：
+- System Vulkan 預設；MaliSX2 手動；PanVK 不自動啟用。
+- 不虛構 FPS、GPU die 溫度、MC12、相容率或真機成功。
+- 不刪除使用者原始遊戲檔與存檔；staging 只清理 App 自己建立的暫存。
+- Cyberpunk Forge 午夜藍黑、電光青、紫光、琥珀、珊瑚紅；可讀性優先，真正可操作，不是宣傳圖。
+
+請直接查 CI，完成 XCI SAF 匯入流程與測試，接著完成全 App zh-TW／en，持續更新首頁、UI spec、WORKLOG 和 handover。使用繁體中文，不詢問已知產品範圍。
