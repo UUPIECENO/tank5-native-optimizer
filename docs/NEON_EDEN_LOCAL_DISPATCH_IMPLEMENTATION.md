@@ -70,3 +70,14 @@ H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不�
 ## H29 compile 修正補記
 
 上一輪 Android Java compile 指出 `resourceDisplayName(Resource)` 未定義；現改為該 Canvas 已存在的 `dispatchResourceName(Resource)`。這是單一顯示文字方法名稱修正。Full Native run #63 正在重新執行完整 APK build，結果需以 Actions 最終狀態核對。
+
+
+## H29 Full Native 最終驗證 — run #63 success
+
+- [Full Native run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) completed / success；source commit `0ea848ace13dd740631040017ac58488535cdc69`。
+- H29 rules tests、Prepare engine、完整 Gradle APK、Prepare 資產驗證、zipalign 16 KiB、apksigner、16 個 ARM64 ELF alignment 與 artifact upload 全部通過。
+- [APK Artifact ZIP](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206/artifacts/17358637987)，artifact ID `17358637987`；到期 2027-01-19 09:41:05 UTC。
+- ZIP SHA-256 `b77ac7ec357efb0a1642d045d1319e41bd96ecbe1b5495501845fdd3680c7878`；APK SHA-256 `8dcc376d73bef25de100ed7fc216eaa6d32103fef073d727b47d8e46ed479b4d`。
+- APK：`dev.nxnative.android.tank5` / 0.1.2 / versionCode 100200 / arm64-v8a / 142,143,026 bytes。
+- #62 的單一 `resourceDisplayName` 方法引用錯誤已修正為 `dispatchResourceName`，#63 重新完整建置成功。
+- Emulator PNG 與 TANK5 真機驗收仍未完成。
