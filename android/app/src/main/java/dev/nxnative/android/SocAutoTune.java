@@ -154,10 +154,15 @@ public final class SocAutoTune {
             String gl = GpuGl.name();
             if (gl != null) gpuName = gl.trim();
         }
+        String socRaw = detectSocRaw();
+        // Some MediaTek firmware builds expose the exact 9400e SoC but no GLES/Vulkan
+        // renderer yet. The 9400e integrates Immortalis-G720; use this only when the
+        // renderer is absent, never when it reports a conflicting GPU family.
+        boolean tank5SocFallback = Tank5DeviceProfile.isDimensity9400e(socRaw) && gpuName.isEmpty();
         boolean armGpu = (facts != null && dev.peanuts.ui.MaliDriver.arm(facts))
                 || gpuName.toUpperCase(Locale.ROOT).contains("MALI")
-                || gpuName.toUpperCase(Locale.ROOT).contains("IMMORTALIS");
-        String socRaw = detectSocRaw();
+                || gpuName.toUpperCase(Locale.ROOT).contains("IMMORTALIS")
+                || tank5SocFallback;
         int ramMb = totalRamMb(c);
         int availMb = availRamMb(c);
         Tier tier = armGpu ? classifyMali(socRaw.toUpperCase(Locale.ROOT), gpuName.toUpperCase(Locale.ROOT)) : Tier.NON_MALI;
