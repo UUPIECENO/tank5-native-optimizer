@@ -1,3 +1,9 @@
+## H34.2 CI 根因與修正
+- Run #83 失敗在 `CityLordExileProgressionJvmTest`：非法流程狀態沒有 active counter-siege 時，領域模型拋出 `IllegalStateException`，測試卻期待 `IllegalArgumentException`。
+- 已修正測試斷言為 `expectIllegalState`，commit `a2454dd5619af603a81d60a169c3cee946471f3a`；未修改領域邏輯、未降低驗收標準。
+- 新提交的 workflow 執行結果尚未核實；不能宣稱測試成功。
+- 雨港 G1-b 主線規格已新增，但只是設計文件。
+
 ## H34.1 本次補充
 - 新增 `docs/NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md`，完成「第七分鐘失蹤」第一章關卡規格：三條可選調查、生活技能支線、月台探索、四種結局和可驗收的程式切分。
 - Actions 校正：Full Native #83 仍 in_progress；validation #389 已 completed/cancelled，未完成規則測試。
