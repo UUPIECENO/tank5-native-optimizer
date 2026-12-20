@@ -30,6 +30,8 @@ var _puddle_centers: Array[Vector2] = []
 var _puddle_polygons: Array[PackedVector2Array] = []
 var _neon_light_nodes: Array[PointLight2D] = []
 var _neon_light_positions: Array[Vector2] = []
+var _static_background_texture: ImageTexture
+@export var static_bake_only := false
 
 
 class MinimalStreetHUD extends Control:
@@ -45,6 +47,11 @@ class MinimalStreetHUD extends Control:
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if static_bake_only:
+		_generate_puddle_geometry()
+		set_process(false)
+		queue_redraw()
+		return
 	_build_actor_textures()
 	_setup_world_environment()
 	_setup_neon_lights()
@@ -52,6 +59,47 @@ func _ready() -> void:
 	_setup_puddle_reflection()
 	_setup_minimal_hud()
 	set_process(true)
+	_bake_static_background()
+	queue_redraw()
+
+
+func _bake_static_background() -> void:
+	# Bake the fixed street architecture once and retain an ImageTexture.
+	var bake_viewport := SubViewport.new()
+	bake_viewport.name = "RainportStaticBakeViewport"
+	bake_viewport.size = Vector2i(int(VIEW.x), int(VIEW.y))
+	bake_viewport.transparent_bg = false
+	bake_viewport.use_hdr_2d = false
+	bake_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(bake_viewport)
+	var renderer := Node2D.new()
+	renderer.name = "RainportStaticRenderer"
+	renderer.set_script(get_script())
+	renderer.set("static_bake_only", true)
+	bake_viewport.add_child(renderer)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var bake_texture := bake_viewport.get_texture()
+	if bake_texture == null:
+		push_warning("Rainport static background bake failed; using live draw fallback.")
+		bake_viewport.queue_free()
+		return
+	var baked_image := bake_texture.get_image()
+	if baked_image == null or baked_image.is_empty():
+		push_warning("Rainport static background image is empty; using live draw fallback.")
+		bake_viewport.queue_free()
+		return
+	baked_image.convert(Image.FORMAT_RGBA8)
+	_static_background_texture = ImageTexture.create_from_image(baked_image)
+	var background := Sprite2D.new()
+	background.name = "CachedRainportStreetBackground"
+	background.texture = _static_background_texture
+	background.centered = true
+	background.position = VIEW * 0.5
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.z_index = -10
+	add_child(background)
+	bake_viewport.queue_free()
 	queue_redraw()
 
 
@@ -188,13 +236,22 @@ func _setup_weather_particles() -> void:
 	add_child(_steam_particle)
 
 
-func _setup_puddle_reflection() -> void:
+func _generate_puddle_geometry() -> void:
 	_noise.seed = 87021
 	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	_noise.frequency = 0.026
 	_noise.fractal_octaves = 3
 	_noise.fractal_lacunarity = 2.0
 	_puddle_centers = [Vector2(112.0, 276.0), Vector2(330.0, 318.0), Vector2(520.0, 284.0)]
+	var radii := [Vector2(48.0, 15.0), Vector2(68.0, 19.0), Vector2(43.0, 14.0)]
+	_puddle_polygons.clear()
+	for puddle_index in range(_puddle_centers.size()):
+		var center: Vector2 = _puddle_centers[puddle_index]
+		var radius: Vector2 = radii[puddle_index]
+
+
+func _setup_puddle_reflection() -> void:
+	_generate_puddle_geometry()
 	var radii := [Vector2(48.0, 15.0), Vector2(68.0, 19.0), Vector2(43.0, 14.0)]
 	var mask := Image.create(int(VIEW.x), int(VIEW.y), false, Image.FORMAT_RGBA8)
 	mask.fill(Color(0.0, 0.0, 0.0, 0.0))
@@ -254,6 +311,15 @@ func _iso(point: Vector2) -> Vector2:
 
 
 func _draw() -> void:
+	if static_bake_only:
+		_draw_static_world()
+		return
+	if _static_background_texture == null:
+		_draw_static_world()
+	_draw_actors()
+
+
+func _draw_static_world() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW), Color("#0B0E17"))
 	_draw_harbor_silhouette()
 	_draw_asphalt()
@@ -261,7 +327,6 @@ func _draw() -> void:
 	_draw_hot_soup_stall()
 	_draw_clinic_building()
 	_draw_props_and_terminal()
-	_draw_actors()
 
 
 func _draw_harbor_silhouette() -> void:
@@ -305,7 +370,9 @@ func _draw_asphalt() -> void:
 				center - Vector2(ISO_X, 0.0), center - Vector2(0.0, ISO_Y)
 			])
 			if (x + z) % 2 == 0:
-				draw_line(diamond[0], diamond[1], Color("#232D42", 0.12), 0.8)
+				draw_line(diamond[0], diamond[1], Color("#232D42", 0.34), 1.0)
+			if (x - z) % 3 == 0:
+				draw_line(diamond[1], diamond[2], Color("#232D42", 0.23), 0.8)
 			if (x * 5 + z * 7) % 6 == 0:
 				draw_line(center + Vector2(-9.0, 2.0), center + Vector2(-3.0, -1.0),
 					Color("#0B0E17", 0.45), 1.0)
@@ -447,8 +514,8 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 
 
 func _draw_repair_building() -> void:
-	var building := _draw_iso_building(Vector2(-3.9, -2.0), 2.8, 1.3, 86.0,
-		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
+	var building := _draw_iso_building(Vector2(-3.9, -0.35), 3.2, 1.5, 86.0,
+		Color("#232D42"), Color("#151B2B"), Color("#151B2B"))
 	_draw_modular_facade(building, 86.0, Color("#00F0FF"), 42.0)
 	# Small lit work bay and repair warning pixels.
 	draw_rect(Rect2(192.0, 116.0, 44.0, 24.0), Color("#0B0E17"))
@@ -468,7 +535,11 @@ func _draw_hot_soup_stall() -> void:
 	draw_rect(Rect2(anchor + Vector2(-43.0, -2.0), Vector2(88.0, 29.0)), Color("#151B2B"))
 	draw_rect(Rect2(anchor + Vector2(-43.0, 15.0), Vector2(88.0, 4.0)), Color("#232D42"))
 	draw_rect(Rect2(anchor + Vector2(-43.0, 19.0), Vector2(88.0, 2.0)), Color("#0B0E17"))
-	# Warm canopy with stitched alternating panels.
+	# Warm canopy with a clear shop identity panel and stitched panels.
+	draw_rect(Rect2(anchor + Vector2(-42.0, -43.0), Vector2(82.0, 15.0)), Color("#0B0E17"))
+	draw_rect(Rect2(anchor + Vector2(-39.0, -40.0), Vector2(76.0, 9.0)), Color("#232D42"))
+	draw_string(ThemeDB.fallback_font, anchor + Vector2(-32.0, -33.0), "余姨熱湯",
+		HORIZONTAL_ALIGNMENT_LEFT, -1.0, 9, Color("#FFB800") * 1.25)
 	draw_colored_polygon(PackedVector2Array([
 		anchor + Vector2(-53.0, -22.0), anchor + Vector2(34.0, -22.0),
 		anchor + Vector2(48.0, -12.0), anchor + Vector2(-39.0, -12.0)
@@ -497,8 +568,8 @@ func _draw_hot_soup_stall() -> void:
 
 
 func _draw_clinic_building() -> void:
-	var building := _draw_iso_building(Vector2(3.8, -2.0), 2.7, 1.35, 84.0,
-		Color("#2A153D"), Color("#151B2B"), Color("#0B0E17"))
+	var building := _draw_iso_building(Vector2(3.8, -0.25), 3.0, 1.5, 84.0,
+		Color("#2A153D"), Color("#151B2B"), Color("#151B2B"))
 	_draw_modular_facade(building, 84.0, Color("#00F0FF"), 38.0)
 	var entrance := _iso(Vector2(3.5, -1.0))
 	draw_rect(Rect2(entrance + Vector2(-14.0, -42.0), Vector2(28.0, 42.0)), Color("#0B0E17"))
