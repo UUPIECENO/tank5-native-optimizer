@@ -1,3 +1,18 @@
+## H42.4｜新調色盤與 24×48 角色更新（待 CI 驗證）
+- HEAD：`b8775f7683522510d72c2160b11487b1a17643be`。
+- 新增：24×48 人物矩陣、八色 Palette Lock、戰鬥邏輯修正、強制 smoke test。
+- CI #78 / `50635414432` 是較早 commit，不能代表此 HEAD；請查最新 Actions 並在新 artifact 產生後補入尺寸與 SHA-256。
+- 不得使用舊 H42.3 PNG 冒充 H42.4 新畫面。
+
+## H42.3｜最新可實際查看的純 2D 偽 3D 戰鬥截圖
+- Godot CI #70 / run `50634981683`：success。
+- Artifact #`17369925782`：[下載真實 Godot PNG（640×360 + 1280×720）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634981683/artifacts/17369925782)。
+- Artifact ZIP SHA-256：`5bb7ee64d302c9a19b9b530f01271f92dd74e75a8432e69bf21177db40d0e428`。
+- Source commit：`1cd0ab2d738d49bfc67e415dbc291919aeedb057`。
+- 已打開 1280×720 圖檢查：等角場地、玩家、兩種敵人、HUD、攻擊預告均可見；原型可辨識但仍需更高密度場景、人物動作和使用者最終驗收。
+
+---
+
 ## H42.3｜最新純 2D 偽 3D 戰鬥截圖（CI #69）
 
 - CI run #69 / `50634746543`：success。  
