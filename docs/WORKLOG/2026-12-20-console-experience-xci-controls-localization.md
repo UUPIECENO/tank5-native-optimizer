@@ -278,3 +278,37 @@ Run #21 `50593002252` 再查時已通過「Build the real Android Prepare engine
 - 單一 XCI 首頁選檔匯入仍是缺口。JNI 匯入器與 LibraryScanner 有 XCI 原生能力，但 MainActivity Add game UI 尚未整合。
 - 現有 .nsp picker 使用 Nup／Nsp reader，主要接受 NSP Box plaintext NSP；不能宣稱任意加密 NSP 都能從該入口直接匯入。
 - 最新交接已追加 H9／H10，包含 XCI SAF Wizard 的端到端任務與下一聊天完整提示詞。
+
+
+---
+
+# NEON EDEN：AFTERLIGHT — RPG／ICP 新產品階段（2026-12-20）
+
+## 本階段已建立文件
+- \`docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md\`：完整 RPG 企劃與跨聊天主提示詞。
+- \`docs/NEON_EDEN_STEAM_DESIGN_RESEARCH.md\`：Steam 高評價作品設計研究和原創任務藍圖。
+- \`docs/NEON_EDEN_ICP_ARCHITECTURE.md\`：ICP 身分、Canister、全球世界、Ledger 付款、cycles 和收益。
+- \`docs/NEON_EDEN_PROGRESS.md\`：實際完成／未完成看板與 G1 驗收。
+- \`assets/neon-eden-icp-architecture.svg\`：Android App／RPG／ICP／Ledger／cycles 架構圖。
+- README、UI spec 和 handover 加入入口與完整交接。
+
+## 設計決策
+- 2D 俯視 3/4 角度賽博龐克動作 RPG，橫向手機優先。
+- 主線多章節和多結局方向；支線多解法、有 NPC／街區可見後果，拒絕重複殺怪清單。
+- 生活系統：房間、NPC 作息／關係、城市日夜／天氣／交通／事件、夥伴和製作。
+- 參考 Steam 高評價作品的設計優點，不複製原作素材。
+- 先離線可玩，再接 ICP 非同步全球共用世界；不把即時戰鬥每幀送上鏈。
+- 收入先做外觀、基地、夥伴、季票和章節；不賣戰力、不抽賭博箱、不承諾空投或收益。
+- 收款識別資料不進公開文件或 APK。
+
+## 狀態邊界
+- G0 企劃／研究／架構／提示詞／圖解：文件已建立。
+- G1 可玩 RPG 角色、地圖、怪物、戰鬥、Boss、存檔：尚未實作。
+- 正式 sprite／動畫／音樂／音效成品：尚未實作。
+- ICP Canister、Internet Identity、好友／公會／世界 Boss：尚未實作。
+- ICP Ledger 商城與收益：尚未實作，沒有 ICP 收入紀錄。
+- TANK5 真機 RPG 測試：尚未執行。
+- 既有 TANK5 原生 APK run #23（50593888676）成功，artifact ID 17353201880，ZIP digest \`sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9\`；這不是 RPG／ICP 驗收證據。
+
+## 下一階段 G1
+先讀 \`AGENTS.md\`、\`PEANUTS.md\` 和現有 Android 結構；新增獨立 NeonEden 模組，不更動 Switch 核心流程。實作角色移動、tilemap、camera、碰撞、一種怪物 AI、攻擊／閃避／技能、HP、掉落、EXP、升級、一個三招式 Boss、繁中 HUD、本機原子存檔、觸控和實體控制器。加 JVM／instrumentation 測試並執行完整 ARM64 CI；TANK5 真機測試另列。首頁、UI spec、worklog、handover 和圖解同步更新。
