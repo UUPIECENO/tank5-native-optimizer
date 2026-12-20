@@ -1,20 +1,26 @@
-# H36 最新進度｜第 09 號月台室內與列車關卡（2026-12-20）
+# H36.1 最新交付｜第 09 號月台關卡、APK 成功與美術方向鎖定（2026-12-20）
 
-- **最新完整建置：** Full Native #110 / ID `50618158235`：第 9 步「遊戲規則與 NEON EDEN 世界驗證」已 **success**；第 10 步「原生 Prepare 引擎」仍在 `in_progress`；完整 ARM64 APK、內容驗證及 artifact 上傳尚未完成。
-- **最新 Android validation：** #476 / ID `50618158142` 在 Android SDK 安裝階段被取消（concurrency cancel-in-progress），不是測試失敗，但也不算通過；目前以 Full Native #110 第 9 步成功作為規則驗證證據。前面的 #104／#108 與 #470／#474 同樣是併行工作流程取消。
-- **上一個成功 APK：** Full Native #97 / artifact `17362606013`（App version 0.1.2）。它早於 H36 月台更新，不能當成包含本輪新內容的 APK。
-- **第 09 號月台新增：** 入口後可進入獨立室內；A/C 電源接通、B 電源斷開；時鐘校準至 00:07；取回三段記憶片段；三項完成才可打開車門，並實際步行穿過列車車廂，到深處記憶核心選擇四種結局。入口不會直接跳出結局面板。
-- **防繞關卡：** 車廂未解鎖前使用完整車體碰撞，阻擋側面、垂直或斜向繞過封鎖。
-- **存檔：** 加密存檔升級 v5；保留 v3／v4 讀取與遷移，保存解謎狀態、月台所在區域及離開時的雨港位置。
-- **控制器：** A 互動／確認；B 返回／取消（在月台內返回雨港）；X／肩鍵攻擊；Y 使用醫療包；Start／Menu 開啟主選單。觸控 B 返回、X 攻擊。
-- **新增驗證：** `Platform09InteriorPuzzleJvmTest` 測試門檻、開關邏輯、時鐘循環、記憶片段去重、存檔往返及損毀資料拒絕。本機 JVM 測試已輸出 PASS；#110 仍需完成雲端完整建置。
-- **玩家導覽：** [雨港第一章](NEON_EDEN_H35_RAINPORT_PLAYABLE_CHAPTER.md)；[第 09 號月台完整玩法與限制](NEON_EDEN_PLATFORM09_INTERIOR.md)。
-- **本輪程式提交：** 月台／車廂與解謎模型提交分別見 `7540963`、`477b5fd`、`004c23c`、`28d0a38`、`d8e823a`、`e2f3720`、控制器修正 `8b76c2f`；CI workflow 更新 `a80ce2c`。
-- **尚未完成的證據／品質：** 尚無 Android Emulator 實際走關 PNG／影片、尚無 8849 TANK 5 USB-C／Bluetooth 手把真機驗收；人物、NPC、建築與月台仍使用 Canvas 幾何佔位，正式高精度純 2D sprite／tilemap／分層遮擋／逐方向動畫仍待完成。
+- **完整建置已成功：** Full Native #110 / run ID `50618158235`；13 個工作步驟全數成功，包含世界規則驗證、原生 Prepare 引擎、ARM64 APK 編譯、APK 內容／簽章／原生函式庫對齊檢查與 artifact 上傳。
+- **新 APK 已可下載：** [GitHub Actions artifact #17362907938](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50618158235/artifacts/17362907938)。Artifact 名稱 `TANK5-Native-Optimizer-Full-APK`，壓縮檔 119,063,131 bytes；有效期限至 2027-01-19。
+- **APK 資訊：** `dev.nxnative.android.tank5`；versionName `0.1.2`、versionCode `100200`；僅包含 `arm64-v8a`，檔案 142,224,946 bytes（約 135.6 MiB）。
+- **APK SHA-256：** `9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`。
+- **Artifact ZIP SHA-256：** `eb883824ea2e75c3b17d55f67fc873b09a3b2e5d09d6f3aa68fdd2bd69e244ed`。
+- **CI 驗證證據：** `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 shared libraries 的 PT_LOAD alignment 全部為 `0x4000`（16 KB）；APK package/version/ABI 核對成功。
+- **Android validation #476 / ID `50618158142`：** 因並行 workflow cancel-in-progress 在 SDK 階段取消，不是失敗；也不算通過。完整驗證證據以 Full Native #110 的成功結果為準。
+- **月台新內容：** 可走動的獨立室內、A/C 電源接通與 B 斷開、00:07 時鐘、三段記憶片段、車廂封鎖與四面碰撞、實際穿越列車到深處記憶核心，再選四種結局。加密存檔 v5 兼容 v3／v4。
+- **使用者最新美術決策：** 2026-12-20 提供的畫面參考圖正式成為主美術最高優先級基準。不得再只按泛用「賽博龐克」描述自行決定另一種畫風；角色、場景、道具、光影及 UI 都需統一追隨該圖的鏡頭、比例、色彩、輪廓和細節密度。詳細規格：[NEON EDEN 美術方向基準](docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md)。
+- **尚未完成的實機證據：** 本輪工作環境沒有 Android Emulator／adb，故尚無遊戲啟動截圖或完整走關影片；也尚未在 8849 TANK 5 USB-C／Bluetooth 手把實測。Canvas 幾何佔位仍待正式美術資產替換。
+- **重要素材限制：** 使用者參考圖尚未存入 GitHub 素材目錄；若新聊天無法讀取原始附件，不可杜撰圖片細節或擅自改風格，需重新取得圖片後再做精準色票／比例取樣。
 
 固定交接規則：每次聊天結束都更新本首頁、NEON_EDEN_PROGRESS、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、工作紀錄與截圖證據紀錄，並回讀確認。
 
 ---
+
+## H36.1 使用者指定的視覺參考優先級
+- 2026-12-20 使用者提供的畫面參考圖是 NEON EDEN 的主美術最高優先級來源；所有過往「一般賽博龐克」概述都必須服從它。
+- 角色比例、鏡頭構圖、色彩、描線／紋理、細節密度、背景層次與光源需要先比對參考圖，不可自行換成另一種素材畫風。
+- 僅做純 2D 原創資產；不做 3D／2.5D。正式資產規格與交付門檻見 [美術方向基準](NEON_EDEN_ART_DIRECTION_REFERENCE.md)。
+- 目前正式 2D 資產仍未整合；本條是已鎖定的製作方向，不代表美術已完成。
 
 # H35.1 驗證修正與最新交接補充（2026-12-20）
 
