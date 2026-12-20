@@ -77,7 +77,7 @@ func _bake_static_background() -> void:
 	renderer.set_script(get_script())
 	renderer.set("static_bake_only", true)
 	bake_viewport.add_child(renderer)
-	await process_frame
+	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var bake_texture := bake_viewport.get_texture()
 	if bake_texture == null:
