@@ -237,8 +237,7 @@ public final class NeonEdenCanvas extends View {
         float dt = Math.min(0.05f, Math.max(0f, (now - lastFrameMs) / 1000f));
         lastFrameMs = now;
         if (running) update(dt);
-        canvas.save();
-        canvas.scale(density, density);
+        canvas.save();        canvas.scale(density, density);
         updateCamera();
         drawWorld(canvas);
         canvas.restore();
@@ -477,8 +476,7 @@ public final class NeonEdenCanvas extends View {
         boolean controllerConnected = hasPhysicalController();
 
         // Exploration HUD: one compact health readout, nothing else.
-        p.setColor(0x99071320);
-        c.drawRoundRect(18f, 17f, 150f, 43f, 9f, 9f, p);
+        p.setColor(0x99071320);        c.drawRoundRect(18f, 17f, 150f, 43f, 9f, 9f, p);
         p.setColor(0xff344958);
         c.drawRoundRect(25f, 25f, 124f, 33f, 4f, 4f, p);
         p.setColor(playerHealth > 35f ? 0xff55d9c6 : 0xffef7189);
@@ -757,8 +755,7 @@ public final class NeonEdenCanvas extends View {
 
     public boolean handleGameKey(KeyEvent e) {
         int code = e.getKeyCode();
-        boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
-        if (dispatchOpen) {
+        boolean down = e.getAction() == KeyEvent.ACTION_DOWN;        if (dispatchOpen) {
             if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
                 dispatchOpen = false; invalidate(); return true;
             }
@@ -869,9 +866,9 @@ public final class NeonEdenCanvas extends View {
                 updateStick(x, y);
                 return true;
             }
-            if (hitCircle(x, y, screenW - 88, screenH - 86, 54)) { interact(); return true; }
-            if (hitCircle(x, y, screenW - 190, screenH - 70, 48)) { attack(); return true; }
-            if (hitCircle(x, y, screenW - 286, screenH - 70, 43)) { useMedkit(); return true; }
+            if (hitCircle(x, y, screenW - 64, screenH - 70, 46)) { interact(); return true; }
+            if (hitCircle(x, y, screenW - 145, screenH - 55, 40)) { attack(); return true; }
+            if (hitCircle(x, y, screenW - 220, screenH - 55, 38)) { useMedkit(); return true; }
             return true;
         }
 
@@ -977,8 +974,7 @@ public final class NeonEdenCanvas extends View {
         float height = dispatchPanelHeight();
         if (x >= left + width - 54f && x <= left + width - 12f
                 && y >= top + 8f && y <= top + 48f) {
-            dispatchOpen = false;
-            invalidate();
+            dispatchOpen = false;            invalidate();
             return;
         }
         for (int i = 0; i < 3; i++) {
@@ -1197,8 +1193,7 @@ public final class NeonEdenCanvas extends View {
         c.drawText("×", left + width - 34f, top + 31f, p);
     }
 
-    private void updateStick(float x, float y) {
-        stickX = clamp((x - stickDownX) / 43f, -1f, 1f);
+    private void updateStick(float x, float y) {        stickX = clamp((x - stickDownX) / 43f, -1f, 1f);
         stickY = clamp((y - stickDownY) / 43f, -1f, 1f);
     }
 
