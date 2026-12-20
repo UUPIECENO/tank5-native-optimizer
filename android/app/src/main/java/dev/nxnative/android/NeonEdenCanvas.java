@@ -26,7 +26,7 @@ public final class NeonEdenCanvas extends View {
     private static final float WORLD_H = 1800f;
     private static final float WALK_SPEED = 285f;
     private static final float PLAYER_RADIUS = 26f;
-    private static final int SAVE_VERSION = 1;
+    private static final int SAVE_VERSION = 2;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final SharedPreferences save;
@@ -44,7 +44,20 @@ public final class NeonEdenCanvas extends View {
     private float stickDownY;
     private float lastFrameMs;
     private float droneHealth = 100f;
+    private float playerHealth = 92f;
     private int questStage;
+    private int sideQuestStage;
+    private boolean mainRewardClaimed;
+    private int credits = 120;
+    private int medkits;
+    private int ammo = 8;
+    private int transitTickets;
+    private int shopMedkitStock = 4;
+    private int shopAmmoStock = 6;
+    private int shopTicketStock = 2;
+    private boolean shopOpen;
+    private int shopSelection;
+    private long lastAttackAt;
     private boolean running;
     private boolean joystickActive;
     private int joystickPointer = -1;
@@ -83,12 +96,25 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void loadProgress() {
-        if (save.getInt("version", 0) != SAVE_VERSION) return;
+        int version = save.getInt("version", 0);
+        if (version < 1) return;
+        // Migrate the original movement/quest prototype without wiping its progress.
         playerX = save.getFloat("x", playerX);
         playerY = save.getFloat("y", playerY);
         questStage = Math.max(0, Math.min(2, save.getInt("quest", 0)));
-        droneHealth = save.getFloat("drone", 100f);
-        if (droneHealth < 0f) droneHealth = 0f;
+        droneHealth = Math.max(0f, save.getFloat("drone", 100f));
+        if (version >= 2) {
+            playerHealth = clamp(save.getFloat("playerHealth", playerHealth), 1f, 100f);
+            sideQuestStage = Math.max(0, Math.min(2, save.getInt("sideQuest", 0)));
+            mainRewardClaimed = save.getBoolean("mainRewardClaimed", false);
+            credits = Math.max(0, save.getInt("credits", credits));
+            medkits = Math.max(0, save.getInt("medkits", medkits));
+            ammo = Math.max(0, save.getInt("ammo", ammo));
+            transitTickets = Math.max(0, save.getInt("tickets", transitTickets));
+            shopMedkitStock = Math.max(0, save.getInt("shopMedkitStock", shopMedkitStock));
+            shopAmmoStock = Math.max(0, save.getInt("shopAmmoStock", shopAmmoStock));
+            shopTicketStock = Math.max(0, save.getInt("shopTicketStock", shopTicketStock));
+        }
     }
 
     private void saveProgress() {
@@ -98,6 +124,16 @@ public final class NeonEdenCanvas extends View {
                 .putFloat("y", playerY)
                 .putInt("quest", questStage)
                 .putFloat("drone", droneHealth)
+                .putFloat("playerHealth", playerHealth)
+                .putInt("sideQuest", sideQuestStage)
+                .putBoolean("mainRewardClaimed", mainRewardClaimed)
+                .putInt("credits", credits)
+                .putInt("medkits", medkits)
+                .putInt("ammo", ammo)
+                .putInt("tickets", transitTickets)
+                .putInt("shopMedkitStock", shopMedkitStock)
+                .putInt("shopAmmoStock", shopAmmoStock)
+                .putInt("shopTicketStock", shopTicketStock)
                 .apply();
     }
 
@@ -184,6 +220,7 @@ public final class NeonEdenCanvas extends View {
         drawStreetDetails(c);
         drawNpc(c, 690, 990, "霧雀", Color.rgb(196, 93, 255));
         drawNpc(c, 1680, 1000, "季衡", Color.rgb(255, 183, 81));
+        drawNpc(c, 1120, 1000, "黎醫師", Color.rgb(89, 198, 244));
         drawTerminal(c, 2350, 980);
         drawDrone(c, 3240, 1000);
         drawPlayer(c);
@@ -343,14 +380,17 @@ public final class NeonEdenCanvas extends View {
         c.drawText("VESPER / 雨港下層  ·  G1 原生 2D 可玩原型", 34, 62, p);
         p.setColor(0xfff2ba6c);
         c.drawText("第七分鐘失蹤", 34, 81, p);
+        p.setColor(0xffe8f1fa);
+        p.setTextSize(12);
+        c.drawText("CRED " + credits + "   藥劑 " + medkits + "   彈藥 " + ammo + "   轉運票 " + transitTickets, 250, 81, p);
 
         p.setColor(0xff172f41);
         c.drawRoundRect(w - 154, 34, w - 35, 44, 5, 5, p);
         p.setColor(0xfff06d89);
-        c.drawRoundRect(w - 154, 34, w - 154 + 119 * 0.92f, 44, 5, 5, p);
+        c.drawRoundRect(w - 154, 34, w - 154 + 119 * playerHealth / 100f, 44, 5, 5, p);
         p.setColor(0xffc8d9e6);
         p.setTextSize(10);
-        c.drawText("VITAL 92%", w - 153, 59, p);
+        c.drawText("VITAL " + Math.round(playerHealth) + "%", w - 153, 59, p);
 
         // Current objective.
         p.setColor(0xcc0b1827);
@@ -362,6 +402,10 @@ public final class NeonEdenCanvas extends View {
         p.setColor(Color.WHITE);
         String objective = questStage == 0 ? "尋找街角的情報跑者" : questStage == 1 ? "調查貨櫃旁的資料終端" : "追查失訊訊號源";
         c.drawText(objective, 31, 149, p);
+        p.setTextSize(11);
+        p.setColor(sideQuestStage == 2 ? 0xff7de7b2 : 0xffffc277);
+        String sideObjective = sideQuestStage == 0 ? "支線：診所需要補給" : sideQuestStage == 1 ? "支線：向季衡購買醫療包，再交給黎醫師" : "支線完成：診所補給已送達";
+        c.drawText(sideObjective, 31, 160, p);
 
         // Bottom-left manual movement pad.
         float baseX = 92, baseY = h - 90;
@@ -378,12 +422,15 @@ public final class NeonEdenCanvas extends View {
 
         // Right-side manual actions.
         drawAction(c, w - 88, h - 86, 42, "互動", 0xffecb35d);
-        drawAction(c, w - 190, h - 70, 34, "攻擊", 0xfffa648a);
+        drawAction(c, w - 190, h - 70, 34, "射擊", 0xfffa648a);
+        drawAction(c, w - 286, h - 70, 30, "急救", 0xff71d6a5);
         p.setTextSize(10);
         p.setColor(0xffc5d5df);
         c.drawText("手動移動 / 靠近後互動", Math.max(190, w * 0.34f), h - 30, p);
 
-        if (dialogueUntil > SystemClock.uptimeMillis() && !dialogue.isEmpty()) {
+        if (shopOpen) drawShop(c);
+
+        if (!shopOpen && dialogueUntil > SystemClock.uptimeMillis() && !dialogue.isEmpty()) {
             p.setColor(0xf0101d30);
             c.drawRoundRect(18, h - 202, w - 18, h - 133, 12, 12, p);
             p.setTextSize(13);
@@ -431,8 +478,9 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void interact() {
-        long now = SystemClock.uptimeMillis();
+        if (shopOpen) { shopOpen = false; showToast("已離開補給攤"); invalidate(); return; }
         float dWhisper = distance(playerX, playerY, 690, 990);
+        float dDoctor = distance(playerX, playerY, 1120, 1000);
         float dMerchant = distance(playerX, playerY, 1680, 1000);
         float dTerminal = distance(playerX, playerY, 2350, 980);
         if (dWhisper < 180f) {
@@ -444,13 +492,39 @@ public final class NeonEdenCanvas extends View {
                 showDialogue("霧雀：訊號不是從網路外面進來的，而是從城市自己的記憶層滲出。");
             }
             saveProgress();
+        } else if (dDoctor < 180f) {
+            if (sideQuestStage == 0) {
+                sideQuestStage = 1;
+                showDialogue("黎醫師：診所的急救藥包快用完了。季衡的攤位還有存貨，買一份帶回來，我會支付補給報酬。");
+                showToast("支線接取：診所補給");
+                saveProgress();
+            } else if (sideQuestStage == 1 && medkits > 0) {
+                medkits--;
+                sideQuestStage = 2;
+                credits += 55;
+                showDialogue("黎醫師：這批藥包救了診所的急用。收下 55 CRED，記住，真正的補給線比武器更重要。");
+                showToast("支線完成 · +55 CRED");
+                saveProgress();
+            } else if (sideQuestStage == 1) {
+                showDialogue("黎醫師：先去找季衡購買一份醫療包，再帶回診所。缺貨的病患等不了太久。");
+            } else {
+                showDialogue("黎醫師：診所已收到補給。雨港這一帶還有很多人需要幫助。");
+            }
         } else if (dMerchant < 180f) {
-            showDialogue("季衡：雨港補給攤。藥劑、彈藥、交通票和商隊委託都在這裡。這是早期互動原型，商店經濟尚未接入。");
+            shopOpen = true;
+            shopSelection = 0;
+            dialogue = "";
+            showToast("季衡的折疊補給攤 · 有限庫存");
+            invalidate();
         } else if (dTerminal < 190f) {
             if (questStage >= 1) {
                 questStage = 2;
-                showDialogue("資料終端：找到一段被覆寫的七分鐘記錄。來源座標指向失訊地下網。主線線索已更新。");
-                showToast("主線更新：追查失訊訊號源");
+                if (!mainRewardClaimed) {
+                    credits += 80;
+                    mainRewardClaimed = true;
+                }
+                showDialogue("資料終端：找到一段被覆寫的七分鐘記錄。來源座標指向失訊地下網。任務線索已更新，取得 80 CRED 調查報酬。");
+                showToast("主線更新 · +80 CRED");
             } else {
                 showDialogue("終端需要情報授權。先和街角的情報跑者交談。");
             }
@@ -465,18 +539,108 @@ public final class NeonEdenCanvas extends View {
             showToast("這台巡邏機械已停止運作。");
             return;
         }
-        if (distance(playerX, playerY, 3240, 1000) > 240f) {
-            showToast("目標不在近戰範圍。靠近巡邏機械再攻擊。");
+        float distance = distance(playerX, playerY, 3240, 1000);
+        if (distance > 620f) {
+            showToast("巡邏機械超出射程。靠近後再攻擊。");
             return;
         }
-        droneHealth = Math.max(0f, droneHealth - 34f);
+        long now = SystemClock.uptimeMillis();
+        if (now - lastAttackAt < 420L) return;
+        lastAttackAt = now;
+        int damage;
+        if (distance > 220f) {
+            if (ammo <= 0) { showToast("彈藥不足。到季衡的補給攤購買彈藥。"); return; }
+            ammo--;
+            damage = 28;
+            showToast("脈衝射擊命中 · 彈藥 -1");
+        } else {
+            damage = 34;
+            showToast("近距離電弧打擊命中");
+        }
+        droneHealth = Math.max(0f, droneHealth - damage);
         if (droneHealth <= 0f) {
-            showDialogue("巡邏機械失去動力。你取得一份損壞的感測模組（原型掉落，尚不可交易）。");
-            showToast("敵人已擊敗 · 原型素材取得");
+            credits += 12;
+            showDialogue("巡邏機械失去動力。回收感測模組，取得 12 CRED 殘骸回收報酬（原型掉落，不可交易）。");
+            showToast("敵人已擊敗 · +12 CRED");
         } else {
             showToast("命中巡邏機械 · 剩餘結構完整度 " + Math.round(droneHealth) + "%");
         }
         saveProgress();
+    }
+
+    private void useMedkit() {
+        if (playerHealth >= 100f) { showToast("生命值充足，不需要使用醫療包。"); return; }
+        if (medkits <= 0) { showToast("沒有醫療包。可向季衡購買補給。"); return; }
+        medkits--;
+        playerHealth = Math.min(100f, playerHealth + 30f);
+        showToast("使用醫療包 · 生命值 " + Math.round(playerHealth) + "%");
+        saveProgress();
+    }
+
+    private void drawShop(Canvas c) {
+        float left = screenW * 0.5f - 176f;
+        float top = screenH * 0.5f - 126f;
+        p.setColor(0xaa020914);
+        c.drawRect(0, 0, screenW, screenH, p);
+        p.setColor(0xf0112033);
+        c.drawRoundRect(left, top, left + 352f, top + 252f, 15f, 15f, p);
+        p.setColor(0xff40e4d5);
+        p.setTextSize(18f);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        c.drawText("季衡的折疊補給攤", left + 18f, top + 28f, p);
+        p.setTextSize(12f);
+        p.setColor(0xffd7e6f2);
+        c.drawText("CRED " + credits + "  ·  有限庫存，售完不會自動刷新", left + 18f, top + 49f, p);
+        drawShopRow(c, left, top + 62f, 0, "急救醫療包", "35 CRED · 恢復 30 生命", shopMedkitStock, 35);
+        drawShopRow(c, left, top + 116f, 1, "脈衝彈藥包", "25 CRED · 補充 8 發", shopAmmoStock, 25);
+        drawShopRow(c, left, top + 170f, 2, "街區轉運票", "60 CRED · 已探索站點使用", shopTicketStock, 60);
+        p.setTextSize(11f);
+        p.setColor(0xffaac0d2);
+        c.drawText("觸控選購 · 手把 A 購買 / B 關閉 · 點右上角離開", left + 18f, top + 239f, p);
+        p.setColor(0xffeab36c);
+        c.drawText("×", left + 322f, top + 29f, p);
+    }
+
+    private void drawShopRow(Canvas c, float left, float top, int index, String name, String desc, int stock, int price) {
+        float rowTop = top;
+        p.setColor(index == shopSelection ? 0xff24485a : 0xff182d41);
+        c.drawRoundRect(left + 12f, rowTop, left + 340f, rowTop + 46f, 8f, 8f, p);
+        p.setTextSize(14f);
+        p.setColor(Color.WHITE);
+        c.drawText(name, left + 22f, rowTop + 18f, p);
+        p.setTextSize(10.5f);
+        p.setColor(0xffb5c9d9);
+        c.drawText(desc + " · 庫存 " + stock, left + 22f, rowTop + 36f, p);
+        p.setTextSize(11f);
+        p.setColor(credits >= price && stock > 0 ? 0xff70edc8 : 0xffff8d9d);
+        c.drawText(stock <= 0 ? "售完" : "購買", left + 298f, rowTop + 27f, p);
+    }
+
+    private void purchaseMerchantItem(int index) {
+        int price;
+        if (index == 0) {
+            price = 35;
+            if (shopMedkitStock <= 0) { showToast("醫療包已售完。"); return; }
+            if (credits < price) { showToast("CRED 不足，還需要 " + (price - credits) + "。"); return; }
+            shopMedkitStock--;
+            medkits++;
+        } else if (index == 1) {
+            price = 25;
+            if (shopAmmoStock <= 0) { showToast("彈藥包已售完。"); return; }
+            if (credits < price) { showToast("CRED 不足，還需要 " + (price - credits) + "。"); return; }
+            shopAmmoStock--;
+            ammo += 8;
+        } else {
+            price = 60;
+            if (shopTicketStock <= 0) { showToast("轉運票已售完。"); return; }
+            if (credits < price) { showToast("CRED 不足，還需要 " + (price - credits) + "。"); return; }
+            shopTicketStock--;
+            transitTickets++;
+        }
+        credits -= price;
+        showToast("購買成功 · -" + price + " CRED");
+        saveProgress();
+        invalidate();
     }
 
     private void showDialogue(String text) {
@@ -494,12 +658,28 @@ public final class NeonEdenCanvas extends View {
     public boolean handleGameKey(KeyEvent e) {
         int code = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
+        if (shopOpen) {
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
+                shopOpen = false; invalidate(); return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
+                shopSelection = Math.max(0, shopSelection - 1); invalidate(); return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
+                shopSelection = Math.min(2, shopSelection + 1); invalidate(); return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) {
+                purchaseMerchantItem(shopSelection); return true;
+            }
+            return true;
+        }
         if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_A) { stickX = down ? -1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_RIGHT || code == KeyEvent.KEYCODE_D) { stickX = down ? 1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W) { stickY = down ? -1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S) { stickY = down ? 1f : 0f; return true; }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) { interact(); return true; }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_SPACE)) { attack(); return true; }
+        if (down && (code == KeyEvent.KEYCODE_BUTTON_Y || code == KeyEvent.KEYCODE_BUTTON_X)) { useMedkit(); return true; }
         return false;
     }
 
@@ -520,6 +700,28 @@ public final class NeonEdenCanvas extends View {
         float y = e.getY() / density;
         int action = e.getActionMasked();
 
+        if (shopOpen) {
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                int index = e.getActionIndex();
+                x = e.getX(index) / density;
+                y = e.getY(index) / density;
+                float left = screenW * 0.5f - 176f;
+                float top = screenH * 0.5f - 126f;
+                if (x >= left + 302f && x <= left + 348f && y >= top && y <= top + 44f) {
+                    shopOpen = false; invalidate(); return true;
+                }
+                for (int row = 0; row < 3; row++) {
+                    float rowTop = top + 62f + row * 54f;
+                    if (x >= left + 12f && x <= left + 340f && y >= rowTop && y <= rowTop + 46f) {
+                        shopSelection = row;
+                        purchaseMerchantItem(row);
+                        return true;
+                    }
+                }
+            }
+            return true;
+        }
+
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             int index = e.getActionIndex();
             int id = e.getPointerId(index);
@@ -535,6 +737,7 @@ public final class NeonEdenCanvas extends View {
             }
             if (hitCircle(x, y, screenW - 88, screenH - 86, 54)) { interact(); return true; }
             if (hitCircle(x, y, screenW - 190, screenH - 70, 48)) { attack(); return true; }
+            if (hitCircle(x, y, screenW - 286, screenH - 70, 43)) { useMedkit(); return true; }
             return true;
         }
 
