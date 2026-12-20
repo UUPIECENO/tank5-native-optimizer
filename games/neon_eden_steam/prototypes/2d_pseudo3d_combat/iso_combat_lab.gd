@@ -12,21 +12,22 @@ const COMBO_WINDOW := 0.78
 const ATTACK_RANGE := 2.25
 const SKILL_RANGE := 3.7
 
+# Palette lock: every generated sprite pixel uses one of the eight approved colors.
 const PLAYER_PALETTE := {
-	"O": Color("#10151d"), "H": Color("#1b2534"), "h": Color("#596575"),
-	"S": Color("#d7a17f"), "s": Color("#956653"), "e": Color("#171c25"),
-	"N": Color("#3c464c"), "C": Color("#286d75"), "c": Color("#17434e"),
-	"T": Color("#448f8e"), "t": Color("#a5e4d5"), "P": Color("#334052"),
-	"p": Color("#1b2937"), "B": Color("#202833"), "b": Color("#788987"),
-	"M": Color("#7bf4dc"), "m": Color("#4c8f91"), "A": Color("#d6a166"),
-	"a": Color("#815440"), "V": Color("#4d4055"), "v": Color("#2c2937")
+	"O": Color("#0B0E17"), "H": Color("#151B2B"), "h": Color("#232D42"),
+	"S": Color("#FFB800"), "s": Color("#151B2B"), "e": Color("#0B0E17"),
+	"N": Color("#232D42"), "C": Color("#0D3B4C"), "c": Color("#0B0E17"),
+	"T": Color("#00F0FF"), "t": Color("#00F0FF"), "P": Color("#151B2B"),
+	"p": Color("#0B0E17"), "B": Color("#0B0E17"), "b": Color("#232D42"),
+	"M": Color("#00F0FF"), "m": Color("#0D3B4C"), "A": Color("#FFB800"),
+	"a": Color("#2A153D"), "V": Color("#2A153D"), "v": Color("#151B2B")
 }
 const ENEMY_PALETTE := {
 	".": Color(0, 0, 0, 0),
-	"o": Color("#111827"), "r": Color("#542b4e"), "R": Color("#9a456b"),
-	"k": Color("#222d42"), "K": Color("#3c506b"), "g": Color("#ff8eb5"),
-	"G": Color("#ffd1dc"), "m": Color("#a56a4b"), "M": Color("#e8b477"),
-	"c": Color("#2b6670"), "C": Color("#59d6c6"), "w": Color("#d8f7e8")
+	"o": Color("#0B0E17"), "r": Color("#2A153D"), "R": Color("#FF0055"),
+	"k": Color("#151B2B"), "K": Color("#232D42"), "g": Color("#FF0055"),
+	"G": Color("#FF0055"), "m": Color("#FFB800"), "M": Color("#FFB800"),
+	"c": Color("#0D3B4C"), "C": Color("#00F0FF"), "w": Color("#00F0FF")
 }
 const RAIDER_ROWS := [
 	".....rrrr.....",
