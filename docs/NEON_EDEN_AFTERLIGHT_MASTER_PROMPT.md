@@ -223,3 +223,23 @@ Canister 的運算、儲存和網路由開發者用 cycles 支付，不是玩家
 Google Play 官方 P2P tip 規則：https://support.google.com/googleplay/android-developer/answer/10281818 。只有 100% 交給創作者且無數位內容／服務回饋時可適用 P2P 例外；若給任何商品或徽章就要重新分類。
 
 完整細節見 [NEON_EDEN_CREATOR_SUPPORT_MODEL.md](NEON_EDEN_CREATOR_SUPPORT_MODEL.md)。怪物卡和裝備交易仍是遊戲玩法，但先做不兌現遊戲內交易；真實 ICP 市場和 5% 佣金暫緩。
+
+
+---
+
+## 最新完整玩法範圍（2026-12-20）
+
+權威細節見 [docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md](NEON_EDEN_GAMEPLAY_SYSTEMS.md)。不得漏掉：
+- 玩家手動探索、自己找線索，不做一鍵自動走路、自動尋路跑任務或掛機刷裝。
+- 劇情職業轉職：無籍者起步，找導師、做個人委託、收集證據、完成職業試煉，才取得專精。
+- 初階職業：破陣者、訊網師、幽行者、界面客、行商師。行商師是正式職業，能在城市、郊區、Boss 危險區外圍和高階區域賣藥水、彈藥、裝備、情報、修理、寄售、交通票和撤離用品；管理商隊、庫存、供需和危險商路。
+- 每種敵人有原創生態刻印卡，可鑲嵌武器／護甲／義體；Boss 卡稀有且有不同 Build 效果，設公開掉落表和保底素材，不承諾投資升值。
+- 長期玩家市場可交易伺服器驗證掉落的刻印卡和合格裝備；物品需唯一 asset ID、掉落收據、owner 和 escrow；離線物品不能直接進全球市場。第一版先做不可兌現遊戲幣 mock market，真實 ICP 市場佣金暫緩。
+
+## 最新收益優先順序
+
+目前使用者的第一階段收益目標是 X 推廣自己的遊戲，喜歡的人自願直接轉 ICP 到開發者自有錢包；不由遊戲代收、不託管、不轉移、不抽支持款、不提供任何遊戲內回饋。詳見 [NEON_EDEN_CREATOR_SUPPORT_MODEL.md](NEON_EDEN_CREATOR_SUPPORT_MODEL.md)。市場交易佣金屬長期選項，不是現在的第一收入來源。
+
+## 實機截圖的誠實規則
+
+G1 可玩功能未完成前，沒有 NEON EDEN 實機遊戲截圖。不得把設計示意圖／生成美術叫作實機畫面。每次真正功能更新後，要以 Android App instrumentation 或 TANK5 真機擷取圖片，記錄 commit、APK version、裝置、日期、解析度和測試流程；模擬器／真機清楚分開。截圖規範見 [NEON_EDEN_SCREENSHOT_LOG.md](NEON_EDEN_SCREENSHOT_LOG.md)。
