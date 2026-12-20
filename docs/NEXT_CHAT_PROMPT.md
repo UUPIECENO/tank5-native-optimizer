@@ -1,3 +1,44 @@
+# H42.2 接手狀態｜純 2D 偽 3D 戰鬥已有真實執行截圖
+
+**先確認分支最新狀態，不要重做已完成項目。**
+
+- repo：`UUPIECENO/tank5-native-optimizer`
+- branch：`tank5/9400e-g720mc12-foundation`
+- Steam 專案：`games/neon_eden_steam/`
+- 戰鬥設計總規格：`docs/NEON_EDEN_COMBAT_DESIGN.md`
+- 最新成功畫面 CI #67：`50634444967`，source commit `d645ee109433a0ee6d1618b22a1a45665c39eef6`
+- 戰鬥 PNG artifact：`17368773720`（640×360 原圖＋1280×720 2× preview）
+- 戰鬥原型：`games/neon_eden_steam/prototypes/2d_pseudo3d_combat/iso_combat_lab.gd`
+- 原型場景：`games/neon_eden_steam/prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn`
+- 擷取程式：`games/neon_eden_steam/tests/capture_2d_combat_screenshot.gd`
+- 最新變更 commit：`c7d90e9645fff1cfd9902c44a1752a0226220592`（R 重置後站位對齊）；其 CI #68 需要先查詢，不要自行假設成功。
+
+## 必須遵守的方向
+- **純 2D 程式碼做 2.5D／偽 3D，禁止真正 3D。**
+- 使用等角投影、Sprite Stacking、腳底深度排序、斜面多邊形建物、程序材質、2D 光影、積水、雨霧與像素矩陣。
+- 不使用 ImageGen，不使用生成圖片，不用 3D 模型或 Node3D。
+- 保留主場景 `res://scenes/rainport_world.tscn`；戰鬥實驗室是隔離原型。
+- README 要讓一般人理解目前進度；NEXT_CHAT_PROMPT 要讓 GPT 知道具體檔案、分支、驗證步驟和禁止事項。
+
+## H42.2 已完成
+- 已建立純 Node2D 戰鬥場景與八方向移動。
+- 三段近戰連擊、閃避無敵、精準閃避回能、範圍斬擊、電磁脈衝。
+- 敵人接近、蓄力、紅色預告區、出招、恢復、硬直／BREAK。
+- 神經超頻、失控條、滿值神機錯亂、控制反轉、自動攻擊、承受傷害增加及結束反噬。
+- 已擷取真實畫面，並將 HUD 移離中央戰場。
+
+## 下一步第一件事
+1. 查 GitHub Actions 最新 runs，確認 commit `c7d90e9...` 的 CI #68。
+2. 如果成功，下載 #68 戰鬥 artifact 並檢查畫面；如果失敗，讀取 Godot job log，修正程式後重跑。
+3. 檢查 R 重置後的站位、初始紅色預告區是否和首次進場一致。
+4. 不要只依賴 CI success；要實際打開 PNG 看畫面。
+5. 後續把原型拆成 PlayerCombat、EnemyAI、Weapon、Skill、CombatEffect、BossPattern 等可重用模組；加入方向動畫、武器差異、晶片、Boss 多階段及處決窗口。
+6. 完成測試後更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、NEON_EDEN_PROGRESS、CHATGPT_HANDOVER、SCREENSHOT_LOG。
+
+完整規格先讀 `docs/NEON_EDEN_COMBAT_DESIGN.md`。舊有 H41／H42.1 內容保留作歷史，請依最新 H42.2 和最新 CI 狀態工作。
+ 
+---
+
 ## 開始前必讀的戰鬥規格
 先讀 `docs/NEON_EDEN_COMBAT_DESIGN.md`，它記錄純 2D 偽 3D、武器、連擊、閃避、敵人、Boss、晶片與神機錯亂的完整設計；實作不可偏離這個方向。
 
