@@ -377,7 +377,7 @@ func _draw_overhead_cables() -> void:
 		_world_rect(x, 25, 2, 29, Color("#566d72"))
 		_world_rect(x - 5, 30, 12, 2, Color("#566d72"))
 		_world_rect(x - 1, 51, 4, 2, Color("#8c8b76"))
-	_world_line(x + 1, 30, x + 1, 33, Color("#c6a078"), 1.0)
+		_world_line(x + 1, 30, x + 1, 33, Color("#c6a078"), 1.0)
 	_world_line(0, 45, WORLD_WIDTH, 54, Color("#273e4a"), 1.0)
 	_world_line(0, 48, WORLD_WIDTH, 57, Color("#152d3b"), 1.0)
 	_world_line(0, 51, WORLD_WIDTH, 61, Color("#203946"), 1.0)
