@@ -33,8 +33,8 @@
 ## 驗證與限制
 
 - 本機 JVM 解謎測試輸出：`Platform09InteriorPuzzleJvmTest: PASS`。
-- 當前完整原生建置：Full Native #110 / ID `50618158235`，正在執行。
-- 當前 Android validation #476 / ID `50618158142`，正在執行。
+- 當前完整原生建置：Full Native #110 / ID `50618158235`；第 9 步規則驗證 success，第 10 步原生 Prepare 引擎仍在執行。
+- Android validation #476 / ID `50618158142` 在 SDK 安裝階段因並行取消；不是測試失敗，也不能當成通過。
 - 之前 #104/#108 及 #470/#474 因連續推送與 concurrency cancel-in-progress 被取消；不是測試失敗，也不能當成通過。
 - 既有 Full Native #97 產生過 0.1.2 APK，但它早於本輪月台新程式，不能當成 H36 版本下載檔。
 - 尚未有 Emulator／TANK 5 真機畫面證據；Canvas 角色與環境仍為佔位美術。
