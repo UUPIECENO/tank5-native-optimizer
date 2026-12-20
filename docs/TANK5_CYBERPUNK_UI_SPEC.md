@@ -1,3 +1,61 @@
+# H35 最新實作狀態
+
+# NEON EDEN 最新進度 H35｜雨港第一章進入可操作原型（2026-12-20）
+
+> **新聊天接手規則：先讀本段，再讀「下一聊天提示詞」與「完整交接」。不得要求使用者重述需求。每次聊天結束，必須把本次實際變更、進度、CI 結果、未完成事項與下一步同步更新到本專案首頁 README。**
+
+## 給玩家看的進度
+
+**作品方向：** 原創純 2D 賽博龐克生活冒險 RPG。人物走成熟、精緻、接近《Cyberpunk 2077》氣質的 2D 角色設計；城市以等角／斜俯視 2D 呈現。絕不使用 3D 或 2.5D。畫面採極簡 HUD，優先支援實體搖桿。
+
+**本次新增的雨港內容：**
+- 探索畫面移除常駐任務卡、資源數字清單、標題橫幅與派工大按鈕；主畫面只留小型生命值。
+- 實體遊戲控制器連線時隱藏虛擬觸控控制；觸控模式使用低干擾移動盤與 A／B／X 圖示。
+- Start／Menu 開啟簡潔選單；生活派工收進選單，不再佔據探索畫面。
+- 雨港主線「第七分鐘失蹤」加入證據狀態、事件去重與四種結局；加密本機存檔升級到 v4，舊 v3 可讀取並在下次保存時遷移。
+- 現有資料終端可取得技術證據；完成診所補給後可取得病患監測證據；向季衡購買轉運票可取得貨運帳本證據。
+- 港邊新增手動釣魚流程：拋竿、等候魚訊、在時限內收竿；成功可取得額外身份牌線索。
+- 取得至少一條核心證據後，舊地鐵的第 09 號月台入口才會顯現；玩家要自己走到入口，不用任務箭頭。可選擇公開廣播、交給診所、交給地下檔案商或自行封存，選擇會寫入本機任務存檔並影響後續 NPC 對話。
+
+## 真實工程狀態
+
+- 開發分支：`tank5/9400e-g720mc12-foundation`
+- 本次目前可見分支 HEAD：`5b2efd19fa1d389fda04ccdb9cdd1b074037be1b`
+- 主要遊戲程式：`android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java`
+- 任務狀態模型：`android/app/src/main/java/dev/nxnative/android/RainportMissingSevenMission.java`
+- 任務 JVM 測試：`android/app/src/jvmtest/java/dev/nxnative/android/RainportMissingSevenMissionJvmTest.java`
+- CI 已加入任務 JVM 測試；城主反攻測試期待與神機錯亂負荷規則也有針對性修正。
+
+## 驗證狀態（最後查詢快照）
+
+- Full Native ARM64 APK run **#95 / 50615919199：in_progress**，當時仍在 .NET SDK 安裝階段；尚未進入規則測試、Android APK 編譯與 APK 上傳。
+- Android ARM64 validation run **#429 / 50615919169：in_progress**，當時仍在 Checkout 階段；尚未完成硬體驗證、Gradle build 或 APK 上傳。
+- 上述是最後一次查詢快照；新聊天必須重新查 Actions，不能沿用狀態。
+- 尚無本次版本的 Emulator 實際截圖／錄影，也沒有 8849 TANK5 真機搖桿測試證據。
+- Canvas 中的人物與建築仍含幾何佔位圖形。高精度 2D 角色、正式 sprite atlas、tilemap、方向動畫仍待製作。先前生成圖只屬概念稿，不是實際遊戲畫面。
+
+## 玩家可查看的文件
+
+- [雨港第一章：第七分鐘失蹤（人類可讀玩法介紹）](docs/NEON_EDEN_H35_RAINPORT_PLAYABLE_CHAPTER.md)
+- [完整下一聊天提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [完整工程交接](docs/CHATGPT_HANDOVER.md)
+- [UI／2D 美術規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
+- [截圖與實機證據紀錄](docs/NEON_EDEN_SCREENSHOT_LOG.md)
+- [本次工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h35-first-playable-chapter.md)
+
+## 下一階段
+
+1. 重新查 run #95／#429；修正所有測試或編譯問題，拿到真實 APK。
+2. 以 Android Emulator 實際啟動雨港，測主線三條證據、釣魚、第 09 號月台、四種結局、存檔重載與極簡 HUD。
+3. 驗證 USB-C／Bluetooth 控制器連線、選單導覽、隱藏觸控按鈕和斷線恢復；模擬器與 TANK5 真機分開記錄。
+4. 製作高精細、成人比例、成熟賽博龐克氣質的原創純 2D 角色與場景資產，逐步替換幾何佔位畫法。
+5. 擴展雨港生活技能：釣魚深化、採集／打撈、種植、料理、工坊製作、NPC 日常作息與更多章節分支。
+6. 不破壞 TANK5 Native Switch 工具、既有 G1-a 內容、加密本機存檔與 Local CRED／World 資產隔離。
+
+
+
+---
+
 # H34.2 CI 失敗根因與修正（2026-12-20）
 
 - Full Native run #83（ID `50614475295`）最終 `failure`；失敗發生在 `Validate TANK 5 hardware and NEON EDEN world rules` 的 `CityLordExileProgressionJvmTest`，沒有進入原生 Prepare／Gradle APK build。
