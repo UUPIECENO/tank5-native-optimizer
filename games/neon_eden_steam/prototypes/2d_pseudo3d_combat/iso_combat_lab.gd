@@ -95,12 +95,12 @@ func _ready() -> void:
 	_font = _create_font()
 	_build_sprite_textures()
 	_seed_rain()
-	_spawn_enemy(Vector2(1.55, 2.35), "raider", 72.0, "街區獵犬")
+	_spawn_enemy(Vector2(2.0, 2.1), "raider", 72.0, "街區獵犬")
 	_enemies[0]["state"] = "windup"
 	_enemies[0]["timer"] = 0.92
 	_enemies[0]["cooldown"] = 1.5
 	_enemies[0]["attack_dir"] = Vector2(-1.0, 0.0)
-	_spawn_enemy(Vector2(-3.5, -2.8), "sentinel", 116.0, "鎮暴機兵")
+	_spawn_enemy(Vector2(4.5, -1.8), "sentinel", 116.0, "鎮暴機兵")
 	set_process(true)
 	queue_redraw()
 
@@ -575,11 +575,11 @@ func _draw_backdrop() -> void:
 		var band_y := 26.0 + float(band) * 19.0
 		draw_line(Vector2(0.0, band_y), Vector2(640.0, band_y),
 			Color(0.18, 0.42, 0.55, 0.13), 1.0)
-	_draw_iso_building(Vector2(-5.2, -5.2), 2.3, 2.2, 4.4,
+	_draw_iso_building(Vector2(-4.8, -4.1), 2.3, 2.2, 3.8,
 		Color("#203c50"), Color("#1a2a41"), Color("#102136"))
-	_draw_iso_building(Vector2(5.1, -5.0), 2.4, 2.2, 3.8,
+	_draw_iso_building(Vector2(4.8, -4.1), 2.4, 2.2, 3.7,
 		Color("#46334f"), Color("#30263d"), Color("#1b2037"))
-	_draw_iso_building(Vector2(-0.2, -6.5), 1.6, 1.4, 3.0,
+	_draw_iso_building(Vector2(0.0, -5.8), 1.6, 1.4, 3.1,
 		Color("#204254"), Color("#183247"), Color("#111f34"))
 
 
@@ -843,36 +843,40 @@ func _draw_rain() -> void:
 
 
 func _draw_hud() -> void:
-	draw_rect(Rect2(12.0, 12.0, 252.0, 116.0), Color(0.025, 0.055, 0.09, 0.94))
-	draw_rect(Rect2(12.0, 12.0, 252.0, 116.0), Color("#327d91"), false, 1.2)
-	_draw_text(Vector2(24.0, 32.0), "NEON EDEN  //  戰鬥測試", 15, Color("#b9fff0"))
-	_draw_text(Vector2(24.0, 52.0), "HP", 10, Color("#ffd5df"))
-	_draw_bar(Rect2(54.0, 43.0, 145.0, 10.0), _hp / 100.0, Color("#ff587e"))
-	_draw_text(Vector2(207.0, 52.0), str(int(_hp)) + "/100", 10, Color("#fff0f3"))
-	_draw_text(Vector2(24.0, 71.0), "能量", 10, Color("#ccefff"))
-	_draw_bar(Rect2(54.0, 62.0, 145.0, 10.0), _energy / 100.0, Color("#4abfed"))
-	_draw_text(Vector2(207.0, 71.0), str(int(_energy)), 10, Color("#d7f8ff"))
-	_draw_text(Vector2(24.0, 90.0), "失控", 10, Color("#ffc4a7"))
+	# Compact left status card; it never extends over the central battlefield.
+	draw_rect(Rect2(12.0, 12.0, 214.0, 108.0), Color(0.025, 0.055, 0.09, 0.94))
+	draw_rect(Rect2(12.0, 12.0, 214.0, 108.0), Color("#327d91"), false, 1.2)
+	_draw_text(Vector2(22.0, 30.0), "NEON EDEN  //  戰鬥測試", 12, Color("#b9fff0"))
+	_draw_text(Vector2(22.0, 49.0), "HP", 9, Color("#ffd5df"))
+	_draw_bar(Rect2(48.0, 41.0, 112.0, 8.0), _hp / 100.0, Color("#ff587e"))
+	_draw_text(Vector2(167.0, 49.0), str(int(_hp)) + "/100", 9, Color("#fff0f3"))
+	_draw_text(Vector2(22.0, 68.0), "能量", 9, Color("#ccefff"))
+	_draw_bar(Rect2(48.0, 60.0, 112.0, 8.0), _energy / 100.0, Color("#4abfed"))
+	_draw_text(Vector2(167.0, 68.0), str(int(_energy)), 9, Color("#d7f8ff"))
+	_draw_text(Vector2(22.0, 87.0), "失控", 9, Color("#ffc4a7"))
 	var instability_color := Color("#ff577b") if _instability >= 75.0 else Color("#ffad68")
-	_draw_bar(Rect2(54.0, 81.0, 145.0, 10.0), _instability / 100.0, instability_color)
-	_draw_text(Vector2(207.0, 90.0), str(int(_instability)) + "%", 10, Color("#ffe2d5"))
+	_draw_bar(Rect2(48.0, 79.0, 112.0, 8.0), _instability / 100.0, instability_color)
+	_draw_text(Vector2(167.0, 87.0), str(int(_instability)) + "%", 9, Color("#ffe2d5"))
 	var mode := "神機錯亂" if _berserk_time > 0.0 else ("超頻中" if _overclock_time > 0.0 else "常態")
-	_draw_text(Vector2(24.0, 114.0), "狀態：" + mode + "    擊破 " + str(_kills) + "/2",
-		11, Color("#effff8"))
+	_draw_text(Vector2(22.0, 108.0), "狀態：" + mode + "   擊破 " + str(_kills) + "/2",
+		9, Color("#effff8"))
 
-	draw_rect(Rect2(12.0, 136.0, 252.0, 47.0), Color(0.02, 0.045, 0.075, 0.84))
-	draw_rect(Rect2(12.0, 136.0, 252.0, 47.0), Color("#294e64"), false, 1.0)
-	_draw_text(Vector2(23.0, 155.0), _message if _message_time > 0.0 else "鎖定目標，觀察敵人紅色預告區",
-		11, Color("#e9fff9"))
-	_draw_text(Vector2(23.0, 173.0),
+	# Situation card sits in the upper-right clear zone rather than over actors.
+	draw_rect(Rect2(398.0, 12.0, 230.0, 66.0), Color(0.02, 0.045, 0.075, 0.9))
+	draw_rect(Rect2(398.0, 12.0, 230.0, 66.0), Color("#294e64"), false, 1.0)
+	_draw_text(Vector2(410.0, 29.0), "戰況 / COMBAT FEED", 9, Color("#93e9e0"))
+	_draw_text(Vector2(410.0, 48.0),
+		_message if _message_time > 0.0 else "觀察敵人紅色預告並找出空檔",
+		9, Color("#e9fff9"))
+	_draw_text(Vector2(410.0, 66.0),
 		"連擊 " + str(_combo) + "   閃避 " + ("就緒" if _dodge_cd <= 0.0 else "%.1f秒" % _dodge_cd),
-		10, Color("#a7d9e5"))
+		9, Color("#a7d9e5"))
 
-	draw_rect(Rect2(286.0, 326.0, 342.0, 25.0), Color(0.015, 0.035, 0.065, 0.86))
-	_draw_text(Vector2(296.0, 343.0),
+	# Controls run along the lower edge only.
+	draw_rect(Rect2(12.0, 326.0, 616.0, 25.0), Color(0.015, 0.035, 0.065, 0.9))
+	_draw_text(Vector2(23.0, 343.0),
 		"WASD移動  SPACE連擊  Q閃避  1斷層  2脈衝  F超頻  R重置",
 		10, Color("#e5f9f7"))
-	_draw_text(Vector2(494.0, 24.0), "2D ISOMETRIC / PSEUDO-3D", 9, Color("#ffb0d1"))
 
 
 func _draw_bar(rect: Rect2, ratio: float, tint: Color, outline: bool = true) -> void:
