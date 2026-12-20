@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#1d1230"/></linearGradient></defs>
+<rect width="1600" height="1000" rx="28" fill="url(#bg)"/>
+<g font-family="sans-serif" text-anchor="middle">
+<text x="800" y="58" fill="#e9f7ff" font-size="34" font-weight="700">NEON EDEN｜全球成長解鎖本地生活</text>
+<text x="800" y="94" fill="#8daabc" font-size="18">H28 雙世界跨進度示意｜非遊戲實機畫面｜功能尚未全部接線</text>
+<rect x="100" y="150" width="620" height="580" rx="24" fill="#211a37" stroke="#b58cff" stroke-width="3"/>
+<text x="410" y="200" fill="#d2b5ff" font-size="28" font-weight="700">全球大世界 ICP</text>
+<text x="410" y="236" fill="#eee6fc" font-size="18">權威帳號與 Canister 驗證進度</text>
+<g fill="#33264c" stroke="#a47cdb" stroke-width="2">
+<rect x="165" y="278" width="490" height="74" rx="15"/><rect x="165" y="375" width="490" height="74" rx="15"/><rect x="165" y="472" width="490" height="74" rx="15"/><rect x="165" y="569" width="490" height="74" rx="15"/>
+</g>
+<g fill="#f0e5ff" font-size="20">
+<text x="410" y="323">職業轉職 → 專屬本地工作</text>
+<text x="410" y="420">等級提升 → 派工收益階級</text>
+<text x="410" y="517">裝備精通 → 工坊圖樣／展示</text>
+<text x="410" y="614">Boss 勝利 → 記憶研究活動</text>
+</g>
+<path d="M720 430 H880" stroke="#66dfcc" stroke-width="5"/>
+<path d="M850 410 L880 430 L850 450" stroke="#66dfcc" stroke-width="5" fill="none"/>
+<text x="800" y="392" fill="#8ff2df" font-size="17">只解鎖內容</text>
+<text x="800" y="480" fill="#a8d4cf" font-size="14">不複製資產</text>
+<rect x="880" y="150" width="620" height="580" rx="24" fill="#102a3c" stroke="#42c7dc" stroke-width="3"/>
+<text x="1190" y="200" fill="#7ce8f3" font-size="28" font-weight="700">本地世界 LOCAL</text>
+<text x="1190" y="236" fill="#e0f7fb" font-size="18">離線生活、派工與本地帳本</text>
+<g fill="#17384a" stroke="#4b9eb2" stroke-width="2">
+<rect x="945" y="278" width="490" height="74" rx="15"/><rect x="945" y="375" width="490" height="74" rx="15"/><rect x="945" y="472" width="490" height="74" rx="15"/><rect x="945" y="569" width="490" height="74" rx="15"/>
+</g>
+<g fill="#e5faff" font-size="20">
+<text x="1190" y="323">職業生活工作與素材</text>
+<text x="1190" y="420">20 → 22 → 24 → 26 → 28 Local CRED</text>
+<text x="1190" y="517">本地圖樣、工坊與住宅裝飾</text>
+<text x="1190" y="614">本地研究、收藏與 NPC 委託</text>
+</g>
+<rect x="190" y="790" width="1220" height="128" rx="22" fill="#102c32" stroke="#59d6c7" stroke-width="3"/>
+<text x="800" y="836" fill="#91f2e4" font-size="27" font-weight="700">本地不能反向鑄造全球資產</text>
+<text x="800" y="879" fill="#e2f8f4" font-size="19">Local CRED／材料／裝備／等級／Boss 結果不可轉成 World CRED、ICP 或鏈上物品</text>
+<text x="800" y="950" fill="#7895a8" font-size="14">派工每天只有一輪；Global → Local 解鎖內容，Local → Global 不傳經濟成果</text>
+</g></svg>
