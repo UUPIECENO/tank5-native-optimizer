@@ -473,4 +473,13 @@ H28 已新增 LocalProgressionBenefits Java domain model、更新 LocalIdleEcono
 
 ![派工面板設計示意，非 Android 實機截圖](assets/neon-eden-local-dispatch-panel.svg)
 
-首次點擊啟動 24 小時派工，到期回來點一次領取並啟動下一輪。缺席多日不累積；目前開放拆解回收、屋頂共生菜園、街區補給跑腿三種 Starter 工作。全球職業與等級同步尚未接入，現在不會把本機填入的全球資料當成真實進度。H29 CI、APK、Emulator PNG 與 TANK5 真機驗收待 Actions／裝置實測。
+首次點擊啟動 24 小時派工，到期回來點一次領取並啟動下一輪。缺席多日不累積；目前開放拆解回收、屋頂共生菜園、街區補給跑腿三種 Starter 工作。全球職業與等級同步尚未接入，現在不會把本機填入的全球資料當成真實進度。H29 Full Native run #62 因一處 Java 方法名不一致而在 APK compile 失敗，已修正為 `dispatchResourceName`；run #63 已再次通過 JVM rules 與 Prepare engine，最後查詢時 Gradle APK 打包進行中。仍無新 APK artifact、Emulator PNG 或 TANK5 真機驗收。
+
+
+## H29 Full Native 建置修正狀態（2026-12-20）
+
+- 上一輪 Full Native [run #62](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50607879802)（source `689bfab2be71772e8cc836acfb5b48bb70474140`）已通過 H29 JVM rules tests 與真正 Prepare engine build，但在 `compileDebugJavaWithJavac` 因 `NeonEdenCanvas` 呼叫未定義的 `resourceDisplayName(Resource)` 失敗；沒有 APK artifact。
+- 已修正為現有 `dispatchResourceName(Resource)`，修正 source commit：`0ea848ace13dd740631040017ac58488535cdc69`。
+- 新 Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) 使用修正後 commit；已再次通過 Validate TANK5／NEON EDEN JVM tests，Prepare engine build 成功。
+- **最後查詢時完整 Android Gradle APK build 正在執行中**；APK verification 與 artifact upload 尚未完成。不要將其描述為已成功或已可下載。
+- Emulator screenshot 與 TANK5 真機測試仍未完成。
