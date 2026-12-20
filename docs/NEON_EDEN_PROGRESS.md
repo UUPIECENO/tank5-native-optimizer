@@ -238,3 +238,16 @@ ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售�
 - 新 Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) 使用修正後 commit；已再次通過 Validate TANK5／NEON EDEN JVM tests，Prepare engine build 成功。
 - **最後查詢時完整 Android Gradle APK build 正在執行中**；APK verification 與 artifact upload 尚未完成。不要將其描述為已成功或已可下載。
 - Emulator screenshot 與 TANK5 真機測試仍未完成。
+
+
+## H29 Full Native APK — 已成功（2026-12-20）
+
+- GitHub Actions [Full Native run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206)：**completed / success**；source commit `0ea848ace13dd740631040017ac58488535cdc69`。
+- 成功項目：H29 JVM rules tests、真正 on-device Prepare engine、完整 ARM64 APK build、Prepare 資產存在性驗證、`zipalign -c -P 16`、`apksigner verify --verbose`、16 個 ARM64 ELF PT_LOAD 16 KiB alignment、package/version 驗證、artifact upload。
+- Artifact：[TANK5-Native-Optimizer-Full-APK.zip](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206/artifacts/17358637987)，ID `17358637987`，119,027,233 bytes；到期 2027-01-19 09:41:05 UTC。
+- ZIP SHA-256：`b77ac7ec357efb0a1642d045d1319e41bd96ecbe1b5495501845fdd3680c7878`。
+- APK `nxnative-debug.apk`：package `dev.nxnative.android.tank5`，versionName `0.1.2`，versionCode `100200`，ABI `arm64-v8a`，142,143,026 bytes。
+- APK SHA-256：`8dcc376d73bef25de100ed7fc216eaa6d32103fef073d727b47d8e46ed479b4d`。
+- 已確認包含 Prepare engine 的 ARM64 libraries 與 `assets/pack/python.zip`、`tools.zip`、`version.txt`。16 個 ARM64 shared libraries 通過 16 KiB LOAD alignment。
+- #62 曾因一處方法引用錯誤而 compile failure；已改為既有 `dispatchResourceName(Resource)`，#63 重建成功。
+- **仍未完成：**Android Emulator 真正啟動／UI screenshot、8849 TANK 5 真機安裝／操作／控制器／長時間穩定性驗收。這是 Debug build，並非 Release／Google Play 發行版。
