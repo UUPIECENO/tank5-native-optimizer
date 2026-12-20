@@ -1,0 +1,485 @@
+extends Node2D
+## Rainport main-street art lab.
+## Pure Godot 4.8 2D drawing: 64x32 isometric pavement, cached pixel sprites,
+## FastNoiseLite puddle mask, screen-space water reflections and layered GPUParticles2D.
+
+const VIEW := Vector2(640.0, 360.0)
+const ISO_X := 32.0
+const ISO_Y := 16.0
+const PixelAtlas = preload("res://scripts/pixel_character_atlas.gd")
+const StackedSprite = preload("res://scripts/stacked_pixel_sprite.gd")
+const PuddleShader = preload("res://prototypes/rainport_street_lab/puddle_reflection.gdshader")
+
+const PALETTE := {
+	"O": Color("#0B0E17"), "H": Color("#151B2B"), "h": Color("#232D42"),
+	"S": Color("#FFB800"), "s": Color("#2A153D"), "e": Color("#0B0E17"),
+	"N": Color("#232D42"), "C": Color("#0D3B4C"), "c": Color("#151B2B"),
+	"T": Color("#00F0FF"), "t": Color("#00F0FF"), "P": Color("#151B2B"),
+	"p": Color("#0B0E17"), "B": Color("#0B0E17"), "b": Color("#232D42"),
+	"M": Color("#00F0FF"), "m": Color("#0D3B4C"), "A": Color("#FFB800"),
+	"a": Color("#2A153D"), "V": Color("#2A153D"), "v": Color("#151B2B")
+}
+
+var _actor_textures: Dictionary = {}
+var _noise := FastNoiseLite.new()
+var _time := 0.0
+var _puddle_sprite: Sprite2D
+var _steam_particle: GPUParticles2D
+var _world_environment: WorldEnvironment
+
+
+class MinimalStreetHUD extends Control:
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	func _draw() -> void:
+		# One unobtrusive life bar; no mission panel, dialogue box or button strip.
+		draw_rect(Rect2(18.0, 18.0, 148.0, 3.0), Color("#0B0E17"))
+		draw_rect(Rect2(18.0, 18.0, 132.0, 2.0), Color("#FF0055"))
+
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_build_actor_textures()
+	_setup_world_environment()
+	_setup_weather_particles()
+	_setup_puddle_reflection()
+	_setup_minimal_hud()
+	set_process(true)
+	queue_redraw()
+
+
+func get_demo_status() -> Dictionary:
+	return {
+		"renderer": "2D",
+		"projection": "isometric_2_to_1",
+		"tile_size": Vector2i(64, 32),
+		"puddle_noise": "FastNoiseLite",
+		"reflection_shader": _puddle_sprite != null,
+		"weather_layers": 3,
+		"npc_count": 2,
+		"player_present": _actor_textures.has("player"),
+		"hot_soup_stall": true,
+		"data_terminal": true,
+		"world_environment_glow": _world_environment != null
+	}
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	queue_redraw()
+
+
+func _build_actor_textures() -> void:
+	for role in ["player", "kai", "auntie"]:
+		var frames: Array[Texture2D] = []
+		for frame_index in range(4):
+			var texture := PixelAtlas.build_texture(role, float(frame_index), PALETTE)
+			if texture != null:
+				frames.append(texture)
+		_actor_textures[role] = frames
+
+
+func _setup_world_environment() -> void:
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_CANVAS
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.65
+	environment.glow_bloom = 0.06
+	environment.glow_hdr_threshold = 1.0
+	environment.glow_hdr_scale = 1.0
+	_world_environment = WorldEnvironment.new()
+	_world_environment.name = "RainportWorldEnvironment2D"
+	_world_environment.environment = environment
+	add_child(_world_environment)
+	# HDR 2D is enabled where the active renderer supports it. GL Compatibility
+	# safely falls back to SDR; the 2D neon strokes still have authored halos.
+	get_viewport().use_hdr_2d = true
+
+
+func _make_rain_layer(layer_name: String, amount_value: int, speed_min: float,
+		speed_max: float, alpha: float, particle_scale: float) -> GPUParticles2D:
+	var particles := GPUParticles2D.new()
+	particles.name = layer_name
+	particles.amount = amount_value
+	particles.lifetime = 2.6
+	particles.preprocess = 2.2
+	particles.position = VIEW * 0.5
+	particles.emitting = true
+	var material := ParticleProcessMaterial.new()
+	material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	material.emission_box_extents = Vector3(360.0, 220.0, 0.0)
+	material.direction = Vector3(0.38, 1.0, 0.0)
+	material.spread = 3.0
+	material.gravity = Vector3(22.0, 88.0, 0.0)
+	material.initial_velocity_min = speed_min
+	material.initial_velocity_max = speed_max
+	material.scale_min = particle_scale * 0.8
+	material.scale_max = particle_scale * 1.2
+	material.color = Color("#0D3B4C", alpha)
+	particles.process_material = material
+	particles.local_coords = true
+	add_child(particles)
+	return particles
+
+
+func _setup_weather_particles() -> void:
+	_make_rain_layer("RainBackground", 120, 75.0, 105.0, 0.18, 0.7)
+	_make_rain_layer("RainMidground", 180, 115.0, 155.0, 0.28, 1.0)
+	_make_rain_layer("RainForeground", 90, 175.0, 225.0, 0.38, 1.25)
+	_steam_particle = GPUParticles2D.new()
+	_steam_particle.name = "HotSoupSteam"
+	_steam_particle.position = _iso(Vector2(0.45, -1.25)) + Vector2(0.0, -30.0)
+	_steam_particle.amount = 20
+	_steam_particle.lifetime = 2.2
+	_steam_particle.preprocess = 1.8
+	_steam_particle.emitting = true
+	var steam_material := ParticleProcessMaterial.new()
+	steam_material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_POINT
+	steam_material.direction = Vector3(-0.12, -1.0, 0.0)
+	steam_material.spread = 18.0
+	steam_material.gravity = Vector3(-1.0, -9.0, 0.0)
+	steam_material.initial_velocity_min = 8.0
+	steam_material.initial_velocity_max = 19.0
+	steam_material.scale_min = 0.55
+	steam_material.scale_max = 1.1
+	steam_material.color = Color(0.92, 0.95, 0.96, 0.24)
+	_steam_particle.process_material = steam_material
+	add_child(_steam_particle)
+
+
+func _setup_puddle_reflection() -> void:
+	_noise.seed = 87021
+	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	_noise.frequency = 0.026
+	_noise.fractal_octaves = 3
+	_noise.fractal_lacunarity = 2.0
+	var mask := Image.create(int(VIEW.x), int(VIEW.y), false, Image.FORMAT_RGBA8)
+	mask.fill(Color(0.0, 0.0, 0.0, 0.0))
+	for y in range(170, int(VIEW.y)):
+		for x in range(int(VIEW.x)):
+			var noise_value := _noise.get_noise_2d(float(x), float(y))
+			var road_weight := clampf((float(y) - 168.0) / 74.0, 0.0, 1.0)
+			var alpha := clampf((noise_value - 0.12) * 2.0, 0.0, 0.52) * road_weight
+			if alpha > 0.04:
+				mask.set_pixel(x, y, Color("#0B0E17", alpha))
+	var mask_texture := ImageTexture.create_from_image(mask)
+	_puddle_sprite = Sprite2D.new()
+	_puddle_sprite.name = "NoisePuddleReflectionLayer"
+	_puddle_sprite.texture = mask_texture
+	_puddle_sprite.position = VIEW * 0.5
+	_puddle_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var material := ShaderMaterial.new()
+	material.shader = PuddleShader
+	material.set_shader_parameter("waterline", 0.64)
+	material.set_shader_parameter("reflection_strength", 0.35)
+	material.set_shader_parameter("wave_pixels", 1.8)
+	_puddle_sprite.material = material
+	add_child(_puddle_sprite)
+
+
+func _setup_minimal_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "NativeResolutionHUD"
+	layer.layer = 30
+	add_child(layer)
+	var hud := MinimalStreetHUD.new()
+	hud.name = "MinimalStreetHUD"
+	layer.add_child(hud)
+
+
+func _iso(point: Vector2) -> Vector2:
+	return Vector2(320.0 + (point.x - point.y) * ISO_X,
+		180.0 + (point.x + point.y) * ISO_Y)
+
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, VIEW), Color("#0B0E17"))
+	_draw_harbor_silhouette()
+	_draw_asphalt()
+	_draw_repair_building()
+	_draw_hot_soup_stall()
+	_draw_clinic_building()
+	_draw_props_and_terminal()
+	_draw_actors()
+
+
+func _draw_harbor_silhouette() -> void:
+	for band in range(5):
+		var y := float(band * 19)
+		draw_rect(Rect2(0.0, y, VIEW.x, 20.0),
+			[Color("#0B0E17"), Color("#151B2B"), Color("#0B0E17"),
+				Color("#2A153D"), Color("#0B0E17")][band])
+	for index in range(10):
+		var x := float(index * 72 - 15)
+		var width := float(32 + (index * 13) % 34)
+		var height := float(35 + (index * 17) % 36)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x, 116.0 - height), Vector2(x + width - 8.0, 105.0 - height),
+			Vector2(x + width, 111.0 - height), Vector2(x + 7.0, 124.0 - height)
+		]), Color("#151B2B"))
+		for window_index in range(4):
+			draw_rect(Rect2(x + 7.0 + window_index * 8.0, 88.0 - height,
+				3.0, 5.0), Color("#0D3B4C", 0.7))
+	# Port gantry and distant obstruction beacons.
+	draw_line(Vector2(55.0, 42.0), Vector2(55.0, 128.0), Color("#232D42"), 3.0)
+	draw_line(Vector2(55.0, 45.0), Vector2(148.0, 45.0), Color("#232D42"), 3.0)
+	draw_line(Vector2(59.0, 48.0), Vector2(133.0, 125.0), Color("#232D42"), 1.5)
+	for beacon_x in [82.0, 151.0, 507.0, 591.0]:
+		var glow_alpha := 0.6 if sin(_time * 3.6 + beacon_x) > 0.0 else 0.12
+		draw_circle(Vector2(beacon_x, 58.0), 2.0, Color("#FF0055", glow_alpha))
+
+
+func _draw_asphalt() -> void:
+	for x in range(-6, 7):
+		for z in range(-6, 7):
+			var center := _iso(Vector2(x, z))
+			var tile := PackedVector2Array([
+				center + Vector2(ISO_X, 0.0), center + Vector2(0.0, ISO_Y),
+				center - Vector2(ISO_X, 0.0), center - Vector2(0.0, ISO_Y)
+			])
+			var base := Color("#151B2B") if (x + z) % 3 != 0 else Color("#0B0E17")
+			draw_colored_polygon(tile, base)
+			# Subtle asphalt block seams, tar patches and hairline cracks.
+			draw_line(tile[0], center + Vector2(0.0, 1.0), Color("#232D42", 0.22), 0.8)
+			if (x * 5 + z * 7) % 6 == 0:
+				draw_line(center + Vector2(-10.0, 2.0), center + Vector2(-4.0, -1.0),
+					Color("#0B0E17", 0.82), 1.0)
+	# Drain channels and manhole cover.
+	draw_line(Vector2(0.0, 316.0), Vector2(640.0, 316.0), Color("#0B0E17"), 4.0)
+	draw_line(Vector2(0.0, 314.0), Vector2(640.0, 314.0), Color("#232D42"), 1.0)
+	for x in range(10, 640, 18):
+		draw_line(Vector2(float(x), 316.0), Vector2(float(x + 5), 320.0),
+			Color("#232D42"), 1.0)
+	draw_ellipse_placeholder(Vector2(102.0, 296.0))
+
+
+func draw_ellipse_placeholder(center: Vector2) -> void:
+	draw_colored_polygon(_ellipse(center, 23.0, 8.0), Color("#0B0E17"))
+	draw_polyline(_ellipse(center, 18.0, 6.0), Color("#232D42"), 1.0)
+	draw_line(center + Vector2(-9.0, 0.0), center + Vector2(9.0, 0.0),
+		Color("#232D42"), 1.0)
+
+
+func _ellipse(center: Vector2, radius_x: float, radius_y: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for index in range(25):
+		var angle := TAU * float(index) / 24.0
+		points.append(center + Vector2(cos(angle) * radius_x, sin(angle) * radius_y))
+	return points
+
+
+func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
+		top_color: Color, left_color: Color, right_color: Color) -> Dictionary:
+	var base: Array[Vector2] = [
+		_iso(at + Vector2(-width * 0.5, -depth * 0.5)),
+		_iso(at + Vector2(width * 0.5, -depth * 0.5)),
+		_iso(at + Vector2(width * 0.5, depth * 0.5)),
+		_iso(at + Vector2(-width * 0.5, depth * 0.5))
+	]
+	var top: Array[Vector2] = []
+	for point in base:
+		top.append(point - Vector2(0.0, height))
+	draw_colored_polygon(PackedVector2Array([base[0], base[1], top[1], top[0]]), left_color)
+	draw_colored_polygon(PackedVector2Array([base[1], base[2], top[2], top[1]]), right_color)
+	draw_colored_polygon(PackedVector2Array([top[0], top[1], top[2], top[3]]), top_color)
+	draw_polyline(PackedVector2Array([top[0], top[1], top[2], top[3], top[0]]),
+		Color("#232D42"), 2.0)
+	return {"base": base, "top": top}
+
+
+func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color,
+		door_width: float) -> void:
+	var base: Array = building["base"]
+	var top: Array = building["top"]
+	var front_mid: Vector2 = top[1].lerp(top[2], 0.5)
+	# Slatted roller door with individual ribs and side rails.
+	var door := Rect2(front_mid + Vector2(-door_width * 0.5, height * 0.48),
+		Vector2(door_width, height * 0.42))
+	draw_rect(door, Color("#0B0E17"))
+	draw_rect(door.grow(-2.0), Color("#151B2B"))
+	for slat in range(7):
+		var y := door.position.y + 3.0 + float(slat) * (door.size.y - 6.0) / 6.0
+		draw_line(Vector2(door.position.x + 3.0, y),
+			Vector2(door.end.x - 3.0, y), Color("#232D42"), 1.0)
+	draw_line(door.position + Vector2(2.0, 2.0),
+		door.position + Vector2(2.0, door.size.y - 2.0), Color("#232D42"), 2.0)
+	draw_line(door.position + Vector2(door.size.x - 2.0, 2.0),
+		door.position + Vector2(door.size.x - 2.0, door.size.y - 2.0), Color("#232D42"), 2.0)
+	# Exposed pipework follows the building's visible side wall.
+	var pipe_top: Vector2 = top[0].lerp(top[3], 0.27)
+	var pipe_bottom: Vector2 = base[0].lerp(base[3], 0.27)
+	draw_line(pipe_top + Vector2(5.0, 0.0), pipe_bottom + Vector2(5.0, 0.0),
+		Color("#232D42"), 4.0)
+	draw_line(pipe_top + Vector2(5.0, 0.0), pipe_bottom + Vector2(5.0, 0.0),
+		Color("#0D3B4C"), 1.0)
+	for clamp_index in range(3):
+		var clamp_pos := pipe_top.lerp(pipe_bottom, 0.25 + clamp_index * 0.25)
+		draw_line(clamp_pos + Vector2(0.0, 0.0), clamp_pos + Vector2(11.0, 0.0),
+			Color("#232D42"), 2.0)
+	# AC box on the front/roof junction with fan and louvers.
+	var ac := top[0].lerp(top[1], 0.67) + Vector2(0.0, 12.0)
+	draw_rect(Rect2(ac, Vector2(26.0, 17.0)), Color("#0B0E17"))
+	draw_rect(Rect2(ac + Vector2(2.0, 2.0), Vector2(22.0, 13.0)), Color("#232D42"))
+	draw_circle(ac + Vector2(8.0, 8.0), 4.0, Color("#151B2B"))
+	draw_arc(ac + Vector2(8.0, 8.0), 3.0, 0.0, TAU, 12, Color("#0D3B4C"), 1.0)
+	for fin in range(3):
+		draw_line(ac + Vector2(16.0, 4.0 + fin * 3.0),
+			ac + Vector2(22.0, 4.0 + fin * 3.0), Color("#0D3B4C"), 1.0)
+	# Vertical hanging sign. Character-like pixel strokes rather than tiny font text.
+	var sign := front_mid + Vector2(door_width * 0.5 + 7.0, -height * 0.15)
+	draw_rect(Rect2(sign, Vector2(15.0, 40.0)), Color("#0B0E17"))
+	draw_rect(Rect2(sign + Vector2(2.0, 2.0), Vector2(11.0, 36.0)), Color("#151B2B"))
+	for row in range(6):
+		draw_rect(Rect2(sign + Vector2(4.0, 5.0 + row * 5.0), Vector2(7.0, 2.0)), sign_color)
+	# Roof parapet, antenna and blinking aviation light.
+	draw_line(top[0] + Vector2(0.0, -2.0), top[1] + Vector2(0.0, -2.0),
+		Color("#232D42"), 2.0)
+	var antenna := top[0].lerp(top[1], 0.52)
+	draw_line(antenna, antenna + Vector2(0.0, -20.0), Color("#232D42"), 2.0)
+	var pulse := 1.0 if sin(_time * 4.2) > 0.0 else 0.18
+	draw_circle(antenna + Vector2(0.0, -21.0), 2.0, Color("#FF0055", pulse))
+
+
+func _draw_repair_building() -> void:
+	var building := _draw_iso_building(Vector2(-3.9, -2.0), 2.8, 1.3, 86.0,
+		Color("#232D42"), Color("#151B2B"), Color("#0B0E17"))
+	_draw_modular_facade(building, 86.0, Color("#00F0FF"), 42.0)
+	# Small lit work bay and repair warning pixels.
+	draw_rect(Rect2(192.0, 116.0, 44.0, 24.0), Color("#0B0E17"))
+	draw_rect(Rect2(195.0, 119.0, 38.0, 18.0), Color("#0D3B4C", 0.7))
+	for index in range(4):
+		draw_line(Vector2(197.0, 122.0 + index * 4.0),
+			Vector2(230.0, 122.0 + index * 4.0), Color("#232D42"), 1.0)
+
+
+func _draw_hot_soup_stall() -> void:
+	var anchor := _iso(Vector2(0.45, -1.35))
+	# Recessed stall body and counters.
+	draw_colored_polygon(PackedVector2Array([
+		anchor + Vector2(-52.0, 14.0), anchor + Vector2(34.0, 14.0),
+		anchor + Vector2(47.0, 22.0), anchor + Vector2(-39.0, 22.0)
+	]), Color("#0B0E17"))
+	draw_rect(Rect2(anchor + Vector2(-43.0, -2.0), Vector2(88.0, 29.0)), Color("#151B2B"))
+	draw_rect(Rect2(anchor + Vector2(-43.0, 15.0), Vector2(88.0, 4.0)), Color("#232D42"))
+	draw_rect(Rect2(anchor + Vector2(-43.0, 19.0), Vector2(88.0, 2.0)), Color("#0B0E17"))
+	# Warm canopy with stitched alternating panels.
+	draw_colored_polygon(PackedVector2Array([
+		anchor + Vector2(-53.0, -22.0), anchor + Vector2(34.0, -22.0),
+		anchor + Vector2(48.0, -12.0), anchor + Vector2(-39.0, -12.0)
+	]), Color("#2A153D"))
+	for panel in range(7):
+		var x := anchor.x - 47.0 + float(panel) * 13.0
+		var canopy_color := Color("#FF0055") if panel % 2 == 0 else Color("#2A153D")
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x, anchor.y - 21.0), Vector2(x + 12.0, anchor.y - 21.0),
+			Vector2(x + 12.0, anchor.y - 11.0), Vector2(x + 2.0, anchor.y - 11.0)
+		]), canopy_color)
+		draw_line(Vector2(x + 1.0, anchor.y - 20.0), Vector2(x + 10.0, anchor.y - 20.0),
+			Color("#FFB800"), 1.0)
+	# Lanterns are the warm safety focus, not background decoration.
+	for lamp_x in [-35.0, 34.0]:
+		draw_line(anchor + Vector2(lamp_x, -28.0), anchor + Vector2(lamp_x, -16.0),
+			Color("#232D42"), 1.0)
+		draw_rect(Rect2(anchor + Vector2(lamp_x - 4.0, -18.0), Vector2(8.0, 9.0)),
+			Color("#FFB800"))
+		draw_rect(Rect2(anchor + Vector2(lamp_x - 2.0, -16.0), Vector2(4.0, 5.0)),
+			Color(1.0, 0.78, 0.28, 0.65))
+	# Soup pot and pixel steam plume position.
+	draw_rect(Rect2(anchor + Vector2(-9.0, 3.0), Vector2(20.0, 12.0)), Color("#0B0E17"))
+	draw_rect(Rect2(anchor + Vector2(-7.0, 1.0), Vector2(16.0, 4.0)), Color("#232D42"))
+	draw_circle(anchor + Vector2(0.0, 1.0), 6.0, Color("#FFB800", 0.72))
+
+
+func _draw_clinic_building() -> void:
+	var building := _draw_iso_building(Vector2(3.8, -2.0), 2.7, 1.35, 84.0,
+		Color("#2A153D"), Color("#151B2B"), Color("#0B0E17"))
+	_draw_modular_facade(building, 84.0, Color("#00F0FF"), 38.0)
+	var entrance := _iso(Vector2(3.5, -1.0))
+	draw_rect(Rect2(entrance + Vector2(-14.0, -42.0), Vector2(28.0, 42.0)), Color("#0B0E17"))
+	draw_rect(Rect2(entrance + Vector2(-11.0, -39.0), Vector2(22.0, 35.0)),
+		Color("#FFB800", 0.42))
+	draw_line(entrance + Vector2(0.0, -38.0), entrance + Vector2(0.0, -4.0),
+		Color("#FFB800"), 1.5)
+	draw_rect(Rect2(entrance + Vector2(-3.0, -23.0), Vector2(6.0, 2.0)), Color("#FFB800"))
+
+
+func _draw_props_and_terminal() -> void:
+	# Standing data terminal near the middle of the wet street.
+	var terminal := _iso(Vector2(0.9, 0.75))
+	draw_colored_polygon(PackedVector2Array([
+		terminal + Vector2(-10.0, -18.0), terminal + Vector2(0.0, -23.0),
+		terminal + Vector2(10.0, -18.0), terminal + Vector2(0.0, -13.0)
+	]), Color("#232D42"))
+	draw_colored_polygon(PackedVector2Array([
+		terminal + Vector2(-10.0, -18.0), terminal + Vector2(0.0, -13.0),
+		terminal + Vector2(0.0, 21.0), terminal + Vector2(-10.0, 16.0)
+	]), Color("#151B2B"))
+	draw_colored_polygon(PackedVector2Array([
+		terminal + Vector2(10.0, -18.0), terminal + Vector2(0.0, -13.0),
+		terminal + Vector2(0.0, 21.0), terminal + Vector2(10.0, 16.0)
+	]), Color("#0B0E17"))
+	draw_rect(Rect2(terminal + Vector2(-5.0, -13.0), Vector2(10.0, 15.0)), Color("#0D3B4C"))
+	for row in range(4):
+		draw_line(terminal + Vector2(-3.0, -10.0 + row * 3.0),
+			terminal + Vector2(3.0, -10.0 + row * 3.0), Color("#00F0FF"), 1.0)
+	draw_rect(Rect2(terminal + Vector2(-1.0, 10.0), Vector2(2.0, 5.0)), Color("#232D42"))
+	# Freight iron crate with corner locks and diagonal reinforcement.
+	var crate := _iso(Vector2(-5.0, 1.0))
+	draw_colored_polygon(PackedVector2Array([
+		crate + Vector2(-20.0, -4.0), crate + Vector2(0.0, -14.0),
+		crate + Vector2(20.0, -4.0), crate + Vector2(0.0, 6.0)
+	]), Color("#232D42"))
+	draw_colored_polygon(PackedVector2Array([
+		crate + Vector2(-20.0, -4.0), crate + Vector2(0.0, 6.0),
+		crate + Vector2(0.0, 35.0), crate + Vector2(-20.0, 25.0)
+	]), Color("#151B2B"))
+	draw_colored_polygon(PackedVector2Array([
+		crate + Vector2(20.0, -4.0), crate + Vector2(0.0, 6.0),
+		crate + Vector2(0.0, 35.0), crate + Vector2(20.0, 25.0)
+	]), Color("#0B0E17"))
+	draw_line(crate + Vector2(-14.0, 1.0), crate + Vector2(-14.0, 21.0),
+		Color("#232D42"), 2.0)
+	draw_line(crate + Vector2(14.0, 1.0), crate + Vector2(14.0, 21.0),
+		Color("#232D42"), 2.0)
+	# Vending machine: bright display, product rows and coin slot.
+	var vending := _iso(Vector2(5.2, 0.8))
+	draw_rect(Rect2(vending + Vector2(-10.0, -47.0), Vector2(20.0, 47.0)), Color("#0B0E17"))
+	draw_rect(Rect2(vending + Vector2(-8.0, -44.0), Vector2(16.0, 41.0)), Color("#151B2B"))
+	draw_rect(Rect2(vending + Vector2(-6.0, -40.0), Vector2(12.0, 12.0)), Color("#0D3B4C"))
+	for item in range(3):
+		draw_rect(Rect2(vending + Vector2(-5.0 + (item % 2) * 7.0,
+			-24.0 + floori(float(item) / 2.0) * 7.0), Vector2(4.0, 4.0)), Color("#00F0FF"))
+	draw_rect(Rect2(vending + Vector2(3.0, 14.0), Vector2(3.0, 2.0)), Color("#FFB800"))
+
+
+func _draw_actors() -> void:
+	var actors: Array[Dictionary] = [
+		{"role": "kai", "pos": Vector2(-2.0, 1.0), "phase": _time * 0.08},
+		{"role": "auntie", "pos": Vector2(1.3, 1.0), "phase": _time * 0.06},
+		{"role": "player", "pos": Vector2(0.0, 2.45), "phase": _time * 7.0}
+	]
+	actors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var pa: Vector2 = a["pos"]
+		var pb: Vector2 = b["pos"]
+		return pa.x + pa.y < pb.x + pb.y
+	)
+	for actor in actors:
+		_draw_actor(String(actor["role"]), Vector2(actor["pos"]), float(actor["phase"]))
+
+
+func _draw_actor(role: String, world_pos: Vector2, phase: float) -> void:
+	if not _actor_textures.has(role):
+		return
+	var frames: Array = _actor_textures[role]
+	var frame_index := posmod(floori(phase), frames.size())
+	var texture := frames[frame_index] as Texture2D
+	var foot := _iso(world_pos)
+	var origin := foot - Vector2(12.0, 47.0)
+	draw_colored_polygon(_ellipse(foot + Vector2(0.0, 1.0), 9.0, 3.2),
+		Color(0.0, 0.0, 0.0, 0.55))
+	StackedSprite.draw_stacked_texture(self, texture, origin - Vector2(0.5, 0.5),
+		3, Vector2(0.5, 0.5), Color("#151B2B"), 0.5)
+	draw_texture_rect(texture, Rect2(origin, Vector2(24.0, 48.0)), false)
+
