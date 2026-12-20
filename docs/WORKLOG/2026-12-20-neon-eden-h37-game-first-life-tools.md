@@ -74,3 +74,14 @@
 - Full Native #117 / ID `50622441910` 全流程 success；Android validation #568 / ID `50622675249` success。這只證明 Android build 與自動驗證，不是 Emulator 或 TANK5 真機遊戲體驗驗收。
 - H36.2 使用者實際截圖依然是視覺驗收不合格的證據；不可用任何 CI 綠燈掩蓋美術／內容缺口。
 - DFINITY 提案、收入計畫僅為草案，尚未寄出，沒有資助、採購或收入。
+
+
+## H38.2 自主學習／共同成長規格擴充
+
+- 使用者確認期待 AI 能自主學習、主動提問、成長，並像一起養育孩子般和主人共同變聰明。
+- 更新 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`：新增第 14 節雙向共同學習工作台、第 15 節量化成長儀表板、第 16 節 ICP 模型能力限制／分工、第 17 節研究與安全依據。
+- 共同學習流程：主人選主題 → AI 白話解釋 → 生活例子 → 小練習 → 雙向提問 → 檢查理解 → 保存共同學習日誌。可關閉每日／每週回顧，不製造情緒依賴。
+- 真正成長要能量測記憶正確率、任務成功率、錯誤復發率、技能遷移和問題品質；沒有測試結果時不得宣稱變聰明。
+- ICP 官方 LLM Canister 目前文件列出 Llama 3.1 8B、1000 tokens 輸出上限，免費只限 initial rollout；ICP 主要定位為身份／權限／加密同步，不假設為免費高階 AI 大腦。
+- 已同步 README、Progress、Next Chat Prompt、Handover、Master Prompt、Screenshot Log、GPT_START_HERE、DFINITY pitch／revenue plan；本段補齊 Portable AI Companion、Life Skills 與 Worklog。
+- 功能狀態仍為「規格已完成，AI runtime 尚未實作」；遊戲美術／首章仍是最高優先交付門檻。
