@@ -475,6 +475,13 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void drawFishingSpot(Canvas c, float x, float y) {
+        p.setColor(0xff0b2b40);
+        c.drawRoundRect(x + 58f, y + 18f, x + 375f, y + 184f, 16f, 16f, p);
+        p.setColor(0xff164c62);
+        for (int i = 0; i < 5; i++) {
+            float waveY = y + 46f + i * 25f;
+            c.drawLine(x + 92f + i * 7f, waveY, x + 330f - i * 9f, waveY, p);
+        }
         p.setColor(0xff263b49);
         c.drawRoundRect(x - 92f, y - 18f, x + 92f, y + 28f, 5f, 5f, p);
         p.setColor(0xff8b684c);
