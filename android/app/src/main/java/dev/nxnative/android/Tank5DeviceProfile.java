@@ -59,9 +59,13 @@ final class Tank5DeviceProfile {
         return out.toString();
     }
 
-    /** Exact target identity when the OS exposes the SoC; GPU fallback is family-only. */
+    /**
+     * Exact target identity when the OS exposes the SoC. A blank renderer is acceptable:
+     * Dimensity 9400e integrates G720, but a conflicting renderer is never ignored.
+     */
     static boolean isTank5Target(String socRaw, String gpuName) {
-        return isDimensity9400e(socRaw) && isG720(gpuName);
+        if (!isDimensity9400e(socRaw)) return false;
+        return gpuName == null || gpuName.trim().isEmpty() || isG720(gpuName);
     }
 
     /** MC12 is reported only when the renderer itself contains an explicit MC12 token. */
