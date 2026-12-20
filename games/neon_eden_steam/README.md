@@ -1,3 +1,14 @@
+## H42.1｜最新戰鬥原型（純 2D 偽 3D）
+- 另增獨立測試場景 `prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn`；不是 3D 專案，也沒有使用 Node3D。
+- 用等角菱形地板、斜面建物、PixelCharacterAtlas 角色、手工像素敵人、StackedPixelSprite 厚度切片、腳底排序、程序積水與雨線製造立體視覺。
+- 操作：WASD／方向鍵移動；Space/J 三段連擊；Q/K 閃避；1 範圍斬；2 電磁脈衝；F 神經超頻；R 重置。
+- 超頻讓角色攻擊／移動強化並累積失控值；達 100% 觸發神機錯亂，控制反轉、暴力自動攻擊，結束後受反噬。
+- 目前是隔離測試原型；未經 runtime 截圖和使用者驗收，不可替換正式 Rainport 主場景。
+- CI 截圖和測試目前等待最新執行結果。
+
+
+---
+
 # NEON EDEN: AFTERLIGHT — Steam / PC 專案
 
 這是 NEON EDEN 的獨立 Godot 專案，不會取代既有 Android/TANK5 原生版本。
