@@ -26,6 +26,7 @@ public final class NeonEdenActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (game != null) game.resumeGame();
     }
 
