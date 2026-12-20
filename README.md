@@ -394,3 +394,31 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 - [六城轉蛋、外觀衣櫃與臨界強化完整規格](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
 - [六城攻城與遊戲經濟](docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
 - [本次「純遊戲幣轉蛋」澄清工作紀錄](docs/WORKLOG/2026-12-20-earned-currency-gacha-correction.md)
+
+
+---
+
+# 最新交接快照 H24｜2026-12-20
+
+**下一個 ChatGPT 聊天必須先讀：**
+- [H21–H24 唯一下一聊天提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [H24 完整交接紀錄](docs/CHATGPT_HANDOVER.md)
+- [H24 可驗證進度](docs/NEON_EDEN_PROGRESS.md)
+- [H24 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h24-housing-icp-design.md)
+
+## 六城住宅與 ICP 收益方向
+
+![六城私人住宅與 ICP 功能解鎖設計圖（非遊戲實機畫面）](assets/neon-eden-housing-districts.svg)
+
+六城各有永久私人住宅：雨港港灣生活台、鐵潮機械工坊展間、冠霧全息檔案館、玻璃庭共生花圃、灰潮社區生活廳、失訊零訊記憶劇場。玩家透過 NEON EDEN Nexus 官網登入，以 ICP 一次性購買，永久解鎖該城生活、收藏與社交功能。**房屋不提供戰力、Boss 掉率、稀有裝備、CRED 產出或 PvP 優勢；不買房仍可完整遊戲。**
+
+- [完整六城住宅與 ICP 權益規格](docs/NEON_EDEN_HOUSING_DISTRICTS_ICP.md)
+- [NEON EDEN Nexus 官網與角色復歸規格](docs/NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md)
+- [ICP 唯一 asset ledger 防複製](docs/NEON_EDEN_ASSET_LEDGER_SECURITY.md)
+- [六城陣營／PvP／零界單件噴裝](docs/NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md)
+
+## 收款實作策略
+首版採玩家自持錢包逐筆簽署 ICP 付款，後端核驗 ICP Ledger 實際 block 後啟用房屋權益；個人 ICP 預存餘額延後到法律與資金保管審查後。Internet Identity 登入與錢包付款分開處理；網站與 Android 的 Principal 一致性必須實測。**官網、ICP 付款與住宅目前都尚未實作，沒有真實 ICP 收入。**
+
+## 玩法重要修訂
+零界行者每次死亡最多隨機噴出一件當時穿戴的合格裝備，直接落在地圖上供人爭奪；背包和倉庫不噴。這取代舊版「死亡箱整包掉落」設計。普通職業仍不噴裝。原資產以 ICP 唯一 asset_id 移轉，不能複製。
