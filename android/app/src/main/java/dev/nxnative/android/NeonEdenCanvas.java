@@ -746,6 +746,7 @@ public final class NeonEdenCanvas extends View {
 
     private void purchaseMerchantItem(int index) {
         int price;
+        boolean unlockedCargoEvidence = false;
         if (index == 0) {
             price = 35;
             if (shopMedkitStock <= 0) { showToast("醫療包已售完。"); return; }
@@ -768,11 +769,13 @@ public final class NeonEdenCanvas extends View {
                     && !rainportMission.hasEvidence(RainportMissingSevenMission.Evidence.CARGO_MANIFEST)) {
                 rainportMission.recordEvidence("rainport-cargo-ticket-ledger-v1",
                         RainportMissingSevenMission.Evidence.CARGO_MANIFEST);
-                showToast("取得證據：貨運帳本時間戳");
+                unlockedCargoEvidence = true;
             }
         }
         credits -= price;
-        showToast("購買成功 · -" + price + " CRED");
+        showToast(unlockedCargoEvidence
+                ? "購買成功 · -60 CRED · 取得貨運帳本線索"
+                : "購買成功 · -" + price + " CRED");
         saveProgress();
         invalidate();
     }
