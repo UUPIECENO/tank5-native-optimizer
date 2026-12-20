@@ -805,3 +805,35 @@ CI：
 - Cyberpunk Forge 午夜藍黑、電光青、紫光、琥珀、珊瑚紅；可讀性優先，真正可操作，不是宣傳圖。
 
 請直接查 CI，完成 XCI SAF 匯入流程與測試，接著完成全 App zh-TW／en，持續更新首頁、UI spec、WORKLOG 和 handover。使用繁體中文，不詢問已知產品範圍。
+
+
+---
+
+# H11. NEON EDEN：AFTERLIGHT × ICP × Steam 設計研究（2026-12-20）
+
+使用者最高目標：在同一支 TANK5 Android App 加入原創 2D 賽博龐克 RPG，擁有探索冒險、主線、支線、生活感、NPC 關係、角色進化、怪物、Boss、裝備、夥伴、房間、城市事件、高品質 UI／美術／音樂／特效；逐步接 ICP／DFINITY 全球共用世界與玩家自願付費，商業目標逐步覆蓋 GPT 訂閱和必要營運成本。
+
+必讀文件：
+- \`docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md\`
+- \`docs/NEON_EDEN_STEAM_DESIGN_RESEARCH.md\`
+- \`docs/NEON_EDEN_ICP_ARCHITECTURE.md\`
+- \`docs/NEON_EDEN_PROGRESS.md\`
+- \`assets/neon-eden-icp-architecture.svg\`
+- \`docs/TANK5_CYBERPUNK_UI_SPEC.md\`
+
+## 設計決策
+- 原創 NEON EDEN：AFTERLIGHT，2D 俯視 3/4 角度，橫向 Android 手機優先。
+- 參考 Baldur's Gate 3、Disco Elysium、Stardew Valley、Outer Wilds、Hollow Knight、Hades、Cyberpunk 2077；只借鑑多解法任務、NPC 關係、探索、生活節奏、Boss 讀招和故事回饋，不複製原作素材。
+- 首區首批目標：1 條主線、3 條不同類型支線、2 個隱藏事件、3 位 NPC、1 種精英敵人、1 個章節 Boss。
+- 先做離線 RPG；再做 Internet Identity、角色同步、好友、公會、非同步全球 Boss；最後做測試網付款和主網營運。
+- 收入以自願外觀、基地、夥伴、季票和故事章節為主，不賣戰力、不賭博抽卡、不承諾空投或遊玩提款。
+- 所有收款識別資料和私鑰／助記詞不得進公開 repo。
+
+## 真實狀態
+G0 產品企劃、設計研究、ICP 架構、提示詞、圖解和進度看板已建立。G1 可玩角色／地圖／戰鬥／Boss／存檔尚未實作；正式美術聲音未完成；ICP、商城、付款及收益尚未實作；沒有 RPG 真機測試或 ICP 收入紀錄。
+
+## 下一階段 G1
+檢查 AGENTS.md、PEANUTS.md、Activity、theme、Gradle、assets、儲存、控制器和 CI。建立獨立 RPG 模組，不破壞 Switch 原生功能。交付可玩的角色移動、地圖碰撞、一種怪物 AI、普攻／閃避／技能、掉落、升級、一個多招式 Boss、本機原子存檔、繁中 HUD、觸控與實體控制器；跑 JVM／instrumentation 和完整 ARM64 CI，另列 TANK5 真機測試。
+
+## 下一聊天完整提示詞
+請讀 \`docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md\`、\`docs/NEON_EDEN_STEAM_DESIGN_RESEARCH.md\`、\`docs/NEON_EDEN_ICP_ARCHITECTURE.md\`、\`docs/NEON_EDEN_PROGRESS.md\`、\`AGENTS.md\`、\`PEANUTS.md\` 和 UI spec。固定只做 \`UUPIECENO/tank5-native-optimizer\` 的 \`tank5/9400e-g720mc12-foundation\` Android 分支，package \`dev.nxnative.android.tank5\`。不可做 PC 版，不可破壞 Switch 原生核心。不要停留企劃，直接開始 G1 本機可玩垂直切片：角色、地圖、碰撞、怪物、戰鬥、掉落、升級、Boss、存檔、繁中 HUD、觸控和實體控制器。先本機離線，再 ICP 測試網；主網收款需 Ledger 核驗、防重放、冪等交付、cycles 預算和安全審查。每階段更新首頁和交接，不重問已知需求。
