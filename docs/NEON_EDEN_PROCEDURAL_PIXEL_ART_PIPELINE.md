@@ -1,3 +1,31 @@
+## H42.8｜雨港主街、靜態 HDR 快取與高解析度 UI
+
+### 獨立主街美術場景
+- 場景：prototypes/rainport_street_lab/rainport_street_lab.tscn。
+- 腳本：prototypes/rainport_street_lab/rainport_street_lab.gd。
+- Shader：prototypes/rainport_street_lab/puddle_reflection.gdshader。
+- 使用者驗收要點：深瀝青路面、低對比等角接縫、FastNoiseLite 不規則深色積水、青／洋紅倒影、暖色熱湯攤和診所入口。
+- 場景展示修理店／熱湯攤／診所／資料終端、玩家與兩名 NPC、貨運箱、販賣機和通風口。
+- 三層 GPUParticles2D 雨、熱湯蒸氣、PointLight2D、WorldEnvironment Glow。
+
+### 靜態場景快取
+- _ready() 建立角色 ImageTexture、噪聲水窪遮罩、粒子與燈光。
+- 固定建築／地面由 SubViewport 一次繪製，擷取 Image 後轉 RGBAH，再轉 ImageTexture；背景使用 Sprite2D 顯示。
+- Runtime capture 必須回報 RAINPORT_STATIC_BACKGROUND_CACHE_OK；若沒有，算未通過。
+- Headless smoke 不適合判斷 GPU SubViewport 的實際渲染，快取驗收放在 Xvfb + Vulkan runtime capture。
+- 動態角色、雨絲、蒸氣和倒影波紋仍每幀更新；Image pixel generation 不在 _process 執行。
+
+### HDR 與高解析度 UI
+- 專案 renderer 為 Mobile，viewport/hdr_2d=true；WorldEnvironment Glow threshold=1.0。
+- HDR screenshot texture 在寫 PNG 前必須 convert RGBA8 + linear_to_srgb；若省略會使畫面偏暗。
+- UI 對話與細條放在獨立高解析度 CanvasLayer；正式 Rainport 和 Combat 都已套用。
+
+### Android 效能驗收
+- ImageTexture 靜態快取是 60 FPS 的效能設計方向；CI Vulkan 不等同 TANK5 Android 實機測量。
+- 必須後續實機量測 FPS、1% low、CPU/GPU frame time、記憶體和連續運行負載。未測前不得聲稱達成 60 FPS。
+
+---
+
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
 **Godot CI #79：SUCCESS**
