@@ -33,10 +33,13 @@
 ## 驗證與限制
 
 - 本機 JVM 解謎測試輸出：`Platform09InteriorPuzzleJvmTest: PASS`。
-- 當前完整原生建置：Full Native #110 / ID `50618158235`；第 9 步規則驗證 success，第 10 步原生 Prepare 引擎仍在執行。
-- Android validation #476 / ID `50618158142` 在 SDK 安裝階段因並行取消；不是測試失敗，也不能當成通過。
-- 之前 #104/#108 及 #470/#474 因連續推送與 concurrency cancel-in-progress 被取消；不是測試失敗，也不能當成通過。
-- 既有 Full Native #97 產生過 0.1.2 APK，但它早於本輪月台新程式，不能當成 H36 版本下載檔。
+- Full Native #110 / ID `50618158235` 已完整 success，13 個步驟全部通過；`Platform09InteriorPuzzleJvmTest: PASS`。
+- APK artifact ID `17362907938`，GitHub Actions URL：`https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50618158235/artifacts/17362907938`。
+- Package `dev.nxnative.android.tank5`，versionName `0.1.2`、versionCode `100200`，ABI `arm64-v8a`；APK bytes `142224946`。
+- APK SHA-256：`9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`；Artifact ZIP SHA-256：`eb883824ea2e75c3b17d55f67fc873b09a3b2e5d09d6f3aa68fdd2bd69e244ed`。
+- APK v2 signature verified；16 個 ARM64 native libraries 全部有 16 KB PT_LOAD alignment（`0x4000`）。
+- Android validation #476 / ID `50618158142` 在 SDK 階段因 concurrency cancel-in-progress 被取消；不是測試失敗，也不能當成通過。
+- 之前 #104/#108 及 #470/#474 同樣因連續推送取消；不能當成通過。
 - 尚未有 Emulator／TANK 5 真機畫面證據；Canvas 角色與環境仍為佔位美術。
 
 ## 下輪優先順序
@@ -56,3 +59,11 @@
 - 已建立 `docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md`，將該圖列為主美術的最高優先級參照，涵蓋鏡頭構圖、調色、細節密度、材質處理、角色比例、2D 場景分層、UI 與資產驗收標準。
 - 後續不得只泛用地套用「賽博龐克」預設配色或自行混搭不同素材畫風；所有正式資產必須統一在該參考圖的視覺語言內，仍維持純 2D 與原創內容。
 - 目前仍未整合正式美術資產；幾何佔位尚待替換。使用者參考圖本身尚未進入 GitHub 素材目錄，因此後續聊天若無法讀取原附件，不得杜撰圖片細節。
+
+
+## H36.1 建置完成與使用者美術方向
+
+- Full Native #110 完整成功，APK artifact #17362907938；APK SHA-256 與 ZIP SHA-256 已由本地下載檔核對。
+- 使用者已指定新的遊戲畫面參考圖為正式美術方向。建立 `docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md`，規定所有正式 2D 角色、場景、物件、光影和 UI 遵守相同視覺語言；不再自行套用泛用 cyberpunk 預設畫風。
+- 原始圖像尚未存入 GitHub repo；之後若聊天無法讀取原始附件，必須重新取得圖像，不可杜撰它的顏色、鏡頭或輪廓特徵。
+- 本機沒有 Android Emulator／adb，沒有做 APK 安裝、啟動畫面或完整走關測試；8849 TANK 5 真機也未驗證。
