@@ -91,11 +91,19 @@ jobs:
           echo "PYTHONPATH=$RUNNER_TEMP/tank5-python-deps${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
           PYTHONPATH="$RUNNER_TEMP/tank5-python-deps" python3 -c "from fontTools.ttLib import TTFont; print('fontTools ready')"
 
-      - name: Validate TANK 5 hardware identity
+      - name: Validate TANK 5 hardware and NEON EDEN world rules
         run: |
+          set -euo pipefail
           mkdir -p "$RUNNER_TEMP/tank5-test"
-          javac -d "$RUNNER_TEMP/tank5-test" android/app/src/main/java/dev/nxnative/android/Tank5DeviceProfile.java android/app/src/jvmtest/java/dev/nxnative/android/Tank5DeviceProfileJvmTest.java
+          javac -d "$RUNNER_TEMP/tank5-test" \
+            android/app/src/main/java/dev/nxnative/android/Tank5DeviceProfile.java \
+            android/app/src/jvmtest/java/dev/nxnative/android/Tank5DeviceProfileJvmTest.java \
+            android/app/src/main/java/dev/nxnative/android/EclipseJunctionWorldState.java \
+            android/app/src/main/java/dev/nxnative/android/BossChallengeRules.java \
+            android/app/src/main/java/dev/nxnative/android/BossRewardDefinition.java \
+            android/app/src/jvmtest/java/dev/nxnative/android/EclipseJunctionWorldRulesJvmTest.java
           java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.Tank5DeviceProfileJvmTest
+          java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.EclipseJunctionWorldRulesJvmTest
 
       - name: Build the real Android Prepare engine
         env:
