@@ -1268,3 +1268,62 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 # H15-A. 2026-12-20 — 裝備永久保留的商人服務更正
 
 行商師不提供玩家裝備修理或耐久恢復，因為遊戲沒有裝備耐久系統。舊章節提到「修理」或「維修」的裝備服務一律視為已被本節取代。商人仍提供補給、售賣藥水／裝備、鑑價、製作、改造、義體校準、刻印插槽處理、寄售、貨運和商隊服務。不得將裝備修理列入遊戲幣 Sink。
+
+
+---
+
+# H16. 2026-12-20 — G1-a Android 原生互動原型源碼盤點（最新狀態）
+
+> **本節優先於此前 H14–H15 中任何「RPG G1 完全未實作／只有文件」的狀態敘述。** 目前已有第一版獨立 Android Canvas 原型；但完整垂直切片和真機驗收仍未完成。
+
+## A. 查核基準
+- Repository：UUPIECENO/tank5-native-optimizer
+- Branch：tank5/9400e-g720mc12-foundation
+- 查核 HEAD：29ff3d6a886df7c3f042031ef7ae9a145dd61d94
+- Android package：dev.nxnative.android.tank5
+- 最新工程盤點：[NEON_EDEN_ENGINEERING_AUDIT.md](NEON_EDEN_ENGINEERING_AUDIT.md)
+
+## B. 已存在實際原始碼
+- MainActivity.buildHome() 有 TANK5 Home 的 NEON EDEN 入口。
+- Manifest 已註冊獨立 .NeonEdenActivity，橫向、exported=false。
+- NeonEdenActivity.java 全螢幕建立獨立 NeonEdenCanvas，pause／resume／dispose 時保存小型本機狀態。
+- NeonEdenCanvas.java 有 Canvas 雨港場景、4200×1800 世界、遠景視差、手動移動、鏡頭、簡單建築阻擋、觸控搖桿、互動／攻擊按鈕、D-pad／鍵盤／搖桿軸。
+- 兩位固定 NPC：「霧雀」「季衡」；一個資料終端；一台簡化巡邏機械。
+- 互動會將主線線索階段 0→1→2；攻擊會降低巡邏機械 health。
+- SharedPreferences 保存位置、questStage、droneHealth。
+
+## C. 程式源提交
+- Activity entry：482167e4447f7f7012e8cb856584b1230cf30f65
+- Activity screen-on fix：a516493ecc52c6536b90bfb28a3b04753fd8da58
+- Canvas prototype：9dd5fd112ec28f2269d21bf7a2355bd01e83a0d0
+- Multi-touch fix：f2eb0f9a9046a3e003038906b16cf8efbae30917
+
+## D. 不可誇大的限制
+- 佔位向量美術，未有正式 sprite／骨架動畫。
+- 只有兩位 NPC，無日程／記憶／完整對話樹。
+- 任務只推進兩個線索階段，沒有完整主線結局、支線或多解法。
+- 簡化矩形碰撞，不是資料化 tile map。
+- 巡邏機械沒有 AI 追擊／攻擊／階段，不是 Boss。
+- 掉落只有訊息，不是背包物件。
+- 商人只有台詞，沒有實際商品庫存、買賣、價格或交易。
+- 無武器切換、潛行、駭入、職業／轉職、行商經營、刻印卡與玩家市場。
+- 無音樂／音效／正式動畫、無完整存檔 schema。
+- 沒有真實遊戲截圖，沒有 TANK5 真機驗收。
+
+## E. CI 證據
+- Run #23（50593888676）雖成功並有 artifact 17353201880，但其 source commit 早於 Canvas 原型，不能視為 prototype build。
+- Run #25（50599797851）完整 APK workflow 被取消，沒有 artifact。
+- Run #159（50599893340）查核時正停在 Build Android debug APK (UI and launcher integration)，最終狀態需再查。
+- 尚無成功新 source APK artifact；不得把未完成 run 當成功。
+- 沒有 TANK5 實機截圖或控制器驗收。
+
+## F. G1-b 下一步
+1. 先查 run #159 最終狀態；若取消／失敗，修正並重新跑最新 full-native APK。
+2. 成功後記錄 artifact／hash／package／version／16KB。
+3. 加 instrumentation／UI screenshot test，保存 emulator screenshot artifact。
+4. 完成第三位 NPC、完整任務、正式地圖碰撞、背包／真掉落、敵人 AI 和 Boss。
+5. 職業／行商／怪物卡／裝備／市場／六城／ICP 後續依里程碑逐步加入。
+6. 每階段更新所有交接文件和 README；真機測試另列，不把 CI 當真機驗收。
+
+## G. 新聊天必讀提示
+下一個聊天先讀 docs/NEXT_CHAT_PROMPT.md、docs/NEON_EDEN_ENGINEERING_AUDIT.md、本 H16 和 docs/NEON_EDEN_SCREENSHOT_LOG.md。不要重寫已存在的 NeonEdenActivity／NeonEdenCanvas 入口；沿用並改善現有 prototype。第一優先是成功建置目前 source、加 emulator screenshot test 和把雨港下層第一個任務做完整。不要拿 run #23 的舊 artifact 當成包含原型的 build；要用新 source 成功 run 的 artifact。不要宣稱真機測試，除非有 TANK5 的實際測試證據。
