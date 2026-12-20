@@ -1,3 +1,32 @@
+# H35 交接紀錄｜雨港第一章進入可操作原型（2026-12-20）
+
+最新分支 HEAD（本次文件更新前）：`5b2efd19fa1d389fda04ccdb9cdd1b074037be1b`。
+主要程式：`NeonEdenCanvas.java`；任務規則：`RainportMissingSevenMission.java`；測試：`RainportMissingSevenMissionJvmTest.java`。
+
+## 本次做了什麼
+1. 極簡 HUD 與控制器優先：探索畫面刪除常駐資訊；實體控制器偵測存在時隱藏虛擬觸控；Start/Menu 主選單提供生活工作板與返回街區。
+2. 任務狀態模型：任務核心證據、生活額外證據、重複事件保護、四種結局、版本化 binary encode/decode。
+3. 現有終端、診所與商人互動已連接三個核心證據。
+4. 港邊釣魚有拋竿、等魚、短時間收竿與額外身份牌證據。
+5. 第 09 號月台入口顯示由核心證據控制；玩家要親自走到入口；四種結局以觸控／手把選擇，並改變三位 NPC 後續對話。
+6. 加密本機主存檔升級 v4，解碼接受 v3 與 v4；舊 v3 不丟棄原進度。
+
+## 目前不可以宣稱
+- 尚無 CI 完成結果。最近 run #95（50615919199）在 .NET setup；#429（50615919169）在 Checkout；接手時重查。
+- 尚無成功的新 APK／Emulator 操作截圖／TANK5 實機測試。
+- Canvas 人物與建築尚非最終美術，使用幾何佔位畫法。高精細純 2D sprite 和 tilemap 還沒完成。
+- Android 實際互動整合雖已提交，但尚未 Emulator 實際完整走關驗收；JVM 測試只驗證任務模型本身。
+
+## 新聊天先做
+讀 `README.md`、`docs/NEXT_CHAT_PROMPT.md`、`docs/NEON_EDEN_PROGRESS.md`、本文件、`docs/TANK5_CYBERPUNK_UI_SPEC.md`、`docs/NEON_EDEN_RAINPORT_G1B_MISSION_DESIGN.md`。
+第一件事重新查 Actions #95／#429。若失敗讀 job logs。接著拿成功 APK、跑 Emulator 完整流程並截圖，再驗證控制器。其後開始高品質 2D 角色／地圖資產管線。
+保留 TANK5 Switch Native 功能、G1-a 舊內容、H29 派工、Local CRED／World 資產隔離與加密存檔。
+
+**固定規則：每次聊天結束都更新 GitHub 專案首頁進度與交接提示，並回讀確認；使用者不應需要提醒。**
+
+
+---
+
 # H34.2 CI 失敗根因與修正（2026-12-20）
 
 - Full Native run #83（ID `50614475295`）最終 `failure`；失敗發生在 `Validate TANK 5 hardware and NEON EDEN world rules` 的 `CityLordExileProgressionJvmTest`，沒有進入原生 Prepare／Gradle APK build。
