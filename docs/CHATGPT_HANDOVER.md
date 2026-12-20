@@ -1465,3 +1465,99 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 > 硬性遊戲規則：玩家手動探索、不做自動尋路／掛機；職業經劇情導師與轉職試煉解鎖，含行商師；裝備沒有耐久／修理／折舊／死亡掉落；怪物 Bio-Trace 卡和 Boss 卡稀有；六城公會攻城與城主制度；六城轉蛋和 +1 至 +12 強化只使用遊戲內賺取的 CRED，絕不出售 CRED／抽數／強化次數／保護符，也不接受台幣、Google Play、ICP 或任何間接付費。城主分成只是 CRED 重分，不是真實收益。開發者 ICP 收益只透過 X 推廣後玩家自願直轉開發者自有錢包，無遊戲權益回饋。
 >
 > 每個聊天階段都必須更新 README、Progress、Master Prompt、UI Spec、Worklog、Handover、NEXT_CHAT_PROMPT、Screenshot Log 和資訊圖。只報告真實程式／CI／真機結果；不把概念圖當實機圖，不把 CI success 當真機測試，不把規格當已實作。
+
+
+---
+
+# H21. 2026-12-20 — 新聊天接手核對、G1-a 原始碼與使用者決策總整理
+
+> 本節是最新 H21 權威接手節點。舊 H20 及更早章節保留為歷史。新聊天先讀 docs/NEXT_CHAT_PROMPT.md；如果舊文件寫「RPG Activity／Renderer 尚未實作」，那是早期記錄，已被 H19／H20／本節更新。注意：目前已有原生 Activity 與 Canvas prototype，但還不是完整遊戲引擎或完成品。
+
+## 1. 本次真實查核基準
+
+- Repository：UUPIECENO/tank5-native-optimizer
+- 唯一工作分支：tank5/9400e-g720mc12-foundation
+- 本次 H21 文件整理前 Branch HEAD：120f1244461a32fd644ed3078881958c44556209
+- 最新 gameplay source commit：e4be15319f1fb57324ef553c017efd9380914de2
+- 最新 Full Native APK：run #30，ID 50600319048，Job 156133624825，status success。
+- Artifact：17355757397，ZIP SHA-256 53ac425d8b3fb3288e5a66670b59d2c173255e75dcb6eef69cf8be39c3a1051e。
+- APK SHA-256 ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da；APK 142,093,874 bytes；package dev.nxnative.android.tank5；version 0.1.2／versionCode 100200／ARM64 Debug。
+- Run #30 的步驟確認真實 Prepare engine、pack assets、16 KB zipalign、apksigner 與 16 個 ARM64 ELF PT_LOAD 16 KB alignment 成功。
+- 這不是 Release，也沒有 TANK5 真機驗收。無 emulator screenshot artifact，無 TANK5 PNG。
+
+## 2. G1-a 原型程式已存在的真實功能
+
+讀取工作分支實際原始碼：
+- android/app/src/main/java/dev/nxnative/android/MainActivity.java
+- android/app/src/main/java/dev/nxnative/android/NeonEdenActivity.java
+- android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java
+- AndroidManifest.xml
+- docs/NEON_EDEN_ENGINEERING_AUDIT.md
+
+確認：
+- MainActivity 有 NEON EDEN 入口。
+- 獨立 NeonEdenActivity，全螢幕、pause／resume／dispose，不重用 Switch GameActivity。
+- NeonEdenCanvas 約 4200×1800 虛擬雨港下層世界，有手動移動、鏡頭、簡易阻擋、雨景、HUD 和觸控／D-pad／鍵盤／手把輸入。
+- NPC 霧雀、季衡、黎醫師；霧雀主線線索，季衡有限庫存商店，黎醫師診所補給支線。
+- 資料終端、簡易巡邏機械與玩家攻擊。
+- 商店商品：醫療包 35 CRED、彈藥包 25 CRED、街區轉運票 60 CRED；限量庫存。
+- 診所支線完成 +55 CRED；主線終端調查 +80 CRED；巡邏機械原型回收 +12 CRED。
+- 生命、急救包、彈藥、轉運票、CRED、位置、任務、商店庫存有 SharedPreferences 原型存檔。
+- Canvas 目前仍是幾何佔位畫法；沒有精細正式 sprite／角色動畫／正式音樂聲效、完整地圖、敵人 AI 或 Boss。沒有正式物品 ID／完整背包資料庫。
+
+## 3. 尚未實作的內容
+
+以下均是設計規格，不能寫成已上線：
+- G1-b 15–25 分鐘完整主線與多支線、多解法後果、NPC 日程／關係、完整街區。
+- 正式 renderer／高品質原創 sprite／動畫／環境音／戰鬥音樂。
+- 完整近戰／槍械／駭入、義體、掩體、敵人 AI／Boss 機制。
+- 劇情職業轉職、行商師跨區域商隊與補給艙。
+- Bio-Trace 怪物卡、稀有 Boss 卡、正式裝備插槽、交易市場。
+- 六城、城市 Boss、公會攻城、城主商店服務稅和城主財政。
+- 六城 CRED 外觀轉蛋、永久衣櫃、+1～+12 強化、+9 爆裂及發光薄膜。
+- Internet Identity、Canister、好友、公會、全球事件、Ledger 商城和真實 ICP 交易。
+- Emulator screenshot、TANK5 真機圖片與操作驗收。
+- 目前無任何遊戲 ICP 收入。
+
+## 4. 使用者最終決策彙整
+
+### 2D 賽博龐克開放城市
+以 Cyberpunk 2077 的城市沉浸、自由角色構築、任務密度、生活感與戰鬥體驗作為標竿；作品內容必須是完全原創，不做原作資產轉換或複製。只做 Android 手機，離線主線可玩。
+
+### 探索、職業、商人
+玩家自行探索，不一鍵自動走路、不自動尋路跑任務、不掛機。職業透過導師和劇情任務轉職；行商師能在城市／郊區／Boss 外圍／高階區域販售藥水、彈藥、裝備、材料、情報、交通和撤離用品，並管理商隊。
+
+### 怪物卡、裝備、交易
+每種怪物特色 Bio-Trace 卡，Boss 卡極稀有，可裝備鑲嵌並形成流派。玩家市場先用不可兌現 CRED mock market 和伺服器權威驗證；真實 ICP 市場與佣金暫緩。稀有掉落必須低且透明。
+
+### 六城、公會戰、城主
+六城各有主題和城市 Boss。公會可攻城、佔領城市，初始治理期 7 天。城主可取得 NPC 商店服務稅與城市轉蛋的綁定 CRED 分配，不能兌換 ICP／現金。服務稅分配與轉蛋 CRED 分配是兩條不同經濟流。
+
+### 裝備與貨幣
+裝備沒有耐久、修理、折舊或死亡掉落。所有裝備可以永久收藏；外觀登錄不消耗原裝備。+9 以上強化可爆裂目前單件，已登錄外觀保留；成功後有薄型發光膜。
+
+**CRED 是正常遊玩取得的純遊戲幣，不是付費項目。** 不出售 CRED／抽數／券／強化／防爆材料，不接受台幣、信用卡、Google Play、ICP、其他代幣或任何間接付費。CRED 不可兌現或上鏈。城市轉蛋只出外觀；公開獎池、機率、保底與重複兌換。
+
+### ICP 收益
+現階段主要模式是 X 推廣遊戲，喜歡的人自願直接把 ICP 轉給開發者本人控制的錢包；不經遊戲代收、不託管、不代轉、不抽佣，也不給遊戲內權益回饋。收款地址尚未核驗，不得公開或從舊訊息抄入 repo。玩家交易佣金是長期研究，不是目前已落地收入。不能保證收益。
+
+## 5. 文件一致性修正
+
+本 H21 階段會更新：
+- docs/NEXT_CHAT_PROMPT.md：重寫為唯一獨立接手提示詞。
+- docs/NEON_EDEN_PROGRESS.md：按 source／CI／screenshots／device／online／revenue 分開列狀態，避免 Run #23 被誤當最新 APK。
+- docs/NEON_EDEN_SCREENSHOT_LOG.md：確認 HUD／商店等原型 UI 程式已存在，但 screenshot PNG 仍然沒有。
+- docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md：加入 H21 最新方向與硬性決策覆蓋。
+- README.md：首頁入口連往 H21 提示詞和進度。
+- 新增 H21 Worklog。
+- 本階段不新增 gameplay code、不新建 APK，也不宣稱真機測試。
+
+## 6. 下一聊天第一個工程目標
+
+先建立可重現的 Android emulator instrumentation／UI screenshot test，產生雨港、HUD、三位 NPC、季衡商店、黎醫師支線的真實 PNG 和 Actions artifact；同時檢查 Gradle／Activity／renderer 選型。之後把現有 prototype 提升成真正的 15–25 分鐘開放城市任務切片，保留 Switch Native 核心。
+
+必讀 docs/NEXT_CHAT_PROMPT.md，再讀 docs/NEON_EDEN_ENGINEERING_AUDIT.md、docs/NEON_EDEN_PROGRESS.md、docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md、docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md、docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md、docs/NEON_EDEN_SCREENSHOT_LOG.md 和本文件。
+
+## 7. H21 交接結論
+
+**目前遊戲不是零進度：G1-a 原生互動原型存在，Run #30 完整 APK CI 成功；但完整 G1-b、正式美術、真實遊戲截圖、TANK5 真機驗收、ICP 連線和收益都未完成。** 下一聊天必須從這個事實開始，不可重新回到只有企劃的假設，也不可把早期 prototype 說成成品。
