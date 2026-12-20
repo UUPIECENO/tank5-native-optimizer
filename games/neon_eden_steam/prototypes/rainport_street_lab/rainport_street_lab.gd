@@ -408,9 +408,10 @@ func _draw_asphalt() -> void:
 				center - Vector2(ISO_X, 0.0), center - Vector2(0.0, ISO_Y)
 			])
 			if (x + z) % 2 == 0:
-				draw_line(diamond[0], diamond[1], Color("#232D42", 0.34), 1.0)
+				draw_colored_polygon(diamond, Color("#0B0E17", 0.06))
+				draw_line(diamond[0], diamond[1], Color("#232D42", 0.40), 1.0)
 			if (x - z) % 3 == 0:
-				draw_line(diamond[1], diamond[2], Color("#232D42", 0.23), 0.8)
+				draw_line(diamond[1], diamond[2], Color("#232D42", 0.28), 0.9)
 			if (x * 5 + z * 7) % 6 == 0:
 				draw_line(center + Vector2(-9.0, 2.0), center + Vector2(-3.0, -1.0),
 					Color("#0B0E17", 0.45), 1.0)
@@ -595,7 +596,7 @@ func _draw_repair_building() -> void:
 
 func _draw_hot_soup_stall() -> void:
 	var anchor := _iso(Vector2(0.45, -1.35))
-	# Back wall, warm canopy and layered support rails.
+	# Back wall, serving counter and metal support structure.
 	draw_colored_polygon(PackedVector2Array([
 		anchor + Vector2(-46.0, 4.0), anchor + Vector2(40.0, 4.0),
 		anchor + Vector2(40.0, 22.0), anchor + Vector2(-46.0, 22.0)
@@ -603,40 +604,38 @@ func _draw_hot_soup_stall() -> void:
 	draw_rect(Rect2(anchor + Vector2(-43.0, -2.0), Vector2(88.0, 29.0)), Color("#151B2B"))
 	draw_rect(Rect2(anchor + Vector2(-43.0, 15.0), Vector2(88.0, 4.0)), Color("#232D42"))
 	draw_rect(Rect2(anchor + Vector2(-43.0, 19.0), Vector2(88.0, 2.0)), Color("#0B0E17"))
-	# Menu board with hand-drawn pixel menu rows.
-	var menu := Rect2(anchor + Vector2(-35.0, -39.0), Vector2(70.0, 12.0))
+	# Warm amber sign: readable shop name plus a tiny menu pattern.
+	var menu := Rect2(anchor + Vector2(-44.0, -41.0), Vector2(88.0, 13.0))
 	draw_rect(menu, Color("#0B0E17"))
 	draw_rect(menu.grow(-1.0), Color("#232D42"))
+	draw_string(ThemeDB.fallback_font, anchor + Vector2(-35.0, -31.0), "余姨熱湯",
+		HORIZONTAL_ALIGNMENT_LEFT, -1.0, 9, Color("#FFB800") * 1.28)
 	for row in range(3):
-		draw_rect(Rect2(menu.position + Vector2(5.0, 2.0 + row * 3.0),
-			Vector2(12.0 + float(row % 2) * 7.0, 1.0)), Color("#FFB800"))
-		draw_rect(Rect2(menu.position + Vector2(44.0, 2.0 + row * 3.0),
-			Vector2(9.0, 1.0)), Color("#00F0FF"))
-	# Warm canopy with stitched alternating panels.
+		draw_rect(Rect2(menu.position + Vector2(58.0, 2.0 + row * 3.0),
+			Vector2(12.0, 1.0)), Color("#00F0FF"))
+	# Deep violet awning with alternating magenta panels and an amber stitched edge.
 	draw_colored_polygon(PackedVector2Array([
-		anchor + Vector2(-53.0, -22.0), anchor + Vector2(34.0, -22.0),
+		anchor + Vector2(-53.0, -23.0), anchor + Vector2(34.0, -23.0),
 		anchor + Vector2(48.0, -12.0), anchor + Vector2(-39.0, -12.0)
 	]), Color("#2A153D"))
 	for panel in range(7):
 		var x := anchor.x - 47.0 + float(panel) * 13.0
-		var canopy_color := Color("#FF0055") * 1.25 if panel % 2 == 0 else Color("#2A153D")
+		var canopy_color := Color("#FF0055") * 1.2 if panel % 2 == 0 else Color("#2A153D")
 		draw_colored_polygon(PackedVector2Array([
-			Vector2(x, anchor.y - 21.0), Vector2(x + 12.0, anchor.y - 21.0),
+			Vector2(x, anchor.y - 22.0), Vector2(x + 12.0, anchor.y - 22.0),
 			Vector2(x + 12.0, anchor.y - 11.0), Vector2(x + 2.0, anchor.y - 11.0)
 		]), canopy_color)
-		draw_line(Vector2(x + 1.0, anchor.y - 20.0), Vector2(x + 10.0, anchor.y - 20.0),
+		draw_line(Vector2(x + 1.0, anchor.y - 21.0), Vector2(x + 10.0, anchor.y - 21.0),
 			Color("#FFB800") * 1.3, 1.0)
-	# Hanging amber lamps are the warm safety focus.
+	# Two hanging amber lamps are the warm safe-area focal point.
 	for lamp_x in [-35.0, 34.0]:
-		draw_line(anchor + Vector2(lamp_x, -28.0), anchor + Vector2(lamp_x, -16.0),
+		draw_line(anchor + Vector2(lamp_x, -29.0), anchor + Vector2(lamp_x, -16.0),
 			Color("#232D42"), 1.0)
 		draw_rect(Rect2(anchor + Vector2(lamp_x - 4.0, -18.0), Vector2(8.0, 9.0)),
 			Color("#FFB800") * 1.35)
 		draw_rect(Rect2(anchor + Vector2(lamp_x - 2.0, -16.0), Vector2(4.0, 5.0)),
 			Color(1.0, 0.78, 0.28, 0.65))
-	# Serving counter, hot soup cauldron, bowls and condiment jars.
-	draw_rect(Rect2(anchor + Vector2(-42.0, 6.0), Vector2(84.0, 11.0)), Color("#0B0E17"))
-	draw_rect(Rect2(anchor + Vector2(-40.0, 7.0), Vector2(80.0, 3.0)), Color("#232D42"))
+	# Soup pot, steam opening, bowls, condiment jars and two stools.
 	draw_rect(Rect2(anchor + Vector2(-11.0, 0.0), Vector2(22.0, 12.0)), Color("#0B0E17"))
 	draw_rect(Rect2(anchor + Vector2(-9.0, -2.0), Vector2(18.0, 4.0)), Color("#232D42"))
 	draw_circle(anchor + Vector2(0.0, -1.0), 6.0, Color("#FFB800") * 1.3)
@@ -647,7 +646,6 @@ func _draw_hot_soup_stall() -> void:
 		draw_rect(Rect2(anchor + Vector2(jar_x, -1.0), Vector2(6.0, 8.0)), Color("#0B0E17"))
 		draw_rect(Rect2(anchor + Vector2(jar_x + 1.0, 0.0), Vector2(4.0, 5.0)),
 			Color("#0D3B4C") if jar_x != 2.0 else Color("#2A153D"))
-	# Two small stools and leg braces.
 	for stool_x in [-28.0, 27.0]:
 		draw_rect(Rect2(anchor + Vector2(stool_x, 22.0), Vector2(13.0, 3.0)), Color("#232D42"))
 		draw_line(anchor + Vector2(stool_x + 2.0, 25.0),
@@ -656,35 +654,35 @@ func _draw_hot_soup_stall() -> void:
 			anchor + Vector2(stool_x + 11.0, 33.0), Color("#0B0E17"), 2.0)
 
 func _draw_clinic_building() -> void:
-	# The clinic is cool and reassuring; violet is only a small sign accent,
-	# never a huge saturated roof plane dominating the scene.
-	var building := _draw_iso_building(Vector2(3.8, -0.25), 3.0, 1.5, 84.0,
-		Color("#151B2B"), Color("#232D42"), Color("#0B0E17"))
-	_draw_modular_facade(building, 84.0, Color("#00F0FF"), 38.0)
-	var entrance := _iso(Vector2(3.5, -1.0))
-	draw_rect(Rect2(entrance + Vector2(-16.0, -44.0), Vector2(32.0, 44.0)), Color("#0B0E17"))
-	draw_rect(Rect2(entrance + Vector2(-13.0, -41.0), Vector2(26.0, 38.0)),
-		Color("#FFB800", 0.32))
-	draw_rect(Rect2(entrance + Vector2(-9.0, -37.0), Vector2(8.0, 30.0)), Color("#232D42"))
-	draw_rect(Rect2(entrance + Vector2(1.0, -37.0), Vector2(8.0, 30.0)), Color("#151B2B"))
-	draw_line(entrance + Vector2(0.0, -39.0), entrance + Vector2(0.0, -4.0),
+	# Smaller clinic mass: restrained steel walls, violet identity only in a small accent.
+	var building := _draw_iso_building(Vector2(3.65, -0.15), 2.65, 1.15, 72.0,
+		Color("#151B2B"), Color("#151B2B"), Color("#0B0E17"))
+	_draw_modular_facade(building, 72.0, Color("#00F0FF"), 34.0)
+	var entrance := _iso(Vector2(3.35, -0.85))
+	draw_rect(Rect2(entrance + Vector2(-15.0, -41.0), Vector2(30.0, 41.0)), Color("#0B0E17"))
+	draw_rect(Rect2(entrance + Vector2(-12.0, -38.0), Vector2(24.0, 35.0)),
+		Color("#FFB800", 0.28))
+	draw_rect(Rect2(entrance + Vector2(-8.0, -34.0), Vector2(7.0, 27.0)), Color("#232D42"))
+	draw_rect(Rect2(entrance + Vector2(1.0, -34.0), Vector2(7.0, 27.0)), Color("#151B2B"))
+	draw_line(entrance + Vector2(0.0, -36.0), entrance + Vector2(0.0, -4.0),
 		Color("#FFB800"), 1.5)
-	# Medical cross and a narrow violet identity plaque.
-	draw_rect(Rect2(entrance + Vector2(-6.0, -61.0), Vector2(12.0, 12.0)), Color("#0B0E17"))
-	draw_rect(Rect2(entrance + Vector2(-2.0, -59.0), Vector2(4.0, 8.0)), Color("#FFB800"))
-	draw_rect(Rect2(entrance + Vector2(-4.0, -57.0), Vector2(8.0, 4.0)), Color("#FFB800"))
-	draw_rect(Rect2(entrance + Vector2(-22.0, -56.0), Vector2(12.0, 4.0)), Color("#2A153D"))
-	# Side-wall service window and medical conduit.
+	# Medical cross and a narrow magenta-violet clinic marker, not a giant purple wall.
+	draw_rect(Rect2(entrance + Vector2(-6.0, -56.0), Vector2(12.0, 12.0)), Color("#0B0E17"))
+	draw_rect(Rect2(entrance + Vector2(-2.0, -54.0), Vector2(4.0, 8.0)), Color("#FFB800"))
+	draw_rect(Rect2(entrance + Vector2(-4.0, -52.0), Vector2(8.0, 4.0)), Color("#FFB800"))
+	draw_rect(Rect2(entrance + Vector2(-22.0, -51.0), Vector2(12.0, 4.0)), Color("#2A153D"))
+	# Two inset windows and exposed conduit break up the visible side plane.
 	var clinic_top: Array = building["top"]
 	var clinic_base: Array = building["base"]
-	var side_top: Vector2 = clinic_top[0].lerp(clinic_top[3], 0.48)
-	var side_bottom: Vector2 = clinic_base[0].lerp(clinic_base[3], 0.48)
-	draw_line(side_top + Vector2(6.0, 0.0), side_bottom + Vector2(6.0, 0.0),
+	var side_top: Vector2 = clinic_top[0].lerp(clinic_top[3], 0.42)
+	var side_bottom: Vector2 = clinic_base[0].lerp(clinic_base[3], 0.42)
+	draw_line(side_top + Vector2(5.0, 0.0), side_bottom + Vector2(5.0, 0.0),
 		Color("#232D42"), 3.0)
 	for window_index in range(2):
-		var window_y := side_top.lerp(side_bottom, 0.28 + float(window_index) * 0.32)
-		draw_rect(Rect2(window_y + Vector2(9.0, -8.0), Vector2(14.0, 10.0)), Color("#0B0E17"))
-		draw_rect(Rect2(window_y + Vector2(11.0, -6.0), Vector2(10.0, 6.0)),
+		var window_pos := side_top.lerp(side_bottom, 0.30 + float(window_index) * 0.36)
+		draw_rect(Rect2(window_pos + Vector2(10.0, -7.0), Vector2(12.0, 9.0)),
+			Color("#0B0E17"))
+		draw_rect(Rect2(window_pos + Vector2(12.0, -5.0), Vector2(8.0, 5.0)),
 			Color("#0D3B4C"))
 
 func _draw_street_corner_props() -> void:
