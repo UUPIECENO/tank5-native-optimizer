@@ -1,3 +1,23 @@
+# H41 接手指示｜美術驗收退回後重做
+
+使用者明確判定 H40.2 雨港畫面「美術不行」。不要辯解，不要再用光效或技術名詞掩飾低品質。先讀 GPT_START_HERE、NEON_EDEN_ART_DIRECTION_REJECTION_AND_RESET、NEON_EDEN_PROCEDURAL_PIXEL_ART_PIPELINE，再查最新 branch HEAD 和 Actions。
+
+## H41 已修改
+- 四名角色重畫為 26×38 像素、有獨立輪廓、髮型、五官、服裝、裝備和四格步行姿態。
+- 影格轉成 Texture2D 快取後再堆疊，減少逐像素 draw calls。
+- 雨港四個主要設施增加側牆、屋頂、窗框、窗光、牆面紋理、雨棚、櫃台、工具和貨櫃結構。
+- HUD 收斂，移除大任務橫條和常駐按鍵說明；初始畫面不自動顯示對話框。
+- Dual-Grid 濕地接回道路渲染。
+
+## 必須先做
+1. 查 Godot Core CI #22 / 50630934200 最終結果。
+2. 下載新 runtime PNG，實際檢查人物辨識度、建築立面細節、道路材質、HUD 遮擋。
+3. 不合格就繼續修改；不能把 H41 第一次程式提交當作美術通過。
+4. 下一階段做真正四／八方向角色原畫、更多動作，並把店面、巷弄與室內拆成可重用素材。
+5. 每次更新 README、GPT_START_HERE、NEXT_CHAT_PROMPT、PROGRESS、HANDOVER、SCREENSHOT_LOG 和工作紀錄。
+
+禁止 ImageGen／生圖額度、幾何人形佔位、用光效假裝細節、用 CI success 冒充美術驗收。
+
 # H40.2 接手更新｜Godot runtime PNG 已成功產生
 
 上一輪完成：
