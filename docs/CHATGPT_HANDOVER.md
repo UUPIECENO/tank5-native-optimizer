@@ -57,7 +57,7 @@ CI 所有步驟均成功：Godot 4.8 import、核心 smoke tests、Rainport runt
 ## 接手操作清單
 - Repo/branch：`UUPIECENO/tank5-native-optimizer` / `tank5/9400e-g720mc12-foundation`。
 - Steam 專案：`games/neon_eden_steam/`；Godot 4.8。
-- 先確認最新 CI 是否覆蓋 HEAD `b8775f7683522510d72c2160b11487b1a17643be`；#78 僅覆蓋較早 commit。
+- H42.4 程式 commit `b8775f7683522510d72c2160b11487b1a17643be` 已由 CI #79 / run `50635445182` success 驗證；artifact #17369758097。開始新工作前仍須檢查是否有更新的程式 commit。
 - 先看最新 PNG，再改美術；不使用生圖。
 - 下一階段：全域 palette lock → 64×32 等角地磚／建築模組 → 方向動畫 → 武器／晶片／Boss → 手把與長時間測試。
 - 每個工作階段結束都更新人類首頁和 GPT 接手 prompt，並記錄實際 CI 與截圖證據。
