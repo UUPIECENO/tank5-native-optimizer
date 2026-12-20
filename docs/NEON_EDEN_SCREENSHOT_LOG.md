@@ -149,3 +149,8 @@ G1-a source 已新增三位 NPC、季衡有限庫存補給攤、黎醫師診所�
 - APK 已完成 CI 封裝與靜態驗證；但尚無 Android emulator 執行截圖 PNG，也沒有 TANK5 真機 screenshot。
 - G1-a 畫面內容已有三 NPC、補給商店、診所支線、CRED／物品 HUD；下一步用真實 APK 由 UI/instrumentation test 擷取。
 - 本檔早期兩位 NPC 描述為 source 早期快照；最新以 H19／Engineering Audit 為準。
+
+
+## 經濟內容截圖的界線
+
+目前六城轉蛋和裝備強化仍是規格，尚無實機畫面。未來畫面必須顯示只使用正常遊玩取得的 CRED，不得出現購買 CRED／抽數／強化／保護符、現金或 ICP 充值入口。城主分成畫面只能顯示不可兌現的遊戲內 CRED。
