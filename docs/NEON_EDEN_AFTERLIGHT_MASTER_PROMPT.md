@@ -1,3 +1,21 @@
+# H32 最新產品硬規格（2026-12-20）
+
+> 本段覆蓋本文件內與新決定衝突的舊規格。完整盤點見 `docs/NEON_EDEN_H32_PROJECT_AUDIT_AND_HANDOVER.md`。
+
+## 使用者最新畫面與遊戲體驗
+- **純 2D**：以 RO、Tree of Savior 的 2D RPG 角色、怪物與場景質感作參考；可以研究 Fallout 2 的等角構圖與環境敘事。全部重創，絕不使用 3D 模型／3D 場景／3D UI，不稱 2.5D。
+- **精簡 HUD**：探索畫面至少 80% 留給世界；只常駐必要生命狀態、小型可收合地圖及少量操作。互動提示只在靠近目標時顯示。不要把標題、資源、所有任務、派工、活動、商城塞滿常駐 UI。
+- **手動探索**：玩家必須親自移動、走入建築、尋找線索、發現資源、找 NPC。不要自動走路、任務自動導航或點一下瞬移完成探索。
+- **瑪奇式生活感**：採集、釣魚、園藝、料理、鍛造、縫製、木作、電子製作、原創音樂、營火分享料理、寵物照護、攝影、住宅布置、玩家擺攤和商隊都要成為可玩的生活系統。NPC 有日程、關係和記憶。參考玩法層次而非複製 Mabinogi 的內容。
+- 24 小時派工是可選輕量補充，不能取代玩家手動生活玩法；一天最多操作一次，Local CRED／素材不進全球帳本。
+- 每次聊天結束前，必須更新 GitHub README 首頁、Progress、Master Prompt、Next Chat Prompt、Handover、Worklog、Screenshot Log，並清楚標示本次完成／未完成／下一步。
+
+## 真實程式狀態
+現有 NEON EDEN 是獨立 Android Activity 加 Canvas 原型；Canvas 目前繪製幾何佔位畫面，尚無正式 sprite／tilemap／方向動畫。G1-a 已有基本移動、三 NPC、終端、商店、支線、簡易巡邏機械與存檔；H29 有 24 小時本地派工。CareerMorphologyProgression／CityLordExileProgression 是 Java 領域規則模型和 JVM tests，沒有全球多人服務或 Canister。
+詳見 `docs/NEON_EDEN_H32_PROJECT_AUDIT_AND_HANDOVER.md` 與 `docs/NEON_EDEN_H32_LIVING_WORLD_LIFE.md`。
+
+## 職業清單正確性
+六城每城三條特色職業，共 18 條；以 `CareerMorphologyProgression.java` enum 為準。創角是純肉身人類；第一次轉職才安裝職業義肢；別城職業需四段偷渡和目標城特殊試煉。神機錯亂者僅能由未轉職、從未裝一般義肢的肉身人類在 ZEROHEART 核心接取。
 > **H29 最終 CI 狀態（2026-12-20）：** Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) completed / success，source `0ea848ace13dd740631040017ac58488535cdc69`。完整 ARM64 APK、Prepare assets、zipalign、apksigner、16 KiB ELF alignment 均通過；artifact ID 17358637987。ZIP SHA-256 `b77ac7ec357efb0a1642d045d1319e41bd96ecbe1b5495501845fdd3680c7878`；APK SHA-256 `8dcc376d73bef25de100ed7fc216eaa6d32103fef073d727b47d8e46ed479b4d`。仍待 Emulator screenshot 與 TANK5 真機驗收。
 
 使用者固定決策：以 Cyberpunk 2077 的開放城市體驗作為高層次標竿，原創重做成 2D 斜俯視／等角 2.5D，嚴禁複製任何受版權保護內容；玩家手動探索、不做自動尋路／掛機；職業由劇情導師與試煉解鎖，含行商師；普通怪物卡與稀有 Boss 卡可構築；六城、公會攻城、城市 Boss、城主遊戲幣稅收；裝備永久保留、沒有耐久／修理／折舊／死亡掉落；城市轉蛋與 +1～+12 強化只消耗正常遊玩取得的 CRED，絕不直接或間接付費，+9 以上可爆裂單件、已登錄外觀保留、成功出現薄型發光膜。CRED 不是 ICP，不能兌現。開發者目前優先收入模型是 X 推廣後玩家自願直接轉 ICP 到開發者自有錢包，無遊戲權益回饋；尚無已驗證收款資料或實際收入。

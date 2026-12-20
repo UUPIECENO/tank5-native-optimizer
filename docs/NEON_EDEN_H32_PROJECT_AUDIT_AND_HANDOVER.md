@@ -1,0 +1,115 @@
+# NEON EDEN：AFTERLIGHT — H32 專案實際盤點與交接
+
+日期：2026-12-20  
+Repository：UUPIECENO/tank5-native-optimizer  
+Branch：tank5/9400e-g720mc12-foundation  
+H32 視覺／生活方向 commit：88a3f4b1a65661b35be724e280a777b28e168427  
+H32 提示詞／進度／交接 commit：16fbea5224109ffbbcf6243185badeb397624fdd
+
+## 1. 專案定位
+
+本 repository 是 TANK5 Native Optimizer / Peanuts Native Android App，並加入獨立 Android 原生 RPG「NEON EDEN：AFTERLIGHT」。NEON EDEN 不是獨立 PC 遊戲；它以獨立 Activity 與原本 Switch 匯入／Prepare／執行工具共存。不得為 RPG 改動破壞原有 Switch Native 功能。
+
+## 2. 真正的視覺方向
+
+使用者最新確認：
+- 純 2D，參考 RO、Tree of Savior 的 2D RPG 角色與場景美術品質。
+- 可參考 Fallout 2 的等角 2D 構圖、廢土場景與環境敘事。
+- 不做任何 3D 模型、3D 場景、3D 相機、3D UI，不稱 2.5D。
+- HUD 精簡，避免免洗手遊式滿版按鈕、常駐任務面板、資源長列與過度提示。
+- 遊戲需有手動移動探索和類似 Mabinogi 的生活沉浸感，而非只有戰鬥／刷裝。
+
+## 3. 實際 Android 程式入口
+
+MainActivity 的 TANK5 首頁有「進入 NEON EDEN：霓虹伊甸」入口，啟動 NeonEdenActivity；AndroidManifest 已註冊獨立橫向 Activity。NeonEdenActivity 自己管理全螢幕、生命週期、螢幕常亮與控制器 KeyEvent。NeonEdenCanvas 是單一 Android View，直接用 Android Canvas/Paint 繪製遊戲世界與 HUD。
+
+### NeonEdenCanvas 現況
+- 虛擬世界大小約 4200×1800，雨港下層單一主要街區。
+- 地面、建築、招牌、NPC、玩家、巡邏機械均由幾何圖形直接繪製。
+- 手動虛擬搖桿移動、相機跟隨、簡單建築阻擋。
+- 三位 NPC：霧雀（主線）、季衡（有限庫存補給商）、黎醫師（診所支線）。
+- 可互動資料終端，推進「第七分鐘失蹤」主線線索。
+- 補給商店出售醫療包、彈藥包和已探索站點轉運票。
+- 診所補給支線：從季衡買醫療包交給黎醫師。
+- 一台簡易巡邏機械、玩家射擊／彈藥、生命值、急救包。
+- 本機 SharedPreferences 原型存檔保存位置、任務、CRED、物資與店舖庫存。
+- 目前沒有正式 tilemap、sprite sheet、動畫、尋路、複雜敵人 AI、多房間地圖或 Boss。
+
+### 舊 HUD 為何看起來雜
+drawHud 同時常駐：
+- 大標題、地區、章節文字、CRED／藥劑／彈藥／轉運票數字。
+- 生命條。
+- 主線和支線兩行目標卡。
+- 左下大型固定搖桿。
+- 右下互動／射擊／急救三個固定按鈕和操作說明。
+- 右上常駐大型「24H 派工」。
+- 底部對話或 Toast。
+這是原型功能測試 HUD，不是最終介面。下一步應改成常駐生命／必要狀態＋小型可收合地圖＋最少操作；互動鍵在附近有互動目標才出現；24H 派工移入生活頁或工作板。
+
+## 4. 已有本機派工和加密存檔
+
+H29 派工：拆解回收、屋頂共生菜園、街區補給跑腿。每 24 小時最多領一輪，不補領缺席天數。Local CRED 和普通材料不轉成全球資產。LocalDispatchLedger 是本機規則帳本；故事／派工獨立 slot 使用 Android Keystore key、AES-GCM、AtomicFile 和 no-backup app 私有路徑。
+- 這可防普通存檔直接編輯，但無法保證 Root／Hook／控制整個執行環境的 Android 絕對安全。
+- 離線裝置時間不可用作全球資產驗證。
+- HybridWorldBoundary 明確禁止 Local CRED 轉 World CRED、ICP 或鏈上資產。
+- Global → Local 的權威職業／等級／Boss 解鎖 profile 尚未接入，目前仍是 Starter-only。
+
+## 5. 六城 18 職業和神機錯亂規則模型
+
+CareerMorphologyProgression.java / CareerMorphologyProgressionJvmTest.java：
+- 創角純肉身人類。
+- 六城每城三條特色職業，共 18 條；每條職業有義肢、四個招牌技能與生活技能。
+- 跨城職業需四段偷渡：未標記邊境路線、假身份、當地接應者、目標城市試煉，再完成當地導師職業任務。
+- 第一件一般職業義肢永久關閉 Contract Zero 資格。
+- 神機錯亂者只可在中央 ZEROHEART 核心由未轉職、未改造肉身人類閱讀風險後自願接取。
+- 三棵技能樹：神經暴走、鋼骸獵殺、零心共鳴。
+- 過載推高神經失序；達 100 負荷觸發受限 12 秒失控反應和神經傷疤，不會自動攻擊隊友、平民或友方 NPC。
+- 一般職業死亡不噴裝、不扣 CRED；神機錯亂者死亡等級／階位歸 1、技能節點／共鳴／過載歸零、加神經傷疤和復歸疲勞，最多從合格穿戴欄掉一件原資產，測試期保留 180 秒。
+- 這是 deterministic Java domain model 和 JVM tests，不是已接上線上權威世界服務。
+
+## 6. 六城城主流亡與反攻規則模型
+
+CityLordExileProgression.java / CityLordExileProgressionJvmTest.java：
+- 六城原城主就是原城 Boss NPC。某城首次被有效公會攻城攻陷後，原 Boss NPC 不死亡，流亡至中央 ZEROHEART。
+- 城主帶走本城獨有科技，提升中央 Boss，開啟中央城該城市對應隱藏區。
+- 六位城主全部流亡後，神機錯亂者陣營公會才可組織反攻。
+- 反攻時該城原城主 Boss NPC 會親自在神機錯亂者攻擊側作戰，不是寵物或玩家控制單位。
+- 反攻失敗，原城主退回中央城；成功則同一位原城主回城恢復城主／Boss NPC 身分。
+- 城市成功奪回後淨 CRED 由所有合資格神機錯亂者帳號平均分配，不只勝利公會；整數餘額結轉，分配冪等。
+- 目前只有 Java 規則模型／JVM tests，尚無多人攻城畫面、Boss AI、Canister 或收益 UI。
+
+## 7. 瑪奇式生活世界 — 新增的核心體驗
+
+NEON EDEN 應讓玩家可以只做生活和探索而長期投入：
+- **採集：** 採礦、拆解、打撈、拾荒、釣魚、植物採集。
+- **園藝：** 種植普通植物、季節作物、照護生態缸與共生花圃；住宅不是稀有戰鬥資源的印鈔機。
+- **製作：** 料理、藥劑、鍛造、縫製／染色、木作家具、電子工具。
+- **文化：** 原創旋律演奏、舞蹈／表情、坐下休息、攝影與旅行日誌。
+- **社群：** 營火聚會、分享料理、玩家擺攤、公會後勤、節慶活動。
+- **經營：** 商隊、貨運、鑑價、加工、供需與已探索路線；需親自走路線，不一鍵瞬移套利。
+- **寵物：** 賽博寵物照護、餵食、互動、陪伴、外觀與拍照。
+- **NPC：** 工作／休息日程、關係、記憶、不同天候和城市事件下的反應。
+- 所有角色都能學生活技能；職業只提供專精。24 小時派工是輕量補充，不替代手動操作。
+- 公共旅舍、溫室、營火和工作台保證未購屋玩家也能玩完整生活系統。
+詳見 `docs/NEON_EDEN_H32_LIVING_WORLD_LIFE.md`。
+
+## 8. 全球／ICP 實際狀態
+完整 Git tree 盤點為 7,856 paths（遞迴未截斷）。未找到 dfx.json、Motoko／Rust Canister、.did、NEON EDEN website、web frontend 或全球帳號 API。不能宣稱 ICP 世界已部署或玩家已可付款／交易。
+
+## 9. CI 與測試證據
+- H29 Full Native #63 成功，source 0ea848a；只代表 H29 完整 APK build。
+- H30/H31 quick validation #363 成功，source 71352b9；只證明快速 JVM／Android 驗證。
+- 同 source Full Native #78 失敗，在「Validate TANK 5 hardware and NEON EDEN world rules」步驟失敗。
+- H31 docs Android debug #369 成功，source 78e96bc；只證明 Android ARM64 debug APK build/upload，不是 Full Native Prepare，也不是 TANK5 真機。
+- H32 新規格提交後需重新查 Actions；不能將任何舊 run 當成最新 H32 全功能 build。
+- 尚無 Emulator 實際啟動畫面／PNG artifact，無 TANK5 真機截圖和操作驗收。
+
+## 10. 下一階段建議順序
+1. 精簡 Canvas HUD，保留操作和原有玩法，不刪除商店／支線／派工。
+2. 建立純 2D tilemap／sprite pipeline，先雨港單一街區，包含圖層遮擋、行走方向動畫、NPC 與一種敵人。
+3. 做出至少 5 位有日程 NPC、可操作釣魚、採集／打撈、種植、料理、生活工藝、營火分享的雨港生活切片。
+4. 讓一條生活支線實際改變「第七分鐘失蹤」主線線索或捷徑。
+5. Emulator 自動啟動／截圖 artifact 和 JVM／instrumentation tests；再進行 TANK5 真機測試。
+6. 再做六城、中央城、職業技能動畫、Boss、多人反攻和 ICP Canister。
+7. 每次聊天結束前更新 README 首頁、Progress、Master Prompt、Next Chat Prompt、Handover、Worklog、Screenshot Log；README 首頁要一眼顯示「本次完成／尚未完成／下一步」。
+

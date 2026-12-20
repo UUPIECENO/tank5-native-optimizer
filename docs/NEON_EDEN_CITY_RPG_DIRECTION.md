@@ -1,3 +1,13 @@
+# H32 覆蓋說明（2026-12-20）
+
+本文件早期「Vesper 單城」、「無固定職業」及「2D 斜俯視／等角 2.5D」描述，均已由使用者後續確認的新方向取代。現在採：
+- 純 2D 等角／斜俯視 tilemap 與手繪 sprite，不做 3D／2.5D。
+- 參考 RO、Tree of Savior 的 2D RPG 美術質感，以及 Fallout 2 的等角構圖與環境敘事。
+- 精簡 HUD，畫面以探索世界為主。
+- 六城環繞中央中立城；創角肉身人類，每城三條職業線，共 18 條。
+- 需手動移動探索，並有瑪奇式生活玩法：採集、釣魚、農園、料理、製作、音樂、營火、寵物、住宅、交易與商隊。
+請以 `NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md`、`NEON_EDEN_H32_LIVING_WORLD_LIFE.md` 和 `NEON_EDEN_H32_PROJECT_AUDIT_AND_HANDOVER.md` 為準；本檔其餘早期內容只作故事靈感參考，不得覆蓋最新規則。
+
 # NEON EDEN：AFTERLIGHT — 2077 級城市沉浸感的原創 2D RPG 設計
 
 > **本文件是遊戲方向的最新權威規格，優先於早期「俯視角打怪 RPG」草案。** 目標是做出一款真正有城市生活、自由構築、任務選擇、戰鬥、駭入與探索的 Android 原生 2D 賽博龐克 RPG。
