@@ -122,3 +122,44 @@ Android System Vulkan 為預設；MaliSX2 僅手動測試；PanVK 為實驗性�
 - MainActivity.java：首頁空遊戲卡與新增遊戲檔案類型選擇接入繁中；原有系統檔案選擇器與 Prepare 流程保留。
 - [run #23 — zh-TW 第一階段 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：目前進行中，尚無新 APK。
 - 單一 XCI 檔案尚未有完整首頁選檔匯入流程；下一步需完成 SAF 選檔、keys／容量／讀取檢查、原生處理與可取消進度。
+
+
+---
+
+# NEON EDEN：AFTERLIGHT｜賽博龐克 RPG × ICP 全球世界
+
+![NEON EDEN 系統架構圖](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-icp-architecture.svg)
+
+![NEON EDEN 遊戲探索與成長循環](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-game-loop.svg)
+
+本專案新增一款規劃內建於同一支 TANK5 Android App 的原創 **2D 賽博龐克動作 RPG：NEON EDEN：AFTERLIGHT（霓虹伊甸：殘光）**。玩家會探索雨夜下城、玻璃花園、赤紅列車、記憶教堂和虛空核心；在有生活感的城市中與 NPC 建立關係、佈置房間、製作裝備、帶著夥伴冒險、解謎與挑戰多階段 Boss。
+
+## 遊戲體驗
+- **探索冒險：** 主線多章節、多結局方向，支線包含懸疑調查、人物故事、街區治理、機械寵物與秘密廣播。
+- **生活感：** 個人房間、家具、收藏、夥伴、NPC 日常與關係、城市日夜／天氣／交通、夜食街、改裝店、黑市與街區事件。
+- **角色成長：** 等級、職業、外觀進化、技能、夥伴、武器、裝備詞綴、套裝、製作與怪物圖鑑。
+- **戰鬥：** 2D 即時動作、閃避反擊、技能、精英敵人、多階段 Boss、弱點和專屬掉落。
+- **原創影音：** 高細節像素＋手繪光影、多層視差、霓虹雨城、原創 Synthwave／電子管弦樂、角色／武器／怪物／Boss 音效。
+
+## 高評價作品研究
+研究 Baldur's Gate 3、Disco Elysium、Stardew Valley、Outer Wilds、Hollow Knight、Hades、Cyberpunk 2077 的設計長處：多解法任務、NPC 關係、生活節奏、好奇心探索、互通地圖、Boss 讀招和故事回饋。只借鑑設計原則，不複製原作角色、地圖、劇情或音樂。
+
+## ICP／DFINITY 全球共用世界與收益
+先完成離線本機 RPG，再以 Internet Identity 和 ICP Canister 加入角色同步、好友、公會、全球非同步 Boss、排行榜與賽季。免費本體，收入以明碼標價外觀、基地裝飾、夥伴、賽季和劇情章節為主；玩家自持錢包自願付款，後端核驗 Ledger 後才交付。
+
+**商業目標是逐步讓收入足以支應 GPT 訂閱及必要營運費用，不保證盈利。** 不賣付費戰力、不賭博抽卡、不承諾空投或遊玩提款。私密錢包資料不放入公開 repo、APK 或前端。
+
+## 目前實際進度（2026-12-20）
+| 項目 | 狀態 |
+|---|---|
+| G0 世界觀、主線／支線藍圖、生活系統、UI、Steam 研究、ICP 架構、圖解與接手提示詞 | 文件已建立 |
+| G1 可玩角色、地圖、怪物、戰鬥、掉落、升級、Boss、存檔 | 尚未實作 |
+| G2 NPC、主支線、秘密探索與區域後果 | 尚未實作 |
+| G3 生活、房間、夥伴、製作、進化 | 尚未實作 |
+| G4 正式原創美術、動畫、音樂與音效／TANK5 真機 | 尚未實作／實測 |
+| G5–G6 ICP 身分、同步、好友、公會、全球 Boss | 尚未實作 |
+| G7–G8 ICP 測試網商城、主網營運與收入 | 尚未實作；目前沒有 ICP 收入 |
+
+既有 TANK5 原生 App 完整 APK run #23 已成功（Artifact ID \`17353201880\`），但這不是 RPG 或 ICP 功能驗收，也不代表 TANK5 真機遊戲已測試。
+
+完整內容請看 [TANK5 開發分支首頁與交接文件](https://github.com/UUPIECENO/tank5-native-optimizer/tree/tank5/9400e-g720mc12-foundation)，其中有完整主提示詞、Steam 研究、ICP 架構、進度看板與下一聊天 G1 指令。
