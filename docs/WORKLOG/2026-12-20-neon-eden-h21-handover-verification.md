@@ -67,3 +67,8 @@ Run #30 artifact 可查；但無 Android screenshot artifact，也沒有 TANK5 �
 3. 確認 Canvas 現有方案能否支撐最終 2D 視覺，完成 renderer 選型記錄。
 4. 沿用現有模組，補完整 G1 任務、NPC、正式物品、敵人 AI／Boss 和存檔。
 5. 跑測試和 Full Native APK CI；將真機驗收分開列示。
+
+
+## Repository 隱私狀態
+
+H21 查核時 GitHub repository visibility 為 Public。沒有更改 visibility；未取得使用者明確授權，不可自行改成 Private。公開 repo 不得包含私鑰、助記詞、API token、release keystore 或未驗證錢包收款字串。
