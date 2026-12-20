@@ -69,7 +69,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private static Boolean overlayEnv;   // DM_OVERLAY in env.txt: overrides the setting for this run (static: a screen created again keeps it)
     private TouchControls controls;
     private SidePanel panel;
-    private final HashSet<Integer> pads = new HashSet<>();   // the gamepads with a player: the on-screen controls hide while there is one
+    private final HashSet<Integer> pads = new HashSet<>();   // gamepads assigned to players: Auto hides the virtual controls while one is connected
     private PadOrder order;   // which gamepad gets a player, and which is player 1 (hostSetup)
     // The in-game panel with a controller (PadPanel): the open / close combination; the pad keys the host holds down (released when the panel opens: releaseGameInput),
     // and the keys the panel took a press of (their release is the panel's too, also after it closed)
@@ -2044,7 +2044,8 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         if (pads.isEmpty()) dev.peanuts.CompanionBeside.gamepad(this, false);   // PEANUTS: the last controller gone: the game full screen for the touch controls
     }
     private void padConnected(int id) {
-        if (!pads.add(id)) return;   // the on-screen controls hide at its first input (Auto), not here
+        if (!pads.add(id)) return;
+        controls.setGamepad(true);   // Auto: hide the virtual controls as soon as Android assigns this real controller to a player; no first button press needed
         dev.peanuts.CompanionBeside.gamepad(this, true);   // PEANUTS: a controller: the companion may share the screen
         if (rumble != null) rumble.route(id);
         if (padMotion != null) padMotion.attach(id);
