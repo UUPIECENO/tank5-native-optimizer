@@ -38,3 +38,10 @@
 
 ## 下一階段
 CI → Emulator／PNG → Global profile API／Canister integration → 職業生活內容。
+
+
+## H29 CI 編譯修正
+- Full Native run #62 的 JVM tests 與 Prepare engine 成功，但 Gradle Java compile 在 `NeonEdenCanvas.java:957` 失敗：呼叫未定義 `resourceDisplayName(Resource)`。
+- 修正為 Canvas 內已存在的 `dispatchResourceName(Resource)`，source commit `0ea848ace13dd740631040017ac58488535cdc69`。
+- Full Native run #63：H29 JVM rules tests 與 Prepare engine 已再次成功；最後查詢時 Gradle APK build 正執行，沒有 artifact。
+- 無 Android Emulator PNG、無 8849 TANK5 真機驗收。
