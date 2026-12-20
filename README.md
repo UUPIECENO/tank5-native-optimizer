@@ -100,7 +100,7 @@
 
 <badge color="success">run #21 完整成功</badge>
 
-- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)，head `bca577d2eeceb753e694a479e9664cf83875126c`。\n- [GitHub Actions run #23 — zh-TW 第一階段完整 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)，目前正在建置原生 Prepare engine，尚無新 APK。
+- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)：Controller AutoHide 舊版完整 APK 成功。\n- [GitHub Actions run #23](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：zh-TW 第一階段完整原生 APK 已成功建置；Artifact ID `17353201880`，ZIP digest `sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9`。
 - 完整 ARM64 APK、真實 Android Prepare engine、APK 內含 Prepare assets 驗證、zipalign、APK v2 簽章、16 KB ELF 檢查及 artifact upload 全部成功。
 - Artifact ID：`17352433479`；ZIP digest：`783067b2243d595554b1515d9e9332e95f2c1b519c068d58e7df1eef6549e98a`。
 - APK package：`dev.nxnative.android.tank5`；version：`0.1.2`；APK 大小：142,077,466 bytes。
@@ -122,7 +122,7 @@
 
 - **P0 原生基礎**：NSP／XCI 匯入、Prepare、direct path、遊戲執行與控制器底層已有程式路徑。
 - **P1 控制器不遮擋**：成功分配實體控制器就 Auto 隱藏的修改版 APK CI 已成功；待 TANK5 USB-C／Bluetooth 真機驗收。
-- **P2 懶人匯入與繁中引導**：首頁空遊戲卡與加入遊戲類型選擇已提交第一批 zh-TW 程式修改；完整 APK run #23 完整原生 APK 建置成功；Artifact ID 17353201880；TANK5 真機驗收仍待執行nk5-console-experience.svg)
+- **P2 懶人匯入與繁中引導**：首頁空遊戲卡與加入遊戲類型選擇已提交第一批 zh-TW 程式修改；run #23 完整原生 APK 建置成功；Artifact ID `17353201880`；TANK5 真機驗收仍待執行。
 - [Cyberpunk Forge 手機端完整 UI 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
 - [最新開發工作紀錄](docs/WORKLOG/2026-12-20-console-experience-xci-controls-localization.md)
 - [跨聊天接手紀錄與完整新聊天提示詞](docs/CHATGPT_HANDOVER.md)
@@ -152,7 +152,7 @@
 
 - I18n.java：2519b587590cfbd532774355427dc2a60540003b。
 - MainActivity.java：1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d。
-- [完整原生 APK run #23](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：正在建置，尚未完成 APK／Artifact 上傳。
+- [完整原生 APK run #23](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：已成功建置；Artifact ID `17353201880`。仍未完成 TANK5 真機驗收。
 - [最新交接提示詞](docs/CHATGPT_HANDOVER.md) 已加入 XCI SAF Wizard 下一階段任務。
 
 
