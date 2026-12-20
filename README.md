@@ -1,3 +1,16 @@
+# H34 最新進度（2026-12-20）— 極簡 HUD 已進 Android 原始碼
+
+- **已提交 Android 程式修改**：`NeonEdenCanvas.java` 的探索 HUD 已縮到小型生命值；移除常駐任務卡、資源清單、標題橫幅、派工按鈕、說明文字。
+- **觸控模式**：透明圓盤＋A／B／X 圖示；選單小圖示開啟本地派工面板；觸控 hitbox 已同步更新。
+- **實體控制器**：程式新增 Android InputDevice 檢查，識別非 virtual 的 SOURCE_GAMEPAD／SOURCE_JOYSTICK，偵測到時隱藏虛擬控制；原有按鍵／搖桿軸路徑保留。
+- Source commit：`d8cefea1c10fdd2e0eefd55dafb9aa2ac18ef5b2`。
+- **CI 尚未完成**：完整 ARM64 APK run #83（ID `50614475295`）in_progress；規則驗證 #389（ID `50614475380`）pending。
+- **尚未完成**：Emulator 實際 PNG／錄影、TANK5 USB-C／Bluetooth 真機驗收、主選單改造、正式 2D sprite／tilemap／角色動畫。
+- **美術升級**：規格更新為成熟賽博龐克氣質、高精細手繪／數位繪製純 2D 人物，不用粗糙像素小人或幾何色塊充當最終美術。場景需有分層、遮擋、雨光反射、冷暖光和生活細節。
+- 下一步：先確認 Actions #83／#389，取得 emulator 實際畫面證據，驗證搖桿自動隱藏／斷線恢復，再開始正式 2D 美術資產管線。
+
+[最新接手提示詞](docs/NEXT_CHAT_PROMPT.md) · [UI／美術規格](docs/TANK5_CYBERPUNK_UI_SPEC.md) · [實際畫面證據紀錄](docs/NEON_EDEN_SCREENSHOT_LOG.md) · [交接紀錄](docs/CHATGPT_HANDOVER.md)
+
 # H33 最新進度覆蓋：純 2D 人物方向與控制器優先極簡 HUD（2026-12-20）
 
 - 最新需求：人物要有《Cyberpunk 2077》成熟賽博龐克人物氣質，但改為原創純 2D；UI 再減少、操作簡單直觀、支援實體搖桿、不要常駐大量提示。
