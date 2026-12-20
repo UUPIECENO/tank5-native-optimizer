@@ -116,9 +116,10 @@ public final class CityLordExileProgressionJvmTest {
 
         // Counter-siege must bring the original Lord into battle as an allied Boss NPC.
         CityLordExileProgression.City reclaimCity = CityLordExileProgression.City.IRONWAKE;
+        final long invalidFactionRevision = revision;
         expectIllegalArgument(() -> state.beginGlitchedCounterSiege(
                 world, reclaimCity, "bad-faction", "guild-six-city",
-                CityLordExileProgression.GuildFaction.SIX_CITY, revision + 1L),
+                CityLordExileProgression.GuildFaction.SIX_CITY, invalidFactionRevision + 1L),
                 "a six-city faction guild cannot start the Glitched counter-siege");
         CityLordExileProgression.CounterSiegeBattleRecord failedBattle =
                 state.beginGlitchedCounterSiege(
