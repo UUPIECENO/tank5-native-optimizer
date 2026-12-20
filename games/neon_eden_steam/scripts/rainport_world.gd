@@ -14,6 +14,7 @@ const StackedPixelSprite = preload("res://scripts/stacked_pixel_sprite.gd")
 const WorldDepthSort = preload("res://scripts/world_depth_sort.gd")
 
 var _game_state: Node
+var _ui_font: Font
 var _dual_grid_texture: ImageTexture
 var _water_canvas_texture: CanvasTexture
 var _harbor_lights: Array[PointLight2D] = []
@@ -80,6 +81,7 @@ func _ready() -> void:
 		_game_state.name = "GameStateRuntime"
 		add_child(_game_state)
 	_random.randomize()
+	_ui_font = _create_ui_font()
 	_camera_x = clampf(player_position.x - SCREEN_WIDTH * 0.5, 0.0, WORLD_WIDTH - SCREEN_WIDTH)
 	_dual_grid_texture = ImageTexture.create_from_image(DualGridTerrain.build_atlas(8))
 	_water_canvas_texture = ProceduralNormalMap.build_water_canvas_texture(48, 16)
@@ -435,8 +437,19 @@ func _draw_hud() -> void:
 		_screen_text(Vector2(190, 55), "1 PUBLISH   2 PROTECT", Color("#ffe0aa"), 7)
 
 
+func _create_ui_font() -> Font:
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray([
+		"Microsoft JhengHei", "Noto Sans CJK TC", "PingFang TC",
+		"Microsoft YaHei", "Noto Sans CJK SC", "Arial Unicode MS", "Arial"
+	])
+	font.allow_system_fallback = true
+	return font
+
+
 func _screen_text(position_screen: Vector2, value: String, color: Color, size: int) -> void:
-	draw_string(ThemeDB.fallback_font, position_screen, value,
+	var font_to_use: Font = _ui_font if _ui_font != null else ThemeDB.fallback_font
+	draw_string(font_to_use, position_screen, value,
 		HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, color)
 
 
