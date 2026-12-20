@@ -144,11 +144,11 @@ func _run_tests() -> void:
 	# The new combat lab is 2D-only and does not replace the Rainport main scene.
 	var combat_packed := load("res://prototypes/2d_pseudo3d_combat/iso_combat_lab.tscn") as PackedScene
 	assert(combat_packed != null, "2D isometric combat lab scene must load")
-	var combat_instance := combat_packed.instantiate()
-	assert(combat_instance is Node2D, "combat lab must use a Node2D root")
+	var combat_instance := combat_packed.instantiate() as Node2D
+	assert(combat_instance != null, "combat lab must use a Node2D root")
 	get_root().add_child(combat_instance)
 	await process_frame
-	var combat_status: Dictionary = combat_instance.get_demo_status()
+	var combat_status: Dictionary = combat_instance.call("get_demo_status")
 	assert(String(combat_status["renderer"]) == "2D", "combat lab must use pure 2D rendering")
 	assert(String(combat_status["projection"]) == "isometric_pseudo_3d",
 		"combat lab must use isometric pseudo-3D projection")
