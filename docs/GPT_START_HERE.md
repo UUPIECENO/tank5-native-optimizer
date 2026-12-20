@@ -1,3 +1,39 @@
+# H42.2｜純 2D 偽 3D 戰鬥畫面已成功執行（2026-12-20）
+
+**這次終於產生 Godot 真正執行的戰鬥畫面，不是生圖，也不是真正 3D。**
+
+- Godot Core CI #67：**success**  
+  [查看完整測試與截圖流程](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634444967)
+- 戰鬥截圖 artifact #17368773720：  
+  [下載 NEON-EDEN-2D-Pseudo3D-Combat-Lab（包含兩張 PNG）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634444967/artifacts/17368773720)
+- 實際輸出畫面：原始 PNG **640×360**，2 倍像素預覽 **1280×720**。
+- 原始 PNG SHA-256：`161d0a9a82eeafa5344be53982e7475a4d58ab83ec8850d13fa753c5c8fb50ed`
+- 2× PNG SHA-256：`8c9d2ead0902073387eee561f9906d1ff06a2b8650003c64d8ac6610dfcde90e`
+- Artifact ZIP SHA-256：`ae5d3f16184c019ed139b11e9fb644c81e762c5ef9d9c6f729098ec9c0187594`
+
+## 目前畫面實際呈現
+- 斜角等角菱形地板、霓虹邊界、立體切面建築、積水波紋與雨絲。
+- 玩家使用現有像素人物圖集；敵人使用程式碼定義的像素矩陣。
+- 角色／敵人以三層 Sprite Stacking 製造厚度，依腳底深度排序。
+- 兩種敵人、血量條、破防條、敵人紅色攻擊預告區。
+- HUD 已重新安排到左右上角及下方，避免遮住中央戰場。
+- 戰鬥按鍵：WASD／方向鍵移動、Space/J 連擊、Q/K 閃避、1 範圍斬擊、2 電磁脈衝、F 神經超頻、R 重置。
+
+## 目前狀態
+**這是可操作的戰鬥展示原型，不是完成的正式遊戲。** Godot 解析、smoke tests、雨港畫面擷取與偽 3D 戰鬥畫面擷取已通過；但角色完整方向動畫、武器動畫、Boss 多階段、晶片配裝、數值平衡和長時間遊玩測試尚未完成。使用者的最終美術驗收仍待確認。
+
+最近另有一個小更新，讓 R 重置後也回到相同的敵人站位與預告狀態；該更新的 CI #68 正在排程／驗證中。請新聊天先檢查它的最新狀態，再決定是否需要重新擷取畫面。不要把 #67 的成功誤寫成 #68 也已通過。
+
+**正式主場景仍是 Rainport。** 新戰鬥原型放在獨立測試資料夾，未經使用者接受及整合測試前不可取代主場景。
+
+完整玩法與技術規格：[NEON_EDEN_COMBAT_DESIGN.md](docs/NEON_EDEN_COMBAT_DESIGN.md)。  
+新聊天接手入口：[GPT_START_HERE.md](docs/GPT_START_HERE.md)；直接交接提示詞：[NEXT_CHAT_PROMPT.md](docs/NEXT_CHAT_PROMPT.md)。
+
+---
+
+## 新 GPT 接手順序
+先看這個 H42.2 區塊，再讀 `docs/NEXT_CHAT_PROMPT.md` 和 `docs/NEON_EDEN_COMBAT_DESIGN.md`。必須先查最新 CI #68，再做任何下一輪修改。
+
 **戰鬥設計必讀：** [NEON_EDEN_COMBAT_DESIGN.md](NEON_EDEN_COMBAT_DESIGN.md)。它是目前純 2D 偽 3D 戰鬥的完整設計依據。
 
 # H42.1｜NEON EDEN 戰鬥方向重整：純 2D 偽 3D 等角動作戰鬥（2026-12-20）
