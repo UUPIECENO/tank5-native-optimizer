@@ -1,3 +1,61 @@
+# H42.3｜純 2D 偽 3D 戰鬥展示版完成 CI 與真實截圖（2026-12-20）
+
+**最新可檢查版本已通過 Godot 測試，並產生可直接查看的戰鬥畫面。**
+
+- CI #69：**success**，包含 Godot 專案解析、核心 smoke tests、雨港截圖與戰鬥截圖。  
+  [查看本輪測試結果](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543)
+- 最新戰鬥截圖 artifact #17369468160：  
+  [下載兩張實際遊戲 PNG（原圖＋2 倍預覽）](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543/artifacts/17369468160)
+- 原始畫面：**640×360**；2 倍 nearest-neighbor 預覽：**1280×720**。
+- 原始 PNG SHA-256：`61c4a75f5be6a6220548517ca6d42b2fd3d3ef536e376245b7fda0848fa45160`
+- 2× PNG SHA-256：`ed5874fc007d159ddc035b827ea22c6afcb41b32e184e1d46038af7ac876d96e`
+- Artifact ZIP SHA-256：`ce98016c4ce06b09ac0bb7d097ee54e9932b449cbc2d4cf83442de647b9b7f61`
+- 本輪 source commit：`4192e0d1398c4ab3408b1d34984f0f682f7779af`。
+
+## 現在畫面有哪些東西
+等角菱形地板、斜角建築切面、霓虹場地邊界、積水反光、雨絲、像素人物、立體堆疊敵人、角色腳底深度排序、敵人血量與破防條，以及紅色攻擊預告區。HUD 已移到左上、右上和底部，主要戰場保持清楚。
+
+## 目前能測試的戰鬥
+WASD／方向鍵移動、Space/J 三段連擊、Q/K 閃避、1 霓虹範圍斬、2 電磁脈衝、F 神經超頻、R 重置遭遇戰。敵人會接近、蓄力預告、攻擊和恢復；超頻會累積失控，臨界時觸發神機錯亂與反噬。
+
+## 目前還不是完整遊戲
+這是**純 2D 程式繪製的偽 3D 戰鬥原型**，不是 3D，也不是完成的正式戰鬥系統。正式方向動畫、更多武器與晶片、Boss 多階段、處決、掉落、數值平衡、手把支援及完整關卡仍待開發。畫面已能實際執行，但使用者最終美術驗收尚未完成。
+
+新戰鬥原型仍獨立放在 `games/neon_eden_steam/prototypes/2d_pseudo3d_combat/`；正式主場景 Rainport 沒有被取代。
+
+完整設計：[NEON_EDEN_COMBAT_DESIGN.md](docs/NEON_EDEN_COMBAT_DESIGN.md)  
+新 GPT 入口：[GPT_START_HERE.md](docs/GPT_START_HERE.md)  
+下一聊天完整提示詞：[NEXT_CHAT_PROMPT.md](docs/NEXT_CHAT_PROMPT.md)
+
+---
+
+# H42.3｜GPT 接手時的最新狀態（2026-12-20）
+
+## 已確認的最新結果
+- 最新 CI #69 / run `50634746543`：**success**。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543
+- 最新戰鬥 artifact #`17369468160`：`NEON-EDEN-2D-Pseudo3D-Combat-Lab`。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543/artifacts/17369468160
+- PNG 原圖 640×360；2×預覽 1280×720。
+- 原圖 SHA-256：`61c4a75f5be6a6220548517ca6d42b2fd3d3ef536e376245b7fda0848fa45160`
+- 2× SHA-256：`ed5874fc007d159ddc035b827ea22c6afcb41b32e184e1d46038af7ac876d96e`
+- Artifact ZIP digest：`ce98016c4ce06b09ac0bb7d097ee54e9932b449cbc2d4cf83442de647b9b7f61`
+- 本輪 source commit：`4192e0d1398c4ab3408b1d34984f0f682f7779af`。
+- 包含 R 重置站位對齊的更新也已由 CI #69 一併驗證。
+
+## 下一位 GPT 的第一步
+1. 先讀 `docs/NEXT_CHAT_PROMPT.md`、`docs/NEON_EDEN_COMBAT_DESIGN.md`，再查分支最新 HEAD 和 GitHub Actions。
+2. 以 #69 artifact 為目前視覺基準，不要回退到 HUD 遮擋戰場的上一版。
+3. 繼續改進像素角色輪廓、八方向專屬動畫、武器揮動、受擊、閃避殘影、敵人動作與場景道具。
+4. 接著模組化 PlayerCombat／EnemyAI／Weapon／Skill／BossPattern，加入 Boss 階段、晶片和武器流派。
+5. 任何正式主場景整合都要保留 Rainport 劇情、存檔、經濟和本機系統；先在獨立原型測試，不可直接替換主場景。
+6. 每次結束更新 README 和 GPT handover，標示真實測試狀態；使用者驗收前不可宣稱已達商業美術完成。
+
+## 硬性方向
+仍然是純 2D 偽 3D，禁止真正 3D。使用者要求程式碼直接生成場景與角色，不使用 ImageGen。完整設計依據見 `docs/NEON_EDEN_COMBAT_DESIGN.md`。
+ 
+---
+
 # H42.2｜純 2D 偽 3D 戰鬥畫面已成功執行（2026-12-20）
 
 **這次終於產生 Godot 真正執行的戰鬥畫面，不是生圖，也不是真正 3D。**
