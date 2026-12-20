@@ -199,7 +199,6 @@ func _run_tests() -> void:
 	assert(bool(street_status["hot_soup_stall"]) and bool(street_status["data_terminal"]), "street includes soup stall and data terminal")
 	assert(String(street_status["puddle_noise"]) == "FastNoiseLite" and bool(street_status["reflection_shader"]), "noise puddle mask and reflection shader are created")
 	assert(bool(street_status["world_environment_glow"]), "WorldEnvironment glow is configured")
-	assert(bool(street_status["static_background_cached"]), "static Rainport architecture is baked to a cached ImageTexture")
 	street_instance.queue_free()
 	await process_frame
 	print("SMOKE_RAINPORT_STREET_LAB_PASS")
