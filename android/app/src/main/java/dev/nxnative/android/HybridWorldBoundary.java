@@ -52,9 +52,10 @@ public final class HybridWorldBoundary {
      * Only non-economic display/profile data may be copied to an account.
      */
     public static boolean maySyncFromLocal(DataType type) {
-        return type == DataType.NON_TRADEABLE_TITLE
-                || type == DataType.COSMETIC_PREFERENCE
-                || type == DataType.LOCAL_STORY_DISCOVERY;
+        // The only local-to-account sync accepted is a cosmetic preference.
+        // Titles, discoveries, currency, inventory, gear and rewards must be
+        // earned by the canonical account/world service, never by local saves.
+        return type == DataType.COSMETIC_PREFERENCE;
     }
 
     public static boolean mayMintWorldAssetFromLocal(DataType type) {
