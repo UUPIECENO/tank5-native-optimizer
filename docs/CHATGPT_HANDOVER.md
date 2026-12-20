@@ -1695,3 +1695,49 @@ H25 完成世界、遊戲規則、收入方案與交接文件更新；沒有新�
 6. 仍未建立 ICP Canister 或全球伺服器，下一步要先建立資料模型與 local replica tests。
 
 **H28 結論：全球冒險越深入，本地生活越豐富；但本地資產永遠不能反向鑄造全球價值。**
+
+
+---
+
+# H29 交接 — 本地生活台、24 小時派工與加密存檔接入
+
+## 本階段真實新增
+- 新增 `LocalDispatchLedger.java`，保存一個帳號級本地派工週期、工作類型、本地 CRED、素材數量和 revision。
+- 更新 `LocalIdleEconomy.State.restore`，支援從加密 payload 還原活動週期。
+- 更新 `NeonEdenCanvas.java`：HUD 派工入口、觸控／手把 Start／Menu、三張工作卡、倒數進度條、Local CRED／素材餘額、領取與續派工。
+- 更新 `AndroidLocalSaveVault.java`：新增 slot API，各本機用途獨立檔案；仍使用 Android Keystore AES-GCM、AtomicFile 和 noBackupFilesDir。
+- Canvas 原有 SharedPreferences 劇情存檔遷移為 `story_world` 加密 slot；派工帳本為 `daily_dispatch`。只有 encrypted write 成功後才清除舊明文 SharedPreferences。
+- 更新 `HybridEconomyRulesJvmTest.java` 測試一輪開始、滿 24 小時領取、材料和 CRED、序列化還原、時間倒退和損壞 payload。
+- 更新 Full Native workflow 將 LocalDispatchLedger 加入 JVM tests。
+
+## H29 功能規則
+- 三種 Starter 工作：拆解回收（4 廢料）、屋頂共生菜園（4 共生草藥）、街區補給跑腿（2 補給印記）。
+- 初階 20 Local CRED／24h；第一次點擊開始不發獎，24 小時後再次點擊只領一輪並開下一輪；缺席多日不補發。
+- Global → Local progression model 尚未接入權威線上 profile，面板目前明示 Starter only；勿將全球收益階梯宣稱已經生效。
+- 本地所得不可交易、兌 ICP、轉 World CRED、上鏈或創造全球資產。
+
+## 安全限制
+- Android Keystore AES-GCM + AtomicFile 提高本地檔案防竄改能力，不可宣稱防住 Root／Hook／記憶體修改／App patch／回放／前推時間。
+- 派工使用本機 wall clock，偵測已記錄的時間倒退；離線無可信全球時間，這個計時只適用純本地不可交易資源。
+- 目前沒有新的 APK、H29 CI 成功、Emulator PNG、TANK5 真機驗收或 ICP Canister。
+- H28 quick validation run #317 的 commit 是 `381cd9df`，不能當 H29 測試證據。
+
+## 本階段檔案
+- `android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java`（新）
+- `android/app/src/main/java/dev/nxnative/android/LocalIdleEconomy.java`
+- `android/app/src/main/java/dev/nxnative/android/AndroidLocalSaveVault.java`
+- `android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java`
+- `android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java`
+- `.github/workflows/tank5-native-apk.yml`
+- `docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md`
+- `assets/neon-eden-local-dispatch-panel.svg`
+
+## 下一階段
+1. 查 H29 quick validation 和 Full Native APK workflow 的新 run。
+2. 修正 CI 失敗，下載核驗 H29 APK；不以 quick fake pack UI build 代替 Full Native APK。
+3. 加 Emulator instrumentation + PNG artifact。
+4. 建權威 Global profile API／Canister，驗證後才提供職業、等級、Boss 和裝備精通到本地派工。
+5. 繼續完成 G1-b 真正可玩的主支線，保留原有 TANK5 Native 功能。
+
+### 可直接貼到新聊天的接手提示詞
+接手 NEON EDEN：AFTERLIGHT／TANK5 Android 專案。請先讀 `docs/NEXT_CHAT_PROMPT.md`、本文件最後的 H29 區塊、`docs/NEON_EDEN_PROGRESS.md` 及 `docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md`。唯一工作分支 `tank5/9400e-g720mc12-foundation`。先核對分支 HEAD 和 H29 Actions。H29 新增本地派工 UI、LocalDispatchLedger、AndroidLocalSaveVault slot、story_world encrypted save migration，Global profile API 尚未接入，Starter-only，CI／APK／截圖狀態需以新 run 查核。不可聲稱已真機測試，不可把本地 CRED 或本地修改同步成任何鏈上資產。只開發 Android，不破壞 Switch Native 原有功能，使用繁體中文、直接透過 GitHub 修改，不要求使用者手動改碼。

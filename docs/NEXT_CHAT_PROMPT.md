@@ -1,4 +1,4 @@
-# 新聊天唯一接手提示詞 — H21（2026-12-20，台灣時間）
+# 新聊天唯一接手提示詞 — H29（2026-12-20，台灣時間）
 
 > **本文件是目前唯一權威接手入口。請先完整讀完，再開始任何修改。** 舊版 handover、progress 或 master prompt 若與本文件衝突，以本文件為準；程式碼、Actions 和實際裝置證據若與文件不同，必須先核實程式及 CI，再修正文檔。不要讓使用者重述已經決定的事情。
 
@@ -357,3 +357,44 @@ H25 只新增世界規則、ICP 營收架構和交接文件；沒有新增 Andro
 
 ## 尚未完成
 Global profile API／簽章驗證、派工 UI、派工素材展示、LocalSaveVault 與現有 RPG save 整合、ICP Canister、全球伺服器均未完成。不能把 Java domain model 稱為已接上遊戲。
+
+
+---
+
+# H29 接手覆蓋 — 本地生活台已接入 Android 原型
+
+> 這段覆蓋 H28 的「派工 UI 與現有 RPG save 尚未完成」狀態。新聊天務必先檢查 branch HEAD 和 H29 CI，不要把舊 run #317 當作 H29 成功。
+
+## H29 最新原始碼
+- 新增 `android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java`：獨立本地派工帳本。
+- 更新 `LocalIdleEconomy.java`：可從加密資料還原派工週期。
+- 更新 `NeonEdenCanvas.java`：HUD 右上「24H 派工」入口；觸控與手把 Start／Menu 開面板；工作選擇、倒數、素材與 Local CRED 展示、到期領取。
+- 更新 `AndroidLocalSaveVault.java`：新增 slot 儲存，story_world 與 daily_dispatch 不互相覆蓋。
+- Canvas 的舊 SharedPreferences 劇情存檔已改為加密 story_world slot；只有成功加密寫入後才清除舊明文資料。
+- Full Native workflow 新增 LocalDispatchLedger JVM 測試編譯與執行。
+
+## H29 派工產品規則
+- 全帳號單一派工槽，首點開始 24 小時；到期再點領取一輪並啟動下一輪；缺席多日只領一輪。
+- Starter 工作只有三種：拆解回收、屋頂共生菜園、街區補給跑腿。
+- 初階每輪 20 Local CRED；素材分別 4 廢料／4 共生草藥／2 補給印記。
+- 本地 Local CRED／素材僅留本地，不能兌 ICP、轉 World CRED、上鏈、鑄造世界資產或改變全球角色。
+- Global → Local 仍待權威 global profile API／Canister；目前 UI 明示只開放 Starter 工作，不可信任本機填寫的全球 level／profession。
+
+## H29 安全與誠實邊界
+- AES-GCM、Android Keystore、AtomicFile、noBackupFilesDir 是一般本地檔案保護，不是不可破解保證；Root、Hook、改程式、記憶體或 wall-clock forward manipulation 都可能影響純本地結果。
+- 24 小時 timer 使用裝置 wall clock 並偵測時間倒退；離線裝置無可信全球時間，因此不能把時間 anti-cheat 說成完美。將來任何可交易價值必須依賴服務端時間及權威帳本。
+- H28 quick validation run #317 是 commit 381cd9d 的舊結果，不是 H29 新碼驗證。先查 H29 新 commit 對應的兩個 workflow run。
+- 尚無 H29 APK 成功證據、Android PNG、Emulator screenshots 或 TANK5 真機驗收。
+
+## H29 文件
+- [本地派工實作說明](NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md)
+- [雙世界架構](NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md)
+- [本地存檔安全](NEON_EDEN_LOCAL_SAVE_SECURITY.md)
+- [H29 工作紀錄](WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)
+
+## 新聊天下一步
+1. 核對目前工作分支 HEAD、H29 Actions 的 JVM 測試與 Full Native APK 結果；失敗先修，不跳下一階段。
+2. 完成 Android Emulator 安裝／啟動／UI 截圖 artifact，逐張標 Emulator，不能冒充 TANK5 真機。
+3. 建立權威 Global profile snapshot API／Canister query 和驗證；線上資料無效或離線時退回 Starter。
+4. 將 Global 職業、等級、Boss 勝利和裝備精通接入本地派工解鎖，所有 bonus 受 H28 hard cap 限制。
+5. 然後再做職業生活活動、工坊圖樣和本地素材用途；不能先加入本地到全球的經濟橋。

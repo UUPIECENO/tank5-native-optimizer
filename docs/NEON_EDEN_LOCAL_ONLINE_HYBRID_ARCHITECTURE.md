@@ -148,3 +148,18 @@
 6. 建立全球 Canister asset ledger 和 World CRED；禁止任何 Local-to-World 經濟轉換。
 
 **總結：全球冒險越深入，本地生活越豐富；但全球經濟不會被離線修改或掛機產出污染。**
+
+
+---
+
+## H29 已接入 Android 本地派工 UI 與存檔
+
+H28 規則模型已在 H29 接到雨港 Canvas：
+- `LocalDispatchLedger` 保存一個 local dispatch slot；三種 Starter job、Local CRED、普通素材、cycle start、last observed wall clock 和 revision 都在 payload 中。
+- `NeonEdenCanvas` HUD 出現 24H 派工入口與工作面板；只有 Starter jobs 開放，全球等級和職業尚未從權威 API 注入。
+- `AndroidLocalSaveVault` slot：`story_world` 保存本機劇情；`daily_dispatch` 保存派工；每個 slot 由同一 Keystore AES-GCM key 保護，AtomicFile 寫入 noBackupFilesDir。
+- 舊 plaintext SharedPreferences 僅在 story_world encrypted write 成功後清除；如加密資料不存在才讀取 legacy save 遷移；驗證失敗不回退明文。
+
+**反本地修改的真實邊界：** AES-GCM 可偵測一般檔案位元修改，但不能抵抗 Root／Frida／App patch／記憶體 hook／舊存檔回放，也不能證明離線 wall clock 前推了真實 24 小時。因此任何可交易或可兌換價值都必須由全球權威時間與 Canister 帳本產生；本地派工永遠是不可交易的 Local CRED 和普通素材，沒有 Local-to-World bridge。
+
+CI 證據待 H29 commit 的 Actions；H28 run #317 不是 H29 證據。

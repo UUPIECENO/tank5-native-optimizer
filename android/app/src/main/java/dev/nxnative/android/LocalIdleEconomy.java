@@ -62,6 +62,20 @@ public final class LocalIdleEconomy {
         public boolean isActive() { return active; }
         public long getCycleStartedAtMs() { return cycleStartedAtMs; }
         public JobType getActiveJob() { return activeJob; }
+
+        /** Restore only after decoding an authenticated local save envelope. */
+        public static State restore(boolean active, long cycleStartedAtMs, JobType activeJob) {
+            if (!active) {
+                if (cycleStartedAtMs != 0L || activeJob != null) {
+                    throw new IllegalArgumentException("inactive cycle must not contain job data");
+                }
+                return new State(false, 0L, null);
+            }
+            if (cycleStartedAtMs < 0L || activeJob == null) {
+                throw new IllegalArgumentException("active cycle requires a valid start and job");
+            }
+            return new State(true, cycleStartedAtMs, activeJob);
+        }
     }
 
     public static final class Result {

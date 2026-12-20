@@ -189,6 +189,43 @@ public final class HybridEconomyRulesJvmTest {
         expectSecurityFailure(wrongKeyEnvelope, otherGenerator.generateKey(),
                 "unknown Keystore key must fail decryption");
 
+        // The actual local dispatch ledger persists its cycle and balances as one
+        // authenticated payload; restore preserves the active 24-hour job.
+        LocalDispatchLedger dispatch = new LocalDispatchLedger();
+        long dispatchStart = 5_000L;
+        LocalDispatchLedger.TapOutcome dispatchStarted = dispatch.tap(
+                LocalIdleEconomy.JobType.SALVAGE_RUN, dispatchStart,
+                LocalProgressionBenefits.starter());
+        check(dispatchStarted.isStarted() && !dispatchStarted.isClaimed(),
+                "first in-game dispatch tap starts a single 24-hour job");
+        LocalDispatchLedger restoredDispatch = LocalDispatchLedger.decode(dispatch.encode());
+        check(restoredDispatch.isActive()
+                        && restoredDispatch.getActiveJob() == LocalIdleEconomy.JobType.SALVAGE_RUN,
+                "encrypted-save payload can restore the current local job");
+        check(restoredDispatch.remainingMs(dispatchStart + day - 1L) == 1L,
+                "restored dispatch countdown remains accurate");
+        LocalDispatchLedger.TapOutcome dispatchClaimed = restoredDispatch.tap(
+                LocalIdleEconomy.JobType.ROOFTOP_GARDEN, dispatchStart + day,
+                LocalProgressionBenefits.starter());
+        check(dispatchClaimed.isClaimed() && dispatchClaimed.getCredGranted() == 20,
+                "one completed local work cycle grants exactly one reward");
+        check(restoredDispatch.getLocalCred() == 20
+                        && restoredDispatch.getMaterial(LocalIdleEconomy.Resource.SCRAP) == 4,
+                "local CRED and materials are stored in the local ledger");
+        check(restoredDispatch.getActiveJob() == LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+                "claim starts the selected next job");
+        LocalDispatchLedger clockRollbackDispatch = LocalDispatchLedger.decode(restoredDispatch.encode());
+        LocalDispatchLedger.TapOutcome rollbackDispatch = clockRollbackDispatch.tap(
+                LocalIdleEconomy.JobType.SALVAGE_RUN, dispatchStart + day - 1L,
+                LocalProgressionBenefits.starter());
+        check(rollbackDispatch.isBlockedByClockRollback()
+                        && clockRollbackDispatch.getLocalCred() == 20,
+                "backwards local clock cannot grant another dispatch reward");
+        byte[] dispatchTampered = restoredDispatch.encode();
+        dispatchTampered[0] ^= 0x01;
+        expectIllegalArgument(() -> LocalDispatchLedger.decode(dispatchTampered),
+                "tampered dispatch ledger payload must be rejected");
+
         System.out.println("ok");
     }
 }

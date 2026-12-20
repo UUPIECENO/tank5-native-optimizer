@@ -13,18 +13,20 @@
 
 ---
 
-# 最新交接快照 H21｜2026-12-20
+# 最新交接快照 H29｜2026-12-20
 
-**新聊天請先讀：[唯一完整接手提示詞](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H21](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md) · [H21 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h21-handover-verification.md)**
+**新聊天請先讀：[唯一完整接手提示詞 H29](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H29](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板 H29](docs/NEON_EDEN_PROGRESS.md) · [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h21-handover-verification.md)**
 
 - **產品方向：**將成熟開放城市賽博龐克 RPG 的沉浸、任務自由和生活感重新創作成原創 2D 斜俯視／等角 2.5D Android 遊戲；以《Cyberpunk 2077》作高層次體驗標竿，不複製其受版權保護內容。
 - **實際程式：**G1-a 已有獨立 NeonEdenActivity／Canvas、雨港手動探索、霧雀／季衡／黎醫師、資料終端、補給商店、診所支線及本機存檔。畫面仍是幾何佔位美術，G1-b 完整章節未完成。
 - **最新 APK CI：**[Full Native run #30 成功](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)，source e4be15319f1fb57324ef553c017efd9380914de2，artifact 17355757397，APK 0.1.2 Debug，SHA-256 ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
-- **真實畫面：**仍沒有 Android 運行 screenshot PNG，也沒有 8849 TANK 5 真機截圖／驗收；SVG 只是資訊圖，不能代替遊戲畫面。
+- **H29 實作：**雨港 Canvas 已接入本地 24H 派工 UI，含三種 Starter 工作、倒數、到期領取、本地 CRED／素材餘額；派工帳本與雨港故事存檔使用 Android Keystore AES-GCM slot。
+- **存檔限制：**Root／Hook／程式修改與離線時間前推仍可能影響 Local-only 資料；本地 CRED 不可交易、兌 ICP 或上鏈。
+- **真實畫面：**仍沒有 H29 Android PNG 或 8849 TANK 5 真機截圖／驗收；SVG 是派工面板設計示意，不能代替實機畫面。
 - **經濟硬規則：**六城轉蛋、強化、保護材料只使用正常遊玩取得的 CRED，絕不直接或間接付費；裝備不修理、不耗耐久、不折舊、不死亡掉落。+9 以上強化可能爆裂單件，已登錄外觀保留，成功後出現薄型發光膜。
 - **收益方向：**現階段以 X 推廣後玩家自願直轉 ICP 到開發者自有錢包為優先；不經遊戲代收、不抽佣、不提供遊戲權益回饋。尚無已驗證收款地址或實際 ICP 收入。
 
-![H21 開發進度資訊圖（設計／進度圖，非遊戲實機截圖）](assets/neon-eden-progress-dashboard.svg)
+![H29 本地派工面板設計示意（非遊戲實機截圖）](assets/neon-eden-local-dispatch-panel.svg)
 
 
 
@@ -461,3 +463,14 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 全球職業、等級、Boss 勝利與裝備精通，會解鎖本地職業生活派工、研究活動、工坊圖樣及更高的本地每日收益。每日派工依全球等級從 20 提升至最多 28 Local CRED，但仍是每 24 小時點一次、每帳號一次結算。**本地貨幣、裝備、等級和 Boss 結果不能上鏈，也不能轉成 ICP 或全球資產。**
 
 H28 已新增 LocalProgressionBenefits Java domain model、更新 LocalIdleEconomy、更新 JVM tests 和 Full Native CI 編譯清單；全球 profile 簽章驗證、UI 接線和 Canister 仍未完成。
+
+
+## H29：本地生活台已接入雨港遊戲
+
+- [本地派工實作說明](docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md)
+- [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)
+- [下一聊天完整接手提示詞](docs/NEXT_CHAT_PROMPT.md)
+
+![派工面板設計示意，非 Android 實機截圖](assets/neon-eden-local-dispatch-panel.svg)
+
+首次點擊啟動 24 小時派工，到期回來點一次領取並啟動下一輪。缺席多日不累積；目前開放拆解回收、屋頂共生菜園、街區補給跑腿三種 Starter 工作。全球職業與等級同步尚未接入，現在不會把本機填入的全球資料當成真實進度。H29 CI、APK、Emulator PNG 與 TANK5 真機驗收待 Actions／裝置實測。

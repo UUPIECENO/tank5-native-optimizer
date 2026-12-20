@@ -21,25 +21,31 @@ import javax.crypto.SecretKey;
  */
 public final class AndroidLocalSaveVault {
     private static final String DIRECTORY = "neon_eden_local";
-    private static final String SAVE_NAME = "local_world_v1.dat";
+    private static final String DEFAULT_SLOT = "local_world_v1";
     private static final long MAX_SAVE_BYTES = 64L * 1024L * 1024L;
 
     private AndroidLocalSaveVault() {}
 
     public static void save(Context context, byte[] plaintext, long sequence)
             throws IOException, GeneralSecurityException {
+        save(context, DEFAULT_SLOT, plaintext, sequence);
+    }
+
+    /** Save one independent encrypted slot (slot names are restricted to prevent path traversal). */
+    public static void save(Context context, String slot, byte[] plaintext, long sequence)
+            throws IOException, GeneralSecurityException {
         if (context == null || plaintext == null) {
             throw new IllegalArgumentException("context and plaintext are required");
+        }
+        File file = getSlotFile(context, slot);
+        File directory = file.getParentFile();
+        if (!directory.exists() && !directory.mkdirs()) {
+            throw new IOException("Unable to create local save directory");
         }
         SecretKey key = AndroidLocalSaveKeyStore.getOrCreateKey();
         byte[] envelope = LocalSaveCrypto.encrypt(plaintext, key, sequence);
 
-        File directory = new File(context.getNoBackupFilesDir(), DIRECTORY);
-        if (!directory.exists() && !directory.mkdirs()) {
-            throw new IOException("Unable to create local save directory");
-        }
-
-        AtomicFile atomicFile = new AtomicFile(new File(directory, SAVE_NAME));
+        AtomicFile atomicFile = new AtomicFile(file);
         FileOutputStream output = null;
         try {
             output = atomicFile.startWrite();
@@ -52,10 +58,15 @@ public final class AndroidLocalSaveVault {
         }
     }
 
-    /** Returns null only when no save exists. Authentication errors are surfaced. */
+    /** Returns null only when the default save does not exist. Authentication errors are surfaced. */
     public static byte[] load(Context context) throws IOException, GeneralSecurityException {
+        return load(context, DEFAULT_SLOT);
+    }
+
+    /** Load one independent encrypted slot. */
+    public static byte[] load(Context context, String slot) throws IOException, GeneralSecurityException {
         if (context == null) throw new IllegalArgumentException("context is required");
-        File file = new File(new File(context.getNoBackupFilesDir(), DIRECTORY), SAVE_NAME);
+        File file = getSlotFile(context, slot);
         if (!file.exists()) return null;
         if (file.length() < 1L || file.length() > MAX_SAVE_BYTES) {
             throw new IOException("Local save size is outside the allowed range");
@@ -82,10 +93,22 @@ public final class AndroidLocalSaveVault {
 
     /** Local save deletion does not remove the Keystore key or online account. */
     public static boolean deleteSave(Context context) {
+        return deleteSave(context, DEFAULT_SLOT);
+    }
+
+    public static boolean deleteSave(Context context, String slot) {
         if (context == null) throw new IllegalArgumentException("context is required");
-        File file = new File(new File(context.getNoBackupFilesDir(), DIRECTORY), SAVE_NAME);
+        File file = getSlotFile(context, slot);
         AtomicFile atomicFile = new AtomicFile(file);
         if (!file.exists()) return true;
         return atomicFile.getBaseFile().delete();
+    }
+
+    private static File getSlotFile(Context context, String slot) {
+        if (slot == null || !slot.matches("[a-zA-Z0-9_-]{1,40}")) {
+            throw new IllegalArgumentException("save slot name is invalid");
+        }
+        File directory = new File(context.getNoBackupFilesDir(), DIRECTORY);
+        return new File(directory, slot + ".dat");
     }
 }

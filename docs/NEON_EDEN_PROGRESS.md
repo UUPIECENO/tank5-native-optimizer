@@ -1,4 +1,4 @@
-# TANK5 × NEON EDEN — 可驗證進度看板（H21）
+# TANK5 × NEON EDEN — 可驗證進度看板（H29）
 
 > 更新日期：2026-12-20。這是本次交接校對後的權威進度快照。若舊章節另有較早狀態，以本頁 H21 為準；每項都區分設計、原始碼、測試、CI、真機、線上部署與收入。
 
@@ -14,7 +14,7 @@
 | 手動移動、鏡頭、簡單建築阻擋 | 已寫入原始碼 | NeonEdenCanvas |
 | 三位 NPC、終端、主線線索 | 已寫入原始碼 | 霧雀、季衡、黎醫師、資料終端 |
 | 補給商店、診所支線 | 已寫入原始碼 | 限量庫存、CRED 扣款／獎勵 |
-| 本機 CRED／物資／位置／任務存檔 | 原型已寫入 | SharedPreferences |
+| 雨港劇情與本地派工存檔 | H29 已接 Android Keystore AES-GCM + AtomicFile slot | story_world／daily_dispatch |
 | 正式 2D 美術／sprite／動畫 | 尚未完成 | 現有 Canvas 為幾何佔位畫法 |
 | 完整主支線、多解法和城市後果 | 尚未完成 | 只有早期原型線索和一條短支線 |
 | 正式敵人 AI／Boss | 尚未完成 | 目前為簡易巡邏機械原型 |
@@ -194,3 +194,26 @@ ICP 收益新路線：不規避法律。早期優先以合規法幣支付銷售�
 - 新增 H28 架構文件與圖解。
 
 **實作界線：**目前是 Java domain model 和 JVM tests，尚未接入線上簽章 global profile API、派工 UI、既有 RPG save 或 Canister。Android Keystore／AES-GCM/AtomicFile 仍需 Full APK CI 驗證。
+
+
+---
+
+# H29 最新進度 — 本地 24 小時派工已接入雨港 Canvas（CI 待驗證）
+
+**H29 真正新增：**本地生活台已出現在 NeonEdenCanvas HUD，支援觸控入口、手把 Start／Menu、三種基礎工作、24 小時倒數、到期一次領取並自動開始下一輪、Local CRED 和本地素材餘額顯示。
+
+- 初階工作：拆解回收（每輪 4 廢料）、屋頂共生菜園（每輪 4 共生草藥）、街區補給跑腿（每輪 2 補給印記）。
+- 初始收益：20 Local CRED／24 小時；這是 Local World 本地貨幣，不可交易、兌 ICP 或轉 World CRED。
+- 缺席多日最多只領一輪；沒有背景常駐掛機，也不要求 App 保持開啟。
+- 新增 LocalDispatchLedger.java，儲存派工時間、工作、Local CRED、材料與 revision；新增 AndroidLocalSaveVault slot，將派工帳本保存到 daily_dispatch。
+- NeonEdenCanvas 原有雨港劇情存檔從 SharedPreferences 遷移到 story_world 加密 slot；只在加密寫入成功後才清除舊明文偏好資料。
+- Android Keystore AES-GCM + AtomicFile + noBackupFilesDir 只能提高一般本地修改門檻，不保證抵抗 Root、Hook、程式修改或本地時間前推。
+
+## H29 尚未完成
+
+- 全球 Principal／Internet Identity／Canister 尚未建立，Global profile API 未接入；因此 H29 UI 現在只開放 Starter 三種工作，不能說全球等級已經提高當前收益。
+- 新 H29 Java 測試與完整 APK CI 尚待新提交的 GitHub Actions 結果。
+- 沒有 H29 Android Emulator 執行截圖，也沒有 TANK5 真機截圖或測試。
+- Canvas 正式美術、完整 G1-b 章節、六城／中央城完整地圖、Boss AI、多人伺服器仍未完成。
+
+[H29 本地派工實作說明](NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md) · [H29 工作紀錄](WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md) · [派工面板設計示意（非實機截圖）](../assets/neon-eden-local-dispatch-panel.svg)

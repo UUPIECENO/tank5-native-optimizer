@@ -120,3 +120,14 @@
 - Local／World 雙帳本明確分隔。
 
 新增 assets/neon-eden-global-local-progression.svg 是架構圖，不是 Android 遊戲實機畫面；目前沒有上述新功能的 Emulator 或 TANK5 截圖。
+
+
+---
+
+## H29：本地 24 小時派工 UI source 狀態
+
+- 已加入 NeonEdenCanvas HUD 右上「24H 派工」入口。
+- 已寫入派工面板 source：倒數、進度條、三種基礎工作卡、Local CRED 與本地素材餘額、開始／領取按鈕、touch 操作。
+- 可由實體控制器 Start／Menu 開啟，方向鍵上下選擇、A／Enter 確認、B／Esc 關閉。
+- `assets/neon-eden-local-dispatch-panel.svg` 是設計示意，不是遊戲執行截圖。
+- **仍沒有 H29 Android Emulator PNG、影片或 8849 TANK 5 真機截圖。** 只有新 Actions 成功且真的執行 Emulator 截圖後，才能新增 PNG 證據。

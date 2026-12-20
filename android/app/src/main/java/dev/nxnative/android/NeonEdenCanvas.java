@@ -12,6 +12,11 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.util.Locale;
 
 /**
@@ -26,10 +31,12 @@ public final class NeonEdenCanvas extends View {
     private static final float WORLD_H = 1800f;
     private static final float WALK_SPEED = 285f;
     private static final float PLAYER_RADIUS = 26f;
-    private static final int SAVE_VERSION = 2;
+    private static final int SAVE_VERSION = 3;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final SharedPreferences save;
+    private final SharedPreferences legacySave;
+    private long gameSaveSequence;
+    private boolean gameSaveLocked;
     private final float density;
 
     private float playerX = 260f;
@@ -56,7 +63,12 @@ public final class NeonEdenCanvas extends View {
     private int shopAmmoStock = 6;
     private int shopTicketStock = 2;
     private boolean shopOpen;
+    private boolean dispatchOpen;
     private int shopSelection;
+    private int dispatchSelection;
+    private LocalDispatchLedger dispatchLedger;
+    private boolean dispatchLocked;
+    private String dispatchLockMessage = "";
     private long lastAttackAt;
     private boolean running;
     private boolean joystickActive;
@@ -72,11 +84,12 @@ public final class NeonEdenCanvas extends View {
     public NeonEdenCanvas(Context context) {
         super(context);
         density = getResources().getDisplayMetrics().density;
-        save = context.getSharedPreferences("neon_eden_local_demo", Context.MODE_PRIVATE);
+        legacySave = context.getSharedPreferences("neon_eden_local_demo", Context.MODE_PRIVATE);
         setFocusable(true);
         setFocusableInTouchMode(true);
         setLayerType(View.LAYER_TYPE_HARDWARE, null);
         loadProgress();
+        loadLocalDispatch();
     }
 
     public void resumeGame() {
@@ -96,45 +109,122 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void loadProgress() {
-        int version = save.getInt("version", 0);
-        if (version < 1) return;
-        // Migrate the original movement/quest prototype without wiping its progress.
-        playerX = save.getFloat("x", playerX);
-        playerY = save.getFloat("y", playerY);
-        questStage = Math.max(0, Math.min(2, save.getInt("quest", 0)));
-        droneHealth = Math.max(0f, save.getFloat("drone", 100f));
-        if (version >= 2) {
-            playerHealth = clamp(save.getFloat("playerHealth", playerHealth), 1f, 100f);
-            sideQuestStage = Math.max(0, Math.min(2, save.getInt("sideQuest", 0)));
-            mainRewardClaimed = save.getBoolean("mainRewardClaimed", false);
-            credits = Math.max(0, save.getInt("credits", credits));
-            medkits = Math.max(0, save.getInt("medkits", medkits));
-            ammo = Math.max(0, save.getInt("ammo", ammo));
-            transitTickets = Math.max(0, save.getInt("tickets", transitTickets));
-            shopMedkitStock = Math.max(0, save.getInt("shopMedkitStock", shopMedkitStock));
-            shopAmmoStock = Math.max(0, save.getInt("shopAmmoStock", shopAmmoStock));
-            shopTicketStock = Math.max(0, save.getInt("shopTicketStock", shopTicketStock));
+        try {
+            byte[] encrypted = AndroidLocalSaveVault.load(getContext(), "story_world");
+            if (encrypted != null) {
+                decodeEncryptedProgress(encrypted);
+                return;
+            }
+        } catch (Exception failure) {
+            // Never fall back to editable SharedPreferences after an encrypted-save failure.
+            gameSaveLocked = true;
+            toast = "本地存檔驗證失敗，遊戲進度保存已鎖定。";
+            toastUntil = SystemClock.uptimeMillis() + 6000L;
+            return;
         }
+
+        int legacyVersion = legacySave.getInt("version", 0);
+        if (legacyVersion < 1) return;
+        playerX = legacySave.getFloat("x", playerX);
+        playerY = legacySave.getFloat("y", playerY);
+        questStage = Math.max(0, Math.min(2, legacySave.getInt("quest", 0)));
+        droneHealth = clamp(legacySave.getFloat("drone", 100f), 0f, 100f);
+        if (legacyVersion >= 2) {
+            playerHealth = clamp(legacySave.getFloat("playerHealth", playerHealth), 1f, 100f);
+            sideQuestStage = Math.max(0, Math.min(2, legacySave.getInt("sideQuest", 0)));
+            mainRewardClaimed = legacySave.getBoolean("mainRewardClaimed", false);
+            credits = Math.max(0, legacySave.getInt("credits", credits));
+            medkits = Math.max(0, legacySave.getInt("medkits", medkits));
+            ammo = Math.max(0, legacySave.getInt("ammo", ammo));
+            transitTickets = Math.max(0, legacySave.getInt("tickets", transitTickets));
+            shopMedkitStock = Math.max(0, legacySave.getInt("shopMedkitStock", shopMedkitStock));
+            shopAmmoStock = Math.max(0, legacySave.getInt("shopAmmoStock", shopAmmoStock));
+            shopTicketStock = Math.max(0, legacySave.getInt("shopTicketStock", shopTicketStock));
+        }
+        // Migrate the old plaintext prototype save only after the encrypted write succeeds.
+        saveProgress();
+        if (!gameSaveLocked) legacySave.edit().clear().commit();
+    }
+
+    private void decodeEncryptedProgress(byte[] encoded) throws IOException {
+        DataInputStream in = new DataInputStream(new ByteArrayInputStream(encoded));
+        int version = in.readInt();
+        if (version != SAVE_VERSION) throw new IOException("Unsupported local game save version");
+        long sequence = in.readLong();
+        float nextX = in.readFloat();
+        float nextY = in.readFloat();
+        int nextQuest = in.readInt();
+        float nextDrone = in.readFloat();
+        float nextHealth = in.readFloat();
+        int nextSideQuest = in.readInt();
+        boolean nextRewardClaimed = in.readBoolean();
+        int nextCredits = in.readInt();
+        int nextMedkits = in.readInt();
+        int nextAmmo = in.readInt();
+        int nextTickets = in.readInt();
+        int nextMedkitStock = in.readInt();
+        int nextAmmoStock = in.readInt();
+        int nextTicketStock = in.readInt();
+        if (in.available() != 0 || sequence < 1L
+                || !Float.isFinite(nextX) || !Float.isFinite(nextY)
+                || !Float.isFinite(nextDrone) || !Float.isFinite(nextHealth)
+                || nextX < 0f || nextX > WORLD_W || nextY < 0f || nextY > WORLD_H
+                || nextQuest < 0 || nextQuest > 2
+                || nextSideQuest < 0 || nextSideQuest > 2
+                || nextDrone < 0f || nextDrone > 100f
+                || nextHealth < 1f || nextHealth > 100f
+                || nextCredits < 0 || nextMedkits < 0 || nextAmmo < 0 || nextTickets < 0
+                || nextMedkitStock < 0 || nextAmmoStock < 0 || nextTicketStock < 0) {
+            throw new IOException("Local game save contains invalid values");
+        }
+        gameSaveSequence = sequence;
+        playerX = nextX;
+        playerY = nextY;
+        questStage = nextQuest;
+        droneHealth = nextDrone;
+        playerHealth = nextHealth;
+        sideQuestStage = nextSideQuest;
+        mainRewardClaimed = nextRewardClaimed;
+        credits = nextCredits;
+        medkits = nextMedkits;
+        ammo = nextAmmo;
+        transitTickets = nextTickets;
+        shopMedkitStock = nextMedkitStock;
+        shopAmmoStock = nextAmmoStock;
+        shopTicketStock = nextTicketStock;
     }
 
     private void saveProgress() {
-        save.edit()
-                .putInt("version", SAVE_VERSION)
-                .putFloat("x", playerX)
-                .putFloat("y", playerY)
-                .putInt("quest", questStage)
-                .putFloat("drone", droneHealth)
-                .putFloat("playerHealth", playerHealth)
-                .putInt("sideQuest", sideQuestStage)
-                .putBoolean("mainRewardClaimed", mainRewardClaimed)
-                .putInt("credits", credits)
-                .putInt("medkits", medkits)
-                .putInt("ammo", ammo)
-                .putInt("tickets", transitTickets)
-                .putInt("shopMedkitStock", shopMedkitStock)
-                .putInt("shopAmmoStock", shopAmmoStock)
-                .putInt("shopTicketStock", shopTicketStock)
-                .apply();
+        if (gameSaveLocked) return;
+        long nextSequence = gameSaveSequence + 1L;
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            DataOutputStream out = new DataOutputStream(bytes);
+            out.writeInt(SAVE_VERSION);
+            out.writeLong(nextSequence);
+            out.writeFloat(playerX);
+            out.writeFloat(playerY);
+            out.writeInt(questStage);
+            out.writeFloat(droneHealth);
+            out.writeFloat(playerHealth);
+            out.writeInt(sideQuestStage);
+            out.writeBoolean(mainRewardClaimed);
+            out.writeInt(credits);
+            out.writeInt(medkits);
+            out.writeInt(ammo);
+            out.writeInt(transitTickets);
+            out.writeInt(shopMedkitStock);
+            out.writeInt(shopAmmoStock);
+            out.writeInt(shopTicketStock);
+            out.flush();
+            AndroidLocalSaveVault.save(
+                    getContext(), "story_world", bytes.toByteArray(), nextSequence);
+            gameSaveSequence = nextSequence;
+        } catch (Exception failure) {
+            gameSaveLocked = true;
+            toast = "加密存檔寫入失敗；為避免覆蓋資料，保存功能已鎖定。";
+            toastUntil = SystemClock.uptimeMillis() + 6000L;
+        }
     }
 
     @Override protected void onDraw(Canvas canvas) {
@@ -428,15 +518,18 @@ public final class NeonEdenCanvas extends View {
         p.setColor(0xffc5d5df);
         c.drawText("手動移動 / 靠近後互動", Math.max(190, w * 0.34f), h - 30, p);
 
+        drawDispatchEntry(c);
         if (shopOpen) drawShop(c);
+        if (dispatchOpen) drawDispatchPanel(c);
 
-        if (!shopOpen && dialogueUntil > SystemClock.uptimeMillis() && !dialogue.isEmpty()) {
+        if (!shopOpen && !dispatchOpen
+                && dialogueUntil > SystemClock.uptimeMillis() && !dialogue.isEmpty()) {
             p.setColor(0xf0101d30);
             c.drawRoundRect(18, h - 202, w - 18, h - 133, 12, 12, p);
             p.setTextSize(13);
             p.setColor(0xfff0f6fb);
             drawWrapped(c, dialogue, 33, h - 175, w - 66, 18);
-        } else if (toastUntil > SystemClock.uptimeMillis()) {
+        } else if (!dispatchOpen && toastUntil > SystemClock.uptimeMillis()) {
             p.setColor(0xdd0c1c2c);
             c.drawRoundRect(18, h - 154, w - 18, h - 117, 9, 9, p);
             p.setTextSize(12);
@@ -658,6 +751,21 @@ public final class NeonEdenCanvas extends View {
     public boolean handleGameKey(KeyEvent e) {
         int code = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
+        if (dispatchOpen) {
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
+                dispatchOpen = false; invalidate(); return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
+                dispatchSelection = Math.max(0, dispatchSelection - 1); invalidate(); return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
+                dispatchSelection = Math.min(2, dispatchSelection + 1); invalidate(); return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) {
+                performLocalDispatchTap(); return true;
+            }
+            return true;
+        }
         if (shopOpen) {
             if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
                 shopOpen = false; invalidate(); return true;
@@ -677,6 +785,9 @@ public final class NeonEdenCanvas extends View {
         if (code == KeyEvent.KEYCODE_DPAD_RIGHT || code == KeyEvent.KEYCODE_D) { stickX = down ? 1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W) { stickY = down ? -1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S) { stickY = down ? 1f : 0f; return true; }
+        if (down && (code == KeyEvent.KEYCODE_BUTTON_START || code == KeyEvent.KEYCODE_MENU)) {
+            openLocalDispatch(); return true;
+        }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) { interact(); return true; }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_SPACE)) { attack(); return true; }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_Y || code == KeyEvent.KEYCODE_BUTTON_X)) { useMedkit(); return true; }
@@ -699,6 +810,16 @@ public final class NeonEdenCanvas extends View {
         float x = e.getX() / density;
         float y = e.getY() / density;
         int action = e.getActionMasked();
+
+        if (dispatchOpen) {
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                int index = e.getActionIndex();
+                x = e.getX(index) / density;
+                y = e.getY(index) / density;
+                handleDispatchTouch(x, y);
+            }
+            return true;
+        }
 
         if (shopOpen) {
             if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
@@ -727,6 +848,11 @@ public final class NeonEdenCanvas extends View {
             int id = e.getPointerId(index);
             x = e.getX(index) / density;
             y = e.getY(index) / density;
+            if (x >= screenW - 150f && x <= screenW - 18f
+                    && y >= 108f && y <= 150f) {
+                openLocalDispatch();
+                return true;
+            }
             if (x < screenW * 0.46f && y > screenH * 0.53f && joystickPointer == -1) {
                 joystickActive = true;
                 joystickPointer = id;
@@ -763,6 +889,305 @@ public final class NeonEdenCanvas extends View {
             return true;
         }
         return true;
+    }
+
+
+    private void loadLocalDispatch() {
+        try {
+            byte[] saved = AndroidLocalSaveVault.load(getContext(), "daily_dispatch");
+            dispatchLedger = saved == null ? new LocalDispatchLedger() : LocalDispatchLedger.decode(saved);
+        } catch (Exception failure) {
+            // Fail closed: never replace an unreadable encrypted ledger with a fresh balance.
+            dispatchLedger = new LocalDispatchLedger();
+            dispatchLocked = true;
+            dispatchLockMessage = "派工資料驗證失敗，收益已鎖定；不會重置或補發。";
+        }
+    }
+
+    private void persistLocalDispatch(byte[] rollbackSnapshot) {
+        try {
+            AndroidLocalSaveVault.save(
+                    getContext(), "daily_dispatch", dispatchLedger.encode(), dispatchLedger.getRevision());
+        } catch (Exception failure) {
+            dispatchLedger = LocalDispatchLedger.decode(rollbackSnapshot);
+            dispatchLocked = true;
+            dispatchLockMessage = "安全存檔失敗，派工已暫停，沒有發放本輪收益。";
+        }
+    }
+
+    private void openLocalDispatch() {
+        if (shopOpen) shopOpen = false;
+        dispatchOpen = true;
+        dispatchSelection = 0;
+        invalidate();
+    }
+
+    private void performLocalDispatchTap() {
+        if (dispatchLocked) {
+            showToast(dispatchLockMessage.isEmpty() ? "派工資料無法驗證，暫停收益。" : dispatchLockMessage);
+            invalidate();
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (dispatchLedger.isActive() && now < dispatchLedger.getLastObservedEpochMs()) {
+            showToast("偵測到系統時間倒退，派工暫停；請恢復正確時間。");
+            invalidate();
+            return;
+        }
+        if (dispatchLedger.isActive() && dispatchLedger.remainingMs(now) > 0L) {
+            showToast("派工尚未完成，倒數結束後再回來領取。");
+            invalidate();
+            return;
+        }
+
+        byte[] before = dispatchLedger.encode();
+        LocalIdleEconomy.JobType selected = basicDispatchJobs()[dispatchSelection];
+        LocalDispatchLedger.TapOutcome outcome = dispatchLedger.tap(
+                selected, now, LocalProgressionBenefits.starter());
+        if (outcome.isBlockedByClockRollback()) {
+            showToast("偵測到系統時間倒退，沒有發放收益。");
+            invalidate();
+            return;
+        }
+        persistLocalDispatch(before);
+        if (dispatchLocked) {
+            showToast(dispatchLockMessage);
+        } else if (outcome.isClaimed()) {
+            showToast("領取 +" + outcome.getCredGranted() + " Local CRED · "
+                    + resourceDisplayName(outcome.getResourceGranted()) + " +" + outcome.getResourceAmount()
+                    + " · 已開始下一輪 24 小時派工");
+        } else if (outcome.isStarted()) {
+            showToast("派工已開始 · 24 小時後回來點一次領取");
+        }
+        invalidate();
+    }
+
+    private void handleDispatchTouch(float x, float y) {
+        float left = dispatchPanelLeft();
+        float top = dispatchPanelTop();
+        float width = dispatchPanelWidth();
+        float height = dispatchPanelHeight();
+        if (x >= left + width - 54f && x <= left + width - 12f
+                && y >= top + 8f && y <= top + 48f) {
+            dispatchOpen = false;
+            invalidate();
+            return;
+        }
+        for (int i = 0; i < 3; i++) {
+            float rowTop = top + 160f + i * 41f;
+            if (x >= left + 14f && x <= left + width - 14f
+                    && y >= rowTop && y <= rowTop + 35f) {
+                dispatchSelection = i;
+                invalidate();
+                return;
+            }
+        }
+        float actionTop = top + height - 45f;
+        if (x >= left + 14f && x <= left + width - 14f
+                && y >= actionTop && y <= actionTop + 36f) {
+            performLocalDispatchTap();
+        }
+    }
+
+    private void drawDispatchEntry(Canvas c) {
+        float left = screenW - 150f;
+        float top = 108f;
+        p.setColor(0xe9122638);
+        c.drawRoundRect(left, top, screenW - 18f, top + 42f, 9f, 9f, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.4f);
+        p.setColor(0xff4edfd3);
+        c.drawRoundRect(left, top, screenW - 18f, top + 42f, 9f, 9f, p);
+        p.setStyle(Paint.Style.FILL);
+        p.setTextAlign(Paint.Align.CENTER);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        p.setTextSize(13f);
+        p.setColor(0xffb7fff5);
+        c.drawText("24H 派工", (left + screenW - 18f) * 0.5f, top + 26f, p);
+        p.setTextAlign(Paint.Align.LEFT);
+        if (dispatchLedger != null && !dispatchLocked
+                && dispatchLedger.isActive()
+                && dispatchLedger.remainingMs(System.currentTimeMillis()) == 0L) {
+            p.setColor(0xffffc36b);
+            c.drawCircle(screenW - 28f, top + 8f, 5f, p);
+        }
+    }
+
+    private float dispatchPanelWidth() {
+        return Math.min(520f, Math.max(300f, screenW - 32f));
+    }
+
+    private float dispatchPanelHeight() {
+        return Math.min(430f, Math.max(330f, screenH - 24f));
+    }
+
+    private float dispatchPanelLeft() {
+        return (screenW - dispatchPanelWidth()) * 0.5f;
+    }
+
+    private float dispatchPanelTop() {
+        return (screenH - dispatchPanelHeight()) * 0.5f;
+    }
+
+    private static LocalIdleEconomy.JobType[] basicDispatchJobs() {
+        return new LocalIdleEconomy.JobType[] {
+                LocalIdleEconomy.JobType.SALVAGE_RUN,
+                LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+                LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER
+        };
+    }
+
+    private static String dispatchJobName(LocalIdleEconomy.JobType job) {
+        switch (job) {
+            case SALVAGE_RUN: return "拆解回收";
+            case ROOFTOP_GARDEN: return "屋頂共生菜園";
+            case NEIGHBORHOOD_COURIER: return "街區補給跑腿";
+            default: return "進階工作";
+        }
+    }
+
+    private static String dispatchResourceName(LocalIdleEconomy.Resource resource) {
+        if (resource == null) return "未知素材";
+        switch (resource) {
+            case SCRAP: return "廢料";
+            case HERB: return "共生草藥";
+            case COURIER_STAMP: return "補給印記";
+            case DATA_SHARD: return "資料碎片";
+            case RELIC_DUST: return "遺跡塵";
+            case MECH_PART: return "機械零件";
+            case BIO_SAMPLE: return "共生樣本";
+            case ANOMALY_FRAGMENT: return "異常碎片";
+            case MEMORY_ECHO: return "記憶回聲";
+            default: return "無";
+        }
+    }
+
+    private String formatDispatchTime(long remainingMs) {
+        long seconds = Math.max(0L, remainingMs / 1000L);
+        long hours = seconds / 3600L;
+        long minutes = (seconds % 3600L) / 60L;
+        long rest = seconds % 60L;
+        return String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, rest);
+    }
+
+    private void drawDispatchPanel(Canvas c) {
+        float left = dispatchPanelLeft();
+        float top = dispatchPanelTop();
+        float width = dispatchPanelWidth();
+        float height = dispatchPanelHeight();
+        long now = System.currentTimeMillis();
+
+        p.setColor(0xe6000710);
+        c.drawRect(0f, 0f, screenW, screenH, p);
+        p.setColor(0xf0112033);
+        c.drawRoundRect(left, top, left + width, top + height, 18f, 18f, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.5f);
+        p.setColor(0xff3ce2d6);
+        c.drawRoundRect(left, top, left + width, top + height, 18f, 18f, p);
+        p.setStyle(Paint.Style.FILL);
+
+        p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        p.setTextSize(18f);
+        p.setColor(0xff7af3e8);
+        c.drawText("本地生活台 · 24 小時派工", left + 20f, top + 30f, p);
+        String status;
+        long remaining = dispatchLedger.remainingMs(now);
+        if (dispatchLocked) {
+            status = dispatchLockMessage;
+        } else if (dispatchLedger.isActive() && now < dispatchLedger.getLastObservedEpochMs()) {
+            status = "偵測到系統時間倒退，派工收益已鎖定";
+        } else if (!dispatchLedger.isActive()) {
+            status = "尚未開始派工 · 第一次點擊開始 24 小時工作";
+        } else if (remaining == 0L) {
+            status = "工作已完成 · 回來點一次領取，再選擇下一輪工作";
+        } else {
+            status = "工作進行中 · 剩餘 " + formatDispatchTime(remaining);
+        }
+        p.setTextSize(12f);
+        p.setColor(remaining == 0L && dispatchLedger.isActive()
+                ? 0xffffc36b : 0xffb8cbd9);
+        c.drawText(status, left + 20f, top + 78f, p);
+
+        p.setColor(0xff243b4e);
+        c.drawRoundRect(left + 20f, top + 91f, left + width - 20f, top + 99f, 5f, 5f, p);
+        if (dispatchLedger.isActive()) {
+            float progress = 1f - Math.min(1f,
+                    remaining / (float) LocalIdleEconomy.CYCLE_DURATION_MS);
+            p.setColor(0xff35d6c9);
+            c.drawRoundRect(left + 20f, top + 91f,
+                    left + 20f + (width - 40f) * progress, top + 99f, 5f, 5f, p);
+        }
+
+        p.setTextSize(10f);
+        p.setColor(0xff77e4d6);
+        String materialSummary = "Local CRED " + dispatchLedger.getLocalCred()
+                + "  · 廢料 " + dispatchLedger.getMaterial(LocalIdleEconomy.Resource.SCRAP)
+                + "  草藥 " + dispatchLedger.getMaterial(LocalIdleEconomy.Resource.HERB)
+                + "  印記 " + dispatchLedger.getMaterial(LocalIdleEconomy.Resource.COURIER_STAMP);
+        c.drawText(materialSummary, left + 20f, top + 54f, p);
+
+        p.setTextSize(9f);
+        p.setColor(0xff8ca5b7);
+        c.drawText("缺席多日只領一輪；本地收益永不轉成全球資產。",
+                left + 20f, top + 112f, p);
+
+        p.setTextSize(11f);
+        p.setColor(0xff9bb2c5);
+        String assigned = dispatchLedger.isActive()
+                ? "目前工作：" + dispatchJobName(dispatchLedger.getActiveJob())
+                : "目前工作：尚未選擇";
+        c.drawText(assigned, left + 20f, top + 136f, p);
+        p.setColor(0xffd2e4ee);
+        c.drawText("選擇下一輪工作（本輪不會中途更換）",
+                left + 20f, top + 153f, p);
+
+        LocalIdleEconomy.JobType[] jobs = basicDispatchJobs();
+        String[] notes = new String[] {
+                "每輪 4 份廢料 · 工坊基礎材料",
+                "每輪 4 份共生草藥 · 生活素材",
+                "每輪 2 枚補給印記 · 街區物流"
+        };
+        for (int i = 0; i < jobs.length; i++) {
+            float rowTop = top + 160f + i * 41f;
+            boolean selected = dispatchSelection == i;
+            boolean active = dispatchLedger.isActive() && dispatchLedger.getActiveJob() == jobs[i];
+            p.setColor(selected ? 0xff1c4555 : 0xff14283a);
+            c.drawRoundRect(left + 14f, rowTop, left + width - 14f, rowTop + 35f, 9f, 9f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(selected ? 1.8f : 0.8f);
+            p.setColor(selected ? 0xff41e4d6 : 0xff365064);
+            c.drawRoundRect(left + 14f, rowTop, left + width - 14f, rowTop + 35f, 9f, 9f, p);
+            p.setStyle(Paint.Style.FILL);
+            p.setTextSize(12f);
+            p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+            p.setColor(0xfff0f6fb);
+            c.drawText((selected ? "● " : "○ ") + dispatchJobName(jobs[i]),
+                    left + 25f, rowTop + 15f, p);
+            p.setTextSize(9f);
+            p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+            p.setColor(0xffa9c0d0);
+            c.drawText(notes[i] + (active ? " · 正在執行" : ""),
+                    left + 25f, rowTop + 29f, p);
+        }
+
+        float actionTop = top + height - 45f;
+        p.setColor(dispatchLocked ? 0xff4a3640
+                : (dispatchLedger.isActive() && remaining > 0L ? 0xff263744 : 0xff1b756f));
+        c.drawRoundRect(left + 14f, actionTop, left + width - 14f, actionTop + 36f, 10f, 10f, p);
+        p.setTextAlign(Paint.Align.CENTER);
+        p.setTextSize(13f);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        p.setColor(0xfff4ffff);
+        String button = dispatchLocked ? "派工暫停"
+                : (!dispatchLedger.isActive() ? "開始 24 小時派工"
+                : (remaining > 0L ? "工作進行中 · 尚不能領取"
+                : "領取上一輪並開始下一輪"));
+        c.drawText(button, left + width * 0.5f, actionTop + 26f, p);
+        p.setTextAlign(Paint.Align.LEFT);
+        p.setTextSize(13f);
+        p.setColor(0xffeab36c);
+        c.drawText("×", left + width - 34f, top + 31f, p);
     }
 
     private void updateStick(float x, float y) {

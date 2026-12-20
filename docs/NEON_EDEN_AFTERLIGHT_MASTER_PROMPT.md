@@ -352,3 +352,11 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 > **H28 最新雙世界進度決策：** 全球大世界 progression 會反哺本地世界。Global 職業轉職解鎖對應生活派工；等級逐段提升 Local CRED／普通材料收益；裝備精通解鎖本地工坊圖樣和展示；世界 Boss 勝利解鎖本地記憶研究。派工仍是全帳號 24 小時一次點擊、一次領取，缺席不累積。收益階梯：全球 Lv.1–9=20、Lv.10–24=22、Lv.25–49=24、Lv.50–79=26、Lv.80–100=28 Local CRED；普通材料階段加成最高 +4。詳見 [雙世界架構](NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md)。
 
 > **H28 安全底線：** Global → Local 只解鎖本地內容；Local → Global 不接受任何貨幣、裝備、等級、任務、探索、Boss 或掛機資料。只有純外觀偏好可同步。本地所得永遠不是 ICP／World CRED／NFT，也不能轉成全球資產。LocalProgressionBenefits 必須從已由權威線上服務驗證的全球 profile 建立；本身不是簽章驗證器。
+
+
+## H29 實作覆蓋 — Local Dispatch
+- 本地生活台已存在 NeonEdenCanvas source：HUD 右上入口，touch／Start／Menu 開啟；面板顯示 Local CRED、素材、24h timer、三種 Starter job 和一次領取按鈕。
+- LocalDispatchLedger 獨立保存 daily_dispatch；Story save 保存 story_world。兩者均用 Android Keystore AES-GCM + AtomicFile + noBackupFilesDir。
+- 舊 SharedPreferences 只有在加密存檔成功後才清除。若加密讀取失敗，fail closed，不回退 plaintext。
+- Starter 每 24h 20 Local CRED；材料：4 廢料／4 共生草藥／2 補給印記。缺席多日只領一次。
+- 不可信離線時間、Root／Hook／App patch／時間前推只可能影響 local-only progression；不能改變全球資料。Global profile API／Canister 尚未實作，Starter-only。

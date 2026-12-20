@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">NEON EDEN 本地生活台 24 小時派工面板設計示意</title>
+<desc id="desc">不是實機截圖。顯示 Local CRED、本地素材、24 小時倒數、三種基礎工作與一次領取按鈕。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b18"/><stop offset="1" stop-color="#10162a"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16253a"/><stop offset="1" stop-color="#0e192b"/></linearGradient>
+  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#20ead9"/><stop offset="1" stop-color="#5c9cff"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<g opacity=".16" stroke="#2adfd3"><path d="M0 115H1200M0 690H1200M120 0V760M1080 0V760"/><path d="M0 210L240 0M960 760L1200 520"/></g>
+<text x="72" y="70" font-family="Noto Sans CJK TC,Arial" font-size="16" letter-spacing="5" fill="#5c91a9">NEON EDEN / LOCAL WORLD SYSTEM</text>
+<text x="72" y="125" font-family="Noto Sans CJK TC,Arial" font-size="38" font-weight="700" fill="#e8f4ff">本地生活台 · 24 小時派工</text>
+<text x="72" y="160" font-family="Noto Sans CJK TC,Arial" font-size="16" fill="#8faabe">設計示意圖｜Canvas UI 原始碼已接入｜非 Android 實機截圖</text>
+<rect x="70" y="195" width="1060" height="500" rx="26" fill="url(#panel)" stroke="#2f6975" stroke-width="2"/>
+<text x="112" y="250" font-family="Noto Sans CJK TC,Arial" font-size="18" fill="#7af3e8">LOCAL WALLET / LOCAL ONLY</text>
+<text x="112" y="300" font-family="Noto Sans CJK TC,Arial" font-size="27" font-weight="700" fill="#f4fbff">Local CRED  20</text>
+<text x="420" y="300" font-family="Noto Sans CJK TC,Arial" font-size="18" fill="#77e4d6">廢料 0　草藥 0　補給印記 0</text>
+<text x="112" y="352" font-family="Noto Sans CJK TC,Arial" font-size="17" fill="#d4e3ef">工作進行中 · 剩餘 08:42:16</text>
+<rect x="112" y="374" width="976" height="10" rx="5" fill="#253e52"/>
+<rect x="112" y="374" width="625" height="10" rx="5" fill="url(#bar)" filter="url(#glow)"/>
+<text x="112" y="425" font-family="Noto Sans CJK TC,Arial" font-size="16" fill="#91aabb">目前工作：拆解回收</text>
+<text x="112" y="461" font-family="Noto Sans CJK TC,Arial" font-size="15" fill="#d0e0ed">選擇下一輪工作（本輪不會中途更換）</text>
+<g font-family="Noto Sans CJK TC,Arial">
+  <rect x="108" y="482" width="984" height="48" rx="11" fill="#1c4555" stroke="#41e4d6" stroke-width="2"/>
+  <circle cx="137" cy="506" r="8" fill="#41e4d6"/><text x="162" y="512" font-size="18" fill="#f1fbff">拆解回收</text><text x="1040" y="512" text-anchor="end" font-size="14" fill="#a9c0d0">每輪 4 份廢料</text>
+  <rect x="108" y="542" width="984" height="48" rx="11" fill="#14283a" stroke="#365064"/>
+  <circle cx="137" cy="566" r="8" fill="none" stroke="#638296" stroke-width="2"/><text x="162" y="572" font-size="18" fill="#e1edf7">屋頂共生菜園</text><text x="1040" y="572" text-anchor="end" font-size="14" fill="#a9c0d0">每輪 4 份共生草藥</text>
+  <rect x="108" y="602" width="984" height="48" rx="11" fill="#14283a" stroke="#365064"/>
+  <circle cx="137" cy="626" r="8" fill="none" stroke="#638296" stroke-width="2"/><text x="162" y="632" font-size="18" fill="#e1edf7">街區補給跑腿</text><text x="1040" y="632" text-anchor="end" font-size="14" fill="#a9c0d0">每輪 2 枚補給印記</text>
+</g>
+<text x="112" y="672" font-family="Noto Sans CJK TC,Arial" font-size="13" fill="#8da7b9">缺席多日只領一輪 · 本地成果不會轉成全球資產或 ICP</text>
+<text x="1115" y="728" text-anchor="end" font-family="Noto Sans CJK TC,Arial" font-size="12" fill="#4d7285">CYBERPUNK FORGE / H29</text>
+</svg>
