@@ -405,10 +405,15 @@ public final class SocAutoTune {
             }
         }
         // Priority: User env/GUI > Remote mali_profiles.json > Built-in SocAutoTune
+        boolean tank5Device = Tank5DeviceProfile.isTank5Device(Build.MANUFACTURER, Build.MODEL, p.chip.socRaw);
         for (String kv : MaliProfiles.envFor(c, id, p.chip)) {
             int eq = kv.indexOf('=');
             if (eq <= 0) continue;
             String k = kv.substring(0, eq).trim();
+            // A remote profile may tune game settings, but it must never silently replace the
+            // stock Vulkan driver on an unvalidated TANK5 device. A manual user driver choice
+            // is already present in env and therefore remains authoritative.
+            if (tank5Device && "DM_VK_DRIVER".equals(k) && !hasKey(env, k)) continue;
             if (!hasKey(env, k)) {
                 env.add(kv);
                 added.add(kv + " [remote]");
