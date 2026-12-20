@@ -1,4 +1,12 @@
-> **H21 最新接手覆蓋（2026-12-20）：** 本文件的舊章節與本段衝突時，以 [docs/NEXT_CHAT_PROMPT.md](NEXT_CHAT_PROMPT.md) 及 [docs/NEON_EDEN_PROGRESS.md](NEON_EDEN_PROGRESS.md) 為準。原始碼已存在 G1-a NeonEdenActivity／Canvas、雨港手動移動、霧雀／季衡／黎醫師、資料終端、有限庫存補給店、診所支線及本機 CRED／物資存檔；美術仍是幾何佔位，完整 G1-b 未完成，沒有 Android 執行截圖或 TANK5 真機驗收。最新 Full Native APK 是 run #30（source e4be15319f1fb57324ef553c017efd9380914de2，artifact 17355757397，APK 0.1.2 Debug），不是正式 Release，也不代表真機通過。\n\n使用者的固定決策：以 Cyberpunk 2077 的開放城市體驗作為高層次標竿，原創重做成 2D 斜俯視／等角 2.5D，嚴禁複製任何受版權保護內容；玩家手動探索、不做自動尋路／掛機；職業由劇情導師與試煉解鎖，含行商師；普通怪物卡與稀有 Boss 卡可構築；六城、公會攻城、城市 Boss、城主遊戲幣稅收；裝備永久保留、沒有耐久／修理／折舊／死亡掉落；城市轉蛋與 +1～+12 強化只消耗正常遊玩取得的 CRED，絕不直接或間接付費，+9 以上可爆裂單件、已登錄外觀保留、成功出現薄型發光膜。CRED 不是 ICP，不能兌現。開發者目前優先收入模型是 X 推廣後玩家自願直接轉 ICP 到開發者自有錢包，無遊戲權益回饋；尚無已驗證收款資料或實際收入。\n\n本文件其他內容為較早期的設計細節，勿視為已實作。每個階段須同步更新首頁、Progress、Master Prompt、NEXT_CHAT_PROMPT、Handover、Worklog、UI spec、Screenshot Log 和圖解，並回讀驗證。\n\n> **最新權威方向：2026-12-20 起採用「原創 2D 開放城市 RPG」，詳細設計以 `docs/NEON_EDEN_CITY_RPG_DIRECTION.md` 為準；本文件後段會覆蓋早期企劃。**
+> **H21 最新接手覆蓋（2026-12-20）：** 本文件的舊章節與本段衝突時，以 [docs/NEXT_CHAT_PROMPT.md](NEXT_CHAT_PROMPT.md) 及 [docs/NEON_EDEN_PROGRESS.md](NEON_EDEN_PROGRESS.md) 為準。原始碼已存在 G1-a NeonEdenActivity／Canvas、雨港手動移動、霧雀／季衡／黎醫師、資料終端、有限庫存補給店、診所支線及本機 CRED／物資存檔；美術仍是幾何佔位，完整 G1-b 未完成，沒有 Android 執行截圖或 TANK5 真機驗收。最新 Full Native APK 是 run #30（source e4be15319f1fb57324ef553c017efd9380914de2，artifact 17355757397，APK 0.1.2 Debug），不是正式 Release，也不代表真機通過。
+
+使用者固定決策：以 Cyberpunk 2077 的開放城市體驗作為高層次標竿，原創重做成 2D 斜俯視／等角 2.5D，嚴禁複製任何受版權保護內容；玩家手動探索、不做自動尋路／掛機；職業由劇情導師與試煉解鎖，含行商師；普通怪物卡與稀有 Boss 卡可構築；六城、公會攻城、城市 Boss、城主遊戲幣稅收；裝備永久保留、沒有耐久／修理／折舊／死亡掉落；城市轉蛋與 +1～+12 強化只消耗正常遊玩取得的 CRED，絕不直接或間接付費，+9 以上可爆裂單件、已登錄外觀保留、成功出現薄型發光膜。CRED 不是 ICP，不能兌現。開發者目前優先收入模型是 X 推廣後玩家自願直接轉 ICP 到開發者自有錢包，無遊戲權益回饋；尚無已驗證收款資料或實際收入。
+
+**隱私狀態：** GitHub repository 目前為 Public。不得聲稱只有 ChatGPT 能讀取，也不可未經使用者明確授權自行改變 repo visibility。所有祕密、私鑰、助記詞、token、keystore 和未核驗錢包資料都不得進入公開 repo。
+
+本文件其他內容為較早期的設計細節，勿視為已實作。每個階段須同步更新首頁、Progress、Master Prompt、NEXT_CHAT_PROMPT、Handover、Worklog、UI spec、Screenshot Log 和圖解，並回讀驗證。
+
+> **最新權威方向：2026-12-20 起採用「原創 2D 開放城市 RPG」，詳細設計以 `docs/NEON_EDEN_CITY_RPG_DIRECTION.md` 為準；本文件後段會覆蓋早期企劃。**
 
 # NEON EDEN：AFTERLIGHT × TANK5 × ICP
 ## 完整產品企劃與跨聊天主提示詞
