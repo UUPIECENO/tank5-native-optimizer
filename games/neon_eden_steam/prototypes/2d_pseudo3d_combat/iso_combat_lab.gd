@@ -130,8 +130,26 @@ var _message := "敵對單位接近中"
 var _message_time := 2.8
 
 
+
+func _setup_combat_environment() -> void:
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_CANVAS
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.72
+	environment.glow_bloom = 0.08
+	environment.glow_hdr_threshold = 1.0
+	environment.glow_hdr_scale = 1.0
+	environment.glow_hdr_luminance_cap = 8.0
+	var world_environment := WorldEnvironment.new()
+	world_environment.name = "CombatWorldEnvironment"
+	world_environment.environment = environment
+	add_child(world_environment)
+	get_viewport().use_hdr_2d = true
+
+
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_setup_combat_environment()
 	_build_sprite_textures()
 	_seed_rain()
 	var hud_layer := CanvasLayer.new()
@@ -846,7 +864,7 @@ func _draw_building_modules(base: Array, top: Array[Vector2], width: float,
 	var antenna := top[0].lerp(top[1], 0.5)
 	draw_line(antenna + Vector2(0.0, -1.0), antenna + Vector2(0.0, -18.0),
 		Color("#232D42"), 2.0)
-	var warning := Color("#FF0055") if sin(_time * 4.0) > 0.0 else Color("#2A153D")
+	var warning := Color("#FF0055") * 1.3 if sin(_time * 4.0) > 0.0 else Color("#2A153D")
 	draw_circle(antenna + Vector2(0.0, -19.0), 2.0, warning)
 
 
