@@ -2,7 +2,7 @@
 
 - Full Native #110 / `50618158235` 已完整成功，H36.1 artifact #17362907938 已可下載，但不含本輪最新小修正。
 - 最新程式 commit `723ddd7a38087bc75d7f37ae053c3ca26d2b38b6`：月台出生點移出出口互動半徑；觸控 Y 醫療包按鈕補上。
-- Full Native #111 / `50619130863` 正在重新驗證最新程式並建立新 APK；Android validation #506 / `50619130842` 也在執行。新 artifact 未產生前不要宣稱 H36.2 APK 可下載。
+- Full Native #111 / `50619130863`：規則驗證與原生 Prepare 引擎已通過，第 11 步 APK 編譯進行中；Android validation #506 / `50619130842` 因 concurrency 取消。新 artifact 尚未產生。
 - 美術方向：使用者 2026-12-20 提供的參考圖為主視覺最高優先級；規格在 `docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md`。原圖尚未存 repo；正式 2D 美術仍未整合。
 - 尚無 Emulator／8849 TANK 5 實機走關與手把測試證據。
 
