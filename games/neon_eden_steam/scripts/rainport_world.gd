@@ -13,6 +13,34 @@ const ProceduralNormalMap = preload("res://scripts/procedural_normal_map.gd")
 const StackedPixelSprite = preload("res://scripts/stacked_pixel_sprite.gd")
 const WorldDepthSort = preload("res://scripts/world_depth_sort.gd")
 
+class RainportHighResolutionHUD extends Control:
+	var hp_ratio := 1.0
+	var message := ""
+	var ui_font: Font
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	func configure(font_resource: Font) -> void:
+		ui_font = font_resource
+		queue_redraw()
+
+	func set_hud_data(hp_value: float, message_value: String) -> void:
+		hp_ratio = clampf(hp_value, 0.0, 1.0)
+		message = message_value
+		queue_redraw()
+
+	func _draw() -> void:
+		# The exploration HUD is only one native-resolution hairline HP meter.
+		draw_rect(Rect2(20.0, 20.0, 180.0, 4.0), Color("#0B0E17"))
+		draw_rect(Rect2(20.0, 20.0, 180.0 * hp_ratio, 4.0), Color("#FF0055") * 1.15)
+		# Short interaction/dialogue feedback is high-resolution text, never a panel.
+		if not message.is_empty() and ui_font != null:
+			draw_string(ui_font, Vector2(22.0, 686.0), message.substr(0, 56),
+				HORIZONTAL_ALIGNMENT_LEFT, 1180.0, 18, Color("#00F0FF"))
+
+
 var _game_state: Node
 var _ui_font: Font
 var _dual_grid_texture: ImageTexture
@@ -20,6 +48,7 @@ var _water_canvas_texture: CanvasTexture
 var _harbor_lights: Array[PointLight2D] = []
 var _harbor_light_world_positions: Array[Vector2] = []
 var _character_textures: Dictionary = {}
+var _hud_overlay: Control
 
 const PLAYER_ROWS := [
 	"...HHHHHH....",
@@ -85,13 +114,36 @@ func _ready() -> void:
 		add_child(_game_state)
 	_random.randomize()
 	_ui_font = _create_ui_font()
+	_setup_high_resolution_hud()
 	_camera_x = clampf(player_position.x - SCREEN_WIDTH * 0.5, 0.0, WORLD_WIDTH - SCREEN_WIDTH)
 	_dual_grid_texture = ImageTexture.create_from_image(DualGridTerrain.build_atlas(8))
 	_water_canvas_texture = ProceduralNormalMap.build_water_canvas_texture(48, 16)
 	_build_character_textures()
 	_create_harbor_lights()
+	_update_high_resolution_hud()
 	set_process(true)
 	queue_redraw()
+
+
+
+func _setup_high_resolution_hud() -> void:
+	var hud_layer := CanvasLayer.new()
+	hud_layer.name = "RainportHUDLayer"
+	hud_layer.layer = 20
+	add_child(hud_layer)
+	var hud := RainportHighResolutionHUD.new()
+	hud.name = "RainportHighResolutionHUD"
+	hud_layer.add_child(hud)
+	hud.configure(_ui_font)
+	_hud_overlay = hud
+
+
+func _update_high_resolution_hud() -> void:
+	if _hud_overlay == null or _game_state == null:
+		return
+	var hp_value := float(_game_state.data.get("hp", 100)) / 100.0
+	var visible_message := _message if _message_timer > 0.0 else ""
+	_hud_overlay.call("set_hud_data", hp_value, visible_message)
 
 
 func _process(delta: float) -> void:
@@ -116,6 +168,7 @@ func _process(delta: float) -> void:
 		_walk_phase += delta * 10.0
 	_camera_x = clampf(player_position.x - SCREEN_WIDTH * 0.5, 0.0, WORLD_WIDTH - SCREEN_WIDTH)
 	_update_harbor_lights()
+	_update_high_resolution_hud()
 	queue_redraw()
 
 
@@ -638,25 +691,8 @@ func _draw_rain() -> void:
 
 
 func _draw_hud() -> void:
-	# Keep the world visible; only essential navigation/status survives.
-	draw_rect(Rect2(5, 4, 112, 17), Color(0.025, 0.055, 0.085, 0.88))
-	draw_rect(Rect2(5, 4, 112, 17), Color("#496f76"), false, 1.0)
-	_screen_text(Vector2(10, 15), "雨港  /  PIER 07", Color("#d7eee1"), 7)
-	draw_rect(Rect2(272, 4, 43, 17), Color(0.025, 0.055, 0.085, 0.88))
-	draw_rect(Rect2(272, 4, 43, 17), Color("#496f76"), false, 1.0)
-	_screen_text(Vector2(278, 15), "LV %d" % int(_game_state.data.get("level", 1)),
-		Color("#dfc28f"), 7)
-	var clue_count := (_game_state.data.get("evidence", []) as Array).size()
-	_screen_text(Vector2(10, 176), "線索 %d/3   CRED %d" % [
-		clue_count, int(_game_state.data.get("credits", 0))], Color("#b3cec7"), 6)
-	if _message_timer > 0.0 and not _message.is_empty():
-		draw_rect(Rect2(12, 145, 296, 25), Color(0.015, 0.035, 0.055, 0.94))
-		draw_rect(Rect2(12, 145, 296, 25), Color("#568f8b"), false, 1.0)
-		var first_line := _message.substr(0, 34)
-		var second_line := _message.substr(34, 34) if _message.length() > 34 else ""
-		_screen_text(Vector2(19, 156), first_line, Color("#f1dfc1"), 7)
-		if not second_line.is_empty():
-			_screen_text(Vector2(19, 165), second_line, Color("#d5e3d6"), 7)
+	# All player status and transient text is drawn by RainportHighResolutionHUD.
+	pass
 
 
 func _create_ui_font() -> Font:
@@ -824,4 +860,5 @@ func _load_game() -> void:
 func _show_message(value: String) -> void:
 	_message = value
 	_message_timer = 5.5
+	_update_high_resolution_hud()
 	queue_redraw()
