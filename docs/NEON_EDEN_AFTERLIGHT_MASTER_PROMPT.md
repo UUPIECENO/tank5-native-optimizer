@@ -1,3 +1,15 @@
+# H38.1 GPT 交接與最新驗證狀態（2026-12-20）
+
+- **下一位 GPT 必讀：** `docs/GPT_START_HERE.md`，內容包含產品定位、使用者限制、文件閱讀順序、當前真實狀態、技術／品質界線、優先順序與每次聊天結束必做的 GitHub 交接清單。
+- **自主學習：** 完整規格 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md` 已建立；AI 主動提問、五類記憶、受控研究、技能卡、反思評估、跨裝置連續成長尚未實作。
+- **Full Native #117 / ID `50622441910`：success。** 世界規則、原生 Prepare、完整 ARM64 APK、APK 內容驗證、artifact 上傳全部成功。
+- **Android validation #568 / ID `50622675249`：success。** Android UI／launcher build 和 debug APK artifact upload 成功。
+- **真實限制：** build success 不代表 Emulator／TANK5 真機遊玩驗收；H36.2 實機截圖已被美術／內容驗收判定不合格。當前仍是技術原型，需先重做正式 2D 角色和街區場景。
+- **ICP／DFINITY：** 提案／商業計畫文件已建立，未寄出、未取得合作或資助；本 repo 尚未建立 EDEN LINK 的 dfx／Motoko Canister 子專案。
+- 下方較舊 CI 快照是歷史紀錄，不能覆蓋本節狀態；工作開始時仍要查最新 Actions。
+
+---
+
 ## 新增核心規格：AI 夥伴必須主動學習與共同成長
 
 每位可培養 AI 夥伴需具備 Curiosity Queue、五類長期記憶、受控自主研究、技能卡、反思與結果評估。不能只是等待使用者提問的聊天視窗。需能在合適時機自主提出有價值問題、經主人確認偏好後保存、在授權資料內自行研究、於沙盒測試新流程並在未來任務驗證改進。不得宣稱能無限制自我改寫底層模型；預設透過檢索記憶、工具技能、反饋與評估逐步變得可靠。詳細規格見 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`。
