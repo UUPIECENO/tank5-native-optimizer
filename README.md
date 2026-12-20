@@ -1,63 +1,83 @@
-<p align="center">
-  <img src="assets/valhall_native_banner.png" alt="Valhall Native — Mali Vulkan Performance" width="100%">
-</p>
+<div align="center">
 
-# Valhall Native
+![TANK5 Cyberpunk Forge](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/tank5-cyberpunk-overview.svg)
 
-**Valhall Native** is a 100% free, open-source (**GPL-3.0**) native Android runner focused exclusively on **ARM Mali & Immortalis GPUs** (MediaTek Dimensity/Helio, Google Tensor, Exynos Mali).
+# TANK5 原生最佳化器
+### TANK5 Native Optimizer · Cyberpunk Forge
 
-It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-oriented UX designed for handhelds and mobile devices without proprietary graphics workarounds.
+**專為 8849 TANK 5／Dimensity 9400e／Immortalis-G720 打造的 Android 手機端原生遊戲平台**
 
-> **Disclaimer:** Valhall Native does **not** include games, cryptographic keys, BIOS, or firmware. Users must provide legally obtained backups and system files from their own hardware. Not affiliated with Arm Ltd.
+[查看產品規格](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/TANK5_CYBERPUNK_UI_SPEC.md) · [查看開發交接與完整提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md) · [完整 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)
 
----
-
-## Key Features / Características principales (v2.2.0)
-
-* **Peanuts Native `0.2.2.1` Core Base (282 Profiles):**
-  * Rebased onto **Peanuts Native 0.2.2.1**, bringing upstream fixes for MediaTek touch crashes (`#2803` in Super Mario Odyssey), SSBU local wireless discovery, *Minecraft Dungeons II* GPU hangs, and cleaner profile/importer handling.
-* **Built-in ZeroFG & LSFG Frame Generation:**
-  * Integrated **ZeroFG** (`Apache-2.0`, `Fixed 2x` / `Adaptive`) alongside LSFG in Graphics settings with lightweight Mali synchronization barriers (`zfg_barrier`) and proper `env_switches.tsv` registration.
-* **ARM Mali / Immortalis Vulkan Optimization Stack:**
-  * AHardwareBuffer dmabuf guest memory aliasing (`VK_EXT_map_memory_placed` fallback) with tuned memory budgets and 6–8 GB **Anti-OOM Guard** (`DM_MEM_FILEBACK`).
-  * GPU compute `BC1–BC3 → ASTC` transcoding (`vka_bc_copy_b2t_gpu`) + multi-threaded CPU BC decode (`vka_bc_decode_linear_mt`) in `copy_bt()`.
-  * TBDR render-pass optimizations (`DM_VK_MALI_LOAD_DC=1`, scoped pass barriers, `vka_ub_defer`, 4-way set-associative texture view memo, off-prime background shader compilation) + **Thermal Guard** (`DM_VK_THERMAL_BG_C=72`).
-  * Hardware errata guards for Mali-G615/G715 (`DM_VK_MALI_NO_AFBC`, `DM_VK_MALI_KEEP_RTVIEW`, Arm Erratum 3786926) and clear driver guidance when `MaliSX2` detects unsupported `Immortalis-G925` / `Mali-G725` GPUs (`System` / `PanVK`).
-  * Title-specific Mali fixes integrated:
-    * **Metroid Prime Remastered** (`010012101468C000`): `vs-to-cs` vertex-store emulation, 3D *Z-slabs* deswizzle, CPU `BC6H` decode, and automatic `MaliSX2` profile.
-    * **Crash Team Racing Nitro-Fueled** (`0100F9F00C696000`): audio thread priority boost (`nice -16`) + audio clock fix (`PN_AUDIO_FOLLOW=0`) eliminating race dropouts.
-    * **Trails in the Sky 1st Chapter** (`01002C9022770000`): `upload_bands_gw()` band-overlap texture upload optimization to avoid heavy 21 MB/frame CPU stalls.
-    * **Tears of the Kingdom** (`0100F2C0115B6000`), **Breath of the Wild** (`01007EF00011E000`), **Echoes of Wisdom** (`01008CF01BAAC000`), and **Super Mario Odyssey** (`0100000000010000`).
-* **SoC Auto-Optimization & Bundled MaliSX2 `Valhall Fix v4`:**
-  * Automatically detects the SoC/GPU tier (High-End, Mid-Range, Entry Mali) and fetches remote per-title tuning updates from `mali_profiles.json` while always letting manual settings and `env.txt` win.
-  * Bundles **MaliSX2 0.7.0 (Valhall Fix v4)** with UK 1.18 `MEM_ALLOC` fallback (Dimensity 8000/8100 / Mali-G610), pre-extracted automatically on app launch / *GPU driver* on compatible Mali Valhall & 5th-Gen GPUs (`G310–G720`), and auto-enabled for **BOTW**, **TOTK**, **Super Mario Odyssey**, **Echoes of Wisdom**, and **Metroid Prime Remastered**.
-* **Valhall Forge UI, In-App Compatibility & Movable HUD:**
-  * Deep Obsidian + Amber Gold + Glacial Ice dark/light themes (**Valhall Forge** & **Valhall Frost**), distinct forged Home header buttons, hardware summary pill (`SoC · GPU · Vulkan · Active Driver`), clean bottom controller key hints (`A`, `Y`, `X Settings`), and direct access to the Valhall Compatibility Portal.
-  * **In-App Compatibility Card (`CompatDb`):** 24h cached compatibility lookup on every game page showing status, FPS, recommended driver, one-tap **Apply recommended setting**, and portal link.
-  * **Movable HUD Overlay:** Hold the in-game HUD for **0.5 s** to drag it freely without accidental taps, saved per preference with a Reset button in HUD settings (`Bar`, `Mini`, `Card`, `Classic`).
-  * **1-Click Mali Diagnostics** report sharing + built-in **GPU Driver Manager** (`DriverFetch`).
-* **Experimental Tester Channel:**
-  * Opt-in `-expN` pre-release channel (`docs/EXPERIMENTAL_RELEASES.md`) for targeted community testing before general release.
+</div>
 
 ---
 
-## Support & Community / Comunidad y Apoyo
+## 專案方向
 
-* **Repository & Releases:** https://github.com/NeeKinG-bot/valhall-native
-* **Mali Compatibility Explorer:** https://neeking-bot.github.io/valhall-native/ ([COMPATIBILITY.md](COMPATIBILITY.md))
-* **Telegram Community:** https://t.me/+8hu4DaOdrIw5NDJh
-* **Bug Reports & Logs:** https://github.com/NeeKinG-bot/valhall-native/issues
-* **Voluntary Support (100% Free Forever, Zero Paywalls):** https://ko-fi.com/neeking
+本專案只開發 **Android 手機端 TANK 5 專屬工具**，不開發 Windows 工作台、PC 版 Switch Native Studio 或桌面端 XCI 轉 EXE 產品。
 
----
+它以 **Valhall Native／Peanuts Native 原生 Android 引擎**為基礎，針對 8849 TANK 5 加入裝置識別、Vulkan 診斷、遊戲 Prepare、遊戲管理、驅動安全策略與真實效能分析。
 
-## Credits & License
+目標操作流程：
 
-Valhall Native is released under **GPL-3.0**.
+**辨識手機 → 檢查圖形環境 → 加入遊戲 → 手機端原生 Prepare → 啟動 → 監測 → 診斷 → 安全回復。**
 
-* **Valhall Native (Mali Fork):** Maintained by **NeeKinG**
-* **Bundled Mali GPU Driver:** **MaliSX2 0.7.0 (Valhall Fix v4)** (`Copyright (c) 2026 ARMSX2 and bmdhacks`, **MIT License**, https://github.com/bmdhacks/malisx2) built with **Mesa** (`MIT`), patched for Valhall Native (classic Mesa Valhall compiler default, cross-subqueue barrier fix, AFBC+CRC/multi-mip fixes, and UK 1.18 `MEM_ALLOC` fallback — special thanks to **DaviD Benner** for log diagnosis and fallback proposal).
-* **Optional Experimental Mali Driver:** **Valhall-PanVK v4.5 (Experimental)** (Mesa `27.0.0-devel` + **Kraid** shader compiler + stock Arm `kbase`, PGO-tuned with Phase 1 stability audit fixes and safe full L2/LSC cache flush) — [Download `valhall-panvk-v4.5`](https://github.com/NeeKinG-bot/valhall-native/releases/tag/valhall-panvk-v4.5).
-* **Frame Generation:** **ZeroFG** (`Apache-2.0`) and `lsfg-vk` / **Eden** components (`GPL-3.0-or-later`).
-* **Upstream Lineage:** Fork of **Peanuts Native** (`igawa6`, GPL-3.0) and **Banana Native** (`moceure`, GPL-3.0), based on **nxnative** (`seedds`, MIT).
-* See [UPSTREAM_README.md](UPSTREAM_README.md), [android/NOTICE.md](android/NOTICE.md), and [dm/third_party/README.md](dm/third_party/README.md) for full upstream documentation and third-party licenses.
+## 專屬硬體
+
+| 項目 | 目標 |
+|---|---|
+| 裝置 | 8849 TANK 5 |
+| SoC | MediaTek Dimensity 9400e |
+| 識別字 | MT6989T-e／MT6989T |
+| GPU 家族 | Arm Immortalis-G720 |
+| GPU 核心數 | MC12 僅在 renderer／driver 明確回報時確認 |
+| ABI | arm64-v8a |
+
+所有診斷都必須分開標示「實際讀取」「規格推定」和「尚未測試」。不能只靠 G720 型號推斷 MC12，也不能把電池溫度稱作 GPU die 溫度。
+
+## 手機 App 功能方向
+
+- **首頁控制台**：硬體摘要、裝置狀態與清楚的下一步操作。
+- **遊戲庫**：封面、搜尋、遊戲狀態、Prepare 進度與每款遊戲設定。
+- **TANK5 控制中心**：SoC／GPU／RAM、Vulkan driver、Android thermal 狀態與診斷分享。
+- **Vulkan Lab**：逐項檢查 Vulkan API、driver 與功能。
+- **Driver Safety Center**：System、MaliSX2、PanVK 的風險說明及安全還原。
+- **效能面板**：原生 FPS、frame time、1% low、RAM、電池功率與熱狀態。
+- **Recovery Desk**：錯誤解釋、log 與故障回復。
+
+視覺採 Cyberpunk Forge：午夜藍黑、電光青、紫光和琥珀警示色。介面追求科技感，但優先保留可讀性、繁體中文、觸控友善與控制器操作。
+
+## 已有實作與真機驗證界線
+
+目前程式已有 TANK5 硬體識別、控制中心、Vulkan Readiness、Graphics Self-Test、診斷報告、手機端原生 Prepare engine，以及 System Vulkan 安全預設。
+
+0.1.2 完整原生 ARM64 APK 已於 2026-12-20 通過雲端建置與封裝檢查：
+- [完整 Prepare engine workflow #12](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50589406224)
+- 基準 APK SHA-256：`da23a706cff97b76180a08cb56dfb188269793d66849c4669a28ff61a425fd3c`
+
+後續 Cyberpunk Forge UI 及新手友善控制中心修改正在新一輪 CI 驗證。雲端建置成功不代表已通過實體 TANK 5 的遊戲、效能或長時間穩定性測試；目前不宣稱已完成真機驗證或正式發佈。
+
+## 驅動安全政策
+
+- Android System Vulkan 為預設安全選擇。
+- MaliSX2 僅提供手動測試，真機驗證前不自動強制選用。
+- PanVK 為實驗性驅動，不會自動啟用。
+- 使用者手動設定優先於自動調校。
+- 不以補幀數字冒充原生 FPS。
+- 不捆綁遊戲、韌體、BIOS 或金鑰。
+
+## 正在使用的開發分支
+
+`tank5/9400e-g720mc12-foundation`
+
+本分支是 TANK5 專用 Android 開發線。預設 `main` 保留專案原始基底；TANK5 最新功能、介面規格、工作階段記錄與交接提示詞以這條開發分支為準。
+
+## 開發文件
+
+- [Cyberpunk Forge 手機產品與 UI 規格](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/TANK5_CYBERPUNK_UI_SPEC.md)
+- [持續開發交接紀錄與新聊天完整提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [TANK5 Dimensity 9400e／G720 工程驗證說明](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/TANK5_9400E_G720_MC12.md)
+- [完整原生 APK 建置工作流程](https://github.com/UUPIECENO/tank5-native-optimizer/actions/workflows/tank5-native-apk.yml)
+
+每一個有意義的開發階段都會記錄 commit、修改檔案、CI 結果、未完成事項與下一個新聊天可直接使用的完整提示詞。
