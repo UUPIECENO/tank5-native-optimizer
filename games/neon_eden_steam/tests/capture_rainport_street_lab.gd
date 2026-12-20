@@ -35,6 +35,10 @@ func _capture_rainport_street() -> void:
 		lab.queue_free()
 		quit(1)
 		return
+	# HDR 2D viewport textures are returned in linear space. Convert to RGBA8/sRGB
+	# before saving PNG; otherwise the CI artifact looks much darker than the live game.
+	image.convert(Image.FORMAT_RGBA8)
+	image.linear_to_srgb()
 	var error: int = image.save_png(output_path)
 	if error != OK:
 		push_error("Could not save Rainport street PNG: %s" % error_string(error))
