@@ -81,6 +81,10 @@ final class Tank5DeviceProfile {
         return isG720(g) && (g.contains("MC12") || g.contains("12-CORE") || g.contains("12CORE"));
     }
 
+    static boolean isTank5Device(String manufacturer, String model, String socRaw) {
+        return isTank5Model(manufacturer, model) || isDimensity9400e(socRaw);
+    }
+
     /**
      * Automatic custom-driver installation stays disabled on the TANK 5 until this exact
      * device has passed real Vulkan/gameplay validation. Manual driver selection remains available.
@@ -88,7 +92,7 @@ final class Tank5DeviceProfile {
     static boolean allowAutomaticMaliSx2(String manufacturer, String model, String socRaw, String gpuName) {
         // The exact 9400e SoC alone is sufficient to keep this device out of the auto-driver path,
         // even if a firmware build exposes a stale or conflicting renderer string.
-        return !isTank5Model(manufacturer, model) && !isDimensity9400e(socRaw);
+        return !isTank5Device(manufacturer, model, socRaw);
     }
 
     /** Human-readable identity without inventing an unreported core count. */
