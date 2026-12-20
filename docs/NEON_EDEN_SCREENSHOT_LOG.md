@@ -116,3 +116,18 @@ G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App
 - https://www.gamerating.org.tw/Message/MessageView?GroupName=%E6%94%BF%E4%BB%A4%E5%AE%A3%E5%B0%8E&itemid=2530&mid=6&page=0
 
 若未來新增任何直接／間接付費取得 CRED、抽數或抽券的路徑，必須先重新進行法規與平台政策審查。
+
+
+---
+
+## 最新成功建置與截圖狀態（2026-12-20）
+
+- Full-native APK run #30 成功：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048
+- Source commit：`e4be15319f1fb57324ef553c017efd9380914de2`
+- Artifact ID：`17355757397`
+- APK SHA-256：`ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da`
+- Package／version：`dev.nxnative.android.tank5`／`0.1.2`
+- APK v2 signature、16 KB zipalign、16 個 ARM64 ELF PT_LOAD alignment 和真實 Prepare assets 驗證全部通過。
+- 商店與診所支線程式包含在該 source commit。
+- **沒有 emulator screenshot artifact，沒有 TANK5 真機截圖**；目前僅證明 APK build／靜態 package validation 成功。
+- 六城轉蛋、外觀衣櫃、強化與發光薄膜未在這個 APK 實作。
