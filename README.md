@@ -252,3 +252,27 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 
 ### 每階段透明交接
 每個開發階段結束或暫停，都必須更新專案首頁、進度看板、Master Prompt、UI 規格、Worklog、Handover、圖解和下一聊天可直接執行的完整提示詞；附 commit、CI、artifact 和真機證據。不能只在聊天口頭總結。
+
+
+---
+
+
+## NEON EDEN 如何產生收益
+
+![NEON EDEN 收益與 ICP 付款架構（設計示意，非已部署系統）](assets/neon-eden-revenue-architecture.svg)
+
+**商業策略：免費序章／Demo 建立玩家，再以一次性支持者包、角色與武器外觀、公寓裝飾、完成後的故事章節、原創 OST／數位美術集取得收入。** 不賣戰力、不賭博抽卡、不做 Play-to-Earn、不宣稱玩家能靠遊戲提款。
+
+### 付款分流
+- Google Play 版本：依 Google Play 規定，數位商品原則上使用 Play Billing。
+- Direct APK 版本：完成法規與安全審查後，才評估玩家自持 ICP 錢包付款。
+- 兩種版本共用商品權益資料，但付款驗證器分開；不能在 Play 版內暗中導流外部 ICP 付款。
+
+### 真實進度
+收益策略、價格假設、付款架構與成本報告已完成文件化；商品目錄、商城 UI、Canister、錢包、Ledger 付款、退款、主網和實際收入均尚未實作。目標是逐步支應 GPT 與營運成本，不保證獲利。
+
+
+- [收益策略與 ICP 商業化完整報告](docs/NEON_EDEN_MONETIZATION_PLAN.md)
+- [收入／付款架構圖（設計示意，非已部署系統）](assets/neon-eden-revenue-architecture.svg)
+- [收益階段與進度](docs/NEON_EDEN_PROGRESS.md)
+
