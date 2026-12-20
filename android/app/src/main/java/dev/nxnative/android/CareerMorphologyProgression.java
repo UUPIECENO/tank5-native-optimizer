@@ -428,6 +428,25 @@ public final class CareerMorphologyProgression {
         return new PlayerCharacter(id, birthCity);
     }
 
+    /**
+     * Records ordinary verified travel between city districts. This changes only
+     * the character's current location; it never grants a profession, smuggling
+     * credit, prosthesis, or eligibility for a cross-city career trial.
+     */
+    public static void travelToCity(
+            PlayerCharacter character, City destination,
+            String verifiedTravelReceiptId, long worldRevision) {
+        requireCharacter(character);
+        if (destination == null) throw new IllegalArgumentException("destination is required");
+        if (destination == character.currentCity) {
+            throw new IllegalArgumentException("destination is already the current city");
+        }
+        requireId(verifiedTravelReceiptId, "verifiedTravelReceiptId");
+        requireNewerRevision(character, worldRevision);
+        character.currentCity = destination;
+        character.lastWorldRevision = worldRevision;
+    }
+
     /** Begins a cross-city smuggling route; this never grants a profession by itself. */
     public static SmugglingRoute beginSmugglingRoute(
             PlayerCharacter character, String routeId, City targetCity, long worldRevision) {
