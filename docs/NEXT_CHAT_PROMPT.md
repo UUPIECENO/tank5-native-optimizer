@@ -1,3 +1,27 @@
+# H35.1 驗證修正與最新交接補充（2026-12-20）
+
+- 前一輪 Full Native #95（ID `50615919199`）實際失敗於 `CareerMorphologyProgressionJvmTest`：測試錯把前往 Ashenwake 神經治療診所當成「跨城職業走私路線」，與隱藏職業不得轉成一般城市職業的規則衝突。
+- 已新增 `CareerMorphologyProgression.travelToCity(...)`，把一般城市旅行與職業走私路線分開；一般旅行只變更所在城市，不授予職業、不替代四階段走私，也不會繞過跨城職業試煉限制。
+- 已將治療測試改為一般驗證旅行，並新增回歸測試：只有一般旅行不能解鎖跨城職業試煉。
+- 修正提交：`c6dbbe4500387021750ce7e0b82014d8ff66f470`（模型）及 `68818fe08349738a4848cf16c59af51c14c4a558`（測試；本次修正後 HEAD）。
+- 新版 Full Native #97（ID `50616177424`）與 Android validation #440（ID `50616177538`）最後查詢皆為 `in_progress`；Full Native 當時在 Android SDK 安裝，validation 當時也在 Android SDK 安裝。必須接手時重新查 Actions。
+- **第 09 號月台的實作範圍：** 已完成外部入口的線索解鎖與四種結局選擇面板；尚未做可自由探索的月台內部場景、車廂和三個實體環境謎題。不可宣稱整個月台關卡已完成。
+- **畫面美術限制：** 玩家／NPC／建築仍有 Canvas 幾何佔位；正式高精度 2D sprite／tilemap／動畫和 Emulator 實際畫面仍未完成。
+
+# H35.1 新聊天修正補充（2026-12-20）
+
+- 本次最新 branch HEAD：`68818fe08349738a4848cf16c59af51c14c4a558`。
+- #95（50615919199）失敗在 `CareerMorphologyProgressionJvmTest`，根因是測試把跨城到神經診所誤用 `beginSmugglingRoute`。遊戲規則「Glitched 不能轉一般城市職業」本身不可放寬。
+- 已新增 `CareerMorphologyProgression.travelToCity()`：一般旅行可改變目前城市；不授予職業、不計入跨城職業四階段走私路線。
+- 治療測試改用一般旅行，並新增一般旅行不能繞過跨城職業試煉的回歸測試。
+- 最新重新驗證：Full Native #97 / ID `50616177424` 與 Android validation #440 / ID `50616177538` 最後查詢均 in_progress；接手時必須重新查結果及 logs。
+- 第 09 號月台目前已做外部入口解鎖與四結局選擇，**沒有**獨立室內月台場景、車廂探索或環境謎題。這是下一階段實作缺口。
+- 最新美術缺口：人物／NPC／建築仍是 Canvas 佔位畫法，未建立正式高精細 2D sprite／tilemap／動畫。沒有 Emulator 真實截圖或 TANK5 真機證據。
+- 工程下一步：先驗證 #97/#440；成功後建立 Emulator build/走關錄影；再做第 09 號月台內部場景，然後進入正式 2D 資產製作。
+
+
+---
+
 # H35 新聊天唯一接手提示詞｜NEON EDEN 雨港第一章已進入可操作原型（2026-12-20）
 
 你是這個原創 Android 純 2D 賽博龐克生活冒險 RPG 專案的持續開發者。**不要要求使用者重述背景、不要只做企劃，不要只給程式碼讓使用者自己貼。** 優先使用 GitHub 工具直接檢查、修改、提交、測試與更新首頁。每次聊天結束都必須更新 README 首頁、NEON_EDEN_PROGRESS、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、工作紀錄及截圖證據紀錄，並回讀確認。
