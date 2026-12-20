@@ -1,0 +1,46 @@
+name: NEON EDEN Godot Core CI
+
+on:
+  push:
+    branches:
+      - tank5/9400e-g720mc12-foundation
+      - main
+    paths:
+      - "games/neon_eden_steam/**"
+      - ".github/workflows/neon-eden-godot-ci.yml"
+  pull_request:
+    paths:
+      - "games/neon_eden_steam/**"
+      - ".github/workflows/neon-eden-godot-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neon-eden-godot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Godot 4.8 import and game rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download official Godot 4.8 stable
+        shell: bash
+        run: |
+          curl -L --fail --retry 3             -o godot.zip             https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+          ./Godot_v4.8-stable_linux.x86_64 --version
+
+      - name: Import and parse project
+        run: |
+          ./Godot_v4.8-stable_linux.x86_64             --headless --editor --path games/neon_eden_steam --quit
+
+      - name: Run core gameplay tests
+        run: |
+          ./Godot_v4.8-stable_linux.x86_64             --headless --path games/neon_eden_steam             --script res://tests/smoke_test.gd

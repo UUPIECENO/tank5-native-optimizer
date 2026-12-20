@@ -1,0 +1,66 @@
+extends SceneTree
+
+const GameRules = preload("res://scripts/game_rules.gd")
+const GameStateScript = preload("res://scripts/game_state.gd")
+
+func _initialize() -> void:
+	call_deferred("_run_tests")
+
+
+func _run_tests() -> void:
+	var state_node = GameStateScript.new()
+	state_node.new_game()
+	assert(state_node.data["level"] == 1, "new save starts at level 1")
+	assert(state_node.data["credits"] == 160, "starting credits")
+	assert(state_node.data["case_status"] == "investigating", "case starts open")
+
+	var invalid_clue: Dictionary = state_node.record_evidence("made_up_clue")
+	assert(not invalid_clue.get("ok", false), "unknown evidence must be rejected")
+
+	for clue_id in GameRules.EVIDENCE_IDS:
+		var clue_result: Dictionary = state_node.record_evidence(clue_id)
+		assert(clue_result.get("ok", false), "valid clue should be accepted: " + clue_id)
+	assert(state_node.data["case_status"] == "decision", "all three clues unlock the decision")
+	var duplicate_result: Dictionary = state_node.record_evidence("relay_log")
+	assert(not duplicate_result.get("ok", false), "duplicate evidence must not be recorded")
+
+	var ending_result: Dictionary = state_node.choose_ending("protect_clinic")
+	assert(ending_result.get("ok", false), "valid ending should resolve the case")
+	assert(state_node.data["ending"] == "protect_clinic", "protect-clinic branch saved")
+	assert(state_node.data["flags"]["clinic_safehouse_unlocked"], "clinic safehouse flag set")
+
+	var public_state: Dictionary = GameRules.create_new_state()
+	for clue_id in GameRules.EVIDENCE_IDS:
+		var next_result: Dictionary = GameRules.add_evidence(public_state, clue_id)
+		public_state = next_result["state"]
+	var public_ending: Dictionary = GameRules.choose_ending(public_state, "publish_evidence")
+	assert(public_ending.get("ok", false), "public evidence ending should resolve")
+	assert(public_ending["state"]["flags"]["public_record_seen"], "public record flag set")
+
+	var activity_state: Dictionary = GameRules.create_new_state()
+	activity_state["scrap"] = 2
+	var repair: Dictionary = GameRules.repair_generator(activity_state)
+	assert(repair.get("ok", false), "generator repair needs two scrap")
+	assert(repair["state"]["scrap"] == 0, "repair consumes scrap")
+	assert(repair["state"]["credits"] == 240, "repair grants 80 credits")
+	assert(not GameRules.repair_generator(repair["state"]).get("ok", false), "repair is one-time")
+
+	var fish: Dictionary = GameRules.fish(activity_state, 99)
+	assert(fish.get("ok", false), "fishing succeeds with energy")
+	assert(fish["catch"] == "moon_scale_fish", "seeded rare catch")
+	var soup: Dictionary = GameRules.buy_soup(activity_state)
+	assert(soup.get("ok", false), "soup purchase")
+	assert(soup["state"]["energy"] == 100, "soup restores energy, capped at 100")
+
+	var saved_state: Dictionary = GameRules.migrate_save({"schema_version": 1, "level": 2})
+	assert(saved_state["schema_version"] == 2, "save schema migration")
+	assert(saved_state.has("companion"), "migration adds future companion profile")
+
+	assert(state_node.save_game("user://neon_eden_smoke_test.cfg"), "save should succeed")
+	var reloaded = GameStateScript.new()
+	assert(reloaded.load_game("user://neon_eden_smoke_test.cfg"), "load should succeed")
+	assert(reloaded.data["ending"] == "protect_clinic", "ending survives save/load")
+	assert(reloaded.data["evidence"].size() == 3, "evidence survives save/load")
+
+	print("NEON EDEN core smoke tests: PASS")
+	quit(0)

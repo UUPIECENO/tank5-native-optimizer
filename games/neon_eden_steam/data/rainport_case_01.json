@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "chapter_id": "rainport_case_01",
+  "title": "雨港：消失的七分鐘",
+  "tagline": "雨停以前，真相只剩七分鐘。",
+  "setting": {
+    "district": "雨港・第七码頭街區",
+    "time": "雨夜 21:30",
+    "premise": "港區監控在一段關鍵時段出現七分鐘空白。貨運紀錄、診所病歷與中繼站電力資料指向同一個晚上，但三方各自隱瞞了一部分真相。"
+  },
+  "main_case": {
+    "objective": "蒐集三項證據，理解七分鐘內發生的事，再決定是否公開。",
+    "evidence": [
+      {
+        "id": "relay_log",
+        "title": "中繼站電力紀錄",
+        "location": "舊電信塔",
+        "reveal": "06:14:07 至 06:21:07 的訊號中斷不是自然故障。切斷紀錄使用了港務局的舊式維修憑證。"
+      },
+      {
+        "id": "cargo_manifest",
+        "title": "冷鏈貨運清單",
+        "location": "七码頭貨櫃區",
+        "reveal": "N-17 冷鏈貨物的收件地不是港務倉庫，而是巷尾診所。清單上的簽收人被人工塗改。"
+      },
+      {
+        "id": "clinic_record",
+        "title": "診所病歷摘要",
+        "location": "雨港後巷診所",
+        "reveal": "病患 E-07 在同一段七分鐘內被轉移。診所備用電源曾短暫啟動，顯示有人提前知道停電時間。"
+      }
+    ],
+    "characters": [
+      {
+        "id": "kai",
+        "name": "季衡",
+        "role": "碼頭維修員",
+        "personality": "寡言、重視承諾，知道港務系統的維修盲點。",
+        "arc": "玩家先證明不是來找替罪羊後，他會承認自己替某人保留了備份紀錄。"
+      },
+      {
+        "id": "doctor_lin",
+        "name": "黎醫師",
+        "role": "後巷診所醫師",
+        "personality": "冷靜、克制，優先保護病患而非制度。",
+        "arc": "她不會一開始就交出病歷；玩家需要先理解病患的處境並尊重隱私。"
+      },
+      {
+        "id": "auntie_yu",
+        "name": "余姨",
+        "role": "夜市攤主",
+        "personality": "精明、健談，對街區消息很敏銳。",
+        "arc": "透過修復路燈、買熱湯和替街坊找回物資建立信任，逐步提供旁支線索。"
+      }
+    ],
+    "endings": [
+      {
+        "id": "publish_evidence",
+        "title": "把證據交給城市",
+        "result": "公開完整紀錄，讓港務局受到調查。季衡願意站出來作證，但診所與病患會被推進公眾視線。"
+      },
+      {
+        "id": "protect_clinic",
+        "title": "先保護診所的人",
+        "result": "先隱去病患資訊，保留證據並替診所爭取安全空間。真相公開得更慢，但病患不會被當成政治籌碼。"
+      }
+    ]
+  },
+  "side_activities": [
+    {
+      "id": "dock_fishing",
+      "title": "碼頭夜釣與打撈",
+      "cost": "6 點體力、遊戲時間 30 分鐘",
+      "rewards": "普通魚、稀有月鱗魚或廢料；廢料可用來修復街區設備。"
+    },
+    {
+      "id": "street_generator",
+      "title": "修復巷口發電機",
+      "cost": "廢料 2 個",
+      "rewards": "80 遊戲幣、街區聲望與經驗；一次性任務。"
+    },
+    {
+      "id": "night_soup",
+      "title": "余姨的熱湯",
+      "cost": "45 遊戲幣",
+      "rewards": "恢復 30 點體力、少量經驗並消耗 15 分鐘遊戲時間。"
+    }
+  ],
+  "design_rules": {
+    "offline_first": true,
+    "paid_random_rewards": false,
+    "pay_to_win": false,
+    "real_money_gacha": false,
+    "nft_required": false,
+    "companion_ai_in_launch_slice": false
+  }
+}
