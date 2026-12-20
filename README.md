@@ -1,3 +1,59 @@
+# H42.8｜角色比例、極簡 HUD、雨港主街與 HDR 快取完成驗證（2026-12-20）
+
+**Godot CI #125：SUCCESS**
+
+- CI Run：50640170514  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514
+- 本輪驗證原始碼 commit：91b52165321ba75dbbc8221725650ef2ab4d2b07
+- Godot 4.8 Stable；Mobile Renderer + Vulkan + HDR 2D。
+- Import、Smoke Test、正式 Rainport runtime、等角戰鬥 runtime、獨立 Rainport 主街 runtime 與三份 artifact 上傳全部成功。
+- 主街擷取日誌明確回報 RAINPORT_STATIC_BACKGROUND_CACHE_OK；原圖 1280×720，2×預覽 2560×1440。
+- HDR PNG 擷取已先轉 RGBA8，再做 linear-to-sRGB，避免把線性 HDR 紋理錯誤存成暗黑 PNG。
+
+## 本輪實際交付
+
+1. **人物比例**：玩家與敵人採修長成人像素矩陣，邏輯尺寸 24×48，2 倍來源貼圖 48×96；長腿、分叉風衣、肩甲、機械前臂與靴子輪廓取代圓團／積木感敵人。角色貼圖在 _ready 建立並快取。
+2. **戰鬥 HUD**：刪除左上狀態大卡、右上戰況卡和底部操作列。原生解析度 CanvasLayer 只保留左上細 HP／能量光條，以及必要的敵人名稱／血量／BREAK 細條。
+3. **雨港主街**：新增獨立場景 prototypes/rainport_street_lab/rainport_street_lab.tscn。以 64×32 等角地磚、深瀝青色塊、暗色不規則水窪與青／洋紅倒影構成；包含熱湯攤、診所入口、資料終端、兩位 NPC、玩家、捲簾門、管線、冷氣箱、直式霓虹字筆畫、屋頂警示燈、販賣機、貨箱與通風口。
+4. **氣氛與效能**：FastNoiseLite 不規則水窪遮罩、倒影 Shader、三層 GPUParticles2D 雨絲、熱湯蒸氣、WorldEnvironment Glow、PointLight2D。固定建築／地面在載入時烘焙成 HDR ImageTexture；遊戲執行時保留角色、雨、蒸氣、倒影等動態更新，不再每幀重畫固定街景。
+5. **正式 Rainport UI**：正式探索場景也移除地點框、等級框、底部線索／遊戲幣文字，只留左上細 HP 條；互動文字移到高解析度 CanvasLayer，沒有大底板。
+6. **舊存檔相容**：存檔 schema 升為 3，新增 hp=100；舊存檔載入時自動補欄位，不覆蓋既有進度。
+7. **畫面驗證**：三份實際 Godot runtime artifact 均產生 PNG 原圖與 2×預覽，並已打開檢查；使用者最終美術驗收仍待確認。
+
+## 真實遊戲畫面
+
+| 場景 | 實際 Godot PNG |
+|---|---|
+| 雨港主街（熱湯攤、終端、三名角色） | [Artifact #17371104609](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371104609) |
+| 等角偽 3D 戰鬥（玩家、兩敵人、預告區） | [Artifact #17371293846](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371293846) |
+| 正式 Rainport 探索場景 | [Artifact #17371244890](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50640170514/artifacts/17371244890) |
+
+## 驗收界線與仍待完成
+
+- 本輪技術驗證通過，不代表已達商業級美術完成；使用者尚未對 H42.8 PNG 作最終接受。
+- Android 實機 60 FPS 尚未量測；目前完成的是快取架構與 CI Vulkan 測試，不可宣稱實機性能已證實。
+- 八色 Palette Lock 已套用到角色／敵人貼圖與新主街主要像素素材；正式 Rainport 舊場景仍需逐項完成色碼稽核。
+- 八方向正式人物原畫、攻擊／閃避／受擊動畫、更多武器流派、晶片、Boss 多階段、掉落與數值平衡仍待開發。
+- 獨立等角主街是新美術驗收場景；正式主場景仍保留既有 Rainport，不可未經遊戲整合測試就取代。
+
+**下一個 GPT 必須先讀 docs/NEXT_CHAT_PROMPT.md，確認目前 HEAD 和 CI，再延續開發；不可回退到舊 HUD 或黑暗 HDR 截圖版本。**
+
+---
+
+## 專案目前狀態（給玩家／製作者）
+
+NEON EDEN 已有可執行的雨港劇情探索場景，以及獨立純 2D 偽 3D 等角戰鬥和主街美術展示。人物、敵人與場景由 Godot 程式碼繪製；不是生圖，也不是真正 3D。
+
+**目前可以查看：** 上方三個 Artifact 連結內含原始遊戲畫面 PNG 與 2 倍像素預覽。主街場景包括余姨熱湯攤、診所入口、資料終端、玩家與兩位 NPC；戰鬥場景含三段連擊、閃避、技能、敵人預告、破防、超頻與神機錯亂原型。
+
+**遊戲方向**：Godot 4.8／Steam PC；另保留 TANK5 Android 原生專案，不互相取代。純 2D GDScript、CanvasItem、ImageTexture、2D 光影與 Shader 做出 2:1 等角立體感。使用八色賽博龐克調色盤，暖琥珀光留給安全互動區。
+
+**尚未完成**：完整主線與大世界、八方向動作原畫、多職業／武器／晶片、Boss 多階段、內容平衡、手把支援、Steam 發售包裝、Android 實機 60 FPS 測試。這是持續開發中的原型，不是已完成商品。
+
+完整開發規格與接手方式：[GPT_START_HERE](docs/GPT_START_HERE.md)｜[下一聊天 GPT 提示詞](docs/NEXT_CHAT_PROMPT.md)｜[戰鬥規格](docs/NEON_EDEN_COMBAT_DESIGN.md)｜[進度紀錄](docs/NEON_EDEN_PROGRESS.md)
+
+---
+
 # H42.4 驗證完成｜24×48 角色、Palette Lock 與戰鬥修正（2026-12-20）
 
 **Godot CI #79：SUCCESS**
