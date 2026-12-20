@@ -1,3 +1,19 @@
+# H38.1 GPT 交接與最新驗證狀態（2026-12-20）
+
+- **下一位 GPT 必讀：** `docs/GPT_START_HERE.md`，內容包含產品定位、使用者限制、文件閱讀順序、當前真實狀態、技術／品質界線、優先順序與每次聊天結束必做的 GitHub 交接清單。
+- **自主學習：** 完整規格 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md` 已建立；AI 主動提問、五類記憶、受控研究、技能卡、反思評估、跨裝置連續成長尚未實作。
+- **Full Native #117 / ID `50622441910`：success。** 世界規則、原生 Prepare、完整 ARM64 APK、APK 內容驗證、artifact 上傳全部成功。
+- **Android validation #568 / ID `50622675249`：success。** Android UI／launcher build 和 debug APK artifact upload 成功。
+- **真實限制：** build success 不代表 Emulator／TANK5 真機遊玩驗收；H36.2 實機截圖已被美術／內容驗收判定不合格。當前仍是技術原型，需先重做正式 2D 角色和街區場景。
+- **ICP／DFINITY：** 提案／商業計畫文件已建立，未寄出、未取得合作或資助；本 repo 尚未建立 EDEN LINK 的 dfx／Motoko Canister 子專案。
+- 下方較舊 CI 快照是歷史紀錄，不能覆蓋本節狀態；工作開始時仍要查最新 Actions。
+
+---
+
+## H38.1 截圖狀態
+
+本輪沒有新的 Emulator 或 TANK5 真機遊戲畫面。Full Native #117 和 Android validation #568 通過的是建置／自動驗證，不能視為畫面驗收。H36.2 使用者回傳畫面已在 H36.3 記錄為美術與內容不合格；正式 2D 美術替換前不得把該畫面用作宣傳成果。
+
 # H37.1 新增長期核心特色｜可培養、可跨裝置移動的 AI 隨行夥伴（2026-12-20）
 
 - **使用者新決定：** 遊戲內培養的人物，未來可以接入 AI，協助管理手機和電腦；同一位角色能跟著使用者移動到其他裝置。
