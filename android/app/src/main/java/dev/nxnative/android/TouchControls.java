@@ -43,7 +43,7 @@ import dev.peanuts.touch.LegacyLayout;
  * touchscreen. The view reads back what each control holds to draw it and to give a haptic tick on each press.
  * The small button at the top centre (faint, its touch area larger than its drawing) shows or hides the controls; holding it opens the in-game panel. Settings ›
  * On-screen controller › Show / hide button turns it off: the controls then always show (in Auto, until a controller is used).
- * Show (Settings › On-screen controller, the in-game panel; for every game): Auto (the default) draws nothing from the first input of a real controller (AutoHide),
+ * Show (Settings › On-screen controller, the in-game panel; for every game): Auto (the default) draws nothing as soon as a real controller is assigned to a player (AutoHide),
  * not even the show / hide button or the panel's handle (Back or the gamepad's Home button opens the panel), and everything comes back when the last controller
  * disconnects; On keeps them with a controller too; Off never draws them, and every touch is the game's touchscreen. Hide after no touch (Settings) hides them in
  * Auto and On after its seconds without a touch; the next touch only brings them back. Touch beside the buttons off drops a touch on no control instead of
@@ -245,11 +245,11 @@ final class TouchControls extends View {
         apply();
     }
 
-    /** A real controller used, its first button or a stick pushed past half (Auto hides the controls), or the last one gone (they come back, unless the user hid them) */
+    /** A real controller was assigned to a player (Auto hides immediately), or the last one disconnected (controls come back unless the user hid them). */
     void setGamepad(boolean used) {
         if (used && touchPlays) return;   // player 1 beside the controllers: Auto keeps them
         if (rule.padUsed() == used) return;
-        if (used) rule.padInput(); else rule.padsGone();
+        if (used) rule.padConnected(); else rule.padsGone();
         rule.wake(android.os.SystemClock.uptimeMillis());   // a hide after no touch does not outlive the change
         note("on-screen controls " + (active() ? "shown" : "hidden") + (used ? ": a controller was used" : ": no controller"));
         tell();
