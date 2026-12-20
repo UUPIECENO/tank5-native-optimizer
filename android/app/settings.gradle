@@ -1,8 +1,22 @@
 pluginManagement {
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
+    repositories {
+        // Mirrors reduce CI failures when Maven Central applies transient HTTP 429 limits.
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { url = uri("https://maven.aliyun.com/repository/central") }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories { google(); mavenCentral() }
+    repositories {
+        // Keep official Google artifacts first at Google's repository; use a Central mirror
+        // before Maven Central as a fallback for the large transitive dependency graph.
+        google()
+        maven { url = uri("https://maven.aliyun.com/repository/central") }
+        mavenCentral()
+    }
 }
 rootProject.name = 'nxnative'
