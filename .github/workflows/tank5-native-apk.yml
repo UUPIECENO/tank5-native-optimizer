@@ -1,5 +1,5 @@
 name: TANK 5 Native APK (full Prepare engine)
-# H36: validates Platform 09 traversal, persistent puzzle state, and current controller integration.
+# H37: validates NEON EDEN Life Skills navigation and Switch tools without changing the native game engine.
 
 on:
   push:
