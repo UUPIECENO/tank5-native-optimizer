@@ -35,7 +35,7 @@
 ## 本階段真實進度
 
 - G0：六城、Boss、公會攻城、城主稅收、稀有供給與經濟平衡已完成文件化。
-- G1：Android 原生 RPG Activity／Renderer、可玩地圖、戰鬥、任務、Boss 尚未實作。
+- G1-a：TANK5 首頁入口、獨立 NeonEdenActivity／Canvas、三位 NPC、季衡有限庫存補給攤、黎醫師診所支線、CRED／藥包／彈藥／轉運票與本機保存已存在原始碼；完整 G1-b 垂直切片仍未完成。
 - 實機圖片：目前仍沒有 NEON EDEN RPG 實機截圖；本圖是設計資訊圖，不能當成遊戲畫面。
 
 
@@ -52,6 +52,21 @@
 
 完整規格：[六城轉蛋、外觀衣櫃與臨界強化](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
 
+
+
+## 最新原生原型與 CRED 玩法邊界（2026-12-20）
+
+![NEON EDEN G1 原生原型進度資訊圖（不是遊戲畫面）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-progress-dashboard.svg)
+
+G1-a 原始碼已有三位 NPC、季衡補給商店（有限庫存醫療包／彈藥／轉運票）、黎醫師診所補給支線、CRED 扣款／任務報酬和本機保存。**完整 ARM64 原生 APK run #30 已成功**，包含真實 Prepare engine；artifact ID 17355757397。尚未 TANK5 真機驗收，亦尚無實際遊戲 screenshot PNG。
+
+**六城轉蛋與裝備強化不是付費項目：** 只使用玩家正常遊玩取得的 CRED；不出售 CRED／抽數／強化次數／保護符，不接受台幣、信用卡、Google Play、ICP 或其他代幣，也不允許付費禮包／通行證間接贈送。城主分成只是玩家已消耗 CRED 的遊戲內重新分配。詳細規格見 [六城轉蛋／衣櫃／強化](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
+
+- [G1 工程盤點](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_ENGINEERING_AUDIT.md)
+- [run #30 完整原生 APK CI](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50600319048)
+- [下一聊天完整交接提示詞](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEXT_CHAT_PROMPT.md)
+- [H19 最新交接](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+
 ## 最新交接入口｜新聊天請先讀這裡
 
 ![NEON EDEN 開放城市 RPG 設計示意圖（非實機截圖）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-city-rpg-direction.svg)
@@ -65,7 +80,7 @@
 - [X＋ICP 自願支持模式](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CREATOR_SUPPORT_MODEL.md)
 - [真實遊戲圖片／截圖證據](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_SCREENSHOT_LOG.md)
 [收益策略與 ICP 商業化報告](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_MONETIZATION_PLAN.md)
-- [最新 H12 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
+- [最新 H19 交接紀錄](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/CHATGPT_HANDOVER.md)
 - [原創 2D 開放城市 RPG 詳細設計](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
 - [可驗證進度看板](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/NEON_EDEN_PROGRESS.md)
 
@@ -217,7 +232,7 @@ Android System Vulkan 為預設；MaliSX2 僅手動測試；PanVK 為實驗性�
 | 項目 | 狀態 |
 |---|---|
 | G0 世界觀、主線／支線藍圖、生活系統、UI、Steam 研究、ICP 架構、圖解與接手提示詞 | 文件已建立 |
-| G1 可玩角色、地圖、怪物、戰鬥、掉落、升級、Boss、存檔 | 尚未實作 |
+| G1-a 雨港原生 Canvas 原型（移動／NPC／商店／診所支線／CRED） | Source 已存在；Full Native APK run #30 成功；真機待驗 |\n| G1-b 完整任務、敵人 AI、背包、Boss、正式聲畫與 screenshot tests | 尚未完成 |
 | G2 NPC、主支線、秘密探索與區域後果 | 尚未實作 |
 | G3 生活、房間、夥伴、製作、進化 | 尚未實作 |
 | G4 正式原創美術、動畫、音樂與音效／TANK5 真機 | 尚未實作／實測 |
@@ -239,7 +254,7 @@ NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市�
 
 詳細設計、進度和交接入口請看 [唯一 Android 開發分支](https://github.com/UUPIECENO/tank5-native-optimizer/tree/tank5/9400e-g720mc12-foundation)，尤其是 `docs/NEON_EDEN_CITY_RPG_DIRECTION.md`、`docs/NEON_EDEN_PROGRESS.md`、`docs/CHATGPT_HANDOVER.md`。
 
-**每個階段必須詳細更新首頁、進度、Master Prompt、UI spec、Worklog、Handover、圖解與下一聊天完整提示詞。** G1 原生 RPG 可玩內容目前尚未實作；設計文件不等於遊戲已完成。
+**每個階段必須詳細更新首頁、進度、Master Prompt、UI spec、Worklog、Handover、圖解與下一聊天完整提示詞。** G1-a 已有可建置原型，對應完整 ARM64 APK run #30 成功；但完整 G1-b 垂直切片與 TANK5 真機驗收未完成。設計文件不等於功能已完成。
 
 
 ---
@@ -249,7 +264,7 @@ NEON EDEN：AFTERLIGHT 已由一般刷怪型 RPG 規劃升級為**開放城市�
 
 ![NEON EDEN 收益與 ICP 付款架構（設計示意，非已部署系統）](https://raw.githubusercontent.com/UUPIECENO/tank5-native-optimizer/tank5/9400e-g720mc12-foundation/assets/neon-eden-revenue-architecture.svg)
 
-**商業策略：免費序章／Demo 建立玩家，再以一次性支持者包、角色與武器外觀、公寓裝飾、完成後的故事章節、原創 OST／數位美術集取得收入。** 不賣戰力、不賭博抽卡、不做 Play-to-Earn、不宣稱玩家能靠遊戲提款。
+**第一階段真實 ICP 收益策略：X 推廣原創遊戲，喜歡作品的玩家自願直接轉 ICP 到開發者自有錢包，完全不換取遊戲內回饋。** 城市轉蛋／裝備強化另屬遊戲內玩法，只用正常遊玩取得的 CRED；不賣 CRED／抽數、不接受現金／ICP 充值、不兌現或上鏈。
 
 ### 付款分流
 - Google Play 版本：依 Google Play 規定，數位商品原則上使用 Play Billing。
