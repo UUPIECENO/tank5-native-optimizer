@@ -10,7 +10,7 @@ on:
       - "android/ondevice/**"
       - "android/environment.yml"
       - "peanuts/scripts/ondevice-stage.sh"
-      - "peanuts/scripts/pack_worker/**"
+      - "dm/peanuts/pack_worker/**"
       - "dm/gfx/tools/**"
       - "dm/third_party/ooz/**"
       - "dm/third_party/zstd-zbic/**"
@@ -81,7 +81,7 @@ jobs:
       - name: Install native build prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y zsh ninja-build cmake clang lld build-essential zlib1g-dev libssl-dev libicu-dev libkrb5-dev python3 python3-pip
+          sudo apt-get install -y zsh ninja-build cmake clang lld build-essential binutils zlib1g-dev libssl-dev libicu-dev libkrb5-dev python3 python3-pip
 
       - name: Install fontTools for Nintendo button-icon font
         run: |
@@ -152,7 +152,39 @@ jobs:
           for item in "lib/arm64-v8a/libpython3.14.so" "lib/arm64-v8a/libnxpack.so" "lib/arm64-v8a/libdmsh_xlate.so" "lib/arm64-v8a/libSPIRV-Tools-shared.so" "assets/pack/python.zip" "assets/pack/tools.zip" "assets/pack/version.txt"; do
             grep -Fq "$item" "$RUNNER_TEMP/tank5-apk-contents.txt" || { echo "::error::APK missing $item"; exit 1; }
           done
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 -v 4 "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          # Independently inspect every packaged ARM64 ELF PT_LOAD segment for 16 KiB page compatibility.
+          ELF_DIR="$RUNNER_TEMP/tank5-elf"
+          mkdir -p "$ELF_DIR"
+          unzip -q "$APK" 'lib/arm64-v8a/*.so' -d "$ELF_DIR"
+          python3 - "$ELF_DIR/lib/arm64-v8a" <<'PY'
+          import pathlib, subprocess, sys
+          root = pathlib.Path(sys.argv[1])
+          libs = sorted(root.glob("*.so"))
+          if not libs:
+              raise SystemExit("No ARM64 shared libraries found in APK")
+          bad = []
+          for lib in libs:
+              output = subprocess.run(
+                  ["readelf", "-lW", str(lib)],
+                  check=True, capture_output=True, text=True
+              ).stdout
+              alignments = []
+              for line in output.splitlines():
+                  fields = line.split()
+                  if fields and fields[0] == "LOAD":
+                      alignments.append(int(fields[-1], 16))
+              if not alignments or min(alignments) < 0x4000:
+                  bad.append((lib.name, alignments))
+              print(f"{lib.name}: PT_LOAD alignments " + ", ".join(hex(x) for x in alignments))
+          if bad:
+              for name, alignments in bad:
+                  print(f"ERROR: {name} is not 16 KiB aligned: {alignments}", file=sys.stderr)
+              raise SystemExit(1)
+          print(f"PASS: all {len(libs)} ARM64 libraries have 16 KiB-compatible PT_LOAD alignment")
+          PY
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='dev.nxnative.android.tank5' versionName='0.1.0'"
           sha256sum "$APK" | tee "$RUNNER_TEMP/TANK5-Native-APK.sha256"
           echo "APK=$APK"
 

@@ -1,0 +1,73 @@
+name: TANK 5 diagnostics Java compile
+
+on:
+  push:
+    branches:
+      - "feature/tank5-diagnostics-vulkan-thermal"
+    paths:
+      - ".github/workflows/tank5-diagnostics-ci.yml"
+      - "android/app/src/main/java/dev/nxnative/android/**"
+      - "android/app/src/jvmtest/java/dev/nxnative/android/Tank5DeviceProfileJvmTest.java"
+      - "android/app/src/main/res/drawable/pn_icon_valhall_forge.xml"
+      - "android/app/build.gradle"
+      - "android/app/settings.gradle"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tank5-diagnostics-ci
+  cancel-in-progress: true
+
+jobs:
+  java-and-resources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Android SDK
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::Android sdkmanager not found"
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Install fontTools
+        run: |
+          mkdir -p "$RUNNER_TEMP/tank5-python-deps"
+          python3 -m pip install --disable-pip-version-check --retries 5 --timeout 45 --target "$RUNNER_TEMP/tank5-python-deps" fonttools
+          echo "PYTHONPATH=$RUNNER_TEMP/tank5-python-deps${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+
+      - name: Test TANK 5 hardware identity
+        run: |
+          mkdir -p "$RUNNER_TEMP/tank5-test"
+          javac -d "$RUNNER_TEMP/tank5-test" android/app/src/main/java/dev/nxnative/android/Tank5DeviceProfile.java android/app/src/jvmtest/java/dev/nxnative/android/Tank5DeviceProfileJvmTest.java
+          java -cp "$RUNNER_TEMP/tank5-test" dev.nxnative.android.Tank5DeviceProfileJvmTest
+
+      - name: Compile Android resources and Java sources
+        working-directory: android/app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace --max-workers=2 compileDebugJavaWithJavac \
+            -PnxGames=01007EF00011E000 -PnxApp=tank5 -PnxAppId=tank5 \
+            -PnxLabel="TANK5 Native Optimizer" -PnxPackEngine=fake -PnxGenericHost=true -PnxVersion=0.1.0
+

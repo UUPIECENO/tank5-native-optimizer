@@ -4,7 +4,11 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.BatteryManager;
 import android.os.Build;
+import android.os.PowerManager;
 import android.widget.Toast;
 
 import java.io.File;
@@ -14,6 +18,8 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * 1-click Mali technical diagnostics summary for community troubleshooting (Telegram / GitHub Issues).
@@ -37,6 +43,9 @@ public final class MaliDiag {
         if (chip.ramMb > 0) sb.append("RAM: ").append(chip.availMb).append(" MiB free / ").append(chip.ramMb).append(" MiB total\n");
         sb.append("Auto-Opt: ").append(Prefs.autoTune(c) ? "ON" : "OFF")
                 .append(" | Profiles: ").append(MaliProfiles.statusSummary(c)).append('\n');
+
+        appendVulkanFacts(c, sb);
+        appendThermalAndBattery(c, sb);
 
         File ext = c.getExternalFilesDir(null);
         File logsDir = ext != null ? new File(ext, "logs") : null;
@@ -74,6 +83,87 @@ public final class MaliDiag {
             sb.append("Could not read log: ").append(e.getMessage()).append('\n');
         }
         return sb.toString();
+    }
+
+
+    /** The system driver's last Vulkan readiness facts; separate from the GLES renderer string. */
+    private static void appendVulkanFacts(Context c, StringBuilder sb) {
+        try {
+            Map<String, String> facts = Prefs.driverFacts(c, Recommend.SYSTEM);
+            if (facts == null || facts.isEmpty()) {
+                sb.append("Vulkan system driver: readiness data not collected yet\n");
+                return;
+            }
+            sb.append("Vulkan system driver: ").append(Readiness.gpu(facts)).append('\n');
+            for (Map.Entry<String, String> entry : new TreeMap<>(facts).entrySet()) {
+                sb.append("  vk.").append(entry.getKey()).append('=').append(entry.getValue()).append('\n');
+            }
+        } catch (RuntimeException e) {
+            sb.append("Vulkan system driver: unavailable (").append(e.getClass().getSimpleName()).append(")\n");
+        }
+    }
+
+    private static String thermalLabel(int status) {
+        switch (status) {
+            case PowerManager.THERMAL_STATUS_NONE: return "none";
+            case PowerManager.THERMAL_STATUS_LIGHT: return "light";
+            case PowerManager.THERMAL_STATUS_MODERATE: return "moderate";
+            case PowerManager.THERMAL_STATUS_SEVERE: return "severe";
+            case PowerManager.THERMAL_STATUS_CRITICAL: return "critical";
+            case PowerManager.THERMAL_STATUS_EMERGENCY: return "emergency";
+            case PowerManager.THERMAL_STATUS_SHUTDOWN: return "shutdown";
+            default: return "unknown(" + status + ")";
+        }
+    }
+
+    /** Android thermal status and battery-cell telemetry; this is not a direct GPU temperature reading. */
+    private static void appendThermalAndBattery(Context c, StringBuilder sb) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            try {
+                PowerManager pm = (PowerManager) c.getSystemService(Context.POWER_SERVICE);
+                if (pm != null) {
+                    int status = pm.getCurrentThermalStatus();
+                    sb.append("Android thermal status: ").append(thermalLabel(status))
+                            .append(" (").append(status).append(")\n");
+                } else {
+                    sb.append("Android thermal status: unavailable\n");
+                }
+            } catch (RuntimeException e) {
+                sb.append("Android thermal status: unavailable (").append(e.getClass().getSimpleName()).append(")\n");
+            }
+        } else {
+            sb.append("Android thermal status: API 29+ required\n");
+        }
+
+        try {
+            Intent battery = c.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            if (battery == null) {
+                sb.append("Battery telemetry: unavailable\n");
+                return;
+            }
+            int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+            int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+            int temp = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
+            int voltage = battery.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1);
+            int state = battery.getIntExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_UNKNOWN);
+            String stateLabel;
+            switch (state) {
+                case BatteryManager.BATTERY_STATUS_CHARGING: stateLabel = "charging"; break;
+                case BatteryManager.BATTERY_STATUS_FULL: stateLabel = "full"; break;
+                case BatteryManager.BATTERY_STATUS_DISCHARGING: stateLabel = "discharging"; break;
+                case BatteryManager.BATTERY_STATUS_NOT_CHARGING: stateLabel = "not charging"; break;
+                default: stateLabel = "unknown"; break;
+            }
+            sb.append("Battery: ").append(level >= 0 && scale > 0 ? (level * 100 / scale) + "%" : "level unavailable")
+                    .append(" · ").append(stateLabel);
+            if (temp != Integer.MIN_VALUE) sb.append(" · cell ").append(String.format(java.util.Locale.ROOT, "%.1f", temp / 10.0)).append(" C");
+            if (voltage > 0) sb.append(" · ").append(voltage).append(" mV");
+            sb.append('\n');
+        } catch (RuntimeException e) {
+            sb.append("Battery telemetry: unavailable (").append(e.getClass().getSimpleName()).append(")\n");
+        }
+        sb.append("CPU logical cores: ").append(Runtime.getRuntime().availableProcessors()).append('\n');
+        sb.append("Supported ABIs: ").append(String.join(", ", Build.SUPPORTED_ABIS)).append('\n');
     }
 
     private static File newestLog(File dir) {
