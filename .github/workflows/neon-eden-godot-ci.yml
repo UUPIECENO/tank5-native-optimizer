@@ -73,4 +73,27 @@ jobs:
           path: artifacts/rainport-world*.png
           if-no-files-found: error
 
+      - name: Capture pure-2D isometric combat lab
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          xvfb-run -a ./Godot_v4.8-stable_linux.x86_64 \
+            --path games/neon_eden_steam \
+            --rendering-method gl_compatibility \
+            --rendering-driver opengl3 \
+            --resolution 1280x720 \
+            --script res://tests/capture_2d_combat_screenshot.gd -- \
+            "$GITHUB_WORKSPACE/artifacts/2d-isometric-combat.png"
+          test -s artifacts/2d-isometric-combat.png
+          file artifacts/2d-isometric-combat.png artifacts/2d-isometric-combat-2x.png
+          sha256sum artifacts/2d-isometric-combat.png artifacts/2d-isometric-combat-2x.png
+
+      - name: Upload pure-2D combat runtime screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEON-EDEN-2D-Pseudo3D-Combat-Lab
+          path: artifacts/2d-isometric-combat*.png
+          if-no-files-found: error
+          retention-days: 30
+
           retention-days: 30
