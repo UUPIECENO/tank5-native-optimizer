@@ -30,6 +30,10 @@ public final class MaliDiag {
         sb.append("Device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
                 .append(" (Android ").append(Build.VERSION.RELEASE).append(", SDK ").append(Build.VERSION.SDK_INT).append(")\n");
         sb.append("SoC / GPU: ").append(chip.displayChip()).append(" [").append(chip.tier.en).append("]\n");
+        sb.append("TANK 5 target: ").append(Tank5DeviceProfile.diagnosticSummary(
+                Build.MANUFACTURER, Build.MODEL, chip.socRaw, chip.gpuName)).append('\n');
+        sb.append("Build fingerprint: ").append(Build.FINGERPRINT == null ? "not reported" : Build.FINGERPRINT).append('\n');
+        sb.append("Board / hardware: ").append(Build.BOARD).append(" / ").append(Build.HARDWARE).append('\n');
         if (chip.ramMb > 0) sb.append("RAM: ").append(chip.availMb).append(" MiB free / ").append(chip.ramMb).append(" MiB total\n");
         sb.append("Auto-Opt: ").append(Prefs.autoTune(c) ? "ON" : "OFF")
                 .append(" | Profiles: ").append(MaliProfiles.statusSummary(c)).append('\n');
