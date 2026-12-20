@@ -1,15 +1,15 @@
 package dev.peanuts.touch;
 
-/** AutoHide on the JVM (no argument; prints "ok" or throws): Auto at a controller's first input and its disconnect, On and Off, Hide after no touch with a
+/** AutoHide on the JVM (no argument; prints "ok" or throws): Auto as soon as a controller is assigned to a player and its disconnect, On and Off, Hide after no touch with a
  *  finger down, the touch that only brings the controls back, and the settings' choices. */
 public final class AutoHideJvmTest {
     private static void check(boolean ok, String what) { if (!ok) throw new AssertionError(what); }
 
     public static void main(String[] args) {
-        // ---- Auto: shown with a controller connected until it is used; hidden from its first input until the last controller disconnects
+        // ---- Auto: shown before a controller is assigned; hidden while any controller remains assigned, then shown on the last disconnect
         AutoHide a = new AutoHide();
         check(a.shown(AutoHide.AUTO) && a.shown(AutoHide.ON) && !a.shown(AutoHide.OFF), "at the start: Auto and On show, Off never");
-        a.padInput();
+        a.padConnected();
         check(!a.shown(AutoHide.AUTO) && a.shown(AutoHide.ON) && a.padUsed(), "a controller used: Auto hides, On stays");
         a.down(100); a.up(150);
         check(!a.shown(AutoHide.AUTO), "a touch does not bring Auto back while the controller is there");
