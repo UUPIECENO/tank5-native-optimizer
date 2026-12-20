@@ -100,7 +100,7 @@
 
 <badge color="success">run #21 完整成功</badge>
 
-- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)，head `bca577d2eeceb753e694a479e9664cf83875126c`。\n- [GitHub Actions run #22 — zh-TW 加入遊戲流程建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593885433)，目前 queued／pending，尚無新 APK。
+- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)，head `bca577d2eeceb753e694a479e9664cf83875126c`。\n- [GitHub Actions run #23 — zh-TW 第一階段完整 APK 建置](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)，目前正在建置原生 Prepare engine，尚無新 APK。
 - 完整 ARM64 APK、真實 Android Prepare engine、APK 內含 Prepare assets 驗證、zipalign、APK v2 簽章、16 KB ELF 檢查及 artifact upload 全部成功。
 - Artifact ID：`17352433479`；ZIP digest：`783067b2243d595554b1515d9e9332e95f2c1b519c068d58e7df1eef6549e98a`。
 - APK package：`dev.nxnative.android.tank5`；version：`0.1.2`；APK 大小：142,077,466 bytes。
@@ -122,7 +122,7 @@
 
 - **P0 原生基礎**：NSP／XCI 匯入、Prepare、direct path、遊戲執行與控制器底層已有程式路徑。
 - **P1 控制器不遮擋**：成功分配實體控制器就 Auto 隱藏的修改版 APK CI 已成功；待 TANK5 USB-C／Bluetooth 真機驗收。
-- **P2 懶人匯入與繁中引導**：已開始落地；首頁空遊戲卡與加入遊戲類型選擇已加入第一批 zh-TW 文案，run #22 正在建置驗證。
+- **P2 懶人匯入與繁中引導**：首頁空遊戲卡與加入遊戲類型選擇已提交第一批 zh-TW 程式修改；完整 APK run #23 正在建置，尚無新版 APK。單一 XCI 選檔匯入仍未完成。
 - **P3 多語言**：尚未完成 App zh-TW 字串抽離及翻譯。
 - **P4 TANK5 實機遊戲驗證**：尚未完成。
 - **P5 GPT 式本機診斷**：規劃中。
@@ -149,3 +149,15 @@
 原生 JNI 匯入器的註解列出 NSP／XCI／NSZ／XCZ → .nup，並提供 extractExefs 給 direct NSP／XCI 路徑；但目前 MainActivity 的「加入遊戲」選項仍是資料夾、.nup 或 NSP Box 的 .nsp，Nup.extOf 亦只辨識 .nup／.nsp。因此不能把單一 .xci 手機選檔匯入說成已完成。
 
 下一步需實作 SAF XCI 選檔、檔案可讀性與空間檢查、必要時安全複製／暫存、keys 檢查、原生匯入或 direct extraction、可取消進度、失敗清理與重試；不可默默複製大型檔案或刪除原檔。
+
+
+### 最新 XCI／NSP 入口說明
+
+原生 JNI 已有 NSP／XCI／NSZ／XCZ probe、writeNup、extractExefs，LibraryScanner 也支援掃描這些副檔名；但 MainActivity 首頁 Add game 尚未接上單一 XCI 選檔匯入。現有 .nsp 檔案入口主要讀取 NSP Box plaintext NSP，不能宣稱任意加密 NSP 或單一 XCI 已可從首頁直接匯入。
+
+### 最新 zh-TW 程式修改
+
+- I18n.java：2519b587590cfbd532774355427dc2a60540003b。
+- MainActivity.java：1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d。
+- [完整原生 APK run #23](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：正在建置，尚未完成 APK／Artifact 上傳。
+- [最新交接提示詞](docs/CHATGPT_HANDOVER.md) 已加入 XCI SAF Wizard 下一階段任務。
