@@ -32,8 +32,9 @@
 ## 本階段真實進度
 
 - G0：六城、Boss、公會攻城、城主稅收、稀有供給與經濟平衡已完成文件化。
-- G1-a：TANK5 Home 入口、獨立 NeonEdenActivity／Canvas、雨港場景、手動移動、三位 NPC、資料終端、簡易敵人與本機原型存檔已存在原始碼；完整 G1-b 任務尚未完成。
-- 畫面證據：目前有 Canvas 原型源碼，但尚無成功的新 source APK／實際執行截圖或 TANK5 真機驗收；本圖是進度資訊圖，不是遊戲畫面。
+- G1-a：TANK5 Home 入口、獨立 NeonEdenActivity／Canvas、雨港場景、手動移動、三位 NPC、資料終端、簡易敵人、CRED 商店、診所補給支線與本機存檔已存在原始碼；完整 G1-b 任務尚未完成。
+- APK 證據：Full Native run #30 已成功，Artifact 17355757397；APK SHA-256 ca6964e3c73aaaa1b05e54c1ae574e68c9ce1417543fd546f1bdfc4eb2d122da。
+- 畫面證據：仍無 Android App 執行後的 screenshot artifact 或 TANK5 真機驗收；本圖是進度資訊圖，不是遊戲畫面。
 
 
 ## 第一階段收入模式｜X 推廣＋ICP 自願直接支持
@@ -74,7 +75,7 @@
 
 - [最新完整交接提示詞](docs/NEXT_CHAT_PROMPT.md)
 - [收益策略與 ICP 商業化完整報告](docs/NEON_EDEN_MONETIZATION_PLAN.md)
-- [最新交接紀錄 H18](docs/CHATGPT_HANDOVER.md)
+- [最新交接紀錄 H19](docs/CHATGPT_HANDOVER.md)
 - [原創開放城市 RPG 設計規格](docs/NEON_EDEN_CITY_RPG_DIRECTION.md)
 - [可驗證進度看板](docs/NEON_EDEN_PROGRESS.md)
 
@@ -373,7 +374,7 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 ### 最新工程交接入口
 - [G1 原生原型工程盤點](docs/NEON_EDEN_ENGINEERING_AUDIT.md)
 - [下一聊天完整接手提示詞](docs/NEXT_CHAT_PROMPT.md)
-- [最新完整交接紀錄 H18](docs/CHATGPT_HANDOVER.md)
+- [最新完整交接紀錄 H19](docs/CHATGPT_HANDOVER.md)
 - [六城轉蛋、外觀衣櫃與臨界強化完整規格](docs/NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)
 - [六城攻城與遊戲經濟](docs/NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)
 - [本次「純遊戲幣轉蛋」澄清工作紀錄](docs/WORKLOG/2026-12-20-earned-currency-gacha-correction.md)
