@@ -13,6 +13,14 @@
 
 # NEON EDEN: AFTERLIGHT — Steam / PC 專案
 
+## H42.3｜已通過的純 2D 偽 3D 戰鬥展示
+- 最新 Godot Core CI #69 / run `50634746543`：success，含 smoke tests 和戰鬥 runtime 截圖。
+- 戰鬥 artifact #17369468160；原圖 640×360，2×預覽 1280×720。
+- HUD 已整理成左上狀態卡、右上戰況卡、底部操作列；R 重置後的敵人站位與初始預告也已同步。
+- 完整設計依據：`../../docs/NEON_EDEN_COMBAT_DESIGN.md`。
+- 注意：仍為可操作開發原型；方向動畫、Boss、多武器／晶片平衡和正式整合尚未完成。
+
+
 ## H42.2｜真實執行的等角偽 3D 戰鬥原型
 - CI #67 已成功：Godot 專案解析、smoke tests、Rainport 截圖、純 2D 戰鬥截圖與 artifacts 上傳均通過。
 - 戰鬥截圖 artifact #17368773720；640×360 原圖和 1280×720 nearest 2× 預覽。
