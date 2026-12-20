@@ -1,4 +1,4 @@
-> **H29 CI 最新狀態（2026-12-20）：** Full Native #62 的派工 JVM tests 與 Prepare engine 成功，但 Android Gradle compile 因 `resourceDisplayName(Resource)` 方法名稱錯誤失敗，沒有 APK。已修正為 `dispatchResourceName(Resource)`，source commit `0ea848ace13dd740631040017ac58488535cdc69`。Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) 已再次通過 H29 JVM tests 和 Prepare engine；最後查詢時 Gradle APK build 進行中，尚無 artifact。
+> **H29 最終 CI 狀態（2026-12-20）：** Full Native [run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) completed / success，source `0ea848ace13dd740631040017acfb5b48bb70474140`。完整 ARM64 APK、Prepare assets、zipalign、apksigner、16 KiB ELF alignment 均通過；artifact ID 17358637987。ZIP SHA-256 `b77ac7ec357efb0a1642d045d1319e41bd96ecbe1b5495501845fdd3680c7878`；APK SHA-256 `8dcc376d73bef25de100ed7fc216eaa6d32103fef073d727b47d8e46ed479b4d`。仍待 Emulator screenshot 與 TANK5 真機驗收。
 
 使用者固定決策：以 Cyberpunk 2077 的開放城市體驗作為高層次標竿，原創重做成 2D 斜俯視／等角 2.5D，嚴禁複製任何受版權保護內容；玩家手動探索、不做自動尋路／掛機；職業由劇情導師與試煉解鎖，含行商師；普通怪物卡與稀有 Boss 卡可構築；六城、公會攻城、城市 Boss、城主遊戲幣稅收；裝備永久保留、沒有耐久／修理／折舊／死亡掉落；城市轉蛋與 +1～+12 強化只消耗正常遊玩取得的 CRED，絕不直接或間接付費，+9 以上可爆裂單件、已登錄外觀保留、成功出現薄型發光膜。CRED 不是 ICP，不能兌現。開發者目前優先收入模型是 X 推廣後玩家自願直接轉 ICP 到開發者自有錢包，無遊戲權益回饋；尚無已驗證收款資料或實際收入。
 
@@ -360,3 +360,14 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 - 舊 SharedPreferences 只有在加密存檔成功後才清除。若加密讀取失敗，fail closed，不回退 plaintext。
 - Starter 每 24h 20 Local CRED；材料：4 廢料／4 共生草藥／2 補給印記。缺席多日只領一次。
 - 不可信離線時間、Root／Hook／App patch／時間前推只可能影響 local-only progression；不能改變全球資料。Global profile API／Canister 尚未實作，Starter-only。
+
+
+## H29 Full Native 最終驗證 — run #63 success
+
+- [Full Native run #63](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206) completed / success；source commit `0ea848ace13dd740631040017ac58488535cdc69`。
+- H29 rules tests、Prepare engine、完整 Gradle APK、Prepare 資產驗證、zipalign 16 KiB、apksigner、16 個 ARM64 ELF alignment 與 artifact upload 全部通過。
+- [APK Artifact ZIP](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50608378206/artifacts/17358637987)，artifact ID `17358637987`；到期 2027-01-19 09:41:05 UTC。
+- ZIP SHA-256 `b77ac7ec357efb0a1642d045d1319e41bd96ecbe1b5495501845fdd3680c7878`；APK SHA-256 `8dcc376d73bef25de100ed7fc216eaa6d32103fef073d727b47d8e46ed479b4d`。
+- APK：`dev.nxnative.android.tank5` / 0.1.2 / versionCode 100200 / arm64-v8a / 142,143,026 bytes。
+- #62 的單一 `resourceDisplayName` 方法引用錯誤已修正為 `dispatchResourceName`，#63 重新完整建置成功。
+- Emulator PNG 與 TANK5 真機驗收仍未完成。
