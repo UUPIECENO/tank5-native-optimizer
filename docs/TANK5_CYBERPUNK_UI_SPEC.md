@@ -569,3 +569,27 @@ TANK5 Native Optimizer 是 **Android 手機端 Switch 原生遊戲執行與管�
 - 保留既有 ACTION_OPEN_DOCUMENT／ACTION_OPEN_DOCUMENT_TREE、PickedNup、GameCopy、gamePicked 等實際流程。
 - CI run #22（50593885433）已觸發，等待完整 ARM64 APK build；尚未有這次修改後的 APK。
 - 需確認短字串、對話框在窄螢幕及大字體下不截斷；目前尚無真機 screenshot／instrumentation 證據。
+
+
+---
+
+## 13. NEON EDEN：AFTERLIGHT — RPG 產品規格與完成狀態
+
+> 本節為 G0 設計基線，不代表遊戲程式已完成。實際進度以 \`docs/NEON_EDEN_PROGRESS.md\` 為準。
+
+完整的賽博龐克世界觀、五大區域、主線、支線、NPC、房間、日夜天氣、角色進化、職業、怪物、Boss、裝備、夥伴、手機 UI、ICP 全球互通、收益與下一聊天提示詞，請看 \`docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md\`。
+
+設計研究包含 Steam 高評價作品的多解法任務、選擇後果、探索發現、生活節奏、Boss 讀招和敘事回饋；原創任務及驗收標準見 \`docs/NEON_EDEN_STEAM_DESIGN_RESEARCH.md\`。ICP 身分、Canister、Ledger 付款、cycles 和安全模型見 \`docs/NEON_EDEN_ICP_ARCHITECTURE.md\`。
+
+### RPG G0–G8 里程碑
+| 階段 | 內容 | 狀態 |
+|---|---|---|
+| G0 | 世界觀、設計研究、主支線藍圖、ICP 架構、首頁圖解與提示詞 | 文件已建立 |
+| G1 | 本機可玩切片：角色、地圖、怪物、戰鬥、掉落、升級、Boss、存檔 | 尚未實作 |
+| G2 | 完整區域、主支線、NPC、秘密和有後果的選擇 | 尚未實作 |
+| G3 | 房間、日夜、生活、夥伴、製作和進化 | 尚未實作 |
+| G4 | 原創 sprite／動畫／音樂／音效及 TANK5 真機 | 尚未實作／實測 |
+| G5–G6 | Internet Identity、角色同步、好友、公會、全球非同步 Boss | 尚未實作 |
+| G7–G8 | ICP Ledger 測試網商城、主網安全審查及營運 | 尚未實作 |
+
+新增文件：\`docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md\`、\`docs/NEON_EDEN_STEAM_DESIGN_RESEARCH.md\`、\`docs/NEON_EDEN_ICP_ARCHITECTURE.md\`、\`docs/NEON_EDEN_PROGRESS.md\`、\`assets/neon-eden-icp-architecture.svg\`。
