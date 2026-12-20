@@ -1,7 +1,7 @@
 extends RefCounted
 class_name NeonEdenGameRules
 
-const SAVE_SCHEMA_VERSION := 2
+const SAVE_SCHEMA_VERSION := 3
 const EVIDENCE_IDS := ["relay_log", "cargo_manifest", "clinic_record"]
 
 static func create_new_state() -> Dictionary:
@@ -10,6 +10,7 @@ static func create_new_state() -> Dictionary:
 		"day": 1,
 		"minute_of_day": 1290,
 		"level": 1,
+		"hp": 100,
 		"xp": 0,
 		"credits": 160,
 		"scrap": 0,
@@ -186,4 +187,8 @@ static func migrate_save(source: Dictionary) -> Dictionary:
 		if not state.has("flags"):
 			state["flags"] = {}
 		state["schema_version"] = 2
+	if int(state.get("schema_version", 1)) < 3:
+		if not state.has("hp"):
+			state["hp"] = 100
+		state["schema_version"] = 3
 	return state
