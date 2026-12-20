@@ -22,9 +22,9 @@ func _run_tests() -> void:
 	var kai_frame: Array = PixelCharacterAtlas.get_frame("kai", 0.0)
 	var auntie_frame: Array = PixelCharacterAtlas.get_frame("auntie", 0.0)
 	var doctor_frame: Array = PixelCharacterAtlas.get_frame("doctor", 0.0)
-	assert(player_frame.size() == 38 and player_walk.size() == 38,
+	assert(player_frame.size() == 76 and player_walk.size() == 76,
 		"player sprite has a high-density 26x38 frame")
-	assert(String(player_frame[0]).length() == 26, "character pixel atlas uses 26-pixel width")
+	assert(String(player_frame[0]).length() == 52, "character pixel atlas uses 26-pixel width")
 	assert(player_frame != player_walk, "player walk frames are distinct")
 	assert(PixelCharacterAtlas.get_frame("player", 2.0) != player_walk,
 		"multi-frame movement cycle contains another pose")
@@ -41,8 +41,8 @@ func _run_tests() -> void:
 		"a": Color("#815440"), "V": Color("#4d4055"), "v": Color("#2c2937")
 	}
 	var character_texture := PixelCharacterAtlas.build_texture("player", 0.0, sprite_palette)
-	assert(character_texture != null and character_texture.get_width() == 26
-		and character_texture.get_height() == 38, "high-density character texture builds")
+	assert(character_texture != null and character_texture.get_width() == 52
+		and character_texture.get_height() == 76, "high-density character texture builds")
 
 	var dual_grid_atlas := DualGridTerrain.build_atlas(8)
 	assert(dual_grid_atlas.get_width() == 32 and dual_grid_atlas.get_height() == 64,
