@@ -1,3 +1,30 @@
+# H42.3｜GPT 接手時的最新狀態（2026-12-20）
+
+## 已確認的最新結果
+- 最新 CI #69 / run `50634746543`：**success**。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543
+- 最新戰鬥 artifact #`17369468160`：`NEON-EDEN-2D-Pseudo3D-Combat-Lab`。  
+  https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50634746543/artifacts/17369468160
+- PNG 原圖 640×360；2×預覽 1280×720。
+- 原圖 SHA-256：`61c4a75f5be6a6220548517ca6d42b2fd3d3ef536e376245b7fda0848fa45160`
+- 2× SHA-256：`ed5874fc007d159ddc035b827ea22c6afcb41b32e184e1d46038af7ac876d96e`
+- Artifact ZIP digest：`ce98016c4ce06b09ac0bb7d097ee54e9932b449cbc2d4cf83442de647b9b7f61`
+- 本輪 source commit：`4192e0d1398c4ab3408b1d34984f0f682f7779af`。
+- 包含 R 重置站位對齊的更新也已由 CI #69 一併驗證。
+
+## 下一位 GPT 的第一步
+1. 先讀 `docs/NEXT_CHAT_PROMPT.md`、`docs/NEON_EDEN_COMBAT_DESIGN.md`，再查分支最新 HEAD 和 GitHub Actions。
+2. 以 #69 artifact 為目前視覺基準，不要回退到 HUD 遮擋戰場的上一版。
+3. 繼續改進像素角色輪廓、八方向專屬動畫、武器揮動、受擊、閃避殘影、敵人動作與場景道具。
+4. 接著模組化 PlayerCombat／EnemyAI／Weapon／Skill／BossPattern，加入 Boss 階段、晶片和武器流派。
+5. 任何正式主場景整合都要保留 Rainport 劇情、存檔、經濟和本機系統；先在獨立原型測試，不可直接替換主場景。
+6. 每次結束更新 README 和 GPT handover，標示真實測試狀態；使用者驗收前不可宣稱已達商業美術完成。
+
+## 硬性方向
+仍然是純 2D 偽 3D，禁止真正 3D。使用者要求程式碼直接生成場景與角色，不使用 ImageGen。完整設計依據見 `docs/NEON_EDEN_COMBAT_DESIGN.md`。
+ 
+---
+
 # H42.2 接手狀態｜純 2D 偽 3D 戰鬥已有真實執行截圖
 
 **先確認分支最新狀態，不要重做已完成項目。**
