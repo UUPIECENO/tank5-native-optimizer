@@ -74,10 +74,16 @@ App 介面語言和遊戲內語言分開。繁體中文與英文優先，後續�
 
 ## 最近一次成功的完整原生 APK CI
 
-- [GitHub Actions run #17](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50591993983)（控制器修改前成功） · [run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)（控制器修改後重建；最後查核時仍在進行）
-- Artifact ID：`17352770412`
-- Artifact ZIP SHA-256：`4dd657c8ef13c72c29402b72c1d5bebdbdd41693782baef031c8d51f0d11442e`（不是 APK 本體 SHA-256）
-- 注意：這是本階段控制器接入自動隱藏修改之前的成功建置；更新後的新 APK 必須等待新 CI 完成。
+<badge color="success">控制器修改版 CI 成功</badge>
+
+- [GitHub Actions run #21](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)（2026-12-20，控制器連線自動隱藏修改後完整建置成功）
+- Artifact ID：`17352433479`；ZIP digest：`783067b2243d595554b1515d9e9332e95f2c1b519c068d58e7df1eef6549e98a`
+- APK：`dev.nxnative.android.tank5`／`0.1.2`，142,077,466 bytes（約 136 MiB）
+- APK SHA-256：`728afb3cf98462d871ae63d82d69588f4297029d29d38bf22cc6fa95e0135733`
+- 驗證：真實 Prepare engine assets 存在、APK v2 簽章成功、zipalign 成功、16 個 ARM64 原生函式庫的 ELF LOAD segments 均為 `0x4000`（16 KB）。
+- [開啟 run #21 並下載 APK artifact](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593002252)
+
+這是 debug APK，不是正式 GitHub Release；尚未完成 TANK5 真機安裝、遊戲及 USB-C／Bluetooth 控制器測試。
 
 ## Cyberpunk Forge 視覺
 
