@@ -1117,6 +1117,19 @@ public final class NeonEdenCanvas extends View {
         invalidate();
     }
 
+    private void backOrCancel() {
+        if (inPlatform09) {
+            leavePlatform09();
+            return;
+        }
+        if (fishingActive) {
+            fishingActive = false;
+            fishingBiteReady = false;
+            showToast("已收起魚線。");
+            invalidate();
+        }
+    }
+
     private void interactPlatform09() {
         if (distance(playerX, playerY, 190f, 760f) < 155f) {
             leavePlatform09();
@@ -1444,6 +1457,10 @@ public final class NeonEdenCanvas extends View {
             }
             return true;
         }
+        if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
+            backOrCancel();
+            return true;
+        }
         if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_A) { stickX = down ? -1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_RIGHT || code == KeyEvent.KEYCODE_D) { stickX = down ? 1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W) { stickY = down ? -1f : 0f; return true; }
@@ -1453,8 +1470,9 @@ public final class NeonEdenCanvas extends View {
             return true;
         }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) { interact(); return true; }
-        if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_SPACE)) { attack(); return true; }
-        if (down && (code == KeyEvent.KEYCODE_BUTTON_Y || code == KeyEvent.KEYCODE_BUTTON_X)) { useMedkit(); return true; }
+        if (down && (code == KeyEvent.KEYCODE_BUTTON_X || code == KeyEvent.KEYCODE_BUTTON_R1
+                || code == KeyEvent.KEYCODE_BUTTON_R2 || code == KeyEvent.KEYCODE_SPACE)) { attack(); return true; }
+        if (down && code == KeyEvent.KEYCODE_BUTTON_Y) { useMedkit(); return true; }
         return false;
     }
 
@@ -1564,8 +1582,8 @@ public final class NeonEdenCanvas extends View {
                 return true;
             }
             if (hitCircle(x, y, screenW - 64, screenH - 70, 46)) { interact(); return true; }
-            if (hitCircle(x, y, screenW - 145, screenH - 55, 40)) { attack(); return true; }
-            if (hitCircle(x, y, screenW - 220, screenH - 55, 38)) { useMedkit(); return true; }
+            if (hitCircle(x, y, screenW - 145, screenH - 55, 40)) { backOrCancel(); return true; }
+            if (hitCircle(x, y, screenW - 220, screenH - 55, 38)) { attack(); return true; }
             return true;
         }
 
