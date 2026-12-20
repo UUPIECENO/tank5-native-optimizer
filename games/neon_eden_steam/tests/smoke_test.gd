@@ -22,10 +22,27 @@ func _run_tests() -> void:
 	var kai_frame: Array = PixelCharacterAtlas.get_frame("kai", 0.0)
 	var auntie_frame: Array = PixelCharacterAtlas.get_frame("auntie", 0.0)
 	var doctor_frame: Array = PixelCharacterAtlas.get_frame("doctor", 0.0)
-	assert(player_frame.size() >= 16 and player_walk.size() == player_frame.size(), "player has two complete animation frames")
+	assert(player_frame.size() == 38 and player_walk.size() == 38,
+		"player sprite has a high-density 26x38 frame")
+	assert(String(player_frame[0]).length() == 26, "character pixel atlas uses 26-pixel width")
 	assert(player_frame != player_walk, "player walk frames are distinct")
-	assert(player_frame != kai_frame and kai_frame != auntie_frame and auntie_frame != doctor_frame, "NPC silhouettes are distinct")
+	assert(PixelCharacterAtlas.get_frame("player", 2.0) != player_walk,
+		"multi-frame movement cycle contains another pose")
+	assert(player_frame != kai_frame and kai_frame != auntie_frame and auntie_frame != doctor_frame,
+		"NPC silhouettes are distinct")
 	assert(PixelCharacterAtlas.get_frame("unknown").is_empty(), "unknown sprite role safely returns empty")
+	var sprite_palette := {
+		"O": Color("#10151d"), "H": Color("#202733"), "h": Color("#596575"),
+		"S": Color("#d7a17f"), "s": Color("#956653"), "e": Color("#171c25"),
+		"N": Color("#3c464c"), "C": Color("#285d66"), "c": Color("#173c49"),
+		"T": Color("#5da99f"), "t": Color("#b2e4d0"), "P": Color("#334052"),
+		"p": Color("#1b2937"), "B": Color("#202833"), "b": Color("#788987"),
+		"M": Color("#83e5d2"), "m": Color("#5a8084"), "A": Color("#c58d5c"),
+		"a": Color("#815440"), "V": Color("#4d4055"), "v": Color("#2c2937")
+	}
+	var character_texture := PixelCharacterAtlas.build_texture("player", 0.0, sprite_palette)
+	assert(character_texture != null and character_texture.get_width() == 26
+		and character_texture.get_height() == 38, "high-density character texture builds")
 
 	var dual_grid_atlas := DualGridTerrain.build_atlas(8)
 	assert(dual_grid_atlas.get_width() == 32 and dual_grid_atlas.get_height() == 64,
