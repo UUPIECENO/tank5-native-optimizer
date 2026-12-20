@@ -44,7 +44,7 @@
 |---|---|---|
 | G0-a | 原始世界觀、生活、主支線、ICP 概念 | 舊版文件已建立；部分玩法方向已由本次決策取代 |
 | G0-b | 開放城市 RPG 方向、原創城市／派系、義體／戰鬥／駭入、任務多解法、G1 範圍 | **本次已完成文件規格** |
-| G0-c | 首頁、Master Prompt、UI 規格、handover、worklog、圖解同步 | **本次文件更新中；需以 GitHub commit 回讀確認** |
+| G0-c | 首頁、Master Prompt、UI 規格、handover、worklog、圖解、獨立新聊天提示詞 | **本次文件更新並回讀確認** |
 | G1 | Android 原生遊戲入口／渲染器／可玩街區／15–25 分鐘任務 | 尚未實作 |
 | G2 | 任務解法、NPC 日程／記憶、派系聲望、警戒與城市後果 | 尚未實作 |
 | G3 | 公寓生活、義體改裝、武器改造、裝備、夥伴、原創內容擴充 | 尚未實作 |
@@ -59,8 +59,9 @@
 
 - `docs/NEON_EDEN_CITY_RPG_DIRECTION.md`：最新原創 2D 開放城市 RPG 詳細設計。
 - `assets/neon-eden-city-rpg-direction.svg`：開放城市玩法結構示意圖（非遊戲截圖）。
+- `docs/NEXT_CHAT_PROMPT.md`：下一個聊天可直接使用的獨立完整提示詞，含工程限制、真實狀態、G1 任務與階段交接清單。
 - Master Prompt 加入方向覆蓋、每階段交接制度和可直接貼入新聊天的最新提示詞。
-- README、UI spec、worklog、handover 需完整記錄本階段 commit 與驗證。
+- README、UI spec、worklog、handover 已更新；更新後回讀確認文件與連結。
 
 ## G1 下一步：直接做可玩內容
 
