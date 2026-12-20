@@ -1,13 +1,16 @@
-# H36.2 最新狀態｜第 09 號月台操作修正與新 APK 驗證中（2026-12-20）
+# H36.2 最新交付｜第 09 號月台關卡、操作修正與 APK 成功（2026-12-20）
 
-- **已成功的基線建置：** Full Native #110 / ID `50618158235` 完整成功，artifact #17362907938；此為 0.1.2 H36.1 APK，尚未包含本輪最新的小修正。
-- **最新程式修正：** commit `723ddd7a38087bc75d7f37ae053c3ca26d2b38b6`。月台出生點移出出口互動範圍，避免首次 A 互動誤觸返回；觸控模式新增 Y 醫療包按鈕，與實體手把 Y 保持一致。
-- **最新完整 APK 工作流程：** Full Native #111 / ID `50619130863`：第 9 步世界規則驗證 **success**；第 10 步原生 Prepare 引擎 **success**；第 11 步完整 ARM64 APK 編譯目前 `in_progress`；第 12 步內容驗證與第 13 步上傳尚未完成。
-- **最新 Android validation：** #506 / ID `50619130842`，目前 `in_progress`；結果尚未確認。
-- **可用但較舊的 H36.1 APK：** artifact #17362907938，package `dev.nxnative.android.tank5`，versionName `0.1.2`、ARM64；APK SHA-256 `9ad58808c6eb0e667c83d43a08aa0093899bc77021f09301599e115198914560`。它有月台室內、解謎及列車流程，但不含 H36.2 出生點與觸控 Y 鍵修正；請等 #111 成功後再用新 artifact。
-- **H36.1 CI 已驗證：** `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 函式庫均為 16 KB PT_LOAD alignment（`0x4000`）。#111 必須重新完成同樣檢查。
-- **美術方向已鎖定：** 使用者 2026-12-20 提供的畫面參考圖是主美術最高優先級；規格見 `docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md`。原圖尚未存入 repo，若新聊天無法讀取附件，必須重新取得，不得杜撰畫面細節。
-- **仍未完成的證據：** 沒有 Android Emulator／adb 遊戲截圖或影片，也沒有 8849 TANK 5 USB-C／Bluetooth 手把真機驗收；目前 Canvas 幾何佔位仍待正式美術替換。
+- **完整建置已成功：** Full Native #111 / run ID `50619130863`；13 個工作步驟全數成功，包括世界規則 JVM 測試、原生 Prepare 引擎、ARM64 APK 編譯、APK 內容／簽章／16 KB 原生函式庫對齊驗證與 artifact 上傳。
+- **H36.2 新 APK 已可下載：** [GitHub Actions artifact #17362949876](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50619130863/artifacts/17362949876)。Artifact 名稱 `TANK5-Native-Optimizer-Full-APK`，119,063,192 bytes；有效期限至 2027-01-19。
+- **直接 APK：** `NEON-EDEN-H36.2-TANK5.apk`，142,224,946 bytes（約 135.6 MiB）；Package `dev.nxnative.android.tank5`；versionName `0.1.2`、versionCode `100200`；僅含 `arm64-v8a`。這是 debug 測試版，不是商店正式版。
+- **APK SHA-256：** `f2b9001e24270cf7e9f6c5bea109209056558495b68f162c76244f147dd3b255`。
+- **Artifact ZIP SHA-256：** `718502c7bc4590e743e5b322215b5f72c550effa423a6bacbadeecb6a7777fb6`。
+- **CI 證據：** `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 shared libraries 全部符合 `0x4000`（16 KB）PT_LOAD alignment；package/version/ABI 核對成功。
+- **H36.2 操作修正：** 最新程式 commit `723ddd7a38087bc75d7f37ae053c3ca26d2b38b6`：月台出生點移出出口互動半徑，避免初次按 A 直接返回；觸控模式新增 Y 醫療包按鈕。這兩項都包含在 #111 新 APK。
+- **關卡內容：** 獨立第 09 號月台室內、三路電源謎題、00:07 時鐘、三段記憶、車廂封鎖碰撞、可行走列車與深處四種結局選擇；加密存檔 v5 兼容 v3／v4。
+- **Android validation #506 / ID `50619130842`：** 因 workflow concurrency 在 SDK 階段取消，不是測試失敗；完整驗證以 Full Native #111 成功流程為準。
+- **使用者指定的美術方向：** 2026-12-20 提供的參考圖是主美術最高優先級；所有角色、場景、物件、光影與 UI 統一遵循它。規格見[NEON EDEN 美術方向基準](docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md)。原圖尚未存入 GitHub repo；若未來聊天無法讀取原附件，必須重新取得，不得杜撰圖片細節。
+- **仍未有的實機證據：** 本輪工作環境沒有 Android Emulator／adb，因此沒有遊戲畫面截圖或完整走關影片；也尚未完成 8849 TANK 5 USB-C／Bluetooth 手把驗收。正式 2D 美術資產尚未整合，Canvas 幾何佔位仍待替換。
 
 固定交接規則：每次聊天結束都更新本首頁、NEON_EDEN_PROGRESS、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、工作紀錄與截圖證據紀錄，並回讀確認。
 
