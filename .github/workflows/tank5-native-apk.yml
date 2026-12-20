@@ -128,7 +128,7 @@ jobs:
             echo "Full Gradle build attempt $attempt/3"
             ./gradlew --no-daemon --stacktrace --max-workers=2 assembleDebug \
               -PnxApp=tank5 -PnxAppId=tank5 -PnxLabel="TANK5 原生最佳化器" \
-              -PnxGenericHost=true -PnxPackStage="$RUNNER_TEMP/tank5-ondevice/stage" -PnxVersion=0.1.1 \
+              -PnxGenericHost=true -PnxPackStage="$RUNNER_TEMP/tank5-ondevice/stage" -PnxVersion=0.1.2 \
               2>&1 | tee "$RUNNER_TEMP/tank5-full-gradle.log"
             status=${PIPESTATUS[0]}
             if [ "$status" -eq 0 ]; then exit 0; fi
