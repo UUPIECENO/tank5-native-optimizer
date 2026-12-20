@@ -1,3 +1,16 @@
+# H43.1｜戰鬥場與 HUD 最新驗證（CI #133 SUCCESS）
+
+- 最新 source commit：`f94cf392550234d3a51d37150099875436ea1bd5`。
+- CI #133 / Run `50641551248`：Godot 4.8 Import、Smoke Test、Rainport、Combat、Main Street runtime capture 全部成功。
+- 戰鬥 Artifact #17371864431：[真實戰鬥 PNG ZIP](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50641551248/artifacts/17371864431)。
+- 1280×720 原圖 SHA-256：`7ce83ceae03c6075c5f3e50af01e027d9224b4dd511853d020969f486ca578e1`。
+- 2560×1440 預覽 SHA-256：`83c0e235abc03b4f550b7d147d41e3b55d0dcf817d818d52a80d80e83c0a1669`。
+- HUD：獨立原生解析度 CanvasLayer，僅兩條細 bar + 敵人上方名稱／HP／BREAK 條。
+- 戰場：移除大型發光競技場邊框及長斜路緣，只保留局部排水細節；背景樓體改暗冷鐵灰，保留雨絲與水窪倒影。
+- 仍待：武器專屬動畫、四／八方向角色原畫、Boss phase／弱點／處決、晶片配裝、戰鬥可互動環境與平衡。
+
+---
+
 ## H42.9｜戰鬥地面與城市環境精修
 
 - 戰鬥場地收掉大型邊框，改為暗色路緣、排水溝與少量路面標記，避免遊戲看起來像 VR 競技場。
