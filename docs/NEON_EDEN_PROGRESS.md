@@ -1,6 +1,6 @@
 # TANK5 × NEON EDEN — 可驗證進度看板（H29）
 
-> 更新日期：2026-12-20。這是本次交接校對後的權威進度快照。若舊章節另有較早狀態，以本頁 H21 為準；每項都區分設計、原始碼、測試、CI、真機、線上部署與收入。
+> 更新日期：2026-12-20。這是本次交接校對後的權威進度快照。若舊章節另有較早狀態，以本頁 H29 為準；每項都區分設計、原始碼、測試、CI、真機、線上部署與收入。
 
 ## 一眼看懂目前進度
 
@@ -15,6 +15,9 @@
 | 三位 NPC、終端、主線線索 | 已寫入原始碼 | 霧雀、季衡、黎醫師、資料終端 |
 | 補給商店、診所支線 | 已寫入原始碼 | 限量庫存、CRED 扣款／獎勵 |
 | 雨港劇情與本地派工存檔 | H29 已接 Android Keystore AES-GCM + AtomicFile slot | story_world／daily_dispatch |
+| 本地 24 小時派工 UI | H29 已接入 NeonEdenCanvas source | HUD 入口、三張工作卡、倒數、到期領取、Local CRED／素材餘額 |
+| 本地派工帳本 | H29 Java source 已新增 | LocalDispatchLedger；JVM tests 已寫，H29 Actions 待完成 |
+| Global → Local 真正線上 profile | 尚未實作 | 無 Internet Identity／Canister canonical profile；現在 Starter-only |
 | 正式 2D 美術／sprite／動畫 | 尚未完成 | 現有 Canvas 為幾何佔位畫法 |
 | 完整主支線、多解法和城市後果 | 尚未完成 | 只有早期原型線索和一條短支線 |
 | 正式敵人 AI／Boss | 尚未完成 | 目前為簡易巡邏機械原型 |

@@ -15,7 +15,7 @@
 
 # 最新交接快照 H29｜2026-12-20
 
-**新聊天請先讀：[唯一完整接手提示詞 H29](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H29](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板 H29](docs/NEON_EDEN_PROGRESS.md) · [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h21-handover-verification.md)**
+**新聊天請先讀：[唯一完整接手提示詞 H29](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H29](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板 H29](docs/NEON_EDEN_PROGRESS.md) · [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)**
 
 - **產品方向：**將成熟開放城市賽博龐克 RPG 的沉浸、任務自由和生活感重新創作成原創 2D 斜俯視／等角 2.5D Android 遊戲；以《Cyberpunk 2077》作高層次體驗標竿，不複製其受版權保護內容。
 - **實際程式：**G1-a 已有獨立 NeonEdenActivity／Canvas、雨港手動探索、霧雀／季衡／黎醫師、資料終端、補給商店、診所支線及本機存檔。畫面仍是幾何佔位美術，G1-b 完整章節未完成。
