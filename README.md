@@ -1,3 +1,17 @@
+# H39 開發進度｜NEON EDEN Steam／PC 遊戲正式開工（2026-12-20）
+
+**最新遊戲開發在獨立分支進行，尚未合併 main：** `tank5/9400e-g720mc12-foundation`。
+
+- **遊戲方向：** NEON EDEN 是主產品，新增 Godot 4.8 Steam／PC 純 2D RPG 專案，先做一次性買斷本體與免費 Demo；遊戲第一版不依賴雲端 AI 訂閱。
+- **不消耗圖像額度：** 美術改採程式化像素繪製，使用 GDScript 像素矩陣、調色盤、建築模組、雨、招牌光與積水反射。
+- **雨港第一案：** 已提交可操作場景原始碼：移動、對話／調查、三項線索、兩種結局、夜釣／打撈、修理、熱湯、遊戲幣、NPC 關係和本機存檔。
+- **重要狀態：** Godot Core CI #3 / run `50627501898` success，場景腳本可載入、核心 smoke test PASS；尚無實際視窗截圖／完整走關／手把驗收，不可宣稱完整遊戲已完成。
+- **分支首頁：** [NEON EDEN 最新開發首頁](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/README.md)
+- **下一 GPT 交接：** [GPT_START_HERE.md](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/GPT_START_HERE.md)
+- **Steam 發行／收入計畫：** [STEAM_RELEASE_AND_REVENUE_ROADMAP.md](https://github.com/UUPIECENO/tank5-native-optimizer/blob/tank5/9400e-g720mc12-foundation/docs/STEAM_RELEASE_AND_REVENUE_ROADMAP.md)
+
+---
+
 # H38.2 最新決策｜會自主學習、主動提問並與主人共同成長的 AI 夥伴
 
 NEON EDEN 是主遊戲。玩家未來可以培養角色成為 AI 隨行夥伴；它能累積經驗、主動發現未知、向主人提出有價值的問題、研究授權資料、在沙盒練習技能、反省錯誤，並幫主人一起學習新知。夥伴的身份、已授權記憶和任務未來會在手機／電腦之間延續。
