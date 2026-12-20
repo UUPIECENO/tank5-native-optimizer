@@ -68,6 +68,10 @@ public final class NeonEdenCanvas extends View {
     private int mainMenuSelection;
     private int shopSelection;
     private int dispatchSelection;
+    private boolean fishingActive;
+    private boolean fishingBiteReady;
+    private long fishingBiteAt;
+    private long fishingBiteExpiresAt;
     private LocalDispatchLedger dispatchLedger;
     private boolean dispatchLocked;
     private RainportMissingSevenMission rainportMission = new RainportMissingSevenMission();
@@ -271,6 +275,16 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void update(float dt) {
+        long now = SystemClock.uptimeMillis();
+        if (fishingActive && !fishingBiteReady && now >= fishingBiteAt) {
+            fishingBiteReady = true;
+            fishingBiteExpiresAt = now + 2200L;
+            showToast("魚咬鉤了！按互動收竿。");
+        } else if (fishingActive && fishingBiteReady && now > fishingBiteExpiresAt) {
+            fishingActive = false;
+            fishingBiteReady = false;
+            showToast("魚脫鉤了。水面又恢復平靜。");
+        }
         if (shopOpen || dispatchOpen || mainMenuOpen) {
             velocityX = 0f;
             velocityY = 0f;
@@ -354,6 +368,7 @@ public final class NeonEdenCanvas extends View {
         drawNpc(c, 1680, 1000, "季衡", Color.rgb(255, 183, 81));
         drawNpc(c, 1120, 1000, "黎醫師", Color.rgb(89, 198, 244));
         drawTerminal(c, 2350, 980);
+        drawFishingSpot(c, 2680, 1390);
         drawDrone(c, 3240, 1000);
         drawPlayer(c);
 
@@ -457,6 +472,24 @@ public final class NeonEdenCanvas extends View {
         p.setColor(0xff3df5df);
         c.drawRect(x - 17, y + 10, x + 17, y + 14, p);
         neonText(c, "資料終端", x - 32, y + 72, 17, 0xff6fece4);
+    }
+
+    private void drawFishingSpot(Canvas c, float x, float y) {
+        p.setColor(0xff263b49);
+        c.drawRoundRect(x - 92f, y - 18f, x + 92f, y + 28f, 5f, 5f, p);
+        p.setColor(0xff8b684c);
+        for (int i = 0; i < 7; i++) {
+            c.drawRect(x - 82f + i * 25f, y - 14f, x - 78f + i * 25f, y + 24f, p);
+        }
+        p.setColor(0xff4ab6c3);
+        c.drawLine(x - 18f, y - 22f, x + 30f, y - 74f, p);
+        c.drawLine(x + 30f, y - 74f, x + 66f, y - 90f, p);
+        p.setColor(0xff6be7d6);
+        c.drawCircle(x + 68f, y - 90f, 4f, p);
+        p.setColor(0x8849b9c9);
+        c.drawOval(x + 34f, y + 34f, x + 120f, y + 49f, p);
+        c.drawOval(x + 52f, y + 54f, x + 144f, y + 68f, p);
+        neonText(c, "舊港釣點", x - 43f, y - 34f, 16f, 0xff74d9d3);
     }
 
     private void drawDrone(Canvas c, float x, float y) {
@@ -651,6 +684,11 @@ public final class NeonEdenCanvas extends View {
 
     private void interact() {
         if (shopOpen) { shopOpen = false; showToast("已離開補給攤"); invalidate(); return; }
+        float dFishing = distance(playerX, playerY, 2680, 1390);
+        if (dFishing < 190f) {
+            interactFishingSpot();
+            return;
+        }
         float dWhisper = distance(playerX, playerY, 690, 990);
         float dDoctor = distance(playerX, playerY, 1120, 1000);
         float dMerchant = distance(playerX, playerY, 1680, 1000);
@@ -715,6 +753,43 @@ public final class NeonEdenCanvas extends View {
         } else {
             showDialogue("附近沒有可互動目標。觀察招牌、人物和環境線索，自己尋找路線。");
         }
+    }
+
+    private void interactFishingSpot() {
+        long now = SystemClock.uptimeMillis();
+        if (!fishingActive) {
+            fishingActive = true;
+            fishingBiteReady = false;
+            int positionSeed = Math.abs(((int) playerX * 31 + (int) playerY * 17) % 1800);
+            fishingBiteAt = now + 3000L + positionSeed;
+            fishingBiteExpiresAt = 0L;
+            showToast("魚線入水……聽水聲等候魚訊。");
+            return;
+        }
+        if (!fishingBiteReady) {
+            showToast("魚線仍在水中，先等魚咬鉤。");
+            return;
+        }
+        if (now > fishingBiteExpiresAt) {
+            fishingActive = false;
+            fishingBiteReady = false;
+            showToast("太慢了，魚已脫鉤。");
+            return;
+        }
+
+        fishingActive = false;
+        fishingBiteReady = false;
+        if (questStage >= 1
+                && !rainportMission.hasEvidence(RainportMissingSevenMission.Evidence.FISHING_ID)) {
+            rainportMission.recordEvidence("rainport-fishing-id-tag-v1",
+                    RainportMissingSevenMission.Evidence.FISHING_ID);
+            showDialogue("你從魚腹纏住的舊識別牌上讀到一個名字。這個人七分鐘前明明已被系統註銷，港區水流卻把他的身份牌帶回來。");
+            showToast("釣獲成功 · 取得額外證據");
+        } else {
+            showDialogue("你拉起一尾港灣銀魚。雨停前，還有時間再試一次。");
+            showToast("釣獲成功 · 港灣銀魚");
+        }
+        saveProgress();
     }
 
     private void attack() {
