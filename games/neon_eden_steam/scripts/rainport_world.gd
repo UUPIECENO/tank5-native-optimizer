@@ -6,8 +6,16 @@ const WORLD_WIDTH := 640.0
 const PLAYER_SPEED := 62.0
 const GameStateScript = preload("res://scripts/game_state.gd")
 const PixelCharacterAtlas = preload("res://scripts/pixel_character_atlas.gd")
+const DualGridTerrain = preload("res://scripts/dual_grid_terrain.gd")
+const ProceduralNormalMap = preload("res://scripts/procedural_normal_map.gd")
+const StackedPixelSprite = preload("res://scripts/stacked_pixel_sprite.gd")
+const WorldDepthSort = preload("res://scripts/world_depth_sort.gd")
 
 var _game_state: Node
+var _dual_grid_texture: ImageTexture
+var _water_canvas_texture: CanvasTexture
+var _harbor_lights: Array[PointLight2D] = []
+var _harbor_light_world_positions: Array[Vector2] = []
 
 const PLAYER_ROWS := [
 	"...HHHHHH....",
@@ -71,6 +79,9 @@ func _ready() -> void:
 		add_child(_game_state)
 	_random.randomize()
 	_camera_x = clampf(player_position.x - SCREEN_WIDTH * 0.5, 0.0, WORLD_WIDTH - SCREEN_WIDTH)
+	_dual_grid_texture = ImageTexture.create_from_image(DualGridTerrain.build_atlas(8))
+	_water_canvas_texture = ProceduralNormalMap.build_water_canvas_texture(48, 16)
+	_create_harbor_lights()
 	set_process(true)
 	queue_redraw()
 
@@ -96,6 +107,7 @@ func _process(delta: float) -> void:
 		player_position.y = clampf(player_position.y, 126.0, 157.0)
 		_walk_phase += delta * 10.0
 	_camera_x = clampf(player_position.x - SCREEN_WIDTH * 0.5, 0.0, WORLD_WIDTH - SCREEN_WIDTH)
+	_update_harbor_lights()
 	queue_redraw()
 
 
@@ -131,8 +143,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	_draw_environment()
-	_draw_interactive_props()
-	_draw_characters()
+	_draw_depth_sorted_entities()
 	_draw_rain()
 	_draw_hud()
 
@@ -232,6 +243,7 @@ func _draw_environment() -> void:
 	_world_rect(0.0, 116.0, WORLD_WIDTH, 12.0, Color("#23343b"))
 	_world_line(0.0, 117.0, WORLD_WIDTH, 117.0, Color("#63787a"), 1.0)
 	_world_rect(0.0, 128.0, WORLD_WIDTH, 52.0, Color("#0b1723"))
+	_draw_ground_dual_grid()
 	for y in [137.0, 155.0, 174.0]:
 		_world_line(0.0, y, WORLD_WIDTH, y - 2.0, Color("#1d303b"), 1.0)
 	for x in range(0, int(WORLD_WIDTH), 44):
@@ -256,26 +268,42 @@ func _draw_environment() -> void:
 	_world_rect(92.0, 118.0, 10.0, 4.0, Color("#8d9d8b"))
 
 
-func _draw_interactive_props() -> void:
-	# Evidence props: signal relay, freight manifest and sealed clinic record.
-	_world_rect(66.0, 125.0, 12.0, 12.0, Color("#2b4c58"))
-	_world_rect(68.0, 127.0, 8.0, 8.0, Color("#11212d"))
-	_world_rect(70.0, 129.0, 4.0, 2.0, Color("#70d3c1"))
-	_world_rect(566.0, 125.0, 15.0, 10.0, Color("#6c5542"))
-	_world_rect(568.0, 127.0, 11.0, 2.0, Color("#d6b77c"))
-	_world_rect(568.0, 131.0, 7.0, 1.0, Color("#d6b77c"))
-	_world_rect(396.0, 124.0, 11.0, 13.0, Color("#445c69"))
-	_world_rect(398.0, 126.0, 7.0, 9.0, Color("#d0c7a2"))
-	_world_line(399.0, 129.0, 404.0, 129.0, Color("#738b83"), 1.0)
-	_world_line(399.0, 132.0, 403.0, 132.0, Color("#738b83"), 1.0)
+func _draw_depth_sorted_entities() -> void:
+	# Props and actors share one painter-order list; larger foot Y is drawn later.
+	var items: Array = [
+		{"kind": "evidence", "id": "relay_log", "pos": Vector2(72.0, 137.0), "sort_y": 137.0, "sort_x": 72.0},
+		{"kind": "evidence", "id": "clinic_record", "pos": Vector2(402.0, 137.0), "sort_y": 137.0, "sort_x": 402.0},
+		{"kind": "evidence", "id": "cargo_manifest", "pos": Vector2(573.0, 137.0), "sort_y": 137.0, "sort_x": 573.0},
+		{"kind": "character", "role": "kai", "pos": Vector2(132.0, 143.0), "phase": _rain_phase * 0.12, "sort_y": 143.0, "sort_x": 132.0},
+		{"kind": "character", "role": "auntie", "pos": Vector2(245.0, 143.0), "phase": _rain_phase * 0.09, "sort_y": 143.0, "sort_x": 245.0},
+		{"kind": "character", "role": "doctor", "pos": Vector2(438.0, 143.0), "phase": _rain_phase * 0.08, "sort_y": 143.0, "sort_x": 438.0},
+		{"kind": "character", "role": "player", "pos": player_position, "phase": _walk_phase if _is_moving else 0.0, "sort_y": player_position.y, "sort_x": player_position.x}
+	]
+	for item in WorldDepthSort.sort_by_pivot(items):
+		var entity_position: Vector2 = item["pos"]
+		if String(item["kind"]) == "evidence":
+			_draw_evidence_marker(String(item["id"]), entity_position)
+		else:
+			_draw_sprite(entity_position, String(item["role"]), float(item["phase"]))
 
 
-func _draw_characters() -> void:
-	# NPCs idle subtly; the player uses a faster two-frame walk cycle.
-	_draw_sprite(Vector2(132.0, 143.0), "kai", _rain_phase * 0.12)
-	_draw_sprite(Vector2(245.0, 143.0), "auntie", _rain_phase * 0.09)
-	_draw_sprite(Vector2(438.0, 143.0), "doctor", _rain_phase * 0.08)
-	_draw_sprite(player_position, "player", _walk_phase if _is_moving else 0.0)
+func _draw_evidence_marker(clue_id: String, position_world: Vector2) -> void:
+	var x := position_world.x
+	var y := position_world.y - 12.0
+	match clue_id:
+		"relay_log":
+			_world_rect(x - 6.0, y, 12.0, 12.0, Color("#2b4c58"))
+			_world_rect(x - 4.0, y + 2.0, 8.0, 8.0, Color("#11212d"))
+			_world_rect(x - 2.0, y + 4.0, 4.0, 2.0, Color("#70d3c1"))
+		"cargo_manifest":
+			_world_rect(x - 7.0, y + 2.0, 15.0, 10.0, Color("#6c5542"))
+			_world_rect(x - 5.0, y + 4.0, 11.0, 2.0, Color("#d6b77c"))
+			_world_rect(x - 5.0, y + 8.0, 7.0, 1.0, Color("#d6b77c"))
+		"clinic_record":
+			_world_rect(x - 5.0, y - 1.0, 11.0, 13.0, Color("#445c69"))
+			_world_rect(x - 3.0, y + 1.0, 7.0, 9.0, Color("#d0c7a2"))
+			_world_line(x - 2.0, y + 4.0, x + 3.0, y + 4.0, Color("#738b83"), 1.0)
+			_world_line(x - 2.0, y + 7.0, x + 2.0, y + 7.0, Color("#738b83"), 1.0)
 
 
 func _draw_sprite(position_world: Vector2, role: String, animation_phase: float) -> void:
@@ -312,19 +340,60 @@ func _draw_sprite(position_world: Vector2, role: String, animation_phase: float)
 			}
 	var base_x := int(round(position_world.x)) - 8
 	var base_y := int(round(position_world.y)) - 21
-	_world_rect(float(base_x + 3), float(base_y + 19), 11.0, 2.0, Color("#050b12"))
-	for row_index in range(rows.size()):
-		var row := String(rows[row_index])
-		for column in range(row.length()):
-			var pixel := row.substr(column, 1)
-			if palette.has(pixel):
-				_world_rect(float(base_x + column), float(base_y + row_index), 1.0, 1.0, palette[pixel])
+	StackedPixelSprite.draw_stacked(self, rows, palette,
+		Vector2(float(base_x) - _camera_x, float(base_y)), 0, 2, 1.0)
 	# Character-specific silhouette accents.
 	if role == "player":
 		_world_rect(float(base_x + 13), float(base_y + 10), 2.0, 4.0, Color("#71e1ce"))
 		_world_rect(float(base_x + 14), float(base_y + 11), 1.0, 1.0, Color("#f4e6b2"))
 	elif role == "doctor":
 		_world_rect(float(base_x + 11), float(base_y + 9), 2.0, 2.0, Color("#d86e75"))
+
+func _draw_ground_dual_grid() -> void:
+	if _dual_grid_texture == null:
+		return
+	DualGridTerrain.draw_ground(self, _dual_grid_texture, _camera_x, int(WORLD_WIDTH), 8)
+	if _water_canvas_texture != null:
+		for puddle in [Vector2(34.0, 140.0), Vector2(176.0, 151.0),
+				Vector2(308.0, 142.0), Vector2(390.0, 153.0), Vector2(520.0, 140.0)]:
+			draw_texture(_water_canvas_texture,
+				Vector2(puddle.x - _camera_x, puddle.y), Color(1.0, 1.0, 1.0, 0.82))
+
+
+func _create_harbor_lights() -> void:
+	var light_texture := _make_radial_light_texture(64)
+	var positions := [Vector2(96.0, 83.0), Vector2(246.0, 87.0), Vector2(447.0, 86.0)]
+	var colors := [Color("#f0a96e"), Color("#eaa16b"), Color("#6bcbd0")]
+	for index in range(positions.size()):
+		var light := PointLight2D.new()
+		light.texture = light_texture
+		light.texture_scale = 1.65
+		light.color = colors[index]
+		light.energy = 0.46
+		light.position = positions[index] - Vector2(_camera_x, 0.0)
+		add_child(light)
+		_harbor_lights.append(light)
+		_harbor_light_world_positions.append(positions[index])
+
+
+func _update_harbor_lights() -> void:
+	for index in range(_harbor_lights.size()):
+		var light := _harbor_lights[index]
+		light.position = _harbor_light_world_positions[index] - Vector2(_camera_x, 0.0)
+		light.energy = 0.44 + 0.025 * sin(_rain_phase * 0.08 + float(index) * 1.7)
+
+
+func _make_radial_light_texture(size: int) -> Texture2D:
+	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var center := float(size - 1) * 0.5
+	var radius := maxf(1.0, center)
+	for y in range(size):
+		for x in range(size):
+			var distance := Vector2(float(x) - center, float(y) - center).length() / radius
+			var alpha := pow(maxf(0.0, 1.0 - distance), 2.4)
+			image.set_pixel(x, y, Color(1.0, 1.0, 1.0, alpha))
+	return ImageTexture.create_from_image(image)
+
 
 func _draw_rain() -> void:
 	for i in range(70):
