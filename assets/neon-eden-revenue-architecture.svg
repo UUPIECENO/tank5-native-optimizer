@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">NEON EDEN 收益策略與 ICP 付款流程</title>
+<desc id="d">展示玩家獲取內容、分發渠道、付款系統、權益交付和營收核算關係。此為商業架構示意圖，不是已部署系統。</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071321"/><stop offset="1" stop-color="#1c1030"/></linearGradient>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00e1ca"/><stop offset="1" stop-color="#298fff"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8c4bff"/><stop offset="1" stop-color="#db55ff"/></linearGradient>
+ <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5ce7dc"/></marker>
+</defs>
+<rect width="1200" height="760" rx="28" fill="url(#bg)"/>
+<g opacity=".12" stroke="#4ad7e6"><path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M0 600H1200M0 700H1200"/><path d="M100 0V760M200 0V760M300 0V760M400 0V760M500 0V760M600 0V760M700 0V760M800 0V760M900 0V760M1000 0V760M1100 0V760"/></g>
+<text x="58" y="66" fill="#f5fbff" font-size="32" font-family="Arial,sans-serif" font-weight="700">NEON EDEN : REVENUE ENGINE</text>
+<text x="60" y="98" fill="#8be6e2" font-size="17" font-family="Arial,sans-serif">ORIGINAL GAME CONTENT · TWO COMPLIANT PAYMENT CHANNELS · AUDITABLE ENTITLEMENTS</text>
+<rect x="60" y="135" width="1080" height="105" rx="18" fill="#11273a" stroke="#2dd8cb" stroke-width="2"/>
+<text x="88" y="174" fill="#82f3e7" font-family="Arial,sans-serif" font-size="18" font-weight="700">PLAYER VALUE FIRST</text>
+<text x="88" y="212" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="22">Story expansions · Character cosmetics · Apartment themes · Original OST / Artbook</text>
+<path d="M600 240V285M300 285H900M300 285V320M900 285V320" fill="none" stroke="#5ce7dc" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="90" y="320" width="450" height="142" rx="18" fill="#102c3c" stroke="#30daca" stroke-width="2"/>
+<text x="120" y="360" fill="#8bf5e8" font-family="Arial,sans-serif" font-size="21" font-weight="700">GOOGLE PLAY BUILD</text>
+<text x="120" y="399" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="20">Google Play Billing</text>
+<text x="120" y="434" fill="#9fb6c8" font-family="Arial,sans-serif" font-size="16">Follow Play digital-goods payment policy</text>
+<rect x="660" y="320" width="450" height="142" rx="18" fill="#261a38" stroke="#b75cff" stroke-width="2"/>
+<text x="690" y="360" fill="#dba5ff" font-family="Arial,sans-serif" font-size="21" font-weight="700">DIRECT APK BUILD</text>
+<text x="690" y="399" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="20">Self-custody ICP wallet / Ledger</text>
+<text x="690" y="434" fill="#c4a6d8" font-family="Arial,sans-serif" font-size="16">Only after legal + security review</text>
+<path d="M315 462V500H600V530M885 462V500H600" fill="none" stroke="#5ce7dc" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="390" y="530" width="420" height="105" rx="18" fill="#14263b" stroke="#59adff" stroke-width="2"/>
+<text x="600" y="570" text-anchor="middle" fill="#9bd0ff" font-family="Arial,sans-serif" font-size="21" font-weight="700">SHARED ENTITLEMENT SERVICE</text>
+<text x="600" y="606" text-anchor="middle" fill="#f3f8ff" font-family="Arial,sans-serif" font-size="17">Order IDs · Verification · Idempotent delivery · Refunds</text>
+<path d="M600 635V670" stroke="#5ce7dc" stroke-width="3" marker-end="url(#arr)"/>
+<text x="600" y="704" text-anchor="middle" fill="#d7e7f5" font-family="Arial,sans-serif" font-size="18">Monthly net: revenue − fees − refunds − taxes − cycles − production / support costs</text>
+<text x="1140" y="742" text-anchor="end" fill="#8ea9bd" font-family="Arial,sans-serif" font-size="13">BUSINESS DESIGN — NOT A DEPLOYED PAYMENT SYSTEM</text>
+</svg>
