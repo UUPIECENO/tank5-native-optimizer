@@ -1473,6 +1473,8 @@ Google Play 現行政策（頁面標示 2026-12-09 生效）規定，Play 發行
 
 > 本節是最新 H21 權威接手節點。舊 H20 及更早章節保留為歷史。新聊天先讀 docs/NEXT_CHAT_PROMPT.md；如果舊文件寫「RPG Activity／Renderer 尚未實作」，那是早期記錄，已被 H19／H20／本節更新。注意：目前已有原生 Activity 與 Canvas prototype，但還不是完整遊戲引擎或完成品。
 
+
+**隱私狀態補充：** H21 查核時 repository visibility 為 Public，任何人都可能讀取公開原始碼／文件。未經使用者明確授權不可自行改成 Private；改 Private 也不會收回已公開 forks 或下載副本。絕不可在公開文件放入私鑰、助記詞、token、keystore 或未驗證收款字串。
 ## 1. 本次真實查核基準
 
 - Repository：UUPIECENO/tank5-native-optimizer
