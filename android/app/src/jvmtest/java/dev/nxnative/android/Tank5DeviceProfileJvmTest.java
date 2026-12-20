@@ -1,0 +1,25 @@
+package dev.nxnative.android;
+
+/** Exact hardware identity tests for the 8849 TANK 5 / Dimensity 9400e target. */
+public final class Tank5DeviceProfileJvmTest {
+    private static void check(boolean value, String message) {
+        if (!value) throw new AssertionError(message);
+    }
+
+    public static void main(String[] args) {
+        check(Tank5DeviceProfile.isDimensity9400e("MT6989T-e"), "canonical firmware SoC");
+        check(Tank5DeviceProfile.isDimensity9400e("mt6989te"), "compact firmware SoC");
+        check(Tank5DeviceProfile.isDimensity9400e("Dimensity 9400e"), "marketing name");
+        check(!Tank5DeviceProfile.isDimensity9400e("MT6989"), "do not alias Dimensity 9300");
+        check(!Tank5DeviceProfile.isDimensity9400e("MT6991"), "do not alias Dimensity 9400");
+        check(Tank5DeviceProfile.friendlySoc("MT6989T-e").equals("Dimensity 9400e"), "friendly display");
+        check(Tank5DeviceProfile.isG720("Immortalis-G720 MC12"), "G720 MC12 renderer");
+        check(Tank5DeviceProfile.isTank5Target("MT6989T-e", "Immortalis-G720 MC12"), "exact TANK 5 target");
+        check(!Tank5DeviceProfile.isTank5Target("MT6989", "Immortalis-G720 MC12"), "different SoC");
+        check(!Tank5DeviceProfile.isTank5Target("MT6989T-e", "Mali-G925"), "different GPU");
+        check(Tank5DeviceProfile.reportsMc12("Immortalis-G720 MC12"), "explicit MC12");
+        check(!Tank5DeviceProfile.reportsMc12("Mali-G720"), "never infer MC12 from family alone");
+        check(Tank5DeviceProfile.describe("MT6989T-e", "").contains("Dimensity 9400e"), "safe partial description");
+        System.out.println("ok");
+    }
+}
