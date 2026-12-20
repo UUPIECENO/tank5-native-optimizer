@@ -258,7 +258,7 @@
 - [NeonEdenCanvas 畫面／玩法原始碼](../android/app/src/main/java/dev/nxnative/android/NeonEdenCanvas.java)
 - [AndroidManifest 註冊](../android/app/src/main/AndroidManifest.xml)
 
-**已存在程式：** 首頁入口、獨立 Activity、Canvas 雨港街區、手動移動、鏡頭、簡單碰撞、兩位固定 NPC、資料終端、簡化任務階段、巡邏機械簡易攻擊、SharedPreferences 保存玩家位置／任務階段／敵人血量。
+**已存在程式：** 首頁入口、獨立 Activity、Canvas 雨港街區、手動移動、鏡頭、簡單碰撞、三位固定 NPC（霧雀、季衡、黎醫師）、資料終端、兩段主線線索、巡邏機械攻擊、季衡有限庫存補給商店、黎醫師診所補給支線、CRED／藥包／彈藥／轉運票、SharedPreferences 保存玩家位置／任務、敵人、貨幣與庫存。
 
 **還沒通過驗證：** 本原型的新 source 尚未取得成功 full-native APK artifact；尚無 emulator screenshot artifact；尚未 TANK5 真機驗收。Run #23 的舊 APK 不包含這批原型。run #25 取消；run #159 在盤點時處於 build step，需查終態。
 
@@ -290,3 +290,9 @@
 - 台灣線上遊戲若提供直接或間接、部分或全部付費購買的機會型商品，機率揭露與提示要求必須在正式商業化前由法務審查；本專案目前設計不出售 CRED／抽數，但不將此當作法律豁免。
 
 詳細規格：[六城轉蛋、衣櫃與強化規格](NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
+
+
+### 商店、支線與城市轉蛋最新分界
+- G1 原型已新增：季衡補給商店（醫療包／彈藥／轉運票、有限庫存、CRED 扣除）、黎醫師「診所補給」支線和任務報酬；這些程式尚待新 source CI／APK artifact 驗證。
+- 六城主題轉蛋、城主分成、外觀衣櫃、臨界強化與發光薄膜：**本階段只有設計文件，尚未實作。**
+- 最新規格：[六城轉蛋、衣櫃與強化](NEON_EDEN_CITY_GACHA_ENHANCEMENT_WARDROBE.md)。
