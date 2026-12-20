@@ -131,3 +131,10 @@ G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App
 - 商店與診所支線程式包含在該 source commit。
 - **沒有 emulator screenshot artifact，沒有 TANK5 真機截圖**；目前僅證明 APK build／靜態 package validation 成功。
 - 六城轉蛋、外觀衣櫃、強化與發光薄膜未在這個 APK 實作。
+
+
+---
+
+## 最新源碼／APK 狀態（2026-12-20）
+
+G1-a source 已新增三位 NPC、季衡有限庫存補給攤、黎醫師診所補給支線和 CRED／物資存檔。對應 full-native APK workflow run #30 成功（source commit e4be15319f1fb57324ef553c017efd9380914de2），但目前**尚無真正 App 執行 screenshot PNG artifact**，也沒有 TANK5 真機截圖。下一步用 run #30 Debug APK 在 emulator instrumentation 和 TANK5 真機擷取畫面，並清楚區分兩種裝置。
