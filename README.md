@@ -122,14 +122,7 @@
 
 - **P0 原生基礎**：NSP／XCI 匯入、Prepare、direct path、遊戲執行與控制器底層已有程式路徑。
 - **P1 控制器不遮擋**：成功分配實體控制器就 Auto 隱藏的修改版 APK CI 已成功；待 TANK5 USB-C／Bluetooth 真機驗收。
-- **P2 懶人匯入與繁中引導**：首頁空遊戲卡與加入遊戲類型選擇已提交第一批 zh-TW 程式修改；完整 APK run #23 正在建置，尚無新版 APK。單一 XCI 選檔匯入仍未完成。
-- **P3 多語言**：尚未完成 App zh-TW 字串抽離及翻譯。
-- **P4 TANK5 實機遊戲驗證**：尚未完成。
-- **P5 GPT 式本機診斷**：規劃中。
-
-## 專案文件與開發紀錄
-
-- [掌上主機體驗流程圖](assets/tank5-console-experience.svg)
+- **P2 懶人匯入與繁中引導**：首頁空遊戲卡與加入遊戲類型選擇已提交第一批 zh-TW 程式修改；完整 APK run #23 完整原生 APK 建置成功；Artifact ID 17353201880；TANK5 真機驗收仍待執行nk5-console-experience.svg)
 - [Cyberpunk Forge 手機端完整 UI 規格](docs/TANK5_CYBERPUNK_UI_SPEC.md)
 - [最新開發工作紀錄](docs/WORKLOG/2026-12-20-console-experience-xci-controls-localization.md)
 - [跨聊天接手紀錄與完整新聊天提示詞](docs/CHATGPT_HANDOVER.md)
@@ -161,3 +154,49 @@
 - MainActivity.java：1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d。
 - [完整原生 APK run #23](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676)：正在建置，尚未完成 APK／Artifact 上傳。
 - [最新交接提示詞](docs/CHATGPT_HANDOVER.md) 已加入 XCI SAF Wizard 下一階段任務。
+
+
+---
+
+# NEON EDEN：AFTERLIGHT｜賽博龐克 RPG × ICP 全球世界
+
+![NEON EDEN 系統架構圖](../assets/neon-eden-icp-architecture.svg)
+
+**這個專案新增一款規劃內建於同一支 TANK5 Android App 的原創 2D 賽博龐克動作 RPG。** 目標不是陽春打怪，而是一座可以生活、探索、交友、解謎、戰鬥、收集和長期成長的霓虹城市。
+
+### 世界與玩法
+- 探索雨夜下城、玻璃花園、赤紅列車、記憶教堂與虛空核心。
+- 有自己的房間、家具、收藏、夥伴與城市景觀。
+- NPC 有個性、作息、關係、任務和記憶；玩家選擇會改變部分街區、商店、路線與劇情。
+- 主線有多章節與不同結局方向；支線包含懸疑調查、人物故事、街區治理、機械寵物、秘密廣播與製作社群。
+- 即時 2D 戰鬥、職業、閃避反擊、技能、怪物圖鑑、多階段 Boss、裝備詞綴、套裝與製作。
+- 角色會進化外觀、技能、職業和夥伴；TANK5 原生遊戲使用的共鳴獎勵有限、使用者自願、不可提款。
+
+### 高評價作品研究整合
+研究 Baldur's Gate 3、Disco Elysium、Stardew Valley、Outer Wilds、Hollow Knight、Hades、Cyberpunk 2077 的玩家評價與設計長處。只借鑑多解法任務、探索發現、生活節奏、角色關係和 Boss 讀招，不複製原作內容。
+
+### ICP／DFINITY 全球共用世界與收入目標
+先完成離線本機 RPG，再以 Internet Identity 和 ICP Canister 加入角色同步、好友、公會、全球非同步 Boss、排行榜與賽季。免費本體，收入以明碼標價外觀、基地裝飾、夥伴、賽季和劇情章節為主；玩家自持錢包自願付款，後端核驗 Ledger 後才交付。
+
+**商業目標是逐步讓收入足以支應 GPT 訂閱及必要營運費用，不保證盈利。** 不賣付費戰力、不賭博抽卡、不承諾空投或遊玩提款。任何私密錢包資料不進公開 repo。
+
+### 目前真實進度（2026-12-20）
+| 項目 | 狀態 |
+|---|---|
+| G0 世界觀、主線／支線藍圖、生活系統、UI、ICP 收益架構、Steam 研究、完整提示詞與圖解 | 文件已建立 |
+| G1 可玩角色、地圖、怪物、戰鬥、掉落、升級、Boss、存檔 | 尚未實作 |
+| G2 NPC、主支線、秘密探索與區域後果 | 尚未實作 |
+| G3 生活、房間、夥伴、製作、進化 | 尚未實作 |
+| G4 正式原創美術、動畫、音樂與音效／TANK5 真機 | 尚未實作／實測 |
+| G5–G6 ICP 身分、同步、好友、公會、全球 Boss | 尚未實作 |
+| G7–G8 ICP 測試網商城、主網營運與收入 | 尚未實作；目前沒有 ICP 收入 |
+
+### 可直接接手的完整文件
+- [完整 RPG 產品企劃＋下一聊天開發主提示詞](NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md)
+- [Steam 高評價作品設計研究與任務藍圖](NEON_EDEN_STEAM_DESIGN_RESEARCH.md)
+- [ICP／DFINITY 全球共用世界與收益架構](NEON_EDEN_ICP_ARCHITECTURE.md)
+- [實際完成／未完成進度看板與 G1 驗收](NEON_EDEN_PROGRESS.md)
+- [TANK5 Cyberpunk UI 規格](TANK5_CYBERPUNK_UI_SPEC.md)
+- [跨聊天接手紀錄](CHATGPT_HANDOVER.md)
+
+**下一個真正的程式里程碑：G1 本機可玩切片。** 先做一段能移動、探索、戰鬥、掉裝備、升級、打 Boss 並保存進度的短流程，再擴張城市、生活與 ICP 線上世界。
