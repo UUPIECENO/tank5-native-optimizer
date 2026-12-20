@@ -1,3 +1,19 @@
+# H38.1 GPT 交接與最新驗證狀態（2026-12-20）
+
+**給人類：** 這個專案的主體是 NEON EDEN 遊戲。長期要做成玩家能培養、會主動學習和提問、可隨主人跨手機／電腦移動的 AI 夥伴。現在先把遊戲真正做漂亮、做得能玩，再逐步實作 AI 夥伴。
+
+**給下一位 GPT：** 請先讀 [GPT_START_HERE.md](docs/GPT_START_HERE.md)，再按其中順序讀美術驗收、主規格、AI 自主學習規格和交接文件。不要要求使用者編輯程式；由 GPT 自行接手、開發、測試和更新交接。
+
+- **自主學習規格：** [EDEN LINK 自主學習與共同成長引擎](docs/EDEN_LINK_AUTONOMOUS_LEARNING.md) 已完成文件；五類記憶、好奇心佇列、主動提問、受控研究、技能卡、反思評估和共同成長目前都尚未實作成可用 AI 功能。
+- **產品／商業規格：** 已建立 DFINITY 一頁合作提案與合作／收入計畫；尚未寄送、尚無資助／採購／收入，也沒有承諾訂閱費會由 DFINITY 支付。ICP 的 Motoko／Canister 實作尚未開始。
+- **最近程式驗證：** Full Native #117 / ID `50622441910` 全流程 **success**；Android validation #568 / ID `50622675249` **success**。前者通過世界規則、原生 Prepare、ARM64 APK、APK 內容驗證與上傳；後者通過 Android UI／launcher build 與 debug APK 上傳。
+- **這不是遊戲品質驗收：** 仍沒有 Android Emulator 完整走關證據，也沒有 TANK5 真機／手把實測。H36.2 使用者截圖已被判定美術／內容不合格；目前只能稱技術原型。
+- **本輪新增文件：** `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`、`docs/GPT_START_HERE.md`、`docs/DFINITY_PARTNERSHIP_PITCH.md`、`docs/DFINITY_PARTNERSHIP_AND_REVENUE_PLAN.md`。
+
+舊版 H37／H36 CI 快照在下方作為歷史紀錄保留；**一律以本節、GPT_START_HERE 和最新 GitHub Actions 查詢為準**。
+
+---
+
 ## H38 自主學習夥伴核心規格
 
 使用者希望遊戲角色不是固定聊天機器人，而是能像養成孩子一樣自主提問、學習、記憶、反省、修正、形成專長，並跟主人共同成長。已建立規格文件 `docs/EDEN_LINK_AUTONOMOUS_LEARNING.md`，包含 Curiosity Queue、五類記憶、主動提問排程、自主研究與沙盒測試、Skill Registry、反思評估、人格成長、權限分級、ICP／EDEN LINK 分工及驗收流程。此為規格，不是已實作功能。下一位 GPT 優先交付可測試的學習循環，不得只做聊天 UI。
