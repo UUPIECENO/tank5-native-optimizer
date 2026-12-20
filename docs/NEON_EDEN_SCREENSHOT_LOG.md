@@ -1,3 +1,12 @@
+## H34：極簡 HUD 程式已提交，但尚無真實截圖（2026-12-20）
+
+- NEON EDEN Canvas HUD 已改成小型生命值＋條件式觸控控制；有外接實體控制器時，虛擬控制按鈕應隱藏。
+- 常駐任務卡、資源列表、標題橫幅及派工按鈕已從 drawHud 移除。
+- 這項修改僅有 source commit `d8cefea1c10fdd2e0eefd55dafb9aa2ac18ef5b2`；Full APK run #83 尚在 in_progress，規則驗證 #389 pending（接手時需重查最新狀態）。
+- 尚無由 Android Emulator 真正執行 NEON EDEN 後擷取的 PNG／影片；也沒有 8849 TANK5 真機截圖。
+- 目前人物／建築仍是 Canvas 幾何佔位畫法；還沒有成熟 2D 角色 sprite、tilemap 或方向動畫。
+- 未來的概念圖、設計稿或生成圖仍不得標成遊戲實際截圖。
+
 ## H33：2077 氣質 2D 角色與極簡 HUD 概念確認（2026-12-20）
 
 - 本聊天生成一張成熟賽博龐克角色與霓虹等角城市的 2D 概念稿。
