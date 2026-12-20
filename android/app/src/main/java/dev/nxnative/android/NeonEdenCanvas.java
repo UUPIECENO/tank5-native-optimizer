@@ -29,9 +29,11 @@ import java.util.Locale;
 public final class NeonEdenCanvas extends View {
     private static final float WORLD_W = 4200f;
     private static final float WORLD_H = 1800f;
+    private static final float PLATFORM09_W = 1800f;
+    private static final float PLATFORM09_H = 1300f;
     private static final float WALK_SPEED = 285f;
     private static final float PLAYER_RADIUS = 26f;
-    private static final int SAVE_VERSION = 4;
+    private static final int SAVE_VERSION = 5;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final SharedPreferences legacySave;
@@ -77,6 +79,10 @@ public final class NeonEdenCanvas extends View {
     private LocalDispatchLedger dispatchLedger;
     private boolean dispatchLocked;
     private RainportMissingSevenMission rainportMission = new RainportMissingSevenMission();
+    private Platform09InteriorPuzzle platform09Puzzle = new Platform09InteriorPuzzle();
+    private boolean inPlatform09;
+    private float returnWorldX = 3740f;
+    private float returnWorldY = 915f;
     private String dispatchLockMessage = "";
     private long lastAttackAt;
     private boolean running;
@@ -186,10 +192,31 @@ public final class NeonEdenCanvas extends View {
             in.readFully(missionBytes);
             nextRainportMission = RainportMissingSevenMission.decode(missionBytes);
         }
+        Platform09InteriorPuzzle nextPlatformPuzzle = new Platform09InteriorPuzzle();
+        boolean nextInPlatform09 = false;
+        float nextReturnWorldX = 3740f;
+        float nextReturnWorldY = 915f;
+        if (version >= 5) {
+            int puzzleLength = in.readInt();
+            if (puzzleLength < 11 || puzzleLength > 1024 || puzzleLength > in.available()) {
+                throw new IOException("Invalid Platform 09 puzzle save length");
+            }
+            byte[] puzzleBytes = new byte[puzzleLength];
+            in.readFully(puzzleBytes);
+            nextPlatformPuzzle = Platform09InteriorPuzzle.decode(puzzleBytes);
+            nextInPlatform09 = in.readBoolean();
+            nextReturnWorldX = in.readFloat();
+            nextReturnWorldY = in.readFloat();
+        }
+        float activeWorldW = nextInPlatform09 ? PLATFORM09_W : WORLD_W;
+        float activeWorldH = nextInPlatform09 ? PLATFORM09_H : WORLD_H;
         if (in.available() != 0 || sequence < 1L
                 || !Float.isFinite(nextX) || !Float.isFinite(nextY)
                 || !Float.isFinite(nextDrone) || !Float.isFinite(nextHealth)
-                || nextX < 0f || nextX > WORLD_W || nextY < 0f || nextY > WORLD_H
+                || !Float.isFinite(nextReturnWorldX) || !Float.isFinite(nextReturnWorldY)
+                || nextX < 0f || nextX > activeWorldW || nextY < 0f || nextY > activeWorldH
+                || nextReturnWorldX < 0f || nextReturnWorldX > WORLD_W
+                || nextReturnWorldY < 0f || nextReturnWorldY > WORLD_H
                 || nextQuest < 0 || nextQuest > 2
                 || nextSideQuest < 0 || nextSideQuest > 2
                 || nextDrone < 0f || nextDrone > 100f
@@ -214,6 +241,10 @@ public final class NeonEdenCanvas extends View {
         shopAmmoStock = nextAmmoStock;
         shopTicketStock = nextTicketStock;
         rainportMission = nextRainportMission;
+        platform09Puzzle = nextPlatformPuzzle;
+        inPlatform09 = nextInPlatform09;
+        returnWorldX = nextReturnWorldX;
+        returnWorldY = nextReturnWorldY;
     }
 
     private void saveProgress() {
@@ -241,6 +272,12 @@ public final class NeonEdenCanvas extends View {
             byte[] missionBytes = rainportMission.encode();
             out.writeInt(missionBytes.length);
             out.write(missionBytes);
+            byte[] platformBytes = platform09Puzzle.encode();
+            out.writeInt(platformBytes.length);
+            out.write(platformBytes);
+            out.writeBoolean(inPlatform09);
+            out.writeFloat(returnWorldX);
+            out.writeFloat(returnWorldY);
             out.flush();
             AndroidLocalSaveVault.save(
                     getContext(), "story_world", bytes.toByteArray(), nextSequence);
@@ -305,12 +342,17 @@ public final class NeonEdenCanvas extends View {
         float nx = playerX + velocityX * dt;
         float ny = playerY + velocityY * dt;
 
-        // A simple walkable street belt. Building blocks are solid boundaries.
-        nx = clamp(nx, 74f, WORLD_W - 74f);
-        ny = clamp(ny, 760f, 1435f);
-        if (!insideBuilding(nx, ny)) {
-            playerX = nx;
-            playerY = ny;
+        if (inPlatform09) {
+            playerX = clamp(nx, 90f, PLATFORM09_W - 90f);
+            playerY = clamp(ny, 430f, PLATFORM09_H - 90f);
+        } else {
+            // A simple walkable street belt. Building blocks are solid boundaries.
+            nx = clamp(nx, 74f, WORLD_W - 74f);
+            ny = clamp(ny, 760f, 1435f);
+            if (!insideBuilding(nx, ny)) {
+                playerX = nx;
+                playerY = ny;
+            }
         }
 
         if (SystemClock.uptimeMillis() > dialogueUntil) dialogue = "";
@@ -323,8 +365,10 @@ public final class NeonEdenCanvas extends View {
     }
 
     private void updateCamera() {
-        cameraX = clamp(playerX - screenW * 0.45f, 0f, Math.max(0f, WORLD_W - screenW));
-        cameraY = clamp(playerY - screenH * 0.58f, 0f, Math.max(0f, WORLD_H - screenH));
+        float activeWorldW = inPlatform09 ? PLATFORM09_W : WORLD_W;
+        float activeWorldH = inPlatform09 ? PLATFORM09_H : WORLD_H;
+        cameraX = clamp(playerX - screenW * 0.45f, 0f, Math.max(0f, activeWorldW - screenW));
+        cameraY = clamp(playerY - screenH * 0.58f, 0f, Math.max(0f, activeWorldH - screenH));
     }
 
     /**
