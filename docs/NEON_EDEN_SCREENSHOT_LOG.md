@@ -66,3 +66,24 @@ G1 加入可重現的 Android UI／instrumentation 測試，讓 CI 可啟動 App
 - `assets/neon-eden-six-city-siege-economy.svg`：六座城市、Boss、攻城、城主稅收與經濟平衡示意圖。
 - 圖片性質：**設計資訊圖，不是遊戲截圖，不代表相關系統已上線。**
 - 城市地圖、Boss 畫面、攻城 HUD、城主稅收 UI、經濟儀表板的實機截圖仍待 G1 之後逐步實作。
+
+
+---
+
+## G1-a 原型程式已存在，但截圖證據仍空白（2026-12-20）
+
+重新盤點已確認：
+- MainActivity 有 NEON EDEN 入口。
+- NeonEdenActivity 會建立 NeonEdenCanvas。
+- NeonEdenCanvas 有 Canvas 雨港場景、手動移動、兩位 NPC、終端互動、簡易任務線索和巡邏機械攻擊。
+
+**但尚無實際 App 執行後保存的 NEON EDEN screenshot PNG。** 現有進度 SVG 是資訊圖，不是遊戲畫面；Canvas 程式畫出的佔位背景也不應被截圖規範當成最終遊戲美術。
+
+下一步：
+1. 完成 latest source 的成功 Android ARM64 APK build。
+2. 加 instrumentation/UI test 啟動 NEON EDEN 並等待首幀穩定。
+3. 使用 emulator 擷取至少一張真實 PNG；Actions artifact 保存 PNG、logcat、test result。
+4. 記錄 commit、APK version、emulator 型號／Android API、解析度、測試流程、SHA-256。
+5. TANK5 真機另行擷取和驗收，不把 emulator 影像標成真機。
+
+目前狀態：**source prototype exists / new APK artifact pending / emulator screenshot pending / TANK5 screenshot pending**。
