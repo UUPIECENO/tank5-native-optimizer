@@ -223,7 +223,9 @@ public final class CityLordExileProgression {
     }
 
     public Map<City, ExileRecord> getExileRecords() {
-        return Collections.unmodifiableMap(new EnumMap<>(exiles));
+        EnumMap<City, ExileRecord> snapshot = new EnumMap<>(City.class);
+        snapshot.putAll(exiles);
+        return Collections.unmodifiableMap(snapshot);
     }
 
     public int getActiveFinalFightTechnologyCount() {
