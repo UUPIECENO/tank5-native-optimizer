@@ -397,3 +397,10 @@
 - 主線資料終端調查報酬 80 CRED；簡易巡邏機械回收報酬 12 CRED。
 - CRED 在本原型是遊戲幣；六城轉蛋／強化未來也只用遊戲內 CRED，永不出售、充值或換 ICP。
 - 商店和支線已寫入原生 Canvas；六城轉蛋／衣櫃／+9 強化尚未實作。
+
+
+---
+
+## 最新交接位置
+
+最新權威交接節點為 [H20](CHATGPT_HANDOVER.md)；下一個聊天先讀 [NEXT_CHAT_PROMPT.md](NEXT_CHAT_PROMPT.md)，並參照 [Engineering Audit](NEON_EDEN_ENGINEERING_AUDIT.md) 和 [Screenshot Log](NEON_EDEN_SCREENSHOT_LOG.md)。不要把 H16 舊時間點的兩位 NPC／無商店狀態當成現在。
