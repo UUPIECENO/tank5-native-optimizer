@@ -243,3 +243,18 @@ Google Play 官方 P2P tip 規則：https://support.google.com/googleplay/androi
 ## 實機截圖的誠實規則
 
 G1 可玩功能未完成前，沒有 NEON EDEN 實機遊戲截圖。不得把設計示意圖／生成美術叫作實機畫面。每次真正功能更新後，要以 Android App instrumentation 或 TANK5 真機擷取圖片，記錄 commit、APK version、裝置、日期、解析度和測試流程；模擬器／真機清楚分開。截圖規範見 [NEON_EDEN_SCREENSHOT_LOG.md](NEON_EDEN_SCREENSHOT_LOG.md)。
+
+
+---
+
+## 最新大型多人玩法與經濟硬規則（2026-12-20）
+
+完整規格見 [NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md](NEON_EDEN_SIX_CITIES_SIEGE_ECONOMY.md)。
+
+- 六城各有獨特商業特色、城市 Boss、Boss 刻印、城防場景和攻城目標。
+- 公會可進行三階段攻城，奪城後由城主治理 7 天；NPC 商店服務稅在 2%–4% 可調，初始假設 3%，稅池 50% 城市基金、30% 公會城庫、20% 城主綁定遊戲津貼。
+- 城主所得只限不可兌現遊戲內資源和治理權，絕不轉換 ICP／現金。
+- **裝備不設耐久、不修理、不折舊、不死亡掉落。** 裝備歸屬感以取得紀錄、改造歷史、刻印、徽記和收藏展示建立。
+- CRED 要有有限 Faucet 和真正 Sink；稅收移轉不算 Sink。用製作、義體校準、刻印服務、消耗品、交通、商隊、城市建設、攻城後勤、mock 市場成交費與非戰力收藏調節通膨。
+- 稀有／傳奇／神話裝備、怪物卡、Boss 卡必須低供給且掉落規則公開；不賣掉率、不暗中動態改個人機率。用綁定碎片做自用保底，不讓可交易供給爆量。
+- 每週監測 CRED 來源／消耗、玩家餘額分布、物價、稀有物品生成／流通、Boss 卡集中度和城市財政。
