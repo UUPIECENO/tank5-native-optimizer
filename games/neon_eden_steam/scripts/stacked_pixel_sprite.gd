@@ -70,10 +70,11 @@ static func _draw_pixel_layer(canvas: CanvasItem, rows: Array, palette: Dictiona
 
 
 static func draw_stacked_texture(canvas: CanvasItem, texture: Texture2D, origin: Vector2,
-		depth: int = 2, pixel_offset: Vector2 = Vector2(1.0, 1.0),
-		side_tint: Color = Color("#17222b")) -> void:
+		depth: int = 2, pixel_offset: Vector2 = Vector2(0.5, 0.5),
+		side_tint: Color = Color("#17222b"), pixel_scale: float = 0.5) -> void:
 	if texture == null:
 		return
+	var draw_size := Vector2(texture.get_width(), texture.get_height()) * pixel_scale
 	for layer in range(maxi(0, depth), 0, -1):
 		var offset := pixel_offset * float(layer)
-		canvas.draw_texture(texture, origin + offset, side_tint)
+		canvas.draw_texture_rect(texture, Rect2(origin + offset, draw_size), false, side_tint)
