@@ -6,7 +6,7 @@
 - 素材目錄結構 commit：`2620c531af5efd8fe82f876b116c352bc4549e4e`；僅新增 README／授權表／空資料夾標記，沒有改場景程式或加入 PNG。
 - 最新 Godot Core CI #147 / Run `50685351812`：SUCCESS；Import、Smoke Test、正式 Rainport、Combat、主街 Vulkan captures 和全部 artifact uploads 均通過：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50685351812。
 - CI #147 主街 artifact #17389389925：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50685351812/artifacts/17389389925（僅重新驗證 H43.2 舊畫面，非新素材畫面）。
-- 最新交接文件 commit：`76c925e99f74902284f90ee4593a78e09a6d559a`；開工前仍需重新查 HEAD。
+- README／GPT 起始頁／交接文件已同步 H43.3；開工前依規範重新查當前 HEAD。
 - 素材規格入口：`games/neon_eden_steam/assets/README.md`；授權表：`games/neon_eden_steam/assets/ASSET_CREDITS.md`。
 - 開始任何新工作前，必須重新查 branch HEAD 和最近 Actions；以上 sha 不保證仍是最新。
 
