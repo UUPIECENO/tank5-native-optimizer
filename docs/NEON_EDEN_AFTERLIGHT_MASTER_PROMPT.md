@@ -323,3 +323,14 @@ G1-a 已有 Android 原生互動原型源碼，不再是「只有 G0 文件」�
 對應 Full Native APK run #30（50600319048）成功，artifact 17355757397；包含真實 Prepare engine、ARM64、16 KB zipalign／ELF、APK signature 檢查。它是 Debug APK，尚未 TANK5 真機驗收，也沒有 screenshot PNG。
 
 新聊天不要重做商店／診所支線；先做 run #30 真機驗收和 instrumentation screenshot，再完成 G1-b 主線、地圖、背包、敵人 AI 和 Boss。
+
+
+---
+
+> **H24 最新權威覆蓋（2026-12-20）：** 使用 [NEXT_CHAT_PROMPT.md](NEXT_CHAT_PROMPT.md)、[NEON_EDEN_PROGRESS.md](NEON_EDEN_PROGRESS.md) 和下列新規格作為最新決策。六城是六個敵對出生陣營，各有安全區、出生被動與三條技能樹；不同出生城市玩家在本城安全核心外可以互相攻擊。隱藏職業零界行者要在角色初生時自行找到出生城禁區的零號遺物。**零界行者每次死亡最多隨機噴出一件穿戴裝備，直接落在地圖讓玩家爭奪；不是整包死亡箱。**背包／倉庫不噴，普通職業完全不掉裝。被噴的是唯一原 asset_id，拾取只轉移 owner 不創造副本。詳見 [六城/PvP/零界行者規格](NEON_EDEN_SIX_FACTIONS_PVP_HIDDEN_CLASS.md) 和 [ICP Asset Ledger](NEON_EDEN_ASSET_LEDGER_SECURITY.md)。
+
+> **H24 住宅／收益覆蓋：** 六城各有永久私人住宅系列，以 ICP 一次購買，帳號 Principal 持有，角色死亡不會失去。雨港港灣生活台、鐵潮機械工坊展間、冠霧全息檔案館、玻璃庭共生花圃、灰潮社區生活廳、失訊零訊記憶劇場。這些功能屬生活、收藏與社交，不提供戰力、Boss 掉率、稀有裝備、CRED 產出或 PvP 優勢；免費公共旅舍仍可完整遊戲。網站名為 NEON EDEN Nexus，登入使用 Internet Identity、付款由玩家自持 ICP 錢包簽署、後端核對 Ledger block 才啟用房屋權益。首版逐筆付款，不先代管玩家 ICP 餘額；subaccount 儲值延後至合規審查。詳見 [六城住宅規格](NEON_EDEN_HOUSING_DISTRICTS_ICP.md) 和 [Nexus 官網規格](NEON_EDEN_CHARACTER_LIFECYCLE_REVIVAL.md)。
+
+> **平台／法規紅線：** Internet Identity 是登入身分，不是錢包；不同 app origin 可能產生不同 Principal，官網與 App 必須解決同一帳號身份綁定。Google Play 數位商品付款必須另外符合 Play policy；Direct APK 的 ICP 付款與 Play build 分流。台灣《虛擬資產服務法》已公布但截至 2026-12-20 官方資料仍標示未施行；任何 ICP 儲值、代管、提款或市場服務上線前必須重新查法規並取得律師意見。
+
+本階段新增以上規格，不代表住宅 UI、Nexus 官網、ICP Canister、真實收款或全球 PvP 已實作。
