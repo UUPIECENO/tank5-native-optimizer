@@ -237,7 +237,6 @@ public final class NeonEdenCanvas extends View {
         float dt = Math.min(0.05f, Math.max(0f, (now - lastFrameMs) / 1000f));
         lastFrameMs = now;
         if (running) update(dt);
-
         canvas.save();
         canvas.scale(density, density);
         updateCamera();
@@ -285,6 +284,24 @@ public final class NeonEdenCanvas extends View {
     private void updateCamera() {
         cameraX = clamp(playerX - screenW * 0.45f, 0f, Math.max(0f, WORLD_W - screenW));
         cameraY = clamp(playerY - screenH * 0.58f, 0f, Math.max(0f, WORLD_H - screenH));
+    }
+
+    /**
+     * Physical controllers take priority over on-screen controls.
+     * Virtual Android devices are ignored so emulator-internal devices
+     * do not accidentally hide touch controls.
+     */
+    private boolean hasPhysicalController() {
+        int[] deviceIds = InputDevice.getDeviceIds();
+        for (int deviceId : deviceIds) {
+            InputDevice device = InputDevice.getDevice(deviceId);
+            if (device == null || device.isVirtual()) continue;
+            int sources = device.getSources();
+            boolean gamepad = (sources & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD;
+            boolean joystick = (sources & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK;
+            if (gamepad || joystick) return true;
+        }
+        return false;
     }
 
     private void drawWorld(Canvas c) {
@@ -457,97 +474,87 @@ public final class NeonEdenCanvas extends View {
 
     private void drawHud(Canvas c) {
         float w = screenW, h = screenH;
+        boolean controllerConnected = hasPhysicalController();
 
-        p.setColor(0xdd091523);
-        c.drawRoundRect(18, 15, w - 18, 93, 15, 15, p);
-        p.setTextAlign(Paint.Align.LEFT);
+        // Exploration HUD: one compact health readout, nothing else.
+        p.setColor(0x99071320);
+        c.drawRoundRect(18f, 17f, 150f, 43f, 9f, 9f, p);
+        p.setColor(0xff344958);
+        c.drawRoundRect(25f, 25f, 124f, 33f, 4f, 4f, p);
+        p.setColor(playerHealth > 35f ? 0xff55d9c6 : 0xffef7189);
+        c.drawRoundRect(25f, 25f, 25f + 99f * playerHealth / 100f, 33f, 4f, 4f, p);
         p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
-        p.setTextSize(17);
-        p.setColor(0xff7af3e8);
-        c.drawText("NEON EDEN : AFTERLIGHT", 34, 40, p);
-        p.setTextSize(12);
-        p.setColor(0xffb5c7d7);
-        c.drawText("VESPER / 雨港下層  ·  G1 原生 2D 可玩原型", 34, 62, p);
-        p.setColor(0xfff2ba6c);
-        c.drawText("第七分鐘失蹤", 34, 81, p);
-        p.setColor(0xffe8f1fa);
-        p.setTextSize(12);
-        c.drawText("CRED " + credits + "   藥劑 " + medkits + "   彈藥 " + ammo + "   轉運票 " + transitTickets, 250, 81, p);
+        p.setTextSize(10f);
+        p.setTextAlign(Paint.Align.RIGHT);
+        p.setColor(0xffe6f2f7);
+        c.drawText(Math.round(playerHealth) + "%", 141f, 33f, p);
+        p.setTextAlign(Paint.Align.LEFT);
 
-        p.setColor(0xff172f41);
-        c.drawRoundRect(w - 154, 34, w - 35, 44, 5, 5, p);
-        p.setColor(0xfff06d89);
-        c.drawRoundRect(w - 154, 34, w - 154 + 119 * playerHealth / 100f, 44, 5, 5, p);
-        p.setColor(0xffc8d9e6);
-        p.setTextSize(10);
-        c.drawText("VITAL " + Math.round(playerHealth) + "%", w - 153, 59, p);
+        // Touch controls are only rendered when no physical controller is attached.
+        if (!controllerConnected && !shopOpen && !dispatchOpen) {
+            float baseX = 84f, baseY = h - 78f;
+            p.setColor(0x554a6478);
+            c.drawCircle(baseX, baseY, 47f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1.4f);
+            p.setColor(0x8873d9d2);
+            c.drawCircle(baseX, baseY, 31f, p);
+            p.setStyle(Paint.Style.FILL);
+            float knobX = baseX + stickX * 23f;
+            float knobY = baseY + stickY * 23f;
+            p.setColor(0xb844d8cb);
+            c.drawCircle(knobX, knobY, 13f, p);
 
-        // Current objective.
-        p.setColor(0xcc0b1827);
-        c.drawRoundRect(18, 106, Math.min(w - 18, 370), 166, 10, 10, p);
-        p.setTextSize(11);
-        p.setColor(0xff73e9df);
-        c.drawText("目前線索", 31, 126, p);
-        p.setTextSize(13);
-        p.setColor(Color.WHITE);
-        String objective = questStage == 0 ? "尋找街角的情報跑者" : questStage == 1 ? "調查貨櫃旁的資料終端" : "追查失訊訊號源";
-        c.drawText(objective, 31, 149, p);
-        p.setTextSize(11);
-        p.setColor(sideQuestStage == 2 ? 0xff7de7b2 : 0xffffc277);
-        String sideObjective = sideQuestStage == 0 ? "支線：診所需要補給" : sideQuestStage == 1 ? "支線：向季衡購買醫療包，再交給黎醫師" : "支線完成：診所補給已送達";
-        c.drawText(sideObjective, 31, 160, p);
+            drawAction(c, w - 64f, h - 70f, 32f, "A", 0);
+            drawAction(c, w - 145f, h - 55f, 27f, "B", 0);
+            drawAction(c, w - 220f, h - 55f, 25f, "X", 0);
 
-        // Bottom-left manual movement pad.
-        float baseX = 92, baseY = h - 90;
-        p.setColor(0x88405a74);
-        c.drawCircle(baseX, baseY, 55, p);
-        p.setColor(0x6657e5d7);
-        c.drawCircle(baseX, baseY, 36, p);
-        float knobX = baseX + stickX * 27;
-        float knobY = baseY + stickY * 27;
-        p.setColor(0xff54e7d7);
-        c.drawCircle(knobX, knobY, 18, p);
-        p.setColor(0xff09202c);
-        c.drawCircle(knobX, knobY, 7, p);
+            // One small life-menu affordance; dispatch lives inside this menu.
+            p.setColor(0x88304458);
+            c.drawCircle(w - 34f, 34f, 18f, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1.5f);
+            p.setColor(0xffa9c9d5);
+            for (int i = 0; i < 3; i++) {
+                float yy = 28f + i * 6f;
+                c.drawLine(w - 42f, yy, w - 26f, yy, p);
+            }
+            p.setStyle(Paint.Style.FILL);
+        }
 
-        // Right-side manual actions.
-        drawAction(c, w - 88, h - 86, 42, "互動", 0xffecb35d);
-        drawAction(c, w - 190, h - 70, 34, "射擊", 0xfffa648a);
-        drawAction(c, w - 286, h - 70, 30, "急救", 0xff71d6a5);
-        p.setTextSize(10);
-        p.setColor(0xffc5d5df);
-        c.drawText("手動移動 / 靠近後互動", Math.max(190, w * 0.34f), h - 30, p);
-
-        drawDispatchEntry(c);
         if (shopOpen) drawShop(c);
         if (dispatchOpen) drawDispatchPanel(c);
 
+        // Dialogues are shown only after the player actively interacts.
         if (!shopOpen && !dispatchOpen
                 && dialogueUntil > SystemClock.uptimeMillis() && !dialogue.isEmpty()) {
-            p.setColor(0xf0101d30);
-            c.drawRoundRect(18, h - 202, w - 18, h - 133, 12, 12, p);
-            p.setTextSize(13);
+            p.setColor(0xe6101d30);
+            c.drawRoundRect(18f, h - 118f, w - 18f, h - 22f, 12f, 12f, p);
+            p.setTextSize(13f);
             p.setColor(0xfff0f6fb);
-            drawWrapped(c, dialogue, 33, h - 175, w - 66, 18);
-        } else if (!dispatchOpen && toastUntil > SystemClock.uptimeMillis()) {
-            p.setColor(0xdd0c1c2c);
-            c.drawRoundRect(18, h - 154, w - 18, h - 117, 9, 9, p);
-            p.setTextSize(12);
-            p.setColor(0xffaeece3);
-            c.drawText(toast, 30, h - 131, p);
+            drawWrapped(c, dialogue, 33f, h - 85f, w - 66f, 19f);
+        } else if (!shopOpen && !dispatchOpen && toastUntil > SystemClock.uptimeMillis()) {
+            p.setColor(0xd90c1c2c);
+            c.drawRoundRect(18f, h - 62f, w - 18f, h - 24f, 9f, 9f, p);
+            p.setTextSize(11f);
+            p.setColor(0xffc4e8e3);
+            c.drawText(toast, 30f, h - 39f, p);
         }
     }
 
-    private void drawAction(Canvas c, float x, float y, float r, String label, int color) {
-        p.setColor(0x99364b60);
-        c.drawCircle(x, y, r + 5, p);
-        p.setColor(color);
+    private void drawAction(Canvas c, float x, float y, float r, String label, int ignoredColor) {
+        p.setColor(0x99324758);
+        c.drawCircle(x, y, r + 3f, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.4f);
+        p.setColor(0xaa78dcd3);
         c.drawCircle(x, y, r, p);
-        p.setColor(0xff122035);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xffe8f5f5);
         p.setTextAlign(Paint.Align.CENTER);
         p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
-        p.setTextSize(12);
-        c.drawText(label, x, y + 4, p);
+        p.setTextSize(r * 0.62f);
+        c.drawText(label, x, y + r * 0.22f, p);
         p.setTextAlign(Paint.Align.LEFT);
     }
 
@@ -757,8 +764,7 @@ public final class NeonEdenCanvas extends View {
             }
             if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W)) {
                 dispatchSelection = Math.max(0, dispatchSelection - 1); invalidate(); return true;
-            }
-            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
+            }            if (down && (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
                 dispatchSelection = Math.min(2, dispatchSelection + 1); invalidate(); return true;
             }
             if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) {
@@ -843,13 +849,15 @@ public final class NeonEdenCanvas extends View {
             return true;
         }
 
+        // Do not let stray screen taps fight a connected physical controller.
+        if (hasPhysicalController()) return true;
+
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             int index = e.getActionIndex();
             int id = e.getPointerId(index);
             x = e.getX(index) / density;
             y = e.getY(index) / density;
-            if (x >= screenW - 150f && x <= screenW - 18f
-                    && y >= 108f && y <= 150f) {
+            if (hitCircle(x, y, screenW - 34f, 34f, 24f)) {
                 openLocalDispatch();
                 return true;
             }
@@ -977,8 +985,7 @@ public final class NeonEdenCanvas extends View {
             float rowTop = top + 160f + i * 41f;
             if (x >= left + 14f && x <= left + width - 14f
                     && y >= rowTop && y <= rowTop + 35f) {
-                dispatchSelection = i;
-                invalidate();
+                dispatchSelection = i;                invalidate();
                 return;
             }
         }
@@ -1198,7 +1205,6 @@ public final class NeonEdenCanvas extends View {
     private boolean hitCircle(float x, float y, float cx, float cy, float radius) {
         return distance(x, y, cx, cy) <= radius;
     }
-
     private void neonText(Canvas c, String text, float x, float y, float size, int color) {
         p.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
         p.setTextSize(size);
