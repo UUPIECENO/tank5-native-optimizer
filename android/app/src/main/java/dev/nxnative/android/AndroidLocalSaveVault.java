@@ -1,7 +1,9 @@
 package dev.nxnative.android;
 
 import android.content.Context;
+import android.util.AtomicFile;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -13,14 +15,14 @@ import javax.crypto.SecretKey;
 /**
  * Encrypted local-only NEON EDEN save storage.
  *
- * Uses app-private no-backup storage plus a non-exportable Android Keystore
- * key. Never store online equipment, World CRED, ICP entitlements or online
- * asset ownership in this file.
+ * Uses app-private no-backup storage, atomic writes and a non-exportable
+ * Android Keystore key. Never store online equipment, World CRED, ICP
+ * entitlements or online asset ownership in this file.
  */
 public final class AndroidLocalSaveVault {
     private static final String DIRECTORY = "neon_eden_local";
     private static final String SAVE_NAME = "local_world_v1.dat";
-    private static final String TEMP_NAME = "local_world_v1.tmp";
+    private static final long MAX_SAVE_BYTES = 64L * 1024L * 1024L;
 
     private AndroidLocalSaveVault() {}
 
@@ -37,50 +39,53 @@ public final class AndroidLocalSaveVault {
             throw new IOException("Unable to create local save directory");
         }
 
-        File temporary = new File(directory, TEMP_NAME);
-        File target = new File(directory, SAVE_NAME);
-        try (FileOutputStream output = new FileOutputStream(temporary, false)) {
+        AtomicFile atomicFile = new AtomicFile(new File(directory, SAVE_NAME));
+        FileOutputStream output = null;
+        try {
+            output = atomicFile.startWrite();
             output.write(envelope);
             output.flush();
-            output.getFD().sync();
-        }
-
-        if (target.exists() && !target.delete()) {
-            temporary.delete();
-            throw new IOException("Unable to replace previous local save");
-        }
-        if (!temporary.renameTo(target)) {
-            temporary.delete();
-            throw new IOException("Unable to commit encrypted local save");
+            atomicFile.finishWrite(output);
+        } catch (IOException | RuntimeException failure) {
+            if (output != null) atomicFile.failWrite(output);
+            throw failure;
         }
     }
 
-    /** Returns null only when no local save exists. Authentication errors throw. */
+    /** Returns null only when no save exists. Authentication errors are surfaced. */
     public static byte[] load(Context context) throws IOException, GeneralSecurityException {
         if (context == null) throw new IllegalArgumentException("context is required");
         File file = new File(new File(context.getNoBackupFilesDir(), DIRECTORY), SAVE_NAME);
         if (!file.exists()) return null;
-        long length = file.length();
-        if (length < 1L || length > 64L * 1024L * 1024L) {
+        if (file.length() < 1L || file.length() > MAX_SAVE_BYTES) {
             throw new IOException("Local save size is outside the allowed range");
         }
-        byte[] envelope = new byte[(int) length];
-        try (FileInputStream input = new FileInputStream(file)) {
-            int offset = 0;
-            while (offset < envelope.length) {
-                int count = input.read(envelope, offset, envelope.length - offset);
-                if (count < 0) throw new IOException("Local save is truncated");
-                offset += count;
+
+        AtomicFile atomicFile = new AtomicFile(file);
+        byte[] envelope;
+        try (FileInputStream input = atomicFile.openRead();
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+                if (output.size() > MAX_SAVE_BYTES) {
+                    throw new IOException("Local save exceeds maximum size");
+                }
             }
+            envelope = output.toByteArray();
         }
+
         SecretKey key = AndroidLocalSaveKeyStore.getOrCreateKey();
         return LocalSaveCrypto.decrypt(envelope, key);
     }
 
-    /** Deleting the local save is separate from deleting the encryption key. */
+    /** Local save deletion does not remove the Keystore key or online account. */
     public static boolean deleteSave(Context context) {
         if (context == null) throw new IllegalArgumentException("context is required");
         File file = new File(new File(context.getNoBackupFilesDir(), DIRECTORY), SAVE_NAME);
-        return !file.exists() || file.delete();
+        AtomicFile atomicFile = new AtomicFile(file);
+        if (!file.exists()) return true;
+        return atomicFile.getBaseFile().delete();
     }
 }
