@@ -700,19 +700,20 @@ func _draw() -> void:
 
 func _draw_backdrop() -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW), Color("#0B0E17"))
-	# Layered harbor haze and denser low-rise facades behind the playfield.
+	# Layered harbor haze and dark industrial shopfronts; no saturated roof planes.
 	for band in range(5):
 		var band_y := 24.0 + float(band) * 18.0
 		draw_line(Vector2(0.0, band_y), Vector2(VIEW.x, band_y),
-			Color("#0D3B4C", 0.12), 1.0)
-	_draw_iso_building(Vector2(-4.8, -3.6), 3.0, 2.1, 3.2,
+			Color("#0D3B4C", 0.10), 1.0)
+	_draw_iso_building(Vector2(-4.8, -3.6), 2.5, 1.6, 2.9,
+		Color("#151B2B"), Color("#232D42"), Color("#0B0E17"))
+	_draw_iso_building(Vector2(4.8, -3.6), 2.35, 1.45, 2.8,
 		Color("#151B2B"), Color("#151B2B"), Color("#0B0E17"))
-	_draw_iso_building(Vector2(4.8, -3.6), 3.2, 2.2, 3.1,
-		Color("#2A153D"), Color("#151B2B"), Color("#0B0E17"))
-	_draw_iso_building(Vector2(0.0, -5.6), 2.1, 1.6, 2.8,
-		Color("#151B2B"), Color("#151B2B"), Color("#0B0E17"))
-	# Cable run and warm service lamps along the distant shopfronts.
+	_draw_iso_building(Vector2(0.0, -5.6), 1.8, 1.2, 2.5,
+		Color("#151B2B"), Color("#232D42"), Color("#0B0E17"))
+	# Cable runs and small amber maintenance lamps.
 	draw_line(Vector2(0.0, 88.0), Vector2(640.0, 88.0), Color("#232D42"), 1.2)
+	draw_line(Vector2(0.0, 106.0), Vector2(640.0, 106.0), Color("#151B2B"), 1.0)
 	for lamp_x in [88.0, 214.0, 426.0, 568.0]:
 		draw_line(Vector2(lamp_x, 88.0), Vector2(lamp_x, 116.0), Color("#232D42"), 1.0)
 		draw_rect(Rect2(lamp_x - 2.0, 114.0, 4.0, 3.0), Color("#FFB800"))
@@ -769,19 +770,10 @@ func _draw_street_props() -> void:
 
 
 func _draw_platform_edges() -> void:
-	# Keep curb detail local to the near street edge; never outline the entire arena.
-	var curb_left := _iso(Vector2(-3.2, 4.8))
-	var curb_right := _iso(Vector2(3.2, 4.8))
-	draw_line(curb_left, curb_right, Color("#0B0E17", 0.72), 2.0)
-	for marker_index in range(7):
-		var t := 0.08 + float(marker_index) * 0.14
-		var point := curb_left.lerp(curb_right, t)
-		if marker_index % 2 == 0:
-			draw_line(point + Vector2(-3.0, -2.0), point + Vector2(3.0, -2.0),
-				Color("#232D42", 0.45), 1.0)
-	# Small drain inset, not a stage perimeter.
+	# No arena perimeter or long diagonal curb line. Keep only a small local drain.
 	var drain := _iso(Vector2(-1.6, 4.35))
 	draw_colored_polygon(_iso_ellipse(drain, 0.48, 0.18), Color("#0B0E17"))
+	draw_polyline(_iso_ellipse(drain, 0.42, 0.14), Color("#232D42", 0.6), 1.0)
 	for slot in range(4):
 		var x := drain.x - 9.0 + float(slot) * 6.0
 		draw_line(Vector2(x, drain.y - 1.5), Vector2(x + 1.0, drain.y + 1.5),
@@ -819,7 +811,7 @@ func _draw_iso_building(at: Vector2, width: float, depth: float, height: float,
 	draw_colored_polygon(PackedVector2Array([base[1], base[2], top[2], top[1]]), right_color)
 	draw_colored_polygon(PackedVector2Array([top[0], top[1], top[2], top[3]]), top_color)
 	draw_polyline(PackedVector2Array([top[0], top[1], top[2], top[3], top[0]]),
-		Color("#232D42"), 1.2)
+		Color("#232D42", 0.78), 1.0)
 	# Horizontal facade courses and roof coping add low-contrast depth cues.
 	for course in range(3):
 		var t := 0.24 + float(course) * 0.22
