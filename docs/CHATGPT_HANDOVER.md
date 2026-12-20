@@ -1,3 +1,21 @@
+# H36 最新進度｜第 09 號月台室內與列車關卡（2026-12-20）
+
+- **最新完整建置：** Full Native #110 / ID `50618158235`，目前 `in_progress`；這次會重新跑完整世界規則 JVM 測試、原生 Prepare 引擎、ARM64 APK、內容／簽章／16 KiB ELF 驗證及 artifact 上傳。結果未完成前不能宣稱 APK 已交付。
+- **最新 Android validation：** #476 / ID `50618158142`，目前 `in_progress`。前面的 #104／#108 與 #470／#474 因同一分支連續提交、workflow concurrency cancel-in-progress 而取消，並非測試失敗，但也不算通過。
+- **上一個成功 APK：** Full Native #97 / artifact `17362606013`（App version 0.1.2）。它早於 H36 月台更新，不能當成包含本輪新內容的 APK。
+- **第 09 號月台新增：** 入口後可進入獨立室內；A/C 電源接通、B 電源斷開；時鐘校準至 00:07；取回三段記憶片段；三項完成才可打開車門，並實際步行穿過列車車廂，到深處記憶核心選擇四種結局。入口不會直接跳出結局面板。
+- **防繞關卡：** 車廂未解鎖前使用完整車體碰撞，阻擋側面、垂直或斜向繞過封鎖。
+- **存檔：** 加密存檔升級 v5；保留 v3／v4 讀取與遷移，保存解謎狀態、月台所在區域及離開時的雨港位置。
+- **控制器：** A 互動／確認；B 返回／取消（在月台內返回雨港）；X／肩鍵攻擊；Y 使用醫療包；Start／Menu 開啟主選單。觸控 B 返回、X 攻擊。
+- **新增驗證：** `Platform09InteriorPuzzleJvmTest` 測試門檻、開關邏輯、時鐘循環、記憶片段去重、存檔往返及損毀資料拒絕。本機 JVM 測試已輸出 PASS；#110 仍需完成雲端完整建置。
+- **玩家導覽：** [雨港第一章](NEON_EDEN_H35_RAINPORT_PLAYABLE_CHAPTER.md)；[第 09 號月台完整玩法與限制](NEON_EDEN_PLATFORM09_INTERIOR.md)。
+- **本輪程式提交：** 月台／車廂與解謎模型提交分別見 `7540963`、`477b5fd`、`004c23c`、`28d0a38`、`d8e823a`、`e2f3720`、控制器修正 `8b76c2f`；CI workflow 更新 `a80ce2c`。
+- **尚未完成的證據／品質：** 尚無 Android Emulator 實際走關 PNG／影片、尚無 8849 TANK 5 USB-C／Bluetooth 手把真機驗收；人物、NPC、建築與月台仍使用 Canvas 幾何佔位，正式高精度純 2D sprite／tilemap／分層遮擋／逐方向動畫仍待完成。
+
+固定交接規則：每次聊天結束都更新本首頁、NEON_EDEN_PROGRESS、NEXT_CHAT_PROMPT、CHATGPT_HANDOVER、工作紀錄與截圖證據紀錄，並回讀確認。
+
+---
+
 # H35.3 最新建置進度（2026-12-20）
 
 - Full Native run **#97 / ID `50616177424`**：規則驗證 step 9 **success**；Native Prepare engine step 10 **success**；完整 TANK5 APK 打包 step 11 **in_progress**；APK 內容驗證 step 12、上傳 step 13 尚未開始。
