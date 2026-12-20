@@ -107,3 +107,16 @@
 - Nexus 官網合規付款、商品條款和法幣結帳頁。
 
 新增 assets/neon-eden-eclipse-junction-state.svg 是世界架構示意，不是遊戲實機截圖。
+
+
+---
+
+## H28 跨進度新畫面規劃（目前只有設計圖，非實機）
+
+- 全球職業解鎖的本地生活派工面板。
+- Lv.1–9 到 Lv.80–100 的 Local CRED 收益階梯。
+- Boss 勝利後的零心記憶研究活動。
+- 裝備精通解鎖的工坊圖樣、住宅收藏展示。
+- Local／World 雙帳本明確分隔。
+
+新增 assets/neon-eden-global-local-progression.svg 是架構圖，不是 Android 遊戲實機畫面；目前沒有上述新功能的 Emulator 或 TANK5 截圖。
