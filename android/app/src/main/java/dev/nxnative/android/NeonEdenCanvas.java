@@ -350,6 +350,7 @@ public final class NeonEdenCanvas extends View {
             if (!platform09Puzzle.isTrainDoorUnlocked()
                     && nx > 1780f && nx < 2635f && ny > 555f && ny < 1000f) {
                 nx = playerX;
+                ny = playerY;
             }
             playerX = nx;
             playerY = ny;
