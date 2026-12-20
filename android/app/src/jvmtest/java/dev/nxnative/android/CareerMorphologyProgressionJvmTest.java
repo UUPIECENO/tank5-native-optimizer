@@ -111,6 +111,17 @@ public final class CareerMorphologyProgressionJvmTest {
         check(smuggler.getBodyState()
                         == CareerMorphologyProgression.BodyState.PROFESSION_AUGMENTED_HUMAN,
                 "cross-city profession requires the Mechwright prosthesis operation");
+
+        CareerMorphologyProgression.PlayerCharacter ordinaryTraveler =
+                CareerMorphologyProgression.createCharacter("human-traveler-01",
+                        CareerMorphologyProgression.City.RAINPORT);
+        CareerMorphologyProgression.travelToCity(ordinaryTraveler,
+                CareerMorphologyProgression.City.IRONWAKE, "verified-travel-only", 1L);
+        expectIllegalState(() -> CareerMorphologyProgression.completeProfessionTrialAndInstallProsthesis(
+                ordinaryTraveler, CareerMorphologyProgression.Profession.MECHWRIGHT,
+                CareerMorphologyProgression.EncounterSite.CITY_MENTOR_CLINIC,
+                "travel-is-not-smuggling", 2L),
+                "ordinary travel does not satisfy the cross-city profession smuggling requirement");
         final long tooLateContractRevision = revision + 1L;
         expectIllegalState(() -> CareerMorphologyProgression.acceptContractZero(
                 smuggler, CareerMorphologyProgression.EncounterSite.ZEROHEART_CORE,
@@ -181,14 +192,9 @@ public final class CareerMorphologyProgressionJvmTest {
                 glitched, CareerMorphologyProgression.City.RAINPORT,
                 "wrong-clinic", wrongClinicRevision),
                 "ordinary clinics cannot treat hidden-class neural scars");
-        CareerMorphologyProgression.SmugglingRoute treatmentRoute =
-                CareerMorphologyProgression.beginSmugglingRoute(glitched, "route-ash-01",
-                        CareerMorphologyProgression.City.ASHENWAKE, next++);
-        for (CareerMorphologyProgression.SmugglingStage stage : stages) {
-            CareerMorphologyProgression.completeSmugglingStage(
-                    glitched, treatmentRoute.getRouteId(), stage,
-                    "ash-" + stage.name(), next++);
-        }
+        CareerMorphologyProgression.travelToCity(glitched,
+                CareerMorphologyProgression.City.ASHENWAKE,
+                "verified-travel-to-neural-clinic", next++);
         boolean treated = CareerMorphologyProgression.treatNeuralScar(
                 glitched, CareerMorphologyProgression.City.ASHENWAKE,
                 "earned-clinic-treatment", next++);
