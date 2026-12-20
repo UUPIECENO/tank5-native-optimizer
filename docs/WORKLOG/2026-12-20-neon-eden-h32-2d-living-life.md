@@ -23,7 +23,7 @@
 - 88a3f4b1a65661b35be724e280a777b28e168427 — H32 純 2D／生活世界初始規格與首頁。
 - 16fbea5224109ffbbcf6243185badeb397624fdd — H32 Next Prompt／Progress／Handover。
 - 495ad0e5fd523d9fe999e4724b98be7ca38b48b5 — H32 Master Prompt／舊方向覆蓋／Screenshot Log／完整 audit。
-- 本 worklog commit 由下一次批次更新寫入。
+- 此 Worklog 已與 H32 首頁、UI 規格、玩法系統一同提交於 `41777b3f354ec5d955b4aec2ac7dd395d1225dfd`；後續 README 保留原有 TANK5 完整內容並加入 H32 首屏摘要，提交於 `2acfe8d2c61e08d869d668e39cdd12bf02fd3074`。
 
 ## 未完成
 - 沒有修改 Android RPG runtime 程式碼。
