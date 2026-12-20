@@ -332,30 +332,66 @@ func _draw_static_world() -> void:
 
 
 func _draw_harbor_silhouette() -> void:
-	for band in range(5):
-		var y := float(band * 19)
-		draw_rect(Rect2(0.0, y, VIEW.x, 20.0),
-			[Color("#0B0E17"), Color("#151B2B"), Color("#0B0E17"),
-				Color("#151B2B"), Color("#0B0E17")][band])
-	for index in range(10):
-		var x := float(index * 72 - 15)
-		var width := float(32 + (index * 13) % 34)
-		var height := float(35 + (index * 17) % 36)
+	# Deep layered port skyline: building masses replace empty horizontal bands.
+	draw_rect(Rect2(0.0, 0.0, VIEW.x, 168.0), Color("#0B0E17"))
+	for haze in range(4):
+		var y := 24.0 + float(haze) * 28.0
+		draw_line(Vector2(0.0, y), Vector2(VIEW.x, y),
+			Color("#0D3B4C", 0.08 + float(haze) * 0.015), 2.0)
+	var skyline: Array[Dictionary] = [
+		{"x": -12.0, "w": 62.0, "h": 74.0, "c": Color("#151B2B")},
+		{"x": 48.0, "w": 45.0, "h": 58.0, "c": Color("#2A153D")},
+		{"x": 102.0, "w": 78.0, "h": 91.0, "c": Color("#151B2B")},
+		{"x": 190.0, "w": 54.0, "h": 65.0, "c": Color("#232D42")},
+		{"x": 249.0, "w": 76.0, "h": 84.0, "c": Color("#151B2B")},
+		{"x": 337.0, "w": 52.0, "h": 58.0, "c": Color("#2A153D")},
+		{"x": 392.0, "w": 72.0, "h": 96.0, "c": Color("#151B2B")},
+		{"x": 475.0, "w": 58.0, "h": 71.0, "c": Color("#232D42")},
+		{"x": 538.0, "w": 78.0, "h": 88.0, "c": Color("#151B2B")},
+		{"x": 608.0, "w": 48.0, "h": 61.0, "c": Color("#2A153D")}
+	]
+	for building_index in range(skyline.size()):
+		var building: Dictionary = skyline[building_index]
+		var bx := float(building["x"])
+		var bw := float(building["w"])
+		var bh := float(building["h"])
+		var top_y := 122.0 - bh
+		var wall_color: Color = building["c"]
+		# Narrow roof cap and cut side plane create a layered silhouette.
 		draw_colored_polygon(PackedVector2Array([
-			Vector2(x, 116.0 - height), Vector2(x + width - 8.0, 105.0 - height),
-			Vector2(x + width, 111.0 - height), Vector2(x + 7.0, 124.0 - height)
-		]), Color("#151B2B"))
-		for window_index in range(4):
-			draw_rect(Rect2(x + 7.0 + window_index * 8.0, 88.0 - height,
-				3.0, 5.0), Color("#0D3B4C", 0.7))
-	# Port gantry and distant obstruction beacons.
+			Vector2(bx, top_y + 8.0), Vector2(bx + 10.0, top_y),
+			Vector2(bx + bw, top_y + 5.0), Vector2(bx + bw - 9.0, top_y + 13.0)
+		]), Color("#232D42"))
+		draw_rect(Rect2(bx + 4.0, top_y + 10.0, bw - 12.0, bh - 2.0), wall_color)
+		draw_rect(Rect2(bx + 4.0, top_y + 10.0, 3.0, bh - 2.0), Color("#232D42"))
+		# Individual recessed windows; the pattern varies from tower to tower.
+		var columns := maxi(2, int(bw / 16.0))
+		var rows := maxi(2, int(bh / 17.0))
+		for row in range(rows):
+			for column in range(columns):
+				if (building_index * 7 + row * 3 + column * 5) % 5 == 0:
+					continue
+				var wx := bx + 10.0 + float(column) * ((bw - 20.0) / float(columns))
+				var wy := top_y + 17.0 + float(row) * 14.0
+				var window_color := Color("#0D3B4C", 0.8)
+				if (building_index + column) % 5 == 0 and row % 2 == 0:
+					window_color = Color("#FFB800", 0.52)
+				draw_rect(Rect2(wx, wy, 4.0, 6.0), window_color)
+		# Occasional rooftop antenna and warning beacon.
+		if building_index % 3 == 0:
+			var antenna_x := bx + bw * 0.72
+			draw_line(Vector2(antenna_x, top_y + 3.0),
+				Vector2(antenna_x, top_y - 12.0), Color("#232D42"), 1.5)
+			draw_circle(Vector2(antenna_x, top_y - 13.0), 1.7,
+				Color("#FF0055") * (0.45 if sin(_time * 3.0 + building_index) > 0.0 else 0.12))
+	# Port gantry and cable line connect the skyline to the street.
 	draw_line(Vector2(55.0, 42.0), Vector2(55.0, 128.0), Color("#232D42"), 3.0)
 	draw_line(Vector2(55.0, 45.0), Vector2(148.0, 45.0), Color("#232D42"), 3.0)
 	draw_line(Vector2(59.0, 48.0), Vector2(133.0, 125.0), Color("#232D42"), 1.5)
+	draw_line(Vector2(0.0, 124.0), Vector2(640.0, 124.0), Color("#232D42", 0.5), 1.0)
 	for beacon_x in [82.0, 151.0, 507.0, 591.0]:
 		var glow_alpha := 0.8 if sin(_time * 3.6 + beacon_x) > 0.0 else 0.16
 		draw_circle(Vector2(beacon_x, 58.0), 2.0, Color("#FF0055") * (1.25 * glow_alpha))
-
 
 func _draw_asphalt() -> void:
 	# The road reads as one continuous deep-asphalt street, not a luminous diamond grid.
@@ -620,24 +656,68 @@ func _draw_hot_soup_stall() -> void:
 			anchor + Vector2(stool_x + 11.0, 33.0), Color("#0B0E17"), 2.0)
 
 func _draw_clinic_building() -> void:
+	# The clinic is cool and reassuring; violet is only a small sign accent,
+	# never a huge saturated roof plane dominating the scene.
 	var building := _draw_iso_building(Vector2(3.8, -0.25), 3.0, 1.5, 84.0,
-		Color("#2A153D"), Color("#151B2B"), Color("#151B2B"))
+		Color("#151B2B"), Color("#232D42"), Color("#0B0E17"))
 	_draw_modular_facade(building, 84.0, Color("#00F0FF"), 38.0)
 	var entrance := _iso(Vector2(3.5, -1.0))
 	draw_rect(Rect2(entrance + Vector2(-16.0, -44.0), Vector2(32.0, 44.0)), Color("#0B0E17"))
 	draw_rect(Rect2(entrance + Vector2(-13.0, -41.0), Vector2(26.0, 38.0)),
 		Color("#FFB800", 0.32))
-	draw_rect(Rect2(entrance + Vector2(-9.0, -37.0), Vector2(8.0, 30.0)),
-		Color("#232D42"))
-	draw_rect(Rect2(entrance + Vector2(1.0, -37.0), Vector2(8.0, 30.0)),
-		Color("#151B2B"))
+	draw_rect(Rect2(entrance + Vector2(-9.0, -37.0), Vector2(8.0, 30.0)), Color("#232D42"))
+	draw_rect(Rect2(entrance + Vector2(1.0, -37.0), Vector2(8.0, 30.0)), Color("#151B2B"))
 	draw_line(entrance + Vector2(0.0, -39.0), entrance + Vector2(0.0, -4.0),
 		Color("#FFB800"), 1.5)
-	# Medical cross sign and amber-lit safe entrance.
-	draw_rect(Rect2(entrance + Vector2(-6.0, -61.0), Vector2(12.0, 12.0)),
-		Color("#0B0E17"))
+	# Medical cross and a narrow violet identity plaque.
+	draw_rect(Rect2(entrance + Vector2(-6.0, -61.0), Vector2(12.0, 12.0)), Color("#0B0E17"))
 	draw_rect(Rect2(entrance + Vector2(-2.0, -59.0), Vector2(4.0, 8.0)), Color("#FFB800"))
 	draw_rect(Rect2(entrance + Vector2(-4.0, -57.0), Vector2(8.0, 4.0)), Color("#FFB800"))
+	draw_rect(Rect2(entrance + Vector2(-22.0, -56.0), Vector2(12.0, 4.0)), Color("#2A153D"))
+	# Side-wall service window and medical conduit.
+	var clinic_top: Array = building["top"]
+	var clinic_base: Array = building["base"]
+	var side_top: Vector2 = clinic_top[0].lerp(clinic_top[3], 0.48)
+	var side_bottom: Vector2 = clinic_base[0].lerp(clinic_base[3], 0.48)
+	draw_line(side_top + Vector2(6.0, 0.0), side_bottom + Vector2(6.0, 0.0),
+		Color("#232D42"), 3.0)
+	for window_index in range(2):
+		var window_y := side_top.lerp(side_bottom, 0.28 + float(window_index) * 0.32)
+		draw_rect(Rect2(window_y + Vector2(9.0, -8.0), Vector2(14.0, 10.0)), Color("#0B0E17"))
+		draw_rect(Rect2(window_y + Vector2(11.0, -6.0), Vector2(10.0, 6.0)),
+			Color("#0D3B4C"))
+
+func _draw_street_corner_props() -> void:
+	# Street furniture gives scale to the broad wet road and makes the street lived-in.
+	# Two steel bollards beside the soup stall.
+	for point in [Vector2(0.1, 1.15), Vector2(1.45, 1.3)]:
+		var p := _iso(point)
+		draw_colored_polygon(PackedVector2Array([
+			p + Vector2(-4.0, -2.0), p + Vector2(0.0, -5.0),
+			p + Vector2(4.0, -2.0), p + Vector2(0.0, 1.0)
+		]), Color("#232D42"))
+		draw_rect(Rect2(p + Vector2(-3.0, -15.0), Vector2(6.0, 13.0)), Color("#0B0E17"))
+		draw_rect(Rect2(p + Vector2(-2.0, -13.0), Vector2(4.0, 8.0)), Color("#232D42"))
+		draw_rect(Rect2(p + Vector2(-2.0, -7.0), Vector2(4.0, 2.0)), Color("#FFB800"))
+	# A low waste bin and a utility cabinet near the clinic wall.
+	var bin := _iso(Vector2(4.8, 2.35))
+	draw_rect(Rect2(bin + Vector2(-8.0, -21.0), Vector2(16.0, 21.0)), Color("#0B0E17"))
+	draw_rect(Rect2(bin + Vector2(-6.0, -19.0), Vector2(12.0, 16.0)), Color("#232D42"))
+	draw_rect(Rect2(bin + Vector2(-7.0, -22.0), Vector2(14.0, 3.0)), Color("#151B2B"))
+	draw_rect(Rect2(bin + Vector2(-2.0, -13.0), Vector2(4.0, 6.0)), Color("#0D3B4C"))
+	var cabinet := _iso(Vector2(-5.3, 2.1))
+	draw_rect(Rect2(cabinet + Vector2(-9.0, -25.0), Vector2(18.0, 25.0)), Color("#0B0E17"))
+	draw_rect(Rect2(cabinet + Vector2(-7.0, -23.0), Vector2(14.0, 21.0)), Color("#151B2B"))
+	draw_rect(Rect2(cabinet + Vector2(-4.0, -18.0), Vector2(8.0, 4.0)), Color("#0D3B4C"))
+	draw_rect(Rect2(cabinet + Vector2(3.0, -7.0), Vector2(2.0, 2.0)), Color("#FFB800"))
+	# A lit street pole with a hooded luminaire, kept low enough not to dominate.
+	var pole := _iso(Vector2(5.25, -1.7))
+	draw_line(pole, pole + Vector2(0.0, -66.0), Color("#232D42"), 3.0)
+	draw_line(pole + Vector2(0.0, -63.0), pole + Vector2(-21.0, -72.0),
+		Color("#232D42"), 2.0)
+	draw_rect(Rect2(pole + Vector2(-25.0, -75.0), Vector2(10.0, 4.0)), Color("#FFB800") * 1.15)
+
+
 
 func _draw_props_and_terminal() -> void:
 	# Standing data terminal near the middle of the wet street.
@@ -686,6 +766,7 @@ func _draw_props_and_terminal() -> void:
 		draw_rect(Rect2(vending + Vector2(-5.0 + (item % 2) * 7.0,
 			-24.0 + floori(float(item) / 2.0) * 7.0), Vector2(4.0, 4.0)), Color("#00F0FF") * 1.3)
 	draw_rect(Rect2(vending + Vector2(3.0, 14.0), Vector2(3.0, 2.0)), Color("#FFB800"))
+	_draw_street_corner_props()
 
 
 func _draw_actors() -> void:
