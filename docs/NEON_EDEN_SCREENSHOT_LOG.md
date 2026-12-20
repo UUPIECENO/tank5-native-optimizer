@@ -5,7 +5,7 @@
 
 ## 目前狀態
 
-**目前沒有 NEON EDEN RPG 實機遊戲截圖。** 原因是 G1 Android 原生遊戲 Activity／Renderer、可玩場景和戰鬥尚未實作，現在的圖檔是設計／架構示意，不是玩家正在操作的畫面。
+**目前沒有 NEON EDEN RPG 的實際 App 執行截圖（PNG）或 TANK5 真機截圖。** 但原始碼已存在 G1-a 獨立 NeonEdenActivity／NeonEdenCanvas 雨港互動原型，並包含三位 NPC、有限庫存補給商店、診所補給支線；對應 Full Native APK run #30 已成功建置。缺的是實際啟動 App 後的 screenshot capture artifact 和 TANK5 真機驗收，不是 Activity／Renderer 尚未實作。
 
 | 內容 | 圖片狀態 | 說明 |
 |---|---|---|
