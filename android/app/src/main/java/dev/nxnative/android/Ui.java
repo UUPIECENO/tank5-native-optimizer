@@ -27,8 +27,9 @@ import android.widget.TextView;
 import dev.peanuts.ui.ThemeParts;
 
 /**
- * The launcher's building blocks, in code like the rest of the launcher (no layouts, no AndroidX), in the banana palette (res/values/colors.xml, values-night for dark
- * mode; themes.xml's Theme.Banana). One small design system so every screen looks the same:
+ * The launcher's building blocks, in code like the rest of the launcher (no layouts, no AndroidX).
+ * TANK5 uses its Cyberpunk Forge resource palette (midnight navy, electric cyan, ultraviolet and amber);
+ * the upstream non-TANK5 variants keep their own resource palette. One small design system keeps screens consistent:
  * <ul>
  * <li>Type: page title 24 sp heavy, heading 18 sp bold, body 15 sp, small 13 sp, section label 12 sp caps; buttons 15 sp semibold, one line.</li>
  * <li>Shapes: cards 20 dp corners with a hairline edge; buttons and icon buttons 14 dp corners (a card's big action 16 dp).</li>
@@ -56,12 +57,12 @@ final class Ui {
         return g;
     }
 
-    /** A touch ripple in peel brown over a shape (the shape is its mask) */
+    /** Electric-cyan touch feedback over a shape (the shape is its mask). */
     static Drawable ripple(Context c, GradientDrawable shape) {
         GradientDrawable mask = new GradientDrawable();   // an opaque copy of the shape: a transparent button (QUIET) still shows its ripple
         mask.setColor(Color.BLACK);
         mask.setCornerRadius(shape.getCornerRadius());
-        return new RippleDrawable(ColorStateList.valueOf(0x336B4423), shape, mask);
+        return new RippleDrawable(ColorStateList.valueOf(0x4434E7FF), shape, mask);
     }
 
     static Typeface face(int weight) { return Typeface.create(Typeface.SANS_SERIF, weight, false); }
