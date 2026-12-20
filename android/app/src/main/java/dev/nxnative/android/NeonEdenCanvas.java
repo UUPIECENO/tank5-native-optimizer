@@ -31,7 +31,7 @@ public final class NeonEdenCanvas extends View {
     private static final float WORLD_H = 1800f;
     private static final float WALK_SPEED = 285f;
     private static final float PLAYER_RADIUS = 26f;
-    private static final int SAVE_VERSION = 3;
+    private static final int SAVE_VERSION = 4;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final SharedPreferences legacySave;
@@ -68,6 +68,7 @@ public final class NeonEdenCanvas extends View {
     private int dispatchSelection;
     private LocalDispatchLedger dispatchLedger;
     private boolean dispatchLocked;
+    private RainportMissingSevenMission rainportMission = new RainportMissingSevenMission();
     private String dispatchLockMessage = "";
     private long lastAttackAt;
     private boolean running;
@@ -149,7 +150,9 @@ public final class NeonEdenCanvas extends View {
     private void decodeEncryptedProgress(byte[] encoded) throws IOException {
         DataInputStream in = new DataInputStream(new ByteArrayInputStream(encoded));
         int version = in.readInt();
-        if (version != SAVE_VERSION) throw new IOException("Unsupported local game save version");
+        if (version < 3 || version > SAVE_VERSION) {
+            throw new IOException("Unsupported local game save version");
+        }
         long sequence = in.readLong();
         float nextX = in.readFloat();
         float nextY = in.readFloat();
@@ -165,6 +168,16 @@ public final class NeonEdenCanvas extends View {
         int nextMedkitStock = in.readInt();
         int nextAmmoStock = in.readInt();
         int nextTicketStock = in.readInt();
+        RainportMissingSevenMission nextRainportMission = new RainportMissingSevenMission();
+        if (version >= 4) {
+            int missionLength = in.readInt();
+            if (missionLength < 10 || missionLength > 16384 || missionLength > in.available()) {
+                throw new IOException("Invalid Rainport mission save length");
+            }
+            byte[] missionBytes = new byte[missionLength];
+            in.readFully(missionBytes);
+            nextRainportMission = RainportMissingSevenMission.decode(missionBytes);
+        }
         if (in.available() != 0 || sequence < 1L
                 || !Float.isFinite(nextX) || !Float.isFinite(nextY)
                 || !Float.isFinite(nextDrone) || !Float.isFinite(nextHealth)
@@ -192,6 +205,7 @@ public final class NeonEdenCanvas extends View {
         shopMedkitStock = nextMedkitStock;
         shopAmmoStock = nextAmmoStock;
         shopTicketStock = nextTicketStock;
+        rainportMission = nextRainportMission;
     }
 
     private void saveProgress() {
@@ -216,6 +230,9 @@ public final class NeonEdenCanvas extends View {
             out.writeInt(shopMedkitStock);
             out.writeInt(shopAmmoStock);
             out.writeInt(shopTicketStock);
+            byte[] missionBytes = rainportMission.encode();
+            out.writeInt(missionBytes.length);
+            out.write(missionBytes);
             out.flush();
             AndroidLocalSaveVault.save(
                     getContext(), "story_world", bytes.toByteArray(), nextSequence);
@@ -607,6 +624,13 @@ public final class NeonEdenCanvas extends View {
                 saveProgress();
             } else if (sideQuestStage == 1) {
                 showDialogue("黎醫師：先去找季衡購買一份醫療包，再帶回診所。缺貨的病患等不了太久。");
+            } else if (questStage >= 1
+                    && !rainportMission.hasEvidence(RainportMissingSevenMission.Evidence.PATIENT_RECORD)) {
+                rainportMission.recordEvidence("rainport-clinic-monitor-v1",
+                        RainportMissingSevenMission.Evidence.PATIENT_RECORD);
+                showDialogue("黎醫師：病患監測紀錄顯示，七分鐘內仍有心跳，但身份資料被清空。我把錄音交給你保管。");
+                showToast("取得證據：診所病患監測");
+                saveProgress();
             } else {
                 showDialogue("黎醫師：診所已收到補給。雨港這一帶還有很多人需要幫助。");
             }
@@ -619,11 +643,15 @@ public final class NeonEdenCanvas extends View {
         } else if (dTerminal < 190f) {
             if (questStage >= 1) {
                 questStage = 2;
+                if (!rainportMission.hasEvidence(RainportMissingSevenMission.Evidence.RELAY_LOG)) {
+                    rainportMission.recordEvidence("rainport-relay-terminal-v1",
+                            RainportMissingSevenMission.Evidence.RELAY_LOG);
+                }
                 if (!mainRewardClaimed) {
                     credits += 80;
                     mainRewardClaimed = true;
                 }
-                showDialogue("資料終端：找到一段被覆寫的七分鐘記錄。來源座標指向失訊地下網。任務線索已更新，取得 80 CRED 調查報酬。");
+                showDialogue("資料終端：找到被覆寫的七分鐘記錄。時間戳指向不存在的第 09 號月台。已記錄技術證據，取得 80 CRED 調查報酬。");
                 showToast("主線更新 · +80 CRED");
             } else {
                 showDialogue("終端需要情報授權。先和街角的情報跑者交談。");
@@ -736,6 +764,12 @@ public final class NeonEdenCanvas extends View {
             if (credits < price) { showToast("CRED 不足，還需要 " + (price - credits) + "。"); return; }
             shopTicketStock--;
             transitTickets++;
+            if (questStage >= 1
+                    && !rainportMission.hasEvidence(RainportMissingSevenMission.Evidence.CARGO_MANIFEST)) {
+                rainportMission.recordEvidence("rainport-cargo-ticket-ledger-v1",
+                        RainportMissingSevenMission.Evidence.CARGO_MANIFEST);
+                showToast("取得證據：貨運帳本時間戳");
+            }
         }
         credits -= price;
         showToast("購買成功 · -" + price + " CRED");
