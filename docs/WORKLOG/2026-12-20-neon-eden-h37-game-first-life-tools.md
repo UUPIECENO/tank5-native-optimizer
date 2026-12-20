@@ -34,3 +34,14 @@
 4. 先完成符合使用者美術參考的正式角色與完整雨港街區，再延伸更多生活技能及工具。
 
 固定規則：每次聊天結束更新 README 首頁、Progress、Next Chat Prompt、Handover、Screenshot Log 與 Worklog，並回讀確認。
+
+
+## H37.1 新增 AI 隨行夥伴／跨裝置角色決策
+
+- 使用者指定：日後遊戲內培養的人物可接入 AI，協助管理手機與電腦，並能隨使用者帶到其他裝置。
+- 新增 `docs/NEON_EDEN_PORTABLE_AI_COMPANION.md`：規定 Companion ID、角色性格／專長／關係／可攜記憶、遊戲內培養、Android／Windows Companion Endpoint、QR／一次性配對、加密同步、任務接續和裝置撤銷。
+- 更新 `docs/NEON_EDEN_LIFE_SKILLS_AND_TOOLBOX.md`：將 AI 隨行夥伴列為生活技能長期核心特色，強調 NEON EDEN 仍是主遊戲，工具箱只是延伸。
+- 安全要求：本機優先、最小權限、逐台裝置授權、操作留紀錄、可隨時撤銷；刪除／安裝／付款／外發訊息／系統設定等高風險動作逐次確認；不暗中錄音、鍵盤監控，不接觸密碼／PIN／2FA／助記詞／私鑰。
+- Windows 端點將來只用於 AI 夥伴，不等於把 Switch 原生工具移植至 Windows；既有 TANK5 Switch 核心仍以 Android TANK5 為目標。
+- 此輪完成的是產品規格，Android AI 實際工具操作、Windows Companion Endpoint 和跨裝置同步尚未實作。
+- 已更新首頁、Progress、Next Chat Prompt、Handover、Master Prompt、Screenshot Log、UI Spec 與預設 main README，並讀回核對。
