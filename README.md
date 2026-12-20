@@ -443,3 +443,21 @@ ICP／DFINITY 全球同步、好友、公會和全球事件會在本機遊戲穩
 **H25 設計更新：**六城之間新增不屬任何陣營的交界廢都。唯一安全區回火廢場在主線 Boss 重組／重生期間啟動；Boss 被六城擊殺後，安全解除，中央城全面 PvP。神機錯亂者專屬住宅在中央城失序居留帶，不是安全區。隱藏轉職需未轉職新角色親自從出生地闖入 Boss 核心找到「第七份無主委託 Contract Zero」。
 
 **ICP 收益更新：**不規避法律。早期預設以合規法幣支付銷售住宅／角色服務，再由營運者透過合規渠道用自有資金購買 ICP；直接 ICP 商品付款需律師書面分類後才開啟；首版不代管玩家預存 ICP。以上均為設計，官網、Canister 和收款尚未實作。
+
+
+---
+
+# 最新交接 H28｜全球成長反哺本地世界
+
+- [H28 下一聊天完整提示詞](docs/NEXT_CHAT_PROMPT.md)
+- [H28 完整交接紀錄](docs/CHATGPT_HANDOVER.md)
+- [H28 進度看板](docs/NEON_EDEN_PROGRESS.md)
+- [本地＋ICP 全球雙世界架構](docs/NEON_EDEN_LOCAL_ONLINE_HYBRID_ARCHITECTURE.md)
+- [本地存檔安全與跨世界防篡改](docs/NEON_EDEN_LOCAL_SAVE_SECURITY.md)
+- [H28 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h28-cross-progression.md)
+
+![全球成長解鎖本地生活架構（非遊戲實機截圖）](assets/neon-eden-global-local-progression.svg)
+
+全球職業、等級、Boss 勝利與裝備精通，會解鎖本地職業生活派工、研究活動、工坊圖樣及更高的本地每日收益。每日派工依全球等級從 20 提升至最多 28 Local CRED，但仍是每 24 小時點一次、每帳號一次結算。**本地貨幣、裝備、等級和 Boss 結果不能上鏈，也不能轉成 ICP 或全球資產。**
+
+H28 已新增 LocalProgressionBenefits Java domain model、更新 LocalIdleEconomy、更新 JVM tests 和 Full Native CI 編譯清單；全球 profile 簽章驗證、UI 接線和 Canister 仍未完成。
