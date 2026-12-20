@@ -1,13 +1,27 @@
 # TANK5 × NEON EDEN — 可驗證進度看板
-> 更新：2026-12-20。企劃文件、程式實作、CI 和真機驗收必須分開。
+
+> 更新：2026-12-20。這是跨聊天最新進度基準。企劃、程式、測試、CI、真機驗收、線上部署和收入必須分開列示；未有證據不可標完成。
+
+## 最新遊戲方向（已確認）
+
+**NEON EDEN：AFTERLIGHT** 是以成熟開放城市賽博龐克 RPG 的沉浸感和自由度為品質標竿、重新創作的 Android 原生 2D 遊戲。不是直接移植 Cyberpunk 2077 原作。完整設計見 [原創 2D 開放城市 RPG 設計規格](NEON_EDEN_CITY_RPG_DIRECTION.md)。
+
+- 主城：Vesper 霧環城；雨港下層、冠環商務層、灰潮住宅帶、鐵潮工業區、玻璃穹頂區、失訊地下網。
+- 核心玩法：開放街區探索、任務多解法、槍械／近戰、潛行、駭入、義體和技能自由構築、派系與警戒、NPC 日常／記憶、公寓生活、城市狀態後果。
+- 呈現：2D 斜俯視／等角 2.5D、橫向手機優先；原創高細節美術、視差、光影、動畫、音樂和音效。
+- ICP：離線本機主線優先；後續自願登入、角色同步、好友、公會、全球事件和自願付費外觀／章節。
+- 版權：只借鑑抽象設計方法，不複製原作素材、角色、任務、台詞、音樂、地圖、UI 或程式。
+
+[設計示意圖（非遊戲截圖）](../assets/neon-eden-city-rpg-direction.svg)
 
 ## 既有 TANK5 原生 App
+
 | 項目 | 狀態 | 證據／限制 |
 |---|---|---|
-| Android package dev.nxnative.android.tank5 | 原始碼已有 | 只做 Android |
-| Valhall Native／Peanuts Native 原生底層 | 原始碼已有 | 不代表所有遊戲可玩 |
+| Android package dev.nxnative.android.tank5 | 原始碼已有 | 僅 Android |
+| Valhall Native／Peanuts Native 原生底層 | 原始碼已有 | 不代表每款遊戲可玩 |
 | 原生 Prepare engine | 完整 APK workflow 成功 | Run #23 成功；雲端編譯不等於真機 |
-| XCI／NSP／NSZ／XCZ JNI 底層 | API 已有 | 首頁單一 XCI 選檔流程仍未完成 |
+| XCI／NSP／NSZ／XCZ JNI 底層 | API 已有 | 首頁單一 XCI 選檔流程未完成 |
 | 首頁新增遊戲 zh-TW 第一批 | 程式已提交 | 不是全 App 翻譯 |
 | Controller AutoHide | 舊版完整 CI 成功 | USB-C／Bluetooth 真機驗收待做 |
 | TANK5 Vulkan／硬體診斷 | 原生頁與資料收集已有 | MC12 需 renderer／driver 證據 |
@@ -16,42 +30,58 @@
 | TANK5 逐款遊戲實測 | 未完成 | 不宣稱相容率 |
 
 ## 最近一次完整 APK CI
+
 - Run #23：https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50593888676
-- Source commit：\`1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d\`
-- Artifact ID：\`17353201880\`
+- Source commit：`1a31dcf04648fe9c4e2574aaac2420df4d3ebe5d`
+- Artifact ID：`17353201880`
 - ZIP 大小：118,988,128 bytes
-- ZIP digest：\`sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9\`
-- 這是原生 App debug CI artifact，不是 Release；未有 APK 個別 SHA-256，也未做 TANK5 真機遊戲測試。
+- ZIP digest：`sha256:99bc08ab27bdcd1c9ecc05994805dcfdeecc25748cd06c109fe53d07ca04bce9`
+- 狀態：完整 Android 原生 Debug APK 建置成功；不是 Release，沒有 TANK5 真機遊戲驗收證據，也不是 RPG build。
 
-## NEON EDEN RPG 真實進度
-| 功能 | 狀態 |
-|---|---|
-| 世界、城市區域、主線／支線藍圖 | G0 文件已建立 |
-| Steam 高評價作品研究 | G0 研究文件已建立 |
-| 角色職業、等級、進化、裝備方向 | G0 規格已建立 |
-| NPC、房間、生活、夥伴、城市事件方向 | G0 規格已建立 |
-| 完整 UI 資訊架構 | G0 規格已建立 |
-| ICP／DFINITY 架構與收益方案 | G0 規格已建立 |
-| RPG Activity／Renderer／可玩場景 | 尚未實作 |
-| 角色移動／碰撞／怪物 AI／戰鬥 | 尚未實作 |
-| 掉落／升級／Boss／本機存檔 | 尚未實作 |
-| 正式 sprite／動畫／音樂／音效 | 尚未實作 |
-| Internet Identity／Canister／好友／公會 | 尚未實作 |
-| ICP Ledger 商城／收款／收益 | 尚未實作，無收入紀錄 |
-| TANK5 真機 RPG 測試 | 尚未執行 |
+## NEON EDEN RPG 各階段狀態
 
-## G0 文件交付
-- 完整產品主提示詞、Steam 研究、ICP 架構、進度看板。
-- 首頁架構／遊戲循環 SVG 圖。
-- UI spec、worklog、handover 已更新。
-## 下一個 G1 可玩切片驗收
-1. 首頁新增 NEON EDEN 入口，原本 Switch 遊戲庫不受影響。
-2. 角色移動、地圖碰撞、camera 跟隨。
-3. 一種怪物有巡邏、發現玩家、攻擊預警和受擊行為。
-4. 普攻、閃避、一個技能、HP／能量、死亡／重試。
-5. 掉落、EXP、升級。
-6. 一個至少三招式的 Boss。
-7. 本機版本化原子存檔，重開可還原。
-8. 觸控搖桿和實體控制器都可操作。
-9. JVM／instrumentation 和完整 ARM64 APK CI 通過。
-10. TANK5 真機驗收另列，不可用 CI 取代。
+| 階段 | 交付內容 | 目前狀態 |
+|---|---|---|
+| G0-a | 原始世界觀、生活、主支線、ICP 概念 | 舊版文件已建立；部分玩法方向已由本次決策取代 |
+| G0-b | 開放城市 RPG 方向、原創城市／派系、義體／戰鬥／駭入、任務多解法、G1 範圍 | **本次已完成文件規格** |
+| G0-c | 首頁、Master Prompt、UI 規格、handover、worklog、圖解同步 | **本次文件更新中；需以 GitHub commit 回讀確認** |
+| G1 | Android 原生遊戲入口／渲染器／可玩街區／15–25 分鐘任務 | 尚未實作 |
+| G2 | 任務解法、NPC 日程／記憶、派系聲望、警戒與城市後果 | 尚未實作 |
+| G3 | 公寓生活、義體改裝、武器改造、裝備、夥伴、原創內容擴充 | 尚未實作 |
+| G4 | 正式原創 sprite／動畫／環境、戰鬥音樂／音效、效能最佳化 | 尚未實作 |
+| G5 | TANK5 真機觸控／控制器／存檔／效能驗收 | 尚未執行 |
+| G6 | Internet Identity、角色同步、備份與衝突處理 | 尚未實作 |
+| G7 | 好友、公會、全球委託／世界事件 | 尚未實作 |
+| G8 | ICP Ledger 測試網商城、訂單核驗、冪等交付、退款流程 | 尚未實作 |
+| G9 | 主網安全審查、cycles 預算、收益核算與營運 | 尚未實作；沒有 ICP 收入紀錄 |
+
+## 本次新完成的文件工作
+
+- `docs/NEON_EDEN_CITY_RPG_DIRECTION.md`：最新原創 2D 開放城市 RPG 詳細設計。
+- `assets/neon-eden-city-rpg-direction.svg`：開放城市玩法結構示意圖（非遊戲截圖）。
+- Master Prompt 加入方向覆蓋、每階段交接制度和可直接貼入新聊天的最新提示詞。
+- README、UI spec、worklog、handover 需完整記錄本階段 commit 與驗證。
+
+## G1 下一步：直接做可玩內容
+
+1. 檢查 Android 專案的 Activity lifecycle、Gradle、theme、renderer、assets、input、storage、控制器和測試架構。
+2. 確定原生 2D renderer 選型與資產載入策略；新模組獨立，不動 Switch 核心。
+3. 實作雨港下層場景：街道、夜食攤、診所、住宅、屋頂、能源站；場景需有碰撞、鏡頭、室內外轉換。
+4. 實作 3 位具名字、對話、立場與簡單日程的 NPC。
+5. 實作主線「第七分鐘失蹤」及至少 2 條支線；至少一個委託有潛行／駭入／交涉／戰鬥多種解法與可見結果。
+6. 實作近戰／槍械／駭入初始流派、至少 2 個義體、一種敵方 AI、多招式機制型 Boss。
+7. 實作報酬、裝備、情報、派系／警戒變化、公寓存檔與改裝入口。
+8. 支援觸控與 Android 實體控制器；新增測試，跑完整 ARM64 APK CI。
+9. TANK5 真機驗收獨立記錄，不用 CI 結果代替。
+
+## 每階段更新清單（強制）
+
+- [ ] Repo 首頁 README：新增內容、實際 UI／流程、已知限制、進度和文件入口。
+- [ ] `docs/NEON_EDEN_PROGRESS.md`：規格／實作／測試／CI／真機分狀態。
+- [ ] Master Prompt：最新決策、禁止事項、目前目標和下一階段提示詞。
+- [ ] `docs/CHATGPT_HANDOVER.md`：完整新聊天交接與可複製提示詞。
+- [ ] `docs/WORKLOG/`：本階段日期、變更、驗證、問題和下步。
+- [ ] UI spec／架構 SVG：說明介面變化；概念圖標「非實機截圖」。
+- [ ] APK／真機／ICP 部署如有產出，記錄 run／artifact／hash／交易或 canister 證據。
+
+完成階段不可只說「更新了」；必須給出連結、commit、測試狀態和未完成項。
