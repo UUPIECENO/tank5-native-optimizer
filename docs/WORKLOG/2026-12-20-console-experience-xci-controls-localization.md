@@ -198,3 +198,36 @@
 ### CI 進度再查核
 
 Run #21 `50593002252` 再查時已通過「Build the real Android Prepare engine」；正在執行「Build full TANK 5 APK (native pack engine)」。後面的 APK engine verification 與 artifact upload 尚未執行，仍沒有新 artifact。最新 handover G10 已記錄這個進度。
+
+
+---
+
+# 追加工作紀錄 — 2026-12-20：控制器修改版完整 APK CI 成功
+
+## CI 結果
+
+- Workflow run #21：`50593002252`，結論 `success`。
+- Source commit：`bca577d2eeceb753e694a479e9664cf83875126c`。
+- Job：`156110832441`。
+- 13 個主要步驟全部成功：包含硬體識別、real Android Prepare engine、Gradle APK、engine assets 驗證、zipalign、apksigner、16 KB ELF segment、package/version、SHA-256、artifact upload。
+- Artifact ID：`17352433479`，artifact ZIP digest：`783067b2243d595554b1515d9e9332e95f2c1b519c068d58e7df1eef6549e98a`。
+
+## APK 獨立檢查
+
+- APK：`nxnative-debug.apk`，142,077,466 bytes。
+- Package：`dev.nxnative.android.tank5`；versionName：`0.1.2`；ABI：`arm64-v8a`。
+- APK SHA-256：`728afb3cf98462d871ae63d82d69588f4297029d29d38bf22cc6fa95e0135733`。
+- 16 個 ARM64 native libraries 均存在；每個 ELF PT_LOAD alignment 均為 `0x4000`。
+- `libpython3.14.so`、`libnxpack.so`、`libdmsh_xlate.so`、`libSPIRV-Tools-shared.so`、`assets/pack/python.zip`、`assets/pack/tools.zip`、`assets/pack/version.txt` 均存在。
+- CI log 明確回報 APK v2 signature verified、zipalign success、package/version correct。
+
+## 交付界線
+
+這是包含 controller AutoHide code patch 的 debug APK。它不是正式 Release，也未完成 TANK5 真機測試。未取得裝置測試證據前，不宣稱 XCI／NSP 遊戲可玩或控制器已在 TANK5 真機成功。
+
+## 下一步
+
+1. 提供此 APK 給使用者安裝測試；若遇簽章錯誤先收集畫面，不要求直接清除 App 資料。
+2. 真機驗證 USB-C／Bluetooth controller、Auto／On／Off、最後一支斷線恢復。
+3. 測試合法 XCI／NSP 的檔案檢查、Prepare、遊戲啟動、畫面、音訊、輸入及存檔。
+4. 進入首次啟動 Wizard 和完整 zh-TW／en UI 開發。
