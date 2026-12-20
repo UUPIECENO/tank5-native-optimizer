@@ -336,7 +336,7 @@ func _basic_attack() -> void:
 	_combo = 1 if _combo_timer <= 0.0 else posmod(_combo, 3) + 1
 	_combo_timer = COMBO_WINDOW
 	_attack_cd = 0.29 if _overclock_time > 0.0 else 0.36
-	var damage := [0.0, 14.0, 18.0, 26.0][_combo]
+	var damage: float = [0.0, 14.0, 18.0, 26.0][_combo]
 	if _overclock_time > 0.0:
 		damage *= 1.25
 	if _instability >= 75.0:
@@ -501,6 +501,11 @@ func _reset_encounter() -> void:
 
 func _spawn_effect(kind: String, at: Vector2, duration: float, tint: Color) -> void:
 	_effects.append({"kind": kind, "pos": at, "age": 0.0, "duration": duration, "tint": tint})
+
+
+func _show_message(value: String) -> void:
+	_message = value
+	_message_time = 1.8
 
 
 func _spawn_floater(at: Vector2, value: String, tint: Color) -> void:
