@@ -189,7 +189,7 @@ func get_demo_status() -> Dictionary:
 		"active_enemies": active,
 		"stack_layers": 3,
 		"depth_sort": "foot_pivot",
-		"combat_features": ["combo", "dodge", "telegraph", "stagger", "overclock", "berserk"]
+		"combat_features": ["combo", "dodge", "precision_dodge", "telegraph", "stagger", "overclock", "berserk"]
 	}
 
 
@@ -264,8 +264,6 @@ func _update_player(delta: float) -> void:
 		movement.y += 1.0
 	if _berserk_time > 0.0:
 		movement *= -1.0
-	if _berserk_time > 0.0:
-		movement *= -1.0
 	if movement.length_squared() > 0.001 and _hp > 0.0:
 		movement = movement.normalized()
 		_facing = movement
@@ -318,6 +316,17 @@ func _update_enemies(delta: float) -> void:
 		_enemies[index] = enemy
 
 
+func _is_inside_enemy_telegraph(enemy: Dictionary, player_position: Vector2) -> bool:
+	var enemy_position: Vector2 = enemy["pos"]
+	var direction: Vector2 = enemy["attack_dir"]
+	var relative := player_position - enemy_position
+	var forward := relative.dot(direction)
+	var lateral := absf(relative.x * direction.y - relative.y * direction.x)
+	var reach := 2.25 if String(enemy["kind"]) == "raider" else 3.8
+	var width := 0.78 if String(enemy["kind"]) == "raider" else 1.35
+	return forward > 0.0 and forward < reach and lateral < width
+
+
 func _receive_damage(amount: float) -> void:
 	if _invulnerable > 0.0 or _hp <= 0.0:
 		return
@@ -359,6 +368,7 @@ func _basic_attack() -> void:
 func _dodge() -> void:
 	if _dodge_cd > 0.0 or _hp <= 0.0:
 		return
+	var previous_position := _player_pos
 	_player_pos += _facing.normalized() * 1.7
 	_player_pos.x = clampf(_player_pos.x, -5.2, 5.2)
 	_player_pos.y = clampf(_player_pos.y, -5.2, 5.2)
@@ -367,7 +377,12 @@ func _dodge() -> void:
 	_spawn_effect("dodge", _player_pos, 0.34, Color("#69cfff"))
 	var avoided := false
 	for enemy in _enemies:
-		if String(enemy["state"]) == "windup":
+		if String(enemy["state"]) != "windup":
+			continue
+		var enemy_pos: Vector2 = enemy["pos"]
+		var attack_dir: Vector2 = enemy["attack_dir"]
+		if _is_inside_enemy_telegraph(enemy, previous_position) \
+				and not _is_inside_enemy_telegraph(enemy, _player_pos):
 			avoided = true
 			break
 	if avoided:
@@ -461,7 +476,10 @@ func _damage_enemy(index: int, amount: float, stagger: float) -> void:
 	enemy["hp"] = maxf(0.0, float(enemy["hp"]) - amount)
 	enemy["stagger"] = minf(100.0, float(enemy["stagger"]) + stagger)
 	enemy["flash"] = 0.16
-	enemy["pos"] = Vector2(enemy["pos"]) + _facing * 0.12
+	var knockback := (Vector2(enemy["pos"]) - _player_pos).normalized()
+	if knockback.length_squared() < 0.001:
+		knockback = _facing
+	enemy["pos"] = Vector2(enemy["pos"]) + knockback * 0.12
 	_spawn_floater(_iso(Vector2(enemy["pos"])) + Vector2(0.0, -36.0),
 		str(int(amount)), Color("#fff0a8"))
 	if float(enemy["stagger"]) >= 100.0:
@@ -493,6 +511,13 @@ func _reset_encounter() -> void:
 	_berserk_time = 0.0
 	_combo = 0
 	_combo_timer = 0.0
+	_attack_cd = 0.0
+	_dodge_cd = 0.0
+	_invulnerable = 0.0
+	_cleave_cd = 0.0
+	_pulse_cd = 0.0
+	_berserk_tick = 0.0
+	_shake = 0.0
 	_kills = 0
 	_spawn_enemy(Vector2(2.0, 2.1), "raider", 72.0, "街區獵犬")
 	_enemies[0]["state"] = "windup"
