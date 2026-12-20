@@ -5,6 +5,7 @@
 ## 0. 專案身分與工作方式
 
 - GitHub：UUPIECENO/tank5-native-optimizer
+- **Repository visibility：目前是 Public（公開）**，不是只有 ChatGPT 能讀取。未經使用者明確指示不可自行改成 Private；若使用者決定改 Private，先說明公開 forks／已下載副本不會因此消失。不要把錢包私密資訊、私鑰、助記詞、token、keystore 或未驗證收款字串寫入公開 repo。
 - 唯一工作分支：tank5/9400e-g720mc12-foundation
 - Android package：dev.nxnative.android.tank5
 - 目標裝置：8849 TANK 5、MediaTek Dimensity 9400E、Arm Immortalis-G720。MC12 只有在 renderer／driver 有明確證據時才可確認。
