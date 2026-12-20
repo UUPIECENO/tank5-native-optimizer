@@ -21,6 +21,13 @@ public final class Tank5DeviceProfileJvmTest {
         check(Tank5DeviceProfile.reportsMc12("Immortalis-G720 MC12"), "explicit MC12");
         check(!Tank5DeviceProfile.reportsMc12("Mali-G720"), "never infer MC12 from family alone");
         check(Tank5DeviceProfile.describe("MT6989T-e", "").contains("Dimensity 9400e"), "safe partial description");
+        check(Tank5DeviceProfile.isTank5Model("8849", "TANK 5"), "TANK 5 model recognition");
+        check(Tank5DeviceProfile.isTank5Model("8849", "8849 TANK 5"), "TANK 5 full model recognition");
+        check(!Tank5DeviceProfile.isTank5Model("Samsung", "Galaxy S24"), "do not identify other devices as TANK 5");
+        check(Tank5DeviceProfile.diagnosticSummary("8849", "TANK 5", "MT6989T-e", "Immortalis-G720")
+                .contains("MC12 core count not exposed"), "do not infer renderer core count");
+        check(Tank5DeviceProfile.diagnosticSummary("8849", "TANK 5", "MT6989T-e", "Immortalis-G720 MC12")
+                .contains("MC12 explicitly reported"), "explicit MC12 renderer report");
         System.out.println("ok");
     }
 }
