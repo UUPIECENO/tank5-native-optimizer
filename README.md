@@ -1,3 +1,14 @@
+# H36.2 最新交付｜第 09 號月台關卡與 APK 已完成（2026-12-20）
+
+- Full Native #111 / `50619130863`：13 個工作步驟完整成功。
+- [下載 H36.2 APK 工件](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/50619130863/artifacts/17362949876)；Package `dev.nxnative.android.tank5`，versionName `0.1.2`，ARM64。
+- APK SHA-256：`f2b9001e24270cf7e9f6c5bea109209056558495b68f162c76244f147dd3b255`；ZIP SHA-256：`718502c7bc4590e743e5b322215b5f72c550effa423a6bacbadeecb6a7777fb6`。
+- `Platform09InteriorPuzzleJvmTest: PASS`；APK v2 signature verified；16 個 ARM64 函式庫符合 16 KB 對齊檢查。
+- 最新操作修正：月台出生點不再落在出口互動範圍；觸控 Y 可使用醫療包。月台室內、解謎、車廂行走與四種結局都已包含在這版。
+- 使用者指定的參考圖是 NEON EDEN 主美術最高優先級，規格見[美術方向基準](docs/NEON_EDEN_ART_DIRECTION_REFERENCE.md)。正式 2D 美術仍未整合。
+- Android validation #506 因 concurrency 取消，不是測試失敗；沒有 Emulator／8849 TANK 5 真機截圖與完整走關驗收。
+
+---
 # H36.2 最新狀態｜月台操作修正與新 APK 驗證中（2026-12-20）
 
 - Full Native #110 / `50618158235` 已完整成功，H36.1 artifact #17362907938 已可下載，但不含本輪最新小修正。
