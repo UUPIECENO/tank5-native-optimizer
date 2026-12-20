@@ -25,6 +25,14 @@ public final class Tank5DeviceProfileJvmTest {
         check(Tank5DeviceProfile.isTank5Model("8849", "TANK 5"), "TANK 5 model recognition");
         check(Tank5DeviceProfile.isTank5Model("8849", "8849 TANK 5"), "TANK 5 full model recognition");
         check(!Tank5DeviceProfile.isTank5Model("Samsung", "Galaxy S24"), "do not identify other devices as TANK 5");
+        check(!Tank5DeviceProfile.allowAutomaticMaliSx2("8849", "TANK 5", "MT6989T-e", "Immortalis-G720 MC12"),
+                "do not auto-install an unvalidated driver on TANK5");
+        check(!Tank5DeviceProfile.allowAutomaticMaliSx2("8849", "TANK 5", "", "Immortalis-G720 MC12"),
+                "model-based driver safety when SoC is hidden");
+        check(!Tank5DeviceProfile.allowAutomaticMaliSx2("Other", "Unknown", "MT6989T-e", ""),
+                "exact 9400e SoC still blocks unvalidated auto-driver selection");
+        check(Tank5DeviceProfile.allowAutomaticMaliSx2("Xiaomi", "15T Pro", "MT6989", "Immortalis-G720"),
+                "non-TANK5 G720 devices keep existing auto-selection eligibility");
         check(Tank5DeviceProfile.diagnosticSummary("8849", "TANK 5", "MT6989T-e", "Immortalis-G720")
                 .contains("MC12 core count not exposed"), "do not infer renderer core count");
         check(Tank5DeviceProfile.diagnosticSummary("8849", "TANK 5", "MT6989T-e", "Immortalis-G720 MC12")
