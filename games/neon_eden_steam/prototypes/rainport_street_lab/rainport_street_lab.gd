@@ -467,7 +467,31 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 	var base: Array = building["base"]
 	var top: Array = building["top"]
 	var front_mid: Vector2 = top[1].lerp(top[2], 0.5)
-	# Slatted roller door with individual ribs and side rails.
+	# Architectural facade bands and inset concrete/metal panels.
+	var facade_left: Vector2 = top[1].lerp(top[2], 0.12)
+	var facade_right: Vector2 = top[1].lerp(top[2], 0.88)
+	draw_line(facade_left + Vector2(0.0, height * 0.30),
+		facade_right + Vector2(0.0, height * 0.30), Color("#232D42"), 2.0)
+	draw_line(facade_left + Vector2(0.0, height * 0.76),
+		facade_right + Vector2(0.0, height * 0.76), Color("#0B0E17"), 2.0)
+	for rivet in range(5):
+		var rivet_pos := facade_left.lerp(facade_right, 0.12 + float(rivet) * 0.18)
+		draw_rect(Rect2(rivet_pos + Vector2(0.0, height * 0.34), Vector2(2.0, 2.0)),
+			Color("#232D42"))
+	# Two recessed glass bays flank the shutter and make the facade readable.
+	for side in [-1.0, 1.0]:
+		var window_pos := front_mid + Vector2(side * (door_width * 0.5 + 11.0), height * 0.16)
+		var window := Rect2(window_pos + Vector2(-8.0, 0.0), Vector2(16.0, 24.0))
+		draw_rect(window, Color("#0B0E17"))
+		draw_rect(window.grow(-2.0), Color("#0D3B4C"))
+		draw_rect(window.grow(-5.0), Color("#151B2B"))
+		draw_line(window.position + Vector2(8.0, 2.0),
+			window.position + Vector2(8.0, 21.0), Color("#232D42"), 1.0)
+		draw_line(window.position + Vector2(2.0, 12.0),
+			window.position + Vector2(14.0, 12.0), Color("#232D42"), 1.0)
+		draw_line(window.position + Vector2(2.0, 3.0),
+			window.position + Vector2(14.0, 3.0), Color("#00F0FF", 0.24), 1.0)
+	# Slatted roller door: recessed frame, individual steel ribs and vertical rails.
 	var door := Rect2(front_mid + Vector2(-door_width * 0.5, height * 0.48),
 		Vector2(door_width, height * 0.42))
 	draw_rect(door, Color("#0B0E17"))
@@ -480,6 +504,9 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 		door.position + Vector2(2.0, door.size.y - 2.0), Color("#232D42"), 2.0)
 	draw_line(door.position + Vector2(door.size.x - 2.0, 2.0),
 		door.position + Vector2(door.size.x - 2.0, door.size.y - 2.0), Color("#232D42"), 2.0)
+	# Door sill and striped hazard edge.
+	draw_line(door.position + Vector2(2.0, door.size.y - 1.0),
+		door.end - Vector2(2.0, 1.0), Color("#FFB800", 0.65), 1.0)
 	# Exposed pipework follows the building's visible side wall.
 	var pipe_top: Vector2 = top[0].lerp(top[3], 0.27)
 	var pipe_bottom: Vector2 = base[0].lerp(base[3], 0.27)
@@ -489,9 +516,8 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 		Color("#0D3B4C"), 1.0)
 	for clamp_index in range(3):
 		var clamp_pos := pipe_top.lerp(pipe_bottom, 0.25 + clamp_index * 0.25)
-		draw_line(clamp_pos + Vector2(0.0, 0.0), clamp_pos + Vector2(11.0, 0.0),
-			Color("#232D42"), 2.0)
-	# AC box on the front/roof junction with fan and louvers.
+		draw_line(clamp_pos, clamp_pos + Vector2(11.0, 0.0), Color("#232D42"), 2.0)
+	# Outdoor AC condenser with fan hub and metal louvres.
 	var ac: Vector2 = top[0].lerp(top[1], 0.67) + Vector2(0.0, 12.0)
 	draw_rect(Rect2(ac, Vector2(26.0, 17.0)), Color("#0B0E17"))
 	draw_rect(Rect2(ac + Vector2(2.0, 2.0), Vector2(22.0, 13.0)), Color("#232D42"))
@@ -500,20 +526,19 @@ func _draw_modular_facade(building: Dictionary, height: float, sign_color: Color
 	for fin in range(3):
 		draw_line(ac + Vector2(16.0, 4.0 + fin * 3.0),
 			ac + Vector2(22.0, 4.0 + fin * 3.0), Color("#0D3B4C"), 1.0)
-	# Vertical hanging sign. Character-like pixel strokes rather than tiny font text.
+	# Hanging vertical sign. Character-like pixel strokes rather than tiny font text.
 	var sign := front_mid + Vector2(door_width * 0.5 + 7.0, -height * 0.15)
 	draw_rect(Rect2(sign, Vector2(15.0, 40.0)), Color("#0B0E17"))
 	draw_rect(Rect2(sign + Vector2(2.0, 2.0), Vector2(11.0, 36.0)), Color("#151B2B"))
 	for row in range(6):
 		draw_rect(Rect2(sign + Vector2(4.0, 5.0 + row * 5.0), Vector2(7.0, 2.0)), sign_color * 1.35)
-	# Roof parapet, antenna and blinking aviation light.
+	# Roof parapet, antenna and blinking aviation beacon.
 	draw_line(top[0] + Vector2(0.0, -2.0), top[1] + Vector2(0.0, -2.0),
 		Color("#232D42"), 2.0)
 	var antenna: Vector2 = top[0].lerp(top[1], 0.52)
 	draw_line(antenna, antenna + Vector2(0.0, -20.0), Color("#232D42"), 2.0)
 	var pulse := 1.0 if sin(_time * 4.2) > 0.0 else 0.18
 	draw_circle(antenna + Vector2(0.0, -21.0), 2.0, Color("#FF0055") * (1.35 * pulse))
-
 
 func _draw_repair_building() -> void:
 	var building := _draw_iso_building(Vector2(-3.9, -0.35), 3.2, 1.5, 86.0,
@@ -529,19 +554,24 @@ func _draw_repair_building() -> void:
 
 func _draw_hot_soup_stall() -> void:
 	var anchor := _iso(Vector2(0.45, -1.35))
-	# Recessed stall body and counters.
+	# Back wall, warm canopy and layered support rails.
 	draw_colored_polygon(PackedVector2Array([
-		anchor + Vector2(-52.0, 14.0), anchor + Vector2(34.0, 14.0),
-		anchor + Vector2(47.0, 22.0), anchor + Vector2(-39.0, 22.0)
+		anchor + Vector2(-46.0, 4.0), anchor + Vector2(40.0, 4.0),
+		anchor + Vector2(40.0, 22.0), anchor + Vector2(-46.0, 22.0)
 	]), Color("#0B0E17"))
 	draw_rect(Rect2(anchor + Vector2(-43.0, -2.0), Vector2(88.0, 29.0)), Color("#151B2B"))
 	draw_rect(Rect2(anchor + Vector2(-43.0, 15.0), Vector2(88.0, 4.0)), Color("#232D42"))
 	draw_rect(Rect2(anchor + Vector2(-43.0, 19.0), Vector2(88.0, 2.0)), Color("#0B0E17"))
-	# Warm canopy with a clear shop identity panel and stitched panels.
-	draw_rect(Rect2(anchor + Vector2(-42.0, -43.0), Vector2(82.0, 15.0)), Color("#0B0E17"))
-	draw_rect(Rect2(anchor + Vector2(-39.0, -40.0), Vector2(76.0, 9.0)), Color("#232D42"))
-	draw_string(ThemeDB.fallback_font, anchor + Vector2(-32.0, -33.0), "余姨熱湯",
-		HORIZONTAL_ALIGNMENT_LEFT, -1.0, 9, Color("#FFB800") * 1.25)
+	# Menu board with hand-drawn pixel menu rows.
+	var menu := Rect2(anchor + Vector2(-35.0, -39.0), Vector2(70.0, 12.0))
+	draw_rect(menu, Color("#0B0E17"))
+	draw_rect(menu.grow(-1.0), Color("#232D42"))
+	for row in range(3):
+		draw_rect(Rect2(menu.position + Vector2(5.0, 2.0 + row * 3.0),
+			Vector2(12.0 + float(row % 2) * 7.0, 1.0)), Color("#FFB800"))
+		draw_rect(Rect2(menu.position + Vector2(44.0, 2.0 + row * 3.0),
+			Vector2(9.0, 1.0)), Color("#00F0FF"))
+	# Warm canopy with stitched alternating panels.
 	draw_colored_polygon(PackedVector2Array([
 		anchor + Vector2(-53.0, -22.0), anchor + Vector2(34.0, -22.0),
 		anchor + Vector2(48.0, -12.0), anchor + Vector2(-39.0, -12.0)
@@ -555,7 +585,7 @@ func _draw_hot_soup_stall() -> void:
 		]), canopy_color)
 		draw_line(Vector2(x + 1.0, anchor.y - 20.0), Vector2(x + 10.0, anchor.y - 20.0),
 			Color("#FFB800") * 1.3, 1.0)
-	# Lanterns are the warm safety focus, not background decoration.
+	# Hanging amber lamps are the warm safety focus.
 	for lamp_x in [-35.0, 34.0]:
 		draw_line(anchor + Vector2(lamp_x, -28.0), anchor + Vector2(lamp_x, -16.0),
 			Color("#232D42"), 1.0)
@@ -563,24 +593,46 @@ func _draw_hot_soup_stall() -> void:
 			Color("#FFB800") * 1.35)
 		draw_rect(Rect2(anchor + Vector2(lamp_x - 2.0, -16.0), Vector2(4.0, 5.0)),
 			Color(1.0, 0.78, 0.28, 0.65))
-	# Soup pot and pixel steam plume position.
-	draw_rect(Rect2(anchor + Vector2(-9.0, 3.0), Vector2(20.0, 12.0)), Color("#0B0E17"))
-	draw_rect(Rect2(anchor + Vector2(-7.0, 1.0), Vector2(16.0, 4.0)), Color("#232D42"))
-	draw_circle(anchor + Vector2(0.0, 1.0), 6.0, Color("#FFB800") * 1.3)
-
+	# Serving counter, hot soup cauldron, bowls and condiment jars.
+	draw_rect(Rect2(anchor + Vector2(-42.0, 6.0), Vector2(84.0, 11.0)), Color("#0B0E17"))
+	draw_rect(Rect2(anchor + Vector2(-40.0, 7.0), Vector2(80.0, 3.0)), Color("#232D42"))
+	draw_rect(Rect2(anchor + Vector2(-11.0, 0.0), Vector2(22.0, 12.0)), Color("#0B0E17"))
+	draw_rect(Rect2(anchor + Vector2(-9.0, -2.0), Vector2(18.0, 4.0)), Color("#232D42"))
+	draw_circle(anchor + Vector2(0.0, -1.0), 6.0, Color("#FFB800") * 1.3)
+	for bowl_x in [-30.0, 23.0]:
+		draw_rect(Rect2(anchor + Vector2(bowl_x, 4.0), Vector2(10.0, 5.0)), Color("#0B0E17"))
+		draw_rect(Rect2(anchor + Vector2(bowl_x + 1.0, 3.0), Vector2(8.0, 2.0)), Color("#FFB800"))
+	for jar_x in [-20.0, 2.0, 34.0]:
+		draw_rect(Rect2(anchor + Vector2(jar_x, -1.0), Vector2(6.0, 8.0)), Color("#0B0E17"))
+		draw_rect(Rect2(anchor + Vector2(jar_x + 1.0, 0.0), Vector2(4.0, 5.0)),
+			Color("#0D3B4C") if jar_x != 2.0 else Color("#2A153D"))
+	# Two small stools and leg braces.
+	for stool_x in [-28.0, 27.0]:
+		draw_rect(Rect2(anchor + Vector2(stool_x, 22.0), Vector2(13.0, 3.0)), Color("#232D42"))
+		draw_line(anchor + Vector2(stool_x + 2.0, 25.0),
+			anchor + Vector2(stool_x + 2.0, 33.0), Color("#0B0E17"), 2.0)
+		draw_line(anchor + Vector2(stool_x + 11.0, 25.0),
+			anchor + Vector2(stool_x + 11.0, 33.0), Color("#0B0E17"), 2.0)
 
 func _draw_clinic_building() -> void:
 	var building := _draw_iso_building(Vector2(3.8, -0.25), 3.0, 1.5, 84.0,
 		Color("#2A153D"), Color("#151B2B"), Color("#151B2B"))
 	_draw_modular_facade(building, 84.0, Color("#00F0FF"), 38.0)
 	var entrance := _iso(Vector2(3.5, -1.0))
-	draw_rect(Rect2(entrance + Vector2(-14.0, -42.0), Vector2(28.0, 42.0)), Color("#0B0E17"))
-	draw_rect(Rect2(entrance + Vector2(-11.0, -39.0), Vector2(22.0, 35.0)),
-		Color("#FFB800", 0.42))
-	draw_line(entrance + Vector2(0.0, -38.0), entrance + Vector2(0.0, -4.0),
+	draw_rect(Rect2(entrance + Vector2(-16.0, -44.0), Vector2(32.0, 44.0)), Color("#0B0E17"))
+	draw_rect(Rect2(entrance + Vector2(-13.0, -41.0), Vector2(26.0, 38.0)),
+		Color("#FFB800", 0.32))
+	draw_rect(Rect2(entrance + Vector2(-9.0, -37.0), Vector2(8.0, 30.0)),
+		Color("#232D42"))
+	draw_rect(Rect2(entrance + Vector2(1.0, -37.0), Vector2(8.0, 30.0)),
+		Color("#151B2B"))
+	draw_line(entrance + Vector2(0.0, -39.0), entrance + Vector2(0.0, -4.0),
 		Color("#FFB800"), 1.5)
-	draw_rect(Rect2(entrance + Vector2(-3.0, -23.0), Vector2(6.0, 2.0)), Color("#FFB800"))
-
+	# Medical cross sign and amber-lit safe entrance.
+	draw_rect(Rect2(entrance + Vector2(-6.0, -61.0), Vector2(12.0, 12.0)),
+		Color("#0B0E17"))
+	draw_rect(Rect2(entrance + Vector2(-2.0, -59.0), Vector2(4.0, 8.0)), Color("#FFB800"))
+	draw_rect(Rect2(entrance + Vector2(-4.0, -57.0), Vector2(8.0, 4.0)), Color("#FFB800"))
 
 func _draw_props_and_terminal() -> void:
 	# Standing data terminal near the middle of the wet street.
