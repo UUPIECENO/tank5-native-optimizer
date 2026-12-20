@@ -13,9 +13,9 @@
 
 ---
 
-# 最新交接快照 H29｜2026-12-20
+# 最新交接快照 H31｜2026-12-20
 
-**新聊天請先讀：[唯一完整接手提示詞 H29](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H29](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板 H29](docs/NEON_EDEN_PROGRESS.md) · [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)**
+**新聊天請先讀：[唯一完整接手提示詞 H31](docs/NEXT_CHAT_PROMPT.md) · [最新交接紀錄 H31](docs/CHATGPT_HANDOVER.md) · [可驗證進度看板 H31](docs/NEON_EDEN_PROGRESS.md) · [H29 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h29-local-dispatch.md)**
 
 - **產品方向：**將成熟開放城市賽博龐克 RPG 的沉浸、任務自由和生活感重新創作成原創 2D 斜俯視／等角 2.5D Android 遊戲；以《Cyberpunk 2077》作高層次體驗標竿，不複製其受版權保護內容。
 - **實際程式：**G1-a 已有獨立 NeonEdenActivity／Canvas、雨港手動探索、霧雀／季衡／黎醫師、資料終端、補給商店、診所支線及本機存檔。畫面仍是幾何佔位美術，G1-b 完整章節未完成。
@@ -511,3 +511,19 @@ H28 已新增 LocalProgressionBenefits Java domain model、更新 LocalIdleEcono
 - [H30 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h30-city-lord-return-revolt.md)
 
 六城原城主 Boss 首次被攻陷後流亡中央城、移植技術並開隱藏區；六位全流亡後解鎖神機錯亂者公會反攻，原城主 Boss NPC 親自隨軍攻城。成功後同一 Boss NPC 回城恢復城主身分；城市淨 CRED 由全體合資格神機錯亂者帳號均分。H30 目前是 Java rules/test，Actions 待驗證，並非已上線多人攻城。
+
+
+---
+
+# H31 最新視覺方向與六城職業
+
+**正式規格：** [NEON EDEN 視覺方向、六城職業、技能樹與生活技能](docs/NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md)
+
+- 六城職業：雨港潮汐游擊者、鐵潮熔爐破陣師、冠霧稜鏡滲透師、玻璃庭共生調律師、灰潮灰燼守望者、失訊回聲編織者。
+- 創角只有肉身人類；轉職才開始職業義肢改造。
+- 想轉成別城特色職業，必須偷渡進該城並完成特殊轉職任務。
+- 神機錯亂者只能由未轉職、未改造肉身人類在中央 ZEROHEART 接取；過度改造帶來高戰力與神經失序風險。
+- 美術方向：2D 斜俯視／等角 2.5D、手繪像素細節與高品質 2D 光影融合；概念圖不是實機截圖。
+
+**H31 仍是規格整合階段，沒有新增遊戲玩法程式碼。** 六城正式場景、職業技能、義肢動畫與中央城尚未完成。下一步先完成雨港 G1-b 可玩垂直切片。
+[H31 工作紀錄](docs/WORKLOG/2026-12-20-neon-eden-h31-visual-classes.md)
