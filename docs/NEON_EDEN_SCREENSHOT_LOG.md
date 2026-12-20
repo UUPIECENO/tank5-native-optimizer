@@ -1,7 +1,7 @@
 # H36 最新進度｜第 09 號月台室內與列車關卡（2026-12-20）
 
-- **最新完整建置：** Full Native #110 / ID `50618158235`，目前 `in_progress`；這次會重新跑完整世界規則 JVM 測試、原生 Prepare 引擎、ARM64 APK、內容／簽章／16 KiB ELF 驗證及 artifact 上傳。結果未完成前不能宣稱 APK 已交付。
-- **最新 Android validation：** #476 / ID `50618158142`，目前 `in_progress`。前面的 #104／#108 與 #470／#474 因同一分支連續提交、workflow concurrency cancel-in-progress 而取消，並非測試失敗，但也不算通過。
+- **最新完整建置：** Full Native #110 / ID `50618158235`：第 9 步「遊戲規則與 NEON EDEN 世界驗證」已 **success**；第 10 步「原生 Prepare 引擎」仍在 `in_progress`；完整 ARM64 APK、內容驗證及 artifact 上傳尚未完成。
+- **最新 Android validation：** #476 / ID `50618158142` 在 Android SDK 安裝階段被取消（concurrency cancel-in-progress），不是測試失敗，但也不算通過；目前以 Full Native #110 第 9 步成功作為規則驗證證據。前面的 #104／#108 與 #470／#474 同樣是併行工作流程取消。
 - **上一個成功 APK：** Full Native #97 / artifact `17362606013`（App version 0.1.2）。它早於 H36 月台更新，不能當成包含本輪新內容的 APK。
 - **第 09 號月台新增：** 入口後可進入獨立室內；A/C 電源接通、B 電源斷開；時鐘校準至 00:07；取回三段記憶片段；三項完成才可打開車門，並實際步行穿過列車車廂，到深處記憶核心選擇四種結局。入口不會直接跳出結局面板。
 - **防繞關卡：** 車廂未解鎖前使用完整車體碰撞，阻擋側面、垂直或斜向繞過封鎖。
