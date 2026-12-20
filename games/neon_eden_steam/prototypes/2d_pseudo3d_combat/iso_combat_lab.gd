@@ -853,7 +853,7 @@ func _draw_building_modules(base: Array, top: Array[Vector2], width: float,
 	var sign := facade_mid + Vector2(23.0, height * 5.0)
 	draw_rect(Rect2(sign, Vector2(13.0, 34.0)), Color("#0B0E17"))
 	draw_rect(Rect2(sign + Vector2(2.0, 2.0), Vector2(9.0, 30.0)), Color("#151B2B"))
-	var neon := Color("#FF0055") if int(width * 10.0) % 2 == 0 else Color("#00F0FF")
+	var neon := Color("#FF0055") * 1.35 if int(width * 10.0) % 2 == 0 else Color("#00F0FF") * 1.35
 	for pixel_row in range(5):
 		draw_rect(Rect2(sign + Vector2(4.0, 5.0 + float(pixel_row) * 5.0),
 			Vector2(5.0, 2.0)), neon)
