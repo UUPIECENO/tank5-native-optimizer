@@ -1,9 +1,18 @@
 package dev.nxnative.android;
 
-/** JVM tests for offline capped idle jobs and strict local/online economy separation. */
+/** JVM tests for capped offline jobs and strict local/online economy separation. */
 public final class HybridEconomyRulesJvmTest {
     private static void check(boolean value, String message) {
         if (!value) throw new AssertionError(message);
+    }
+
+    private static void expectIllegalArgument(Runnable action, String message) {
+        try {
+            action.run();
+            throw new AssertionError(message);
+        } catch (IllegalArgumentException expected) {
+            // Expected.
+        }
     }
 
     public static void main(String[] args) {
@@ -11,21 +20,27 @@ public final class HybridEconomyRulesJvmTest {
         LocalIdleEconomy.State firstState = new LocalIdleEconomy.State(
                 1_000L, 1_000L, 0);
 
-        LocalIdleEconomy.Result courier = LocalIdleEconomy.claim(
-                firstState, LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
+        LocalIdleEconomy.Result twoJobs = LocalIdleEconomy.claimJobs(
+                firstState,
+                new LocalIdleEconomy.JobType[]{
+                        LocalIdleEconomy.JobType.SALVAGE_RUN,
+                        LocalIdleEconomy.JobType.ROOFTOP_GARDEN
+                },
                 1_000L + 20L * hour);
-        check(courier.getSimulatedHours() == 4L,
+        check(twoJobs.getSimulatedHours() == 4L,
                 "offline job accrual is capped at four hours per claim");
-        check(courier.getLocalCredGranted() == 48,
-                "courier claim reaches but does not exceed local daily CRED cap");
-        check(courier.getCommonResourceGranted() == 0,
-                "courier does not mint extra materials");
-        check(!courier.isExportable() && !courier.canBeTraded()
-                        && !courier.canBeRedeemedForICP(),
+        check(twoJobs.getLocalCredGranted() == 48,
+                "two jobs still share one account-wide local CRED cap");
+        check(twoJobs.getCommonResourceGranted(LocalIdleEconomy.Resource.SCRAP) == 4,
+                "salvage yields common scrap");
+        check(twoJobs.getCommonResourceGranted(LocalIdleEconomy.Resource.HERB) == 4,
+                "garden yields common herbs");
+        check(!twoJobs.isExportable() && !twoJobs.canBeTraded()
+                        && !twoJobs.canBeRedeemedForICP(),
                 "idle output is local-only and non-transferable");
 
         LocalIdleEconomy.Result secondClaim = LocalIdleEconomy.claim(
-                courier.getNextState(), LocalIdleEconomy.JobType.SALVAGE_RUN,
+                twoJobs.getNextState(), LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER,
                 1_000L + 21L * hour);
         check(secondClaim.getLocalCredGranted() == 0,
                 "daily local CRED cap prevents repeated claim inflation");
@@ -37,7 +52,7 @@ public final class HybridEconomyRulesJvmTest {
                 10_000L + 3L * hour);
         check(garden.getLocalCredGranted() == 18,
                 "garden yields six local CRED per elapsed hour");
-        check(garden.getCommonResourceGranted() == 3,
+        check(garden.getCommonResourceGranted(LocalIdleEconomy.Resource.HERB) == 3,
                 "garden yields common local herbs only");
 
         LocalIdleEconomy.Result backwardsClock = LocalIdleEconomy.claim(
@@ -48,10 +63,16 @@ public final class HybridEconomyRulesJvmTest {
         check(backwardsClock.getLocalCredGranted() == 0,
                 "clock rollback grants zero CRED");
 
-        check(LocalIdleEconomy.MAX_ACTIVE_LOCAL_JOBS == 2,
-                "the local idle board has only two active job slots");
-        check(LocalIdleEconomy.MAX_HOURS_PER_CLAIM == 4L,
-                "offline time does not accumulate without limit");
+        check(LocalIdleEconomy.canAssignAnotherJob(0), "first job can be assigned");
+        check(LocalIdleEconomy.canAssignAnotherJob(1), "second job can be assigned");
+        check(!LocalIdleEconomy.canAssignAnotherJob(2), "third job assignment is blocked");
+        expectIllegalArgument(() -> LocalIdleEconomy.claimJobs(
+                firstState,
+                new LocalIdleEconomy.JobType[]{
+                        LocalIdleEconomy.JobType.SALVAGE_RUN,
+                        LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+                        LocalIdleEconomy.JobType.NEIGHBORHOOD_COURIER
+                }, 5_000L), "more than two local jobs must be rejected");
 
         check(HybridWorldBoundary.domainOf(HybridWorldBoundary.DataType.LOCAL_CRED)
                         == HybridWorldBoundary.DataDomain.LOCAL_ONLY,
@@ -59,14 +80,14 @@ public final class HybridEconomyRulesJvmTest {
         check(HybridWorldBoundary.domainOf(HybridWorldBoundary.DataType.WORLD_CRED)
                         == HybridWorldBoundary.DataDomain.WORLD_CANONICAL,
                 "World CRED is canonical online data");
-        check(HybridWorldBoundary.mayConvertLocalCredToWorldCred() == false,
+        check(!HybridWorldBoundary.mayConvertLocalCredToWorldCred(),
                 "local CRED cannot be bridged into World CRED");
-        check(HybridWorldBoundary.mayTradeLocalCred() == false,
+        check(!HybridWorldBoundary.mayTradeLocalCred(),
                 "local CRED cannot be traded");
-        check(HybridWorldBoundary.mayRedeemLocalCredForICP() == false,
+        check(!HybridWorldBoundary.mayRedeemLocalCredForICP(),
                 "local CRED cannot be redeemed for ICP");
-        check(HybridWorldBoundary.mayMintWorldAssetFromLocal(
-                        HybridWorldBoundary.DataType.LOCAL_EQUIPMENT) == false,
+        check(!HybridWorldBoundary.mayMintWorldAssetFromLocal(
+                        HybridWorldBoundary.DataType.LOCAL_EQUIPMENT),
                 "local gear cannot mint a tradeable world asset");
         check(HybridWorldBoundary.maySyncFromLocal(
                         HybridWorldBoundary.DataType.COSMETIC_PREFERENCE),
