@@ -247,3 +247,74 @@ ICP 上的 Canister 不代表免費營運。Canister 以 cycles 支付計算、�
 5. 決定 Play 與 Direct build 的渠道隔離方式，正式確認平台政策與台灣相關法規。
 6. 上主網前完成商家帳戶控制權核驗、小額交易、退款／客服流程、稅務確認、安全審查和 cycles 預算。
 7. 任何階段完成都更新首頁、Progress、Master Prompt、UI spec、Worklog、Handover、NEXT_CHAT_PROMPT 和收入報告。
+
+
+## 14. 本機修改、盜版與付費權益保護（重要新增）
+
+### 14.1 先接受一個技術現實
+
+- Android APK 是交付到玩家手上的程式。只要玩家掌握裝置和檔案，具有足夠技術能力的人就可能反編譯、修改、重新簽名、攔截網路請求或修改本機存檔。
+- 混淆、加密資產、完整性檢查和 APK 簽章只能提高修改成本，不能保證「0 破解」。
+- **任何純離線、完全由客戶端決定是否解鎖的付費內容，都可能被繞過。** 若把付費判斷寫成 `if (localSave.unlocked == true)`，這就是不合格的收益架構。
+- 即使 GitHub 原始碼改成 Private，也只會降低原始碼外洩風險，不能阻止玩家修改已經發佈的 APK。公開過的原始碼、公開 forks、下載副本也不能靠改成 Private 全部收回。
+
+### 14.2 Repository 原始碼保護
+
+2026-12-20 最近查核時，`UUPIECENO/tank5-native-optimizer` GitHub visibility 是 **Public**。
+
+建議在正式商業化前將 source repository 改為 Private，並限制只有必要開發者／CI 身分可讀取。GitHub 官方提醒：把 Public 改成 Private 後，現有公開 forks 仍會公開並從原 repo 網路分離；已下載的 copies 也無法遠端刪除。改成 Private 不代表歷史外洩消失。
+官方說明：https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+
+不可把私鑰、助記詞、Google service account JSON、簽署 keystore、CI secrets、Ledger 管理金鑰放進 repo。Release signing key 必須放在受限的安全儲存／CI secrets，不得放進 APK 或 Git history。Debug APK 不作正式付費版本發佈。
+
+### 14.3 付費權益必須由服務端核定
+
+建議建立唯一的 entitlement authority：
+- `ProductCatalog`：SKU、商品版本、渠道、價格、權益類型。
+- `OrderService`：訂單 ID、玩家帳號、價格、期限、付款狀態。
+- `EntitlementService`：玩家真正擁有的 SKU／章節／造型權益、發放來源、撤銷與退款狀態。
+- `PurchaseVerifier`：各付款渠道專屬驗證器（Play Billing 與 ICP Ledger 分開）。
+- `AuditLog`：交易 block／purchase token、唯一事件 ID、時間、發貨結果和冪等記錄。
+
+付費解鎖不可相信本機存檔、APK 內布林值、前端 callback 或玩家自行提交的 SKU。只有完成後端核驗才發放權益。
+
+### 14.4 Google Play 版防修改
+
+- 使用 Google Play Billing 的購買 token，送到安全後端用 Google Play Developer API 驗證；只有狀態為 `PURCHASED` 才授予權益；`PENDING` 不發貨。
+- 後端追蹤購買狀態、退款、撤銷、重複通知和權益同步；事件處理必須冪等。
+- 可評估 Play Integrity API 的 app integrity／account details verdict，協助判斷是否來自未遭修改、由 Play 安裝的 App；不將完整性 verdict 當成唯一安全邊界。
+- 即使使用 Play Integrity，也不能保證每台裝置、每一種破解手法都會被阻止。
+
+官方：
+- Purchase verification / secure backend：https://developer.android.com/google/play/billing/security
+- Play Billing backend：https://developer.android.com/google/play/billing/backend
+- Play Integrity：https://developer.android.com/google/play/integrity/overview
+
+### 14.5 Direct APK／ICP 版防修改
+
+- 玩家以 Internet Identity 或其他已核准身份登入；錢包私鑰仍由玩家錢包控制，不交給遊戲。
+- ICP Ledger 確認付款後，由 Canister／可信後端寫入權益紀錄；前端不得自行確認收款。
+- 權益憑證採後端簽署的短期／可續期 entitlement ticket，內容含 Principal、SKU、版本、期限、唯一 ID／nonce、渠道和撤銷版本；App 僅內嵌驗簽公鑰，簽署私鑰不在 APK。
+- 憑證離線快取可提供有限寬限期，讓合法玩家短期斷網仍能玩已購內容；重新連線時同步最新權益與退款／撤銷狀態。
+- 不把加密資產包的解密金鑰當成絕對保護；只要客戶端能解密，足夠有能力的攻擊者也可能提取金鑰或繞過檢查。
+- 若內容完全離線且沒有定期核驗，破解者仍可能修改客戶端跳過 entitlement check。產品需接受這個殘餘風險，不可為防盜版而懲罰正常離線玩家。
+
+### 14.6 離線遊戲與線上權益如何兼顧
+
+我建議分三層：
+1. **永久離線核心內容：** 免費序章、已買斷的基礎單機內容與本機存檔；不要求每次啟動都連網。
+2. **購買後可離線使用的內容：** 曾核實購買後取得簽署權益票據，提供寬限期／定期續期。票據失效或無法驗證時，不刪存檔、不鎖住已擁有的基礎遊戲；以清楚方式請玩家重新連線確認。
+3. **必須線上權威的功能：** 好友、公會、交易、排行榜、世界 Boss、賽季名次、伺服器任務結果和市場。這些資料由 Canister／後端保存與驗證；不能讓修改本機存檔就改變全球結果。
+
+### 14.7 反作弊與防竄改
+
+- R8／資源混淆、APK release signing、debug／release variant 分開、build provenance、依賴掃描、檔案 hash 和 CI 驗證。
+- 檢查 app signature／version／完整性，將高風險行為送後端判斷；不要只靠本機 root detector 或字串檢查。
+- 所有服務端請求有身份授權、nonce／timestamp、速率限制、防重放、冪等 ID 和稽核日誌。
+- 線上經濟由伺服器保存唯一資料；戰利品、商城、交易、排行榜和世界 Boss 不能信任玩家傳來的本機數值。
+- 單機遊玩可允許使用者 mod（視版權與公平性策略），但線上經濟、排名與社群伺服器資料必須與單機修改分開；可疑客戶端可以限制參加競爭性線上活動，而非無故刪除單機存檔。
+- 建立安全回報管道、版本更新、撤銷失竊權益與帳號復原程序。
+
+### 14.8 商業決策
+
+**不追求絕對無法破解（技術上做不到），而是讓破解不會直接改變真實付款、帳戶權益、全球經濟和社群公平。** 以 Private source、簽署 Release、服務端權益、可驗證付款、線上權威資料和持續更新提高濫用成本；保留合理離線體驗。不能用過度 DRM 讓合法買家比破解者更難玩。
