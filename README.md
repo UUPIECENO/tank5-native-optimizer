@@ -9,6 +9,8 @@ NEON EDEN 是主遊戲。玩家未來可以培養角色成為 AI 隨行夥伴；
 - H36.2 實際畫面仍被使用者判定不合格；主線下一步仍是完成正式純 2D 美術與可玩的雨港首章。
 - 完整 GPT 接手提示詞：[GPT_START_HERE.md](docs/GPT_START_HERE.md)。
 
+- **H38.2 驗證狀態：** Android validation #601 / `50625317760` 在 Android SDK 階段因後續文件提交造成的 workflow concurrency 而 cancelled，非程式測試失敗；目前應用程式程式碼的可確認成功證據仍是 Full Native #117 與 Android validation #568。最新分支 Actions 必須由接手 GPT 重新查詢。
+
 ---
 
 # H38.1 專案交接入口與自主學習方向
