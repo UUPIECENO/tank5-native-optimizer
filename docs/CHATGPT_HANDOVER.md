@@ -1801,3 +1801,27 @@ H25 完成世界、遊戲規則、收入方案與交接文件更新；沒有新�
 技術狀態：H30 Java domain model + JVM test 已提交並觸發 Full Native CI。該測試尚未確認最終成功；多人攻城、Boss AI、Guild/Principal 服務、Canister、Treasury／Dividend 與 UI 都尚未實作。CRED 是遊戲內貨幣，不是 ICP 或現金，不可提領。
 
 下一步先驗證 H30 CI，再建立原城主 Boss ally battle profile、攻城流程事件，以及全球會員快照與分紅 Canister。
+
+
+---
+
+# H31 交接 — 視覺方向、六城特色職業與生活技能
+
+新增正式規格：docs/NEON_EDEN_VISUAL_DIRECTION_SIX_CLASSES.md（commit ba9c4bb98d23f0c954c006f26ccd58ccae3ada46）。
+
+使用者確認：創角只有肉身人類；轉職才新增職業義肢改造；六城職業需導師任務與試煉；轉成別城特色職業必須偷渡到該城完成特殊轉職任務；神機錯亂者只能由未轉職、未改造的肉身人類在中央 ZEROHEART 接取，已轉職者不能；過度改造帶來強大戰力與神經失序／瘋狂風險，並沿用既定死亡懲罰。
+
+H31 六城職業：
+- 雨港：潮汐游擊者 Tidal Skirmisher。
+- 鐵潮：熔爐破陣師 Forgebreaker。
+- 冠霧：稜鏡滲透師 Prism Infiltrator。
+- 玻璃庭：共生調律師 Symbiote Weaver。
+- 灰潮：灰燼守望者 Ashwarden。
+- 失訊：回聲編織者 Echo Binder。
+- 隱藏：神機錯亂者 Null Wraith。
+
+每個職業有三條技能樹、專屬義肢和生活專長；生活技能可跨職業培養。正式視覺方向為手繪像素細節＋高品質 2D 光影、2D 斜俯視／等角 2.5D、夜藍黑／電光青／紫色異常／琥珀提示／珊瑚紅危險 HUD。
+
+重要：H31 規格不是功能完成。當前已知可玩內容仍以 G1-a 雨港 Canvas 與 H29 本地派工為準；六城正式素材、六職業技能、義肢動畫、中央城、多人公會反攻均未完成。生成式概念圖不得稱為實機截圖。
+
+下一步：核對 H30/H31 CI，盤點 Android RPG 現有原始碼與資產，完成雨港 G1-b 一個可操作垂直切片，並持續同步 README／Progress／Next prompt／Worklog。
