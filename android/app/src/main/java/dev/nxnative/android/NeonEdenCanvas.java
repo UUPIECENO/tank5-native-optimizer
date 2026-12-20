@@ -64,6 +64,8 @@ public final class NeonEdenCanvas extends View {
     private int shopTicketStock = 2;
     private boolean shopOpen;
     private boolean dispatchOpen;
+    private boolean mainMenuOpen;
+    private int mainMenuSelection;
     private int shopSelection;
     private int dispatchSelection;
     private LocalDispatchLedger dispatchLedger;
@@ -508,7 +510,7 @@ public final class NeonEdenCanvas extends View {
         p.setTextAlign(Paint.Align.LEFT);
 
         // Touch controls are only rendered when no physical controller is attached.
-        if (!controllerConnected && !shopOpen && !dispatchOpen) {
+        if (!controllerConnected && !shopOpen && !dispatchOpen && !mainMenuOpen) {
             float baseX = 84f, baseY = h - 78f;
             p.setColor(0x554a6478);
             c.drawCircle(baseX, baseY, 47f, p);
@@ -541,9 +543,10 @@ public final class NeonEdenCanvas extends View {
 
         if (shopOpen) drawShop(c);
         if (dispatchOpen) drawDispatchPanel(c);
+        if (mainMenuOpen) drawMainMenu(c);
 
         // Dialogues are shown only after the player actively interacts.
-        if (!shopOpen && !dispatchOpen
+        if (!shopOpen && !dispatchOpen && !mainMenuOpen
                 && dialogueUntil > SystemClock.uptimeMillis() && !dialogue.isEmpty()) {
             p.setColor(0xe6101d30);
             c.drawRoundRect(18f, h - 118f, w - 18f, h - 22f, 12f, 12f, p);
@@ -556,6 +559,38 @@ public final class NeonEdenCanvas extends View {
             p.setTextSize(11f);
             p.setColor(0xffc4e8e3);
             c.drawText(toast, 30f, h - 39f, p);
+        }
+    }
+
+    private void drawMainMenu(Canvas c) {
+        float left = screenW * 0.5f - 126f;
+        float top = screenH * 0.5f - 66f;
+        p.setColor(0xb9071420);
+        c.drawRoundRect(left - 7f, top - 7f, left + 259f, top + 143f, 15f, 15f, p);
+        p.setColor(0xf0142232);
+        c.drawRoundRect(left, top, left + 252f, top + 136f, 12f, 12f, p);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        p.setTextSize(16f);
+        p.setColor(0xffd8efee);
+        c.drawText("選單", left + 18f, top + 26f, p);
+        for (int i = 0; i < 2; i++) {
+            float rowTop = top + 42f + i * 42f;
+            p.setColor(i == mainMenuSelection ? 0xff245065 : 0xff192d40);
+            c.drawRoundRect(left + 10f, rowTop, left + 242f, rowTop + 34f, 7f, 7f, p);
+            p.setTextSize(14f);
+            p.setColor(i == mainMenuSelection ? 0xfff2ffff : 0xffc5d8e2);
+            c.drawText(i == 0 ? "生活工作板" : "返回街區", left + 22f, rowTop + 22f, p);
+        }
+    }
+
+    private void performMainMenuSelection() {
+        if (!mainMenuOpen) return;
+        if (mainMenuSelection == 0) {
+            mainMenuOpen = false;
+            openLocalDispatch();
+        } else {
+            mainMenuOpen = false;
+            invalidate();
         }
     }
 
@@ -795,6 +830,25 @@ public final class NeonEdenCanvas extends View {
     public boolean handleGameKey(KeyEvent e) {
         int code = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
+        if (mainMenuOpen) {
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE
+                    || code == KeyEvent.KEYCODE_BUTTON_START || code == KeyEvent.KEYCODE_MENU)) {
+                mainMenuOpen = false;
+                invalidate();
+                return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W
+                    || code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S)) {
+                mainMenuSelection = 1 - mainMenuSelection;
+                invalidate();
+                return true;
+            }
+            if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) {
+                performMainMenuSelection();
+                return true;
+            }
+            return true;
+        }
         if (dispatchOpen) {
             if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_ESCAPE)) {
                 dispatchOpen = false; invalidate(); return true;
@@ -830,7 +884,10 @@ public final class NeonEdenCanvas extends View {
         if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_W) { stickY = down ? -1f : 0f; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_DOWN || code == KeyEvent.KEYCODE_S) { stickY = down ? 1f : 0f; return true; }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_START || code == KeyEvent.KEYCODE_MENU)) {
-            openLocalDispatch(); return true;
+            mainMenuOpen = true;
+            mainMenuSelection = 0;
+            invalidate();
+            return true;
         }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_ENTER)) { interact(); return true; }
         if (down && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_SPACE)) { attack(); return true; }
@@ -854,6 +911,26 @@ public final class NeonEdenCanvas extends View {
         float x = e.getX() / density;
         float y = e.getY() / density;
         int action = e.getActionMasked();
+
+        if (mainMenuOpen) {
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                float left = screenW * 0.5f - 126f;
+                float top = screenH * 0.5f - 66f;
+                if (x >= left + 10f && x <= left + 242f
+                        && y >= top + 42f && y <= top + 76f) {
+                    mainMenuSelection = 0;
+                    performMainMenuSelection();
+                } else if (x >= left + 10f && x <= left + 242f
+                        && y >= top + 84f && y <= top + 118f) {
+                    mainMenuSelection = 1;
+                    performMainMenuSelection();
+                } else if (x < left || x > left + 252f || y < top || y > top + 136f) {
+                    mainMenuOpen = false;
+                    invalidate();
+                }
+            }
+            return true;
+        }
 
         if (dispatchOpen) {
             if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
@@ -896,7 +973,9 @@ public final class NeonEdenCanvas extends View {
             x = e.getX(index) / density;
             y = e.getY(index) / density;
             if (hitCircle(x, y, screenW - 34f, 34f, 24f)) {
-                openLocalDispatch();
+                mainMenuOpen = true;
+                mainMenuSelection = 0;
+                invalidate();
                 return true;
             }
             if (x < screenW * 0.46f && y > screenH * 0.53f && joystickPointer == -1) {
