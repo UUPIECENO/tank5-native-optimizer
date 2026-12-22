@@ -54,3 +54,65 @@ bytes／4 是粗略估算，不是模型 tokenizer 的實際 token 數。與「�
 - JSON inventory artifact：`ai-context-inventory`，ID `17605427731`，8,419 bytes。
 
 下一階段應逐章檢查架構／需求文件，把確定性約束持續轉成程式、Lint 和屬性測試；不要刪除產品意圖、設計取捨或真機驗收要求。
+
+
+---
+
+## Phase 2：文件規格對照程式與可執行不變量（2026-12-23）
+
+**本階段仍只在稽核分支工作；未修改 `tank5/9400e-g720mc12-foundation`、未合併 main、未開 PR。**
+
+### 先前 Phase 1 inventory 數字更正
+
+本文件較早段落中的「472 份／12,027,049 bytes／Artifact 17605427731」是早期 workflow snapshot，已被後續完整稽核取代。後續 AI context CI #8（Run `51197457828`，HEAD `32e9e0d02e69705fe75d64820520473e480a98be`）實際掃描 **473 份 Markdown／MDX、12,033,835 bytes、4 組完全重複內容群**；完整逐檔 JSON Artifact ID `17606850503`。不可再引用較早 472 份 snapshot 當作最終數字。
+
+### 本輪新增的可執行規則
+
+1. **Android Local Dispatch 交易原子性**
+   - `LocalDispatchLedger.tap` 先計算 revision、CRED、材料與時鐘新值，再一次提交。
+   - CRED 上限、材料上限或 revision 溢位時，整份 encoded ledger 必須逐 byte 不變。
+   - decode 拒絕活動週期開始時間晚於最後觀察時間。
+   - 測試：`HybridEconomyRulesJvmTest`。
+   - CI #：Run `51198678307`，**SUCCESS**，HEAD `2b0dfd1b72dd09760d86a853398b8f7400bdf21f`。
+
+2. **NEON EDEN Godot 劇情與本地經濟規則**
+   - 新增 `rules_property_test.gd`：線索六種排列、兩種結局、重複／未知證據拒絕、100 種釣魚 roll 分布、能量與物品守恆、修復／商店／出售邊界、失敗輸入不改原 Dictionary。
+   - CI #：Run `51199052681`，**SUCCESS**，HEAD `67ce218ebfe3d38b5f0f6cf362df4c2264f6e6a4`；原 Smoke Test、規則測試及 Rainport／Combat／Main Street 截圖上傳全成功。
+   - 證據 Artifacts：Rainport `17607296820`；Combat `17607715711`；Main Street `17607042648`。這些是 Godot CI 執行畫面，不是 Android 真機截圖。
+
+3. **Godot 本地存檔 schema 驗證**
+   - schema 3 嚴格驗證日期、時間、HP、等級、XP、貨幣、材料、能量、證據唯一性、案件階段一致性、NPC relationship／flags／companion 型別。
+   - 只遷移支援的舊版 schema；以預設值補欄位但保留舊進度。未知未來版本與損壞存檔拒絕載入，且不得覆蓋 live state。
+   - CI #：Run `51199832790`，**SUCCESS**，HEAD `3f85e09cd7ee4020ecb18332687dfb98d66f19c8`。
+
+4. **Godot 時鐘固定時間算法**
+   - `GameState._advance_time` 從逐日 while loop 改為商數／餘數計算；跨日數量不再決定迴圈次數。
+   - Energy 上限 100、每天 +55，最多兩次回復可影響最終值。
+   - 新測試與舊逐日算法比對一般時間區間，另測 `1,000,000,000,000` 分鐘跳時。
+   - 先前 #51200431645 的程式型別錯誤、#51200825914 的 property 測試型別錯誤均已記錄並修正；最新 Godot Run `51201119391`（HEAD `69d87927f3b7c0460b0df63b1c4d4c9400d7007a`）在本 worklog 更新時仍需確認最終結果。不得把上述失敗 run 當成功證據。
+
+5. **Global → Local progression 整數邊界**
+   - `LocalProgressionBenefits.getLocalResourceAmount` 改用 `Math.addExact`，避免 `Integer.MAX_VALUE + bonus` wrap 成負數。
+   - 對 level 1–100 全部檢查四個門檻（10／25／50／80）；負數基礎材料和整數溢位均拒絕。
+   - CI：Run `51200279844`，**SUCCESS**，HEAD `a1d749bc0daf761301d0294a7cf397c0b862badf`。
+
+6. **Android Local Save Vault 尺寸與刪除**
+   - AES-GCM envelope 固定 overhead 48 bytes（32-byte header + 16-byte auth tag），計算採 long。
+   - Save 寫入前檢查加密後 envelope 不超過 load 同一個 64 MiB 上限。
+   - 刪除改用 `AtomicFile.delete()`，不再只刪 base file；source guard 檢查刪除與 size-guard 接線。
+   - JVM CI：Run `51200882029`，**SUCCESS**，HEAD `9f3681c746f88189460d92dc2f922fb9d3f1c816`。
+   - **驗證界線：** 尺寸 helper 是 JVM 直接測試；AndroidLocalSaveVault 的整合目前由 JVM 原始碼契約檢查保護，還不是 Android instrumentation／TANK5 真機測試。
+
+### Context policy／registry CI
+
+上述 deterministic rules 均已登錄 `docs/AI_CONTEXT_REGISTRY.json`，其人類驗收界線同步在 `docs/AI_CONTEXT_POLICY.md`。最近的 context contract runs：
+- `51200950692`：SUCCESS，驗證 registry update。
+- `51200959914`：SUCCESS，驗證 policy update。
+
+### 尚未完成／不能宣稱已證明
+
+- 本輪只處理已讀取且可對照的 NEON EDEN 派工、經濟、劇情規則、存檔與時鐘部分，不代表 473 份 Markdown 全部已消除或轉換完成。
+- 視覺美感、手感、真機效能、Root／hook／離線時間可信度、加密存檔舊版回放、全球權威服務、多人交易／市場，仍要各自驗收；不能用 JVM／headless CI 取代。
+- NEON EDEN G1 完整可玩垂直切片、六城、職業、Boss、市場、ICP 等大系統仍以原規格及其程式成熟度為準；未因本輪單元測試而完成。
+- 不做 merge／PR，不把稽核分支提交當作原始產品分支已交付。
+
