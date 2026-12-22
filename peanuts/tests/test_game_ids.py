@@ -54,7 +54,7 @@ class SharedCodeScopeTests(unittest.TestCase):
             profile = root / "dm/games" / TITLE
             profile.mkdir(parents=True)
             (profile / "game.tsv").write_text(
-                f"build\\t1.0.0 main={BUILD}\\n", encoding="utf-8"
+                f"build\t1.0.0 main={BUILD}\n", encoding="utf-8"
             )
             self.assertEqual(check_game_ids.build_ids(root), {BUILD: TITLE})
             findings = check_game_ids.ids_in(
@@ -72,10 +72,10 @@ class SharedCodeScopeTests(unittest.TestCase):
             root = Path(temp)
             profile = root / "dm/games" / TITLE
             profile.mkdir(parents=True)
-            (profile / "game.tsv").write_text(f"build\\t1.0 main={BUILD}\\n", encoding="utf-8")
+            (profile / "game.tsv").write_text(f"build\t1.0 main={BUILD}\n", encoding="utf-8")
             shared = root / "dm/host/synthetic.c"
             shared.parent.mkdir(parents=True)
-            shared.write_text(f'const char *id = "{TITLE}";\\n', encoding="utf-8")
+            shared.write_text(f'const char *id = "{TITLE}";\n', encoding="utf-8")
             result = check_game_ids.findings(root, ["dm/host/synthetic.c"])
             self.assertTrue(any(item[2] == TITLE and item[3] == "title" for item in result))
             self.assertEqual(len(result), 1)
