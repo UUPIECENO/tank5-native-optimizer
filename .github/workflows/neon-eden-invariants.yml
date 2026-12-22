@@ -1,0 +1,61 @@
+name: NEON EDEN deterministic invariants
+
+on:
+  push:
+    branches:
+      - audit/agent-context-contract-2026-12-23
+    paths:
+      - "android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java"
+      - "android/app/src/main/java/dev/nxnative/android/LocalIdleEconomy.java"
+      - "android/app/src/main/java/dev/nxnative/android/LocalProgressionBenefits.java"
+      - "android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java"
+      - "android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java"
+      - "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java"
+      - ".github/workflows/neon-eden-invariants.yml"
+  pull_request:
+    paths:
+      - "android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java"
+      - "android/app/src/main/java/dev/nxnative/android/LocalIdleEconomy.java"
+      - "android/app/src/main/java/dev/nxnative/android/LocalProgressionBenefits.java"
+      - "android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java"
+      - "android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java"
+      - "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java"
+      - ".github/workflows/neon-eden-invariants.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neon-eden-invariants-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local-economy:
+    name: Compile and test local economy contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Compile Java 8-compatible domain rules
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/neon-eden-test"
+          javac --release 8 -Xlint:all -d "$RUNNER_TEMP/neon-eden-test" \
+            android/app/src/main/java/dev/nxnative/android/LocalIdleEconomy.java \
+            android/app/src/main/java/dev/nxnative/android/LocalProgressionBenefits.java \
+            android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java \
+            android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java \
+            android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java \
+            android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java
+
+      - name: Run local economy and save-security regression tests
+        run: |
+          set -euo pipefail
+          java -ea -cp "$RUNNER_TEMP/neon-eden-test" dev.nxnative.android.HybridEconomyRulesJvmTest
