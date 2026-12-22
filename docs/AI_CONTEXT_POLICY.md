@@ -48,6 +48,10 @@ Real-device boot, driver coverage, multi-game A/B runs, visual quality, gameplay
 
 NEON EDEN local dispatch is an account-level, local-only 24-hour cycle. Its deterministic transaction contract is enforced by `LocalDispatchLedger.java` and `HybridEconomyRulesJvmTest.java`: reward caps and revision overflow must fail before any cycle, balance, clock or revision field changes; restored active cycles must not begin after their last observed clock timestamp. The JVM contract workflow compiles these rules independently of Android UI code. This does not prove that offline wall-clock time is trustworthy, that a rooted device cannot replay an older authenticated save, or that local balances can become global assets; those remain explicit security boundaries.
 
+## NEON EDEN Godot gameplay contracts
+
+The Godot prototype's deterministic case, fishing, crafting, shop and save-migration rules are implemented in `games/neon_eden_steam/scripts/game_rules.gd`. The property suite `games/neon_eden_steam/tests/rules_property_test.gd` checks all 100 fishing rolls, all six evidence orderings, both documented endings, action failure purity, material/currency deltas and schema migration. These tests prove only the tested local rule model; they do not establish that the broader G1 world, NPC schedules, combat AI, multiplayer systems, or human-facing visual/gameplay quality are complete.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
