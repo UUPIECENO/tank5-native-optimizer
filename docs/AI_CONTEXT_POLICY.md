@@ -64,6 +64,10 @@ Godot save loading must migrate only supported older schemas, validate the compl
 
 Global-to-local progression benefits are deterministic and capped by the four level thresholds (10, 25, 50 and 80). Material additions must use checked integer arithmetic: negative base amounts and integer overflow are rejected instead of wrapping into negative inventory. The Java JVM contract suite exercises every level from 1 through 100 and both overflow boundaries. This validates the local calculator only; it does not authenticate the upstream global profile.
 
+## Android local save-vault contract
+
+Android local save writes must reject plaintext when its AES-GCM envelope would exceed the same 64 MiB bound enforced during load. Envelope size is computed as a checked long including the fixed header and authentication tag. Save deletion must use `AtomicFile.delete()`, not delete only the base file, so interrupted-write sidecars are not left behind to be recovered later. The JVM suite verifies envelope arithmetic and guards the Android source integration textually; the latter is not a substitute for Android device/instrumentation testing.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
