@@ -15,6 +15,9 @@ on:
       - "peanuts-docs/agents/**"
       - "peanuts/scripts/agent_context_audit.py"
       - "peanuts/tests/test_agent_context_audit.py"
+      - "peanuts/tests/test_game_ids.py"
+      - "peanuts/scripts/check_game_ids.py"
+      - "peanuts/scripts/game_levels.py"
       - ".github/workflows/agent-context.yml"
   pull_request:
     paths:
@@ -48,6 +51,8 @@ jobs:
         run: python3 peanuts/scripts/agent_context_audit.py --check
       - name: Test that the audit detects injected violations
         run: python3 -m unittest peanuts.tests.test_agent_context_audit -v
+      - name: Test the shared-code game ID architecture invariant
+        run: python3 -m unittest peanuts.tests.test_game_ids -v
       - name: Publish inventory to the run summary
         run: |
           python3 peanuts/scripts/agent_context_audit.py --json > "$RUNNER_TEMP/agent-context.json"

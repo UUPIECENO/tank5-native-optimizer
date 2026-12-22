@@ -206,6 +206,41 @@
       "implementation": "peanuts/scripts/docs_style.py",
       "regression_test": "peanuts/tests/test_docs_style.py",
       "what_is_proven": "A deterministic documentation style checker rejects prohibited formatting on newly added lines."
+    },
+    {
+      "id": "no-game-or-build-ids-in-shared-code",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#P5 Shared code never names a game",
+      "implementation": "peanuts/scripts/check_game_ids.py",
+      "regression_test": "peanuts/tests/test_game_ids.py",
+      "what_is_proven": "The scanner checks shared decision code for game title IDs and profile build IDs, strips comments, and allows only the existing shrink-only allowlist."
+    },
+    {
+      "id": "observation-gate-numbers-are-append-only",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#P4 Versioned seams",
+      "implementation": "peanuts/obs-gates.tsv",
+      "regression_test": "peanuts/tests/test_obs_gates.py",
+      "what_is_proven": "Pinned observation gate numbers agree across the profile ledger, C enums and Python rewriter constants."
+    },
+    {
+      "id": "pack-format-remains-backward-compatible",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#P4 Versioned seams",
+      "implementation": "scripts/pack_android.py",
+      "regression_test": "dm/tools/tests/test_android_pack_contract.py",
+      "what_is_proven": "The pack format remains version 1; old packs are still read and unknown optional rows are skipped."
+    },
+    {
+      "id": "profile-patch-code-uses-frozen-api",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#Profile data and code",
+      "implementation": "dm/tools/nso_asm.py",
+      "regression_test": "peanuts/tests/test_patch_api.py",
+      "what_is_proven": "Every profile patches.py file is statically checked to use only approved imports and rewriter context helpers."
+    },
+    {
+      "id": "rewriter-equivalence-is-proven-by-synthetic-modules",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#P4 Versioned seams",
+      "implementation": "dm/tools/patch_nso.py",
+      "regression_test": "dm/tools/tests/test_rewriter_equiv.py",
+      "what_is_proven": "Kept rewriter copies must rewrite the synthetic module corpus byte-for-byte equivalently within the supported release window."
     }
   ],
   "human_judgement_rules": [
@@ -233,6 +268,21 @@
       "id": "product-intent-and-trade-offs",
       "source": "peanuts-docs/project/ARCHITECTURE.md#Rules",
       "why_human": "A linter cannot decide product goals, quality thresholds, acceptable trade-offs or whether a design change preserves intended experience."
+    },
+    {
+      "id": "profile-enhancement-versus-core-root-cause",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#P2 A profile describes or improves",
+      "why_human": "The key-removal counterfactual and a real-game A/B run are needed to distinguish a profile enhancement from a shared-core defect."
+    },
+    {
+      "id": "multi-game-device-regression-acceptance",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#One-game changes in shared code",
+      "why_human": "A linter cannot produce physical-device gameplay evidence across the standard multi-game set or decide whether a remaining core-gap workaround is acceptable."
+    },
+    {
+      "id": "core-gap-repair-ledger-target-zero",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#P3 A core gap is debt, not a feature",
+      "why_human": "The ledger can count repairs and mark target-zero status, but retiring each workaround requires a verified host/translator/rewriter fix and real-game evidence; this target is not currently enforced as a hard CI gate."
     }
   ],
   "link_check_files": [
