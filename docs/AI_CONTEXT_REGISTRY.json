@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "entrypoint": {
+    "canonical_instructions": "AGENTS.md",
+    "claude_alias": {
+      "path": "CLAUDE.md",
+      "target": "AGENTS.md"
+    },
+    "task_router": "peanuts-docs/agents/README.md"
+  },
+  "limits": {
+    "bootstrap_max_bytes": 12288,
+    "task_router_max_bytes": 8192
+  },
+  "agent_instruction_files": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "load_rules": [
+    {
+      "pattern": "AGENTS.md",
+      "tier": "always-load",
+      "reason": "Single repository-wide bootstrap; compact rules that apply across tasks."
+    },
+    {
+      "pattern": "CLAUDE.md",
+      "tier": "alias-only",
+      "reason": "Compatibility alias to AGENTS.md; never load as a second copy."
+    },
+    {
+      "pattern": "peanuts-docs/agents/README.md",
+      "tier": "task-router",
+      "reason": "Read only when a task concerns Android game bring-up, graphics or debugging."
+    },
+    {
+      "pattern": "peanuts-docs/agents/game-patches.md",
+      "tier": "generated-search-index",
+      "reason": "Large generated index; search exact game or patch, never preload."
+    },
+    {
+      "pattern": "peanuts-docs/agents/symptoms.md",
+      "tier": "generated-search-index",
+      "reason": "Large generated index; search exact symptom, never preload."
+    },
+    {
+      "pattern": "peanuts-docs/agents/*.md",
+      "tier": "task-specific",
+      "reason": "Load only the guide matching the active task."
+    },
+    {
+      "pattern": "docs/agents/game-patches.md",
+      "tier": "legacy-generated-index",
+      "reason": "Inherited index; consult only for legacy nxnative questions."
+    },
+    {
+      "pattern": "docs/agents/symptoms.md",
+      "tier": "legacy-generated-index",
+      "reason": "Inherited index; consult only for legacy nxnative questions."
+    },
+    {
+      "pattern": "docs/agents/*.md",
+      "tier": "legacy-on-demand",
+      "reason": "Inherited nxnative/Apple/Metal guidance; use only for that specific path."
+    },
+    {
+      "pattern": "docs/CHATGPT_HANDOVER.md",
+      "tier": "rolling-handover",
+      "reason": "Read the newest top-level section only; older sections are history."
+    },
+    {
+      "pattern": "docs/NEXT_CHAT_PROMPT.md",
+      "tier": "rolling-handover",
+      "reason": "Read the newest top-level section only; older sections are history."
+    },
+    {
+      "pattern": "docs/NEON_EDEN_AFTERLIGHT_MASTER_PROMPT.md",
+      "tier": "historical-project-prompt",
+      "reason": "Rolling NEON EDEN design prompt; load newest section only for that project."
+    },
+    {
+      "pattern": "docs/WORKLOG/*.md",
+      "tier": "history-on-demand",
+      "reason": "Read only the work item relevant to the current task."
+    },
+    {
+      "pattern": "peanuts-docs/reference/*.md",
+      "tier": "technical-reference-on-demand",
+      "reason": "Search or read only the relevant reference section."
+    },
+    {
+      "pattern": "docs/reference/*.md",
+      "tier": "legacy-reference-on-demand",
+      "reason": "Inherited reference material; use only when the active code path needs it."
+    },
+    {
+      "pattern": "dm/games/*/README.md",
+      "tier": "per-game-evidence",
+      "reason": "Read only the note for the title being changed."
+    },
+    {
+      "pattern": "docs/NEON_EDEN_*.md",
+      "tier": "project-on-demand",
+      "reason": "Design/progress notes apply only to NEON EDEN tasks."
+    },
+    {
+      "pattern": "docs/TANK5_*.md",
+      "tier": "project-on-demand",
+      "reason": "TANK5 device/build/UI notes apply only to TANK5 tasks."
+    },
+    {
+      "pattern": "*.md",
+      "tier": "human-reference-on-demand",
+      "reason": "All other Markdown is reference material; load only when directly relevant."
+    },
+    {
+      "pattern": "*.mdx",
+      "tier": "human-reference-on-demand",
+      "reason": "All other MDX is reference material; load only when directly relevant."
+    }
+  ],
+  "rolling_history_files": [
+    "docs/CHATGPT_HANDOVER.md",
+    "docs/NEXT_CHAT_PROMPT.md"
+  ],
+  "automated_rules": [
+    {
+      "id": "no-ai-authorship-or-trailers",
+      "source": "AGENTS.md#Hard rules",
+      "implementation": "peanuts/scripts/check-publish.sh",
+      "regression_test": "peanuts/tests/test_check_publish.py",
+      "what_is_proven": "The publish gate rejects AI author/committer identities and AI attribution trailers in commits."
+    },
+    {
+      "id": "no-private-data-in-published-changes",
+      "source": "AGENTS.md#Hard rules",
+      "implementation": "peanuts/scripts/check-publish.sh",
+      "regression_test": "peanuts/tests/test_check_publish.py",
+      "what_is_proven": "The publish gate scans changed files for private network, local path and personal-email patterns."
+    },
+    {
+      "id": "reject-game-data-and-build-binaries-in-prs",
+      "source": "AGENTS.md#Hard rules",
+      "implementation": "peanuts/scripts/pr_ready.py",
+      "regression_test": "peanuts/tests/test_pr_ready.py",
+      "what_is_proven": "The PR readiness gate rejects known game-data and built-binary extensions added or changed in a PR."
+    },
+    {
+      "id": "keep-engine-and-game-profile-changes-separated",
+      "source": "AGENTS.md#Where code goes",
+      "implementation": "peanuts/scripts/pr_ready.py",
+      "regression_test": "peanuts/tests/test_pr_ready.py",
+      "what_is_proven": "The PR readiness gate detects shared-engine and per-title profile changes bundled in one PR."
+    },
+    {
+      "id": "validate-profile-structure-and-rules",
+      "source": "CONTRIBUTING.md#The profile rules",
+      "implementation": "peanuts/scripts/check-profiles.sh",
+      "regression_test": "peanuts/tests/test_pr_ready.py",
+      "what_is_proven": "Profile validation and PR checks reject malformed or policy-breaking game profile changes."
+    },
+    {
+      "id": "generated-game-patch-docs-stay-in-sync",
+      "source": "AGENTS.md#Where findings go",
+      "implementation": "dm/tools/docs_patches.py",
+      "regression_test": "peanuts/tests/test_pr_ready.py",
+      "what_is_proven": "The generated patch index is checked against source data by the docs_patches check."
+    },
+    {
+      "id": "docs-style-is-checked",
+      "source": "CONTRIBUTING.md#Commit and PR rules",
+      "implementation": "peanuts/scripts/docs_style.py",
+      "regression_test": "peanuts/tests/test_docs_style.py",
+      "what_is_proven": "A deterministic documentation style checker rejects prohibited formatting on newly added lines."
+    }
+  ],
+  "human_judgement_rules": [
+    {
+      "id": "real-device-and-driver-evidence",
+      "source": "AGENTS.md#Verification checklist",
+      "why_human": "A script cannot truthfully claim a game booted on a named physical device, driver, title and build without authentic device evidence."
+    },
+    {
+      "id": "visual-and-gameplay-acceptance",
+      "source": "AGENTS.md#Verification checklist",
+      "why_human": "Automated screenshots and smoke tests can verify presence and mechanics, but visual quality, fun and player acceptance need human review."
+    },
+    {
+      "id": "root-cause-versus-workaround",
+      "source": "peanuts-docs/agents/README.md#Evidence and source of truth",
+      "why_human": "Whether a fix addresses the semantic root cause or merely hides a symptom requires technical judgement and evidence."
+    },
+    {
+      "id": "security-boundary-and-user-consent",
+      "source": "AGENTS.md#Hard rules",
+      "why_human": "Consent, handling user-owned game data and high-risk device actions require explicit human authorization; pattern checks are only partial guards."
+    },
+    {
+      "id": "product-intent-and-trade-offs",
+      "source": "peanuts-docs/project/ARCHITECTURE.md#Rules",
+      "why_human": "A linter cannot decide product goals, quality thresholds, acceptable trade-offs or whether a design change preserves intended experience."
+    }
+  ]
+}

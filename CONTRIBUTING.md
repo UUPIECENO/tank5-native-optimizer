@@ -506,7 +506,7 @@ and signs before it uploads anything, and a remote APK takes no manifest, index 
 
 You may use coding tools, AI ones included, to prepare a change — but you are its author, you answer for it, and
 nothing in the repository or its history attributes it to a tool (see "Publishing rules" above). The checklist below
-applies to every change however it was produced. See `AGENTS.md` for the compact, machine-facing version.
+applies to every change however it was produced. See `AGENTS.md` for the compact, machine-facing version. Follow `docs/AI_CONTEXT_POLICY.md` for task-scoped reading; run the repository checks instead of loading this whole manual into every AI session.
 
 - **Verify on a real device before reporting something done.** A build succeeding, or code compiling, is not
   evidence a title boots, a companion loads, or a fix works. Every claim in a status note or commit message should

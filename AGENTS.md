@@ -2,11 +2,14 @@
 
 Peanuts Native is built on [Banana Native](https://git.eden-emu.dev/moceure/BananaNative) and adds a
 dual-screen companion (Eden Duo's package/runtime format) on the second display of a dual-screen Android handheld
-(developed on the AYN Thor). Full narrative status and the day-by-day log: `PEANUTS.md` at the repo root. Full
-contributor guide (prose): `CONTRIBUTING.md` beside this file.
+(developed on the AYN Thor). Status history and the code map are in `PEANUTS.md`; consult only the relevant sections. The contributor guide is `CONTRIBUTING.md`.
 
 Peanuts Native is no longer synced from Banana Native: it was detached on 2026-12-02. No `PEANUTS` markers or
 upstream edit rows are needed for new changes. Leave the `PEANUTS` comments already in the code as they are.
+
+## Context loading
+
+Use `docs/AI_CONTEXT_POLICY.md` and `docs/AI_CONTEXT_REGISTRY.json` to decide what to read. This file is the only repository-wide startup rulebook; `CLAUDE.md` is its alias. For a Peanuts Android task, use `peanuts-docs/agents/README.md` and open only the task-specific guide. Do not preload full handover snapshots, work logs, generated indexes or the entire `PEANUTS.md` chronology. Run `python3 peanuts/scripts/agent_context_audit.py --check` when changing agent instructions or context policy.
 
 ## Where code goes
 
@@ -36,7 +39,7 @@ upstream edit rows are needed for new changes. Leave the `PEANUTS` comments alre
 
 ## Before touching anything
 
-1. Read `PEANUTS.md`'s code map and its latest status entries: know what's already verified and what's open.
+1. Use `PEANUTS.md` as an index: inspect its code map and only the latest entries relevant to the files being changed. Do not load its full chronology; follow `docs/AI_CONTEXT_POLICY.md`.
 2. Identify which of these you're doing, since they're different jobs:
    - Getting a title running at all → a host problem; fix it in the host code where the bug is.
    - Fixing or completing a title's **profile** (`dm/games/<id>/`: `game.tsv`, shader tables, `patches.py`) → edit

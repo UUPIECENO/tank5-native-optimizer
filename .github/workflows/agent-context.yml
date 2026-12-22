@@ -1,0 +1,61 @@
+name: AI context contract
+on:
+  push:
+    branches:
+      - "audit/**"
+      - "tank5/**"
+    paths:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "CONTRIBUTING.md"
+      - "docs/AI_CONTEXT_POLICY.md"
+      - "docs/AI_CONTEXT_REGISTRY.json"
+      - "peanuts-docs/agents/**"
+      - "peanuts/scripts/agent_context_audit.py"
+      - "peanuts/tests/test_agent_context_audit.py"
+      - ".github/workflows/agent-context.yml"
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "CONTRIBUTING.md"
+      - "docs/AI_CONTEXT_POLICY.md"
+      - "docs/AI_CONTEXT_REGISTRY.json"
+      - "peanuts-docs/agents/**"
+      - "peanuts/scripts/agent_context_audit.py"
+      - "peanuts/tests/test_agent_context_audit.py"
+      - ".github/workflows/agent-context.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: Inventory and enforce AI context contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Validate the context registry and links
+        run: python3 peanuts/scripts/agent_context_audit.py --check
+      - name: Test that the audit detects injected violations
+        run: python3 -m unittest peanuts.tests.test_agent_context_audit -v
+      - name: Publish inventory to the run summary
+        run: |
+          python3 peanuts/scripts/agent_context_audit.py --json > "$RUNNER_TEMP/agent-context.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path(os.environ["RUNNER_TEMP"] + "/agent-context.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## AI context inventory\n")
+              f.write(f"- Markdown files: {data['markdown_file_count']}\n")
+              f.write(f"- Markdown bytes: {data['markdown_total_bytes']:,}\n")
+              f.write(f"- Exact duplicate groups: {len(data['exact_duplicate_groups'])}\n")
+              for tier, counts in data["load_tiers"].items():
+                  f.write(f"- {tier}: {counts['files']} files / {counts['bytes']:,} bytes\n")
+          PY
