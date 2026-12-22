@@ -22,8 +22,17 @@ public final class LocalSaveCrypto {
     private static final int TAG_BITS = 128;
     private static final int HEADER_BYTES = 8 + 8 + NONCE_BYTES + 4;
     private static final int MIN_CIPHER_BYTES = 16;
+    public static final int ENVELOPE_OVERHEAD_BYTES = HEADER_BYTES + MIN_CIPHER_BYTES;
 
     private LocalSaveCrypto() {}
+
+    /** Exact AES-GCM envelope overhead for a plaintext byte array. */
+    public static long envelopeLengthForPlaintext(int plaintextLength) {
+        if (plaintextLength < 0) {
+            throw new IllegalArgumentException("plaintext length must not be negative");
+        }
+        return (long) plaintextLength + ENVELOPE_OVERHEAD_BYTES;
+    }
 
     public static byte[] encrypt(byte[] plaintext, SecretKey key, long sequence)
             throws GeneralSecurityException {
@@ -41,7 +50,7 @@ public final class LocalSaveCrypto {
         cipher.updateAAD(buildAad(sequence));
         byte[] encrypted = cipher.doFinal(plaintext);
 
-        ByteBuffer output = ByteBuffer.allocate(HEADER_BYTES + encrypted.length)
+        ByteBuffer output = ByteBuffer.allocate(Math.addExact(HEADER_BYTES, encrypted.length))
                 .order(ByteOrder.BIG_ENDIAN);
         output.put(MAGIC);
         output.putLong(sequence);
