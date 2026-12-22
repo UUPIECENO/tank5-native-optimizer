@@ -1,6 +1,9 @@
 package dev.nxnative.android;
 
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.security.GeneralSecurityException;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
@@ -28,6 +31,45 @@ public final class HybridEconomyRulesJvmTest {
         } catch (GeneralSecurityException expected) {
             // Expected.
         }
+    }
+
+    private static void expectIllegalState(Runnable action, String message) {
+        try {
+            action.run();
+            throw new AssertionError(message);
+        } catch (IllegalStateException expected) {
+            // Expected.
+        }
+    }
+
+    private static byte[] dispatchPayload(long revision, long startedAt, long lastObservedAt,
+                                          int localCred, LocalIdleEconomy.Resource seededResource,
+                                          int seededAmount) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        DataOutputStream out = new DataOutputStream(bytes);
+        out.write(new byte[] {'N', 'E', 'D', 'I', 'S', 'P', '0', '1'});
+        out.writeInt(1);
+        out.writeLong(revision);
+        out.writeBoolean(true);
+        out.writeLong(startedAt);
+        out.writeInt(LocalIdleEconomy.JobType.SALVAGE_RUN.ordinal());
+        out.writeLong(lastObservedAt);
+        out.writeInt(localCred);
+        out.writeInt(LocalIdleEconomy.Resource.values().length);
+        for (LocalIdleEconomy.Resource resource : LocalIdleEconomy.Resource.values()) {
+            out.writeInt(resource == seededResource ? seededAmount : 0);
+        }
+        out.flush();
+        return bytes.toByteArray();
+    }
+
+    private static void assertRejectedTapIsAtomic(LocalDispatchLedger ledger, long now,
+                                                   String message) {
+        byte[] before = ledger.encode();
+        expectIllegalState(() -> ledger.tap(LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+                now, LocalProgressionBenefits.starter()), message);
+        check(Arrays.equals(before, ledger.encode()),
+                message + "; rejected tap changed the serialized ledger");
     }
 
     public static void main(String[] args) throws Exception {
@@ -225,6 +267,32 @@ public final class HybridEconomyRulesJvmTest {
         dispatchTampered[0] ^= 0x01;
         expectIllegalArgument(() -> LocalDispatchLedger.decode(dispatchTampered),
                 "tampered dispatch ledger payload must be rejected");
+
+        // Transaction invariant: every rejected dispatch claim leaves the
+        // complete serialized account ledger unchanged.
+        final int maxLocalBalance = 100_000_000;
+        long atomicTestStart = 1_000L;
+        long atomicClaimTime = atomicTestStart + day;
+        LocalDispatchLedger credAtCap = LocalDispatchLedger.decode(dispatchPayload(
+                0L, atomicTestStart, atomicTestStart, maxLocalBalance, null, 0));
+        assertRejectedTapIsAtomic(credAtCap, atomicClaimTime,
+                "CRED overflow must reject without partially claiming the cycle");
+
+        LocalDispatchLedger materialAtCap = LocalDispatchLedger.decode(dispatchPayload(
+                0L, atomicTestStart, atomicTestStart, 0,
+                LocalIdleEconomy.Resource.SCRAP, maxLocalBalance));
+        assertRejectedTapIsAtomic(materialAtCap, atomicClaimTime,
+                "material overflow must reject without partially crediting CRED or replacing the cycle");
+
+        LocalDispatchLedger revisionAtCap = LocalDispatchLedger.decode(dispatchPayload(
+                Long.MAX_VALUE, atomicTestStart, atomicTestStart, 0, null, 0));
+        assertRejectedTapIsAtomic(revisionAtCap, atomicClaimTime,
+                "revision overflow must reject without changing any ledger field");
+
+        byte[] impossibleClockState = dispatchPayload(
+                0L, atomicTestStart, atomicTestStart - 1L, 0, null, 0);
+        expectIllegalArgument(() -> LocalDispatchLedger.decode(impossibleClockState),
+                "restored active cycle cannot start after the last observed clock time");
 
         System.out.println("ok");
     }
