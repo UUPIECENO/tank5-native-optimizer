@@ -93,12 +93,21 @@ func advance_time(minutes: int) -> void:
 
 
 func _advance_time(minutes: int) -> void:
-	var absolute_minutes := int(data.get("minute_of_day", 0)) + minutes
-	while absolute_minutes >= 1440:
-		absolute_minutes -= 1440
-		data["day"] = int(data.get("day", 1)) + 1
-		data["energy"] = min(100, int(data.get("energy", 0)) + 55)
-	data["minute_of_day"] = absolute_minutes
+	var safe_minutes := max(0, minutes)
+	var remainder := posmod(safe_minutes, 1440)
+	var elapsed_days := int((safe_minutes - remainder) / 1440)
+	var minute_total := int(data.get("minute_of_day", 0)) + remainder
+	if minute_total >= 1440:
+		minute_total -= 1440
+		elapsed_days += 1
+
+	# Energy is capped at 100, so at most two daily +55 regeneration
+	# increments can affect the result. Time advancement is O(1), regardless
+	# of how many days are skipped.
+	var regeneration_days := min(elapsed_days, 2)
+	data["day"] = int(data.get("day", 1)) + elapsed_days
+	data["minute_of_day"] = minute_total
+	data["energy"] = min(100, int(data.get("energy", 0)) + regeneration_days * 55)
 
 
 func get_clock_text() -> String:
