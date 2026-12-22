@@ -76,6 +76,10 @@ The local job unlock table must match the global profession and level contract f
 
 Every completed dispatch must award the resource configured for the completed job, not the newly selected next job. The regression suite starts and claims all ten job types, checks resource IDs and base quantities plus progression bonus, and deliberately changes the next job to catch reward-attribution regressions.
 
+## NEON EDEN local-to-world trust boundary
+
+The local save trust boundary is exhaustive, not a short list of hand-picked examples. Every `HybridWorldBoundary.DataType` enum member must have exactly one declared domain; only `COSMETIC_PREFERENCE` may sync from local storage, while canonical World assets require the authoritative service and cannot be minted from a local save. The JVM suite iterates the complete enum and rejects null types. The Android vault itself is separately exercised against a JVM platform-contract test double; real Android Keystore/AtomicFile device behavior still requires platform instrumentation.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
