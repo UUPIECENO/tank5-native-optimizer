@@ -44,6 +44,10 @@ The machine-readable registry maps these rules to their source, implementation a
 
 Real-device boot, driver coverage, multi-game A/B runs, visual quality, gameplay acceptance, root-cause-versus-workaround decisions and product trade-offs remain human sign-off items. Do not turn a successful compile or static test into a claim of physical-device proof.
 
+## NEON EDEN deterministic invariants
+
+NEON EDEN local dispatch is an account-level, local-only 24-hour cycle. Its deterministic transaction contract is enforced by `LocalDispatchLedger.java` and `HybridEconomyRulesJvmTest.java`: reward caps and revision overflow must fail before any cycle, balance, clock or revision field changes; restored active cycles must not begin after their last observed clock timestamp. The JVM contract workflow compiles these rules independently of Android UI code. This does not prove that offline wall-clock time is trustworthy, that a rooted device cannot replay an older authenticated save, or that local balances can become global assets; those remain explicit security boundaries.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
