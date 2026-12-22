@@ -241,6 +241,13 @@
       "implementation": "dm/tools/patch_nso.py",
       "regression_test": "dm/tools/tests/test_rewriter_equiv.py",
       "what_is_proven": "Kept rewriter copies must rewrite the synthetic module corpus byte-for-byte equivalently within the supported release window."
+    },
+    {
+      "id": "local-dispatch-claim-is-atomic",
+      "source": "docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md#transaction-invariants",
+      "implementation": "android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java",
+      "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
+      "what_is_proven": "A reward claim that fails because the CRED cap, material cap or revision counter would overflow leaves the entire encoded ledger unchanged; decoding also rejects an active cycle whose start time is later than the last observed clock time."
     }
   ],
   "human_judgement_rules": [
