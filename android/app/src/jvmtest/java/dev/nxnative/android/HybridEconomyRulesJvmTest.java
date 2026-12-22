@@ -154,6 +154,26 @@ public final class HybridEconomyRulesJvmTest {
                 "global level has a hard local CRED cap");
         check(bossVeteran.getLocalResourceAmount(5) == 9,
                 "local material bonus has a bounded progression tier");
+        for (int level = 1; level <= 100; level++) {
+            LocalProgressionBenefits levelProfile = LocalProgressionBenefits.fromCanonicalWorldProfile(
+                    level, LocalProgressionBenefits.GlobalProfession.NONE, 0, 0);
+            int thresholdCount = (level >= 10 ? 1 : 0)
+                    + (level >= 25 ? 1 : 0)
+                    + (level >= 50 ? 1 : 0)
+                    + (level >= 80 ? 1 : 0);
+            check(levelProfile.getLocalCredPerCycle() == 20 + thresholdCount * 2,
+                    "all 100 levels must obey the four-step local CRED progression");
+            check(levelProfile.getLocalResourceAmount(7) == 7 + thresholdCount,
+                    "all 100 levels must obey the four-step local material progression");
+        }
+        try {
+            bossVeteran.getLocalResourceAmount(Integer.MAX_VALUE);
+            throw new AssertionError("resource reward overflow must be rejected");
+        } catch (ArithmeticException expected) {
+            // A wrapped negative local material amount would corrupt the economy.
+        }
+        expectIllegalArgument(() -> bossVeteran.getLocalResourceAmount(-1),
+                "negative base material amounts must be rejected");
         check(bossVeteran.hasBossMemoryResearch(),
                 "world boss victory unlocks local memory research");
         check(bossVeteran.isJobUnlocked(LocalIdleEconomy.JobType.ANOMALY_STUDY),
