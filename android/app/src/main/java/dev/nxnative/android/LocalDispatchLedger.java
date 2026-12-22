@@ -69,19 +69,29 @@ public final class LocalDispatchLedger {
         }
 
         LocalIdleEconomy.Result result = LocalIdleEconomy.tap(cycle, nextJob, nowEpochMs, benefits);
-        cycle = result.getNextState();
+
+        // Stage every operation that can fail before changing the ledger. A
+        // rejected reward must leave the cycle, balances, clock and revision
+        // byte-for-byte unchanged.
+        long nextRevision = Math.addExact(revision, 1L);
         int credGranted = result.getLocalCredGranted();
-        if (credGranted > 0) {
-            localCred = checkedAdd(localCred, credGranted);
-        }
+        int nextLocalCred = credGranted > 0
+                ? checkedAdd(localCred, credGranted) : localCred;
         LocalIdleEconomy.Resource resource = result.getResourceGranted();
         int resourceAmount = result.getResourceAmount();
+        int resourceIndex = -1;
+        int nextMaterialAmount = 0;
         if (resource != null && resource != LocalIdleEconomy.Resource.NONE && resourceAmount > 0) {
-            int index = resource.ordinal();
-            materials[index] = checkedAdd(materials[index], resourceAmount);
+            resourceIndex = resource.ordinal();
+            nextMaterialAmount = checkedAdd(materials[resourceIndex], resourceAmount);
         }
-        lastObservedEpochMs = Math.max(lastObservedEpochMs, nowEpochMs);
-        revision = Math.addExact(revision, 1L);
+        long nextLastObservedEpochMs = Math.max(lastObservedEpochMs, nowEpochMs);
+
+        cycle = result.getNextState();
+        localCred = nextLocalCred;
+        if (resourceIndex >= 0) materials[resourceIndex] = nextMaterialAmount;
+        lastObservedEpochMs = nextLastObservedEpochMs;
+        revision = nextRevision;
         return new TapOutcome(false, result.isStarted(), result.isClaimed(),
                 result.getRemainingMs(), credGranted, resource, resourceAmount);
     }
@@ -153,6 +163,9 @@ public final class LocalDispatchLedger {
                     || ledger.localCred < 0 || ledger.localCred > MAX_BALANCE
                     || count != ledger.materials.length) {
                 throw new IllegalArgumentException("local dispatch save contains invalid values");
+            }
+            if (active && ledger.lastObservedEpochMs < startedAt) {
+                throw new IllegalArgumentException("local dispatch clock fields are inconsistent");
             }
             LocalIdleEconomy.JobType activeJob = null;
             if (active) {
