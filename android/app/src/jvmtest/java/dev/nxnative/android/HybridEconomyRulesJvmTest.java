@@ -33,12 +33,12 @@ public final class HybridEconomyRulesJvmTest {
         }
     }
 
-    private static void expectIllegalState(Runnable action, String message) {
+    private static void expectDispatchOverflow(Runnable action, String message) {
         try {
             action.run();
             throw new AssertionError(message);
-        } catch (IllegalStateException expected) {
-            // Expected.
+        } catch (IllegalStateException | ArithmeticException expected) {
+            // Both balance-cap and exact-revision overflow are explicit rejections.
         }
     }
 
@@ -66,7 +66,7 @@ public final class HybridEconomyRulesJvmTest {
     private static void assertRejectedTapIsAtomic(LocalDispatchLedger ledger, long now,
                                                    String message) {
         byte[] before = ledger.encode();
-        expectIllegalState(() -> ledger.tap(LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
+        expectDispatchOverflow(() -> ledger.tap(LocalIdleEconomy.JobType.ROOFTOP_GARDEN,
                 now, LocalProgressionBenefits.starter()), message);
         check(Arrays.equals(before, ledger.encode()),
                 message + "; rejected tap changed the serialized ledger");
