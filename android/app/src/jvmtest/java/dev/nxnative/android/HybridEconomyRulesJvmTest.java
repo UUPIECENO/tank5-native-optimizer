@@ -518,7 +518,20 @@ public final class HybridEconomyRulesJvmTest {
                         new String(plaintext, StandardCharsets.UTF_8)),
                 "AES-GCM local save round-trip");
         check(LocalSaveCrypto.readSequence(envelope) == 7L,
-                "save sequence is authenticated metadata");
+                "save sequence is readable from the header but remains untrusted before decrypt");
+
+        byte[] sequenceTampered = envelope.clone();
+        sequenceTampered[15] ^= 0x01;
+        expectSecurityFailure(sequenceTampered, key,
+                "sequence metadata is included in AES-GCM authenticated data");
+        byte[] nonceTampered = envelope.clone();
+        nonceTampered[16] ^= 0x01;
+        expectSecurityFailure(nonceTampered, key,
+                "tampering with the GCM nonce must fail authentication");
+        byte[] lengthTampered = envelope.clone();
+        lengthTampered[31] ^= 0x01;
+        expectSecurityFailure(lengthTampered, key,
+                "tampering with ciphertext length must be rejected");
 
         byte[] tampered = envelope.clone();
         tampered[tampered.length - 1] ^= 0x01;
