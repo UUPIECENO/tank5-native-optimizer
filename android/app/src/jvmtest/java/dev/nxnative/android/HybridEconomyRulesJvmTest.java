@@ -399,8 +399,8 @@ public final class HybridEconomyRulesJvmTest {
                 "Android save deletion must not delete only the base file and leave recoverable sidecars");
         check(vaultSource.contains("if (!hasAnySaveFile(file)) return null;"),
                 "an absent base file must not hide an interrupted-write backup");
-        check(vaultSource.contains('new File(file.getPath() + ".bak").exists()')
-                        && vaultSource.contains('new File(file.getPath() + ".new").exists()'),
+        check(vaultSource.contains("new File(file.getPath() + \".bak\").exists()")
+                        && vaultSource.contains("new File(file.getPath() + \".new\").exists()"),
                 "save recovery detection must include both AtomicFile sidecars");
         check(!vaultSource.contains("if (!file.exists()) return null;"),
                 "load must not treat a missing base file as an empty slot before AtomicFile recovery");
