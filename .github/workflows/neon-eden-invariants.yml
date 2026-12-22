@@ -12,6 +12,9 @@ on:
       - "android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java"
       - "android/app/src/main/java/dev/nxnative/android/AndroidLocalSaveVault.java"
       - "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java"
+      - "android/app/src/jvmtest/java/android/content/Context.java"
+      - "android/app/src/jvmtest/java/android/util/AtomicFile.java"
+      - "android/app/src/jvmtest/java/dev/nxnative/android/AndroidLocalSaveKeyStore.java"
       - ".github/workflows/neon-eden-invariants.yml"
   pull_request:
     paths:
@@ -22,6 +25,9 @@ on:
       - "android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java"
       - "android/app/src/main/java/dev/nxnative/android/AndroidLocalSaveVault.java"
       - "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java"
+      - "android/app/src/jvmtest/java/android/content/Context.java"
+      - "android/app/src/jvmtest/java/android/util/AtomicFile.java"
+      - "android/app/src/jvmtest/java/dev/nxnative/android/AndroidLocalSaveKeyStore.java"
       - ".github/workflows/neon-eden-invariants.yml"
 
 permissions:
@@ -55,6 +61,10 @@ jobs:
             android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java \
             android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java \
             android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java \
+            android/app/src/main/java/dev/nxnative/android/AndroidLocalSaveVault.java \
+            android/app/src/jvmtest/java/android/content/Context.java \
+            android/app/src/jvmtest/java/android/util/AtomicFile.java \
+            android/app/src/jvmtest/java/dev/nxnative/android/AndroidLocalSaveKeyStore.java \
             android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java
 
       - name: Run local economy and save-security regression tests
