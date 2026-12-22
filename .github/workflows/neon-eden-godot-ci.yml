@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - tank5/9400e-g720mc12-foundation
+      - audit/agent-context-contract-2026-12-23
       - main
     paths:
       - "games/neon_eden_steam/**"
@@ -54,6 +55,12 @@ jobs:
           export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -iname '*lvp*.json' -print -quit)"
           test -n "$VK_ICD_FILENAMES"
           timeout 30s ./Godot_v4.8-stable_linux.x86_64 --headless --path games/neon_eden_steam --script res://tests/smoke_test.gd
+
+      - name: Run exhaustive gameplay rule properties
+        run: |
+          export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -iname '*lvp*.json' -print -quit)"
+          test -n "$VK_ICD_FILENAMES"
+          timeout 30s ./Godot_v4.8-stable_linux.x86_64 --headless --path games/neon_eden_steam --script res://tests/rules_property_test.gd
 
       - name: Capture Rainport runtime screenshot
         env:
