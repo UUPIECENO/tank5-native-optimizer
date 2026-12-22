@@ -304,6 +304,13 @@
       "implementation": "android/app/src/main/java/dev/nxnative/android/HybridWorldBoundary.java",
       "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
       "what_is_proven": "Every DataType enum member is checked against its exact storage domain, the single allowed cosmetic-preference sync exception, canonical-world-service requirement and prohibition on minting World assets from local data. Null data types are rejected."
+    },
+    {
+      "id": "local-save-envelope-authenticates-header-and-nonce",
+      "source": "docs/NEON_EDEN_LOCAL_SAVE_SECURITY.md#encryption-integrity",
+      "implementation": "android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java",
+      "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
+      "what_is_proven": "AES-GCM decrypt rejects ciphertext, sequence metadata, nonce, malformed length and wrong-key changes. The readSequence helper is explicitly documented as an untrusted header read; only a successful decrypt authenticates the envelope metadata."
     }
   ],
   "human_judgement_rules": [
