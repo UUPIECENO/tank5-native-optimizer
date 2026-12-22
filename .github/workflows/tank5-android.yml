@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - "tank5/**"
+      - "audit/agent-context-contract-2026-12-23"
+    paths:
+      - ".github/workflows/tank5-android.yml"
+      - "android/app/**"
   pull_request:
     branches: [main]
   workflow_dispatch:
