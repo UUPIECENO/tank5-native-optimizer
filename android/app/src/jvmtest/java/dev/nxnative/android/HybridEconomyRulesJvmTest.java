@@ -404,6 +404,15 @@ public final class HybridEconomyRulesJvmTest {
                 "save recovery detection must include both AtomicFile sidecars");
         check(!vaultSource.contains("if (!file.exists()) return null;"),
                 "load must not treat a missing base file as an empty slot before AtomicFile recovery");
+        int loadMethodStart = vaultSource.indexOf(
+                "public static byte[] load(Context context, String slot)");
+        int deleteMethodStart = vaultSource.indexOf("public static boolean deleteSave", loadMethodStart);
+        check(loadMethodStart >= 0 && deleteMethodStart > loadMethodStart,
+                "the source guard must locate the exact slot-load method");
+        String loadMethod = vaultSource.substring(loadMethodStart, deleteMethodStart);
+        check(loadMethod.indexOf("hasAnySaveFile(file)") >= 0
+                        && loadMethod.indexOf("atomicFile.openRead()") > loadMethod.indexOf("hasAnySaveFile(file)"),
+                "AtomicFile recovery must run after checking for base or sidecar files");
 
         System.out.println("ok");
     }
