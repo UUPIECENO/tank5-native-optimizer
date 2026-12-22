@@ -84,3 +84,10 @@ H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不�
 
 
 [H29 Debug 簽章與本機存檔安全](TANK5_DEBUG_SIGNING_AND_SAVE_SAFETY.md)；Run #30 與 Run #63 APK 的 signer 憑證不同，若手機已有舊測試版，不得直接解除安裝或清除資料。固定 Release key 尚未配置。
+
+
+## Transaction invariants and regression coverage (2026-12-23)
+
+A valid claim is applied as one logical transaction. Before changing any member of the ledger, `tap` now computes the next revision and every resulting CRED/material balance. If any checked addition or revision increment overflows, the operation throws and leaves the serialized ledger byte-for-byte unchanged. A restored active cycle is rejected when its start timestamp is later than the last timestamp observed by the ledger.
+
+The JVM regression suite seeds three boundary states (CRED at its cap, the completed resource at its cap, and revision at `Long.MAX_VALUE`). For each, it attempts a completed claim and asserts that the pre-failure and post-failure encoded bytes are identical. It also verifies rejection of an impossible restored clock ordering. The dedicated `neon-eden-invariants.yml` workflow will provide the execution result; source changes alone are not evidence of a passing test.
