@@ -13,7 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = Path("docs/AI_CONTEXT_REGISTRY.json")
-AGENT_NAMES = {"agents.md", "claude.md", "gemini.md", "skill.md", ".cursorrules", "copilot-instructions.md"}
+AGENT_NAMES = {
+    "agents.md", "claude.md", "gemini.md", "skill.md", ".cursorrules",
+    ".clinerules", ".windsurfrules", "copilot-instructions.md",
+    "junie-guidelines.md",
+}
 
 
 def rel(path, root):
@@ -26,8 +30,14 @@ def discover_agent_files(root):
         if not path.is_file():
             continue
         name, item = path.name.lower(), rel(path, root)
-        if (name in AGENT_NAMES or item.startswith(".cursor/rules/")
-                or item.startswith(".github/instructions/") or item.endswith(".instructions.md")
+        agent_dirs = (
+            ".cursor/rules/", ".github/instructions/", ".github/agents/",
+            ".github/prompts/", ".clinerules/", ".windsurf/rules/",
+            ".roo/rules/", ".continue/rules/", ".amazonq/rules/",
+            ".kiro/steering/", ".junie/", ".vscode/",
+        )
+        if (name in AGENT_NAMES or item.startswith(agent_dirs)
+                or item.endswith(".instructions.md") or item.endswith(".prompt.md")
                 or ("/skills/" in f"/{item.lower()}/" and name == "skill.md")):
             found.append(item)
     return sorted(set(found))
@@ -151,7 +161,12 @@ def check_registry(root, registry):
     for item in registry.get("human_judgement_rules", []):
         if not isinstance(item, dict) or not item.get("id") or not item.get("source") or not item.get("why_human"):
             errors.append("each human_judgement_rules entry needs id, source and why_human")
-    if isinstance(router, str) and (root / router).is_file():
+    for source in registry.get("link_check_files", []):
+        if not isinstance(source, str):
+            errors.append(f"invalid link_check_files entry: {source!r}")
+        else:
+            errors.extend(check_links(root, source))
+    if isinstance(router, str) and router not in registry.get("link_check_files", []):
         errors.extend(check_links(root, router))
     return errors
 

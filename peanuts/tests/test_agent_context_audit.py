@@ -44,9 +44,12 @@ class AgentContextAuditTests(unittest.TestCase):
             root = Path(temp)
             (root / ".cursor/rules").mkdir(parents=True)
             (root / ".cursor/rules/security.mdc").write_text("rule", encoding="utf-8")
+            (root / ".windsurf/rules").mkdir(parents=True)
+            (root / ".windsurf/rules/review.md").write_text("rule", encoding="utf-8")
+            (root / ".clinerules").write_text("rule", encoding="utf-8")
             (root / "skills/example").mkdir(parents=True)
             (root / "skills/example/SKILL.md").write_text("skill", encoding="utf-8")
-            self.assertEqual(discover_agent_files(root), [".cursor/rules/security.mdc", "skills/example/SKILL.md"])
+            self.assertEqual(discover_agent_files(root), [".clinerules", ".cursor/rules/security.mdc", ".windsurf/rules/review.md", "skills/example/SKILL.md"])
 
     def test_load_rules_use_first_matching_specific_rule(self):
         rules = [{"pattern": "AGENTS.md", "tier": "always"}, {"pattern": "*.md", "tier": "on-demand"}]

@@ -78,6 +78,31 @@
       "reason": "Rolling NEON EDEN design prompt; load newest section only for that project."
     },
     {
+      "pattern": "PEANUTS.md",
+      "tier": "repository-code-map-on-demand",
+      "reason": "Use as an index; retrieve only the code map and status entries relevant to the current task."
+    },
+    {
+      "pattern": "CONTRIBUTING.md",
+      "tier": "contributor-manual-on-demand",
+      "reason": "Read only the section relevant to a PR or the current change; mechanical rules belong in checks."
+    },
+    {
+      "pattern": "peanuts-docs/project/ARCHITECTURE.md",
+      "tier": "architecture-on-demand",
+      "reason": "Read when changing shared-core/profile boundaries or project architecture."
+    },
+    {
+      "pattern": "peanuts-docs/development/DESIGN-library.md",
+      "tier": "inherited-design-reference",
+      "reason": "Read only for launcher library design questions."
+    },
+    {
+      "pattern": "docs/STEAM_RELEASE_AND_REVENUE_ROADMAP.md",
+      "tier": "product-roadmap-on-demand",
+      "reason": "Read only for Steam release, business model or product planning tasks."
+    },
+    {
       "pattern": "docs/WORKLOG/*.md",
       "tier": "history-on-demand",
       "reason": "Read only the work item relevant to the current task."
@@ -100,7 +125,7 @@
     {
       "pattern": "docs/NEON_EDEN_*.md",
       "tier": "project-on-demand",
-      "reason": "Design/progress notes apply only to NEON EDEN tasks."
+      "reason": "Design, requirement, gameplay and architecture documents apply only to NEON EDEN tasks."
     },
     {
       "pattern": "docs/TANK5_*.md",
@@ -199,5 +224,10 @@
       "source": "peanuts-docs/project/ARCHITECTURE.md#Rules",
       "why_human": "A linter cannot decide product goals, quality thresholds, acceptable trade-offs or whether a design change preserves intended experience."
     }
+  ],
+  "link_check_files": [
+    "AGENTS.md",
+    "docs/AI_CONTEXT_POLICY.md",
+    "peanuts-docs/agents/README.md"
   ]
 }
