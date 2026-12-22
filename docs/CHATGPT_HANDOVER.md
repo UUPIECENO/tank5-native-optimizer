@@ -1,3 +1,13 @@
+> **2026-12-23 稽核分支進度（優先閱讀；不覆蓋下面 H43.3 產品歷史）：**
+> - 此處新增的安全／規則修正只在 `audit/agent-context-contract-2026-12-23`，**尚未合併**至 `tank5/9400e-g720mc12-foundation` 或 main；請不要將這些修正描述為正式產品分支已交付。
+> - 最新已完成 Godot 驗證：Run [#51201119391](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51201119391)，**SUCCESS**，測試 HEAD `69d87927f3b7c0460b0df63b1c4d4c9400d7007a`。包含存檔 schema 驗證、全部遊戲規則 properties、一兆分鐘 O(1) 時鐘跳時測試、原 Smoke Test、Rainport／Combat／Main Street Vulkan captures。
+> - Android Java 本地派工／Progression／Save Vault contracts：Run [#51200882029](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51200882029) **SUCCESS**；Local Dispatch 原子性 Run [#51198678307](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51198678307) **SUCCESS**。
+> - AI context policy／registry 最新驗證：Run [#51200959914](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51200959914) **SUCCESS**。
+> - 本輪具體程式與可證明界線集中記錄於 [2026-12-23 稽核工作紀錄](WORKLOG/2026-12-23-ai-context-audit.md)；AI 規則登錄於 `docs/AI_CONTEXT_REGISTRY.json`，說明在 `docs/AI_CONTEXT_POLICY.md`。
+> - 尚未證明：Android 真機／Instrumentation、Root／hook／時間回放防護、TANK5 裝置 FPS／熱功耗、美術與手感最終驗收、完整 G1 垂直切片。Godot CI 截圖不是 Android 真機截圖。
+>
+> ---
+>
 # H43.3｜CC0 像素素材管線切換與素材收件目錄建立（2026-12-21）
 
 **本輪工作範圍：只建立資料夾、素材規格與交接規範；尚未替換場景圖形。**
