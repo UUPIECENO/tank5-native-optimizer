@@ -88,7 +88,7 @@ public final class LocalProgressionBenefits {
         if (globalLevel >= 25) bonus++;
         if (globalLevel >= 50) bonus++;
         if (globalLevel >= 80) bonus++;
-        return baseAmount + bonus;
+        return Math.addExact(baseAmount, bonus);
     }
 
     /** Gear mastery unlocks local recipe/decoration tiers, not copied gear stats. */
