@@ -132,7 +132,10 @@ func load_game(path: String = SAVE_PATH) -> bool:
 	var saved: Variant = config.get_value("save", "state", {})
 	if typeof(saved) != TYPE_DICTIONARY:
 		return false
-	data = GameRules.migrate_save(saved)
+	var migrated: Dictionary = GameRules.migrate_save(saved)
+	if not GameRules.validate_state(migrated):
+		return false
+	data = migrated
 	_emit_changed()
 	return true
 
