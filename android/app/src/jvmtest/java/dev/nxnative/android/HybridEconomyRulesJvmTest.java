@@ -472,6 +472,41 @@ public final class HybridEconomyRulesJvmTest {
         check(!HybridWorldBoundary.maySyncFromLocal(
                         HybridWorldBoundary.DataType.LOCAL_STORY_DISCOVERY),
                 "local saves cannot award online story discoveries");
+        for (HybridWorldBoundary.DataType type : HybridWorldBoundary.DataType.values()) {
+            HybridWorldBoundary.DataDomain expectedDomain;
+            switch (type) {
+                case LOCAL_CRED:
+                case LOCAL_COMMON_MATERIAL:
+                case LOCAL_EQUIPMENT:
+                case LOCAL_STORY_DISCOVERY:
+                    expectedDomain = HybridWorldBoundary.DataDomain.LOCAL_ONLY;
+                    break;
+                case NON_TRADEABLE_TITLE:
+                case COSMETIC_PREFERENCE:
+                    expectedDomain = HybridWorldBoundary.DataDomain.ACCOUNT_COSMETIC;
+                    break;
+                case WORLD_CRED:
+                case TRADEABLE_EQUIPMENT:
+                case BOSS_REWARD_ASSET:
+                case WORLD_HOUSING_ENTITLEMENT:
+                    expectedDomain = HybridWorldBoundary.DataDomain.WORLD_CANONICAL;
+                    break;
+                default:
+                    throw new AssertionError("unmapped hybrid boundary type " + type);
+            }
+            check(HybridWorldBoundary.domainOf(type) == expectedDomain,
+                    "every data type must remain in its declared storage domain: " + type);
+            check(HybridWorldBoundary.maySyncFromLocal(type)
+                            == (type == HybridWorldBoundary.DataType.COSMETIC_PREFERENCE),
+                    "only the pure cosmetic preference may sync from a local save: " + type);
+            check(!HybridWorldBoundary.mayMintWorldAssetFromLocal(type),
+                    "no local data type may mint a World asset: " + type);
+            check(HybridWorldBoundary.requiresCanonicalWorldService(type)
+                            == (expectedDomain == HybridWorldBoundary.DataDomain.WORLD_CANONICAL),
+                    "canonical World data must always require the server authority: " + type);
+        }
+        expectIllegalArgument(() -> HybridWorldBoundary.domainOf(null),
+                "null data types must fail closed at the world boundary");
 
         KeyGenerator generator = KeyGenerator.getInstance("AES");
         generator.init(256);
