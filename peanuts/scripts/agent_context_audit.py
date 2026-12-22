@@ -161,6 +161,21 @@ def check_registry(root, registry):
     for item in registry.get("human_judgement_rules", []):
         if not isinstance(item, dict) or not item.get("id") or not item.get("source") or not item.get("why_human"):
             errors.append("each human_judgement_rules entry needs id, source and why_human")
+    for boundary in registry.get("scope_boundaries", []):
+        if not isinstance(boundary, dict) or not isinstance(boundary.get("path"), str):
+            errors.append("each scope boundary needs a path")
+            continue
+        target = root / boundary["path"]
+        if not target.is_file():
+            errors.append(f"scope boundary file is missing: {boundary['path']}")
+            continue
+        content = target.read_text(encoding="utf-8").casefold()
+        for forbidden in boundary.get("forbidden_terms", []):
+            if not isinstance(forbidden, str) or not forbidden:
+                errors.append(f"{boundary['path']}: invalid forbidden term")
+            elif forbidden.casefold() in content:
+                errors.append(f"{boundary['path']}: cross-project scope marker found: {forbidden}")
+
     for source in registry.get("link_check_files", []):
         if not isinstance(source, str):
             errors.append(f"invalid link_check_files entry: {source!r}")

@@ -78,6 +78,16 @@
       "reason": "Rolling NEON EDEN design prompt; load newest section only for that project."
     },
     {
+      "pattern": "docs/NEON_EDEN_CONTEXT_ARCHIVE_FROM_TANK5_SPEC.md",
+      "tier": "historical-project-archive",
+      "reason": "Preserved cross-scope material extracted from the TANK5 UI file; use only for NEON EDEN history."
+    },
+    {
+      "pattern": "docs/TANK5_CYBERPUNK_UI_SPEC.md",
+      "tier": "tank5-product-spec-on-demand",
+      "reason": "Canonical TANK5-only product/UI requirements; read for TANK5 UI work only."
+    },
+    {
       "pattern": "PEANUTS.md",
       "tier": "repository-code-map-on-demand",
       "reason": "Use as an index; retrieve only the code map and status entries relevant to the current task."
@@ -229,5 +239,17 @@
     "AGENTS.md",
     "docs/AI_CONTEXT_POLICY.md",
     "peanuts-docs/agents/README.md"
+  ],
+  "scope_boundaries": [
+    {
+      "path": "docs/TANK5_CYBERPUNK_UI_SPEC.md",
+      "forbidden_terms": [
+        "NEON EDEN",
+        "NEON_EDEN",
+        "AFTERLIGHT",
+        "GODOT"
+      ],
+      "reason": "Keep TANK5 requirements isolated from the separate NEON EDEN game project."
+    }
   ]
 }

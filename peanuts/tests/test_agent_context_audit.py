@@ -13,6 +13,8 @@ def fixture(root: Path) -> dict:
     (root / "peanuts-docs/agents/01.md").write_text("# Task\n", encoding="utf-8")
     (root / "implementation.py").write_text("# gate\n", encoding="utf-8")
     (root / "test_gate.py").write_text("# regression\n", encoding="utf-8")
+    (root / "docs").mkdir(exist_ok=True)
+    (root / "docs/SCOPE.md").write_text("Android only project.\n", encoding="utf-8")
     return {
         "schema_version": 1,
         "entrypoint": {
@@ -35,6 +37,9 @@ def fixture(root: Path) -> dict:
         }],
         "human_judgement_rules": [{
             "id": "acceptance", "source": "AGENTS.md#Rules", "why_human": "Needs human judgement."
+        }],
+        "scope_boundaries": [{
+            "path": "docs/SCOPE.md", "forbidden_terms": ["NEON EDEN", "Windows PC"]
         }],
     }
 
@@ -95,6 +100,13 @@ class AgentContextAuditTests(unittest.TestCase):
             registry = fixture(root)
             registry["automated_rules"][0]["regression_test"] = "missing_test.py"
             self.assertTrue(any("regression_test does not exist" in e for e in check_registry(root, registry)))
+
+    def test_cross_project_scope_contamination_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            registry = fixture(root)
+            (root / "docs/SCOPE.md").write_text("NEON EDEN belongs to another project.\n", encoding="utf-8")
+            self.assertTrue(any("cross-project scope marker" in e for e in check_registry(root, registry)))
 
 if __name__ == "__main__":
     unittest.main()
