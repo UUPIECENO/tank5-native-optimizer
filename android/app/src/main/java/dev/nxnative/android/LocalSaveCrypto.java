@@ -94,6 +94,10 @@ public final class LocalSaveCrypto {
         return cipher.doFinal(encrypted);
     }
 
+    /**
+     * Reads the untrusted sequence field from the envelope header.
+     * The sequence is authenticated only after decrypt(envelope, key) succeeds.
+     */
     public static long readSequence(byte[] envelope) throws GeneralSecurityException {
         if (envelope == null || envelope.length < HEADER_BYTES + MIN_CIPHER_BYTES) {
             throw new GeneralSecurityException("local save envelope is invalid or incomplete");
