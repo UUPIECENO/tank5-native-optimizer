@@ -248,6 +248,13 @@
       "implementation": "android/app/src/main/java/dev/nxnative/android/LocalDispatchLedger.java",
       "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
       "what_is_proven": "A reward claim that fails because the CRED cap, material cap or revision counter would overflow leaves the entire encoded ledger unchanged; decoding also rejects an active cycle whose start time is later than the last observed clock time."
+    },
+    {
+      "id": "neon-eden-gameplay-economy-rules",
+      "source": "docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md#H32-latest-gameplay-coverage",
+      "implementation": "games/neon_eden_steam/scripts/game_rules.gd",
+      "regression_test": "games/neon_eden_steam/tests/rules_property_test.gd",
+      "what_is_proven": "Deterministic Godot rule behavior is tested across all 100 fishing rolls, every ordering of the three case clues, both endings, failed and repeated repairs, purchase/sale boundaries, one-item inventory conservation, and legacy save-migration invariants."
     }
   ],
   "human_judgement_rules": [
