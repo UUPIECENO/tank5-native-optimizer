@@ -56,6 +56,10 @@ The Godot prototype's deterministic case, fishing, crafting, shop and save-migra
 
 Godot save loading must migrate only supported older schemas, validate the complete state shape and bounded values, and reject malformed or newer unsupported schemas without replacing the current in-memory state. The executable contract is `NeonEdenGameRules.validate_state`, called by `GameState.load_game`, with boundary and migration cases in `rules_property_test.gd`. A valid local ConfigFile save is still local prototype data; this validation is not encryption, server authority, anti-replay protection or proof of trusted device time.
 
+## NEON EDEN clock performance invariant
+
+`GameState._advance_time` must calculate elapsed days and the minute remainder in constant time. Daily energy regeneration saturates at 100, so no more than two +55 day increments can affect the result. `rules_property_test.gd` compares normal intervals against the original day-by-day semantics and checks a one-trillion-minute jump. This proves the implemented arithmetic and output equivalence for the tested cases; it is not an end-to-end device performance benchmark.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
