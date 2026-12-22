@@ -18,7 +18,7 @@ BUILD = "1234567890abcdef1234567890abcdef"
 
 class SharedCodeScopeTests(unittest.TestCase):
     def test_only_shared_decision_code_is_scanned(self):
-        self.assertTrue(check_game_ids.is_shared("dm/host/hle_test.c"))
+        self.assertTrue(check_game_ids.is_shared("dm/host/hle_probe.c"))
         self.assertTrue(check_game_ids.is_shared("dm/gfx/vk_android/example.cpp"))
         self.assertTrue(check_game_ids.is_shared("android/app/src/main/java/Example.java"))
         self.assertFalse(check_game_ids.is_shared(f"dm/games/{TITLE}/patches.py"))
