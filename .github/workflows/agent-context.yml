@@ -51,11 +51,24 @@ jobs:
           import json, os
           from pathlib import Path
           data = json.loads(Path(os.environ["RUNNER_TEMP"] + "/agent-context.json").read_text())
+          tiers = data["load_tiers"]
+          startup = tiers.get("always-load", {}).get("bytes", 0)
+          total = data["markdown_total_bytes"]
+          saved = 100 * (1 - startup / total) if total else 0
+          guides = [x["bytes"] for x in data["paths"] if x["tier"] == "task-specific"]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write("## AI context inventory\n")
+              f.write("## AI context inventory and evidence\n")
               f.write(f"- Markdown files: {data['markdown_file_count']}\n")
-              f.write(f"- Markdown bytes: {data['markdown_total_bytes']:,}\n")
+              f.write(f"- Markdown bytes in the checkout: {total:,}\n")
+              f.write(f"- Rough token equivalent at 4 bytes/token: {data['estimated_tokens_at_four_bytes_each']:,} (not a tokenizer measurement)\n")
               f.write(f"- Exact duplicate groups: {len(data['exact_duplicate_groups'])}\n")
-              for tier, counts in data["load_tiers"].items():
-                  f.write(f"- {tier}: {counts['files']} files / {counts['bytes']:,} bytes\n")
+              f.write(f"- Always-load bootstrap: {startup:,} bytes; estimated reduction versus loading every Markdown file: {saved:.3f}%\n")
+              if guides:
+                  f.write(f"- One task guide: {min(guides):,} to {max(guides):,} bytes across {len(guides)} guides; only the relevant guide should be loaded.\n")
+              f.write("- Load tiers:\n")
+              for tier, counts in tiers.items():
+                  f.write(f"  - {tier}: {counts['files']} files / {counts['bytes']:,} bytes\n")
+              f.write("- Rolling handovers (full size vs newest H1 section):\n")
+              for item in data["rolling_history_latest_sections"]:
+                  f.write(f"  - {item['path']}: {item['total_bytes']:,} vs {item['latest_h1_section_bytes']:,} bytes\n")
           PY
