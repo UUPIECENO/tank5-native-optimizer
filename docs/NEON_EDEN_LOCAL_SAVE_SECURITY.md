@@ -1,3 +1,26 @@
+## 2026-12-23 稽核補強：存檔復原與信任邊界
+
+本節是獨立稽核分支的後續實作，不代表已合併至 TANK5 開發分支。
+
+- AES-GCM 固定 envelope overhead 為 48 bytes（32-byte header + 16-byte tag）；寫入前以 long 算術保證加密後資料不超過讀取端同一個 64 MiB 限制。
+- 載入先檢查 base、`.bak`、`.new` 是否任一存在，再呼叫 `AtomicFile.openRead()`；避免主檔缺失但 `.bak` 尚可復原時，被誤判為沒有存檔。
+- 刪除透過 `AtomicFile.delete()` 清除 base 與中斷寫入 sidecar，並確認 base／`.new`／`.bak` 均已消失。
+- JVM contract workflow 現在會編譯真正的 `AndroidLocalSaveVault.java`，以最小 `Context`、`AtomicFile`、Keystore test double 執行成功儲存／讀取、`.bak` 復原、孤立 `.new` fail-closed、完整刪除及超限拒絕。這是平台契約模擬，不等於 Android Framework／Keystore 真機測試。
+- 最新測試 run [#51202811079](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51202811079) **SUCCESS**；完整 Android APK build run [#51202777217](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51202777217) 在這次更新時仍進行中，結果未出前不得宣稱 APK build passed。
+
+### 本地資料域逐項規則
+
+| 資料型別 | 資料域 | 可由本地存檔同步？ |
+|---|---|---|
+| Local CRED／普通材料／本地裝備／本地故事 | LOCAL_ONLY | 否 |
+| Non-tradeable title | ACCOUNT_COSMETIC | 否（仍須權威服務授權） |
+| Cosmetic preference | ACCOUNT_COSMETIC | **唯一允許** |
+| World CRED／可交易裝備／Boss reward／World housing | WORLD_CANONICAL | 否；只能由權威 World service 產生 |
+
+此矩陣由 `HybridWorldBoundary` 的 enum 完整覆蓋測試，不以手動挑選幾個例子代替全量驗證。
+
+---
+
 # NEON EDEN — 本地存檔加密、雙世界帳本與跨進度安全
 
 > H29 技術狀態｜2026-12-20
