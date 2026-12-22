@@ -44,6 +44,42 @@ public final class HybridEconomyRulesJvmTest {
         }
     }
 
+    private static boolean expectedJobUnlock(
+            LocalProgressionBenefits.GlobalProfession profession,
+            int level,
+            int bossWins,
+            LocalIdleEconomy.JobType job) {
+        switch (job) {
+            case SALVAGE_RUN:
+            case ROOFTOP_GARDEN:
+            case NEIGHBORHOOD_COURIER:
+                return true;
+            case MERCHANT_CARAVAN:
+                return profession == LocalProgressionBenefits.GlobalProfession.MERCHANT
+                        && level >= 10;
+            case NIGHT_RELIC_SURVEY:
+                return profession == LocalProgressionBenefits.GlobalProfession.GHOST
+                        && level >= 10;
+            case SIGNAL_CALIBRATION:
+                return profession == LocalProgressionBenefits.GlobalProfession.SIGNALIST
+                        && level >= 10;
+            case MECH_WORKSHOP:
+                return profession == LocalProgressionBenefits.GlobalProfession.BREAKER
+                        && level >= 20;
+            case GLASSHOUSE_RESEARCH:
+                return profession == LocalProgressionBenefits.GlobalProfession.INTERFACE
+                        && level >= 20;
+            case ANOMALY_STUDY:
+                return profession == LocalProgressionBenefits.GlobalProfession.GLITCHED
+                        && level >= 20;
+            case BOSS_MEMORY_RESEARCH:
+                return bossWins >= 1;
+            default:
+                return false;
+        }
+    }
+
+
     private static byte[] dispatchPayload(long revision, long startedAt, long lastObservedAt,
                                           int localCred, LocalIdleEconomy.Resource seededResource,
                                           int seededAmount) throws Exception {
@@ -168,6 +204,32 @@ public final class HybridEconomyRulesJvmTest {
             check(levelProfile.getLocalResourceAmount(7) == 7 + thresholdCount,
                     "all 100 levels must obey the four-step local material progression");
         }
+        for (LocalProgressionBenefits.GlobalProfession profession
+                : LocalProgressionBenefits.GlobalProfession.values()) {
+            for (int level = 1; level <= 100; level++) {
+                for (int bossWins = 0; bossWins <= 1; bossWins++) {
+                    int mastery = level % 11;
+                    LocalProgressionBenefits profile = LocalProgressionBenefits.fromCanonicalWorldProfile(
+                            level, profession, bossWins, mastery);
+                    int expectedCount = 0;
+                    for (LocalIdleEconomy.JobType job : LocalIdleEconomy.JobType.values()) {
+                        boolean expected = expectedJobUnlock(profession, level, bossWins, job);
+                        check(profile.isJobUnlocked(job) == expected,
+                                "profession/job unlock matrix mismatch: " + profession
+                                        + " level=" + level + " bossWins=" + bossWins + " job=" + job);
+                        if (expected) expectedCount++;
+                    }
+                    check(profile.getUnlockedJobCount() == expectedCount,
+                            "unlocked job count must equal the exact job matrix");
+                    check(profile.getLocalBlueprintTier() == Math.min(4, mastery),
+                            "blueprint tier must be capped at tier four");
+                    check(!profile.canMintWorldAsset() && !profile.canCreateWorldCRED()
+                                    && !profile.canCreateTradeableWorldItem(),
+                            "every profession/level combination remains local-only");
+                }
+            }
+        }
+        check(!merchant.isJobUnlocked(null), "null job identifiers are never unlocked");
         try {
             bossVeteran.getLocalResourceAmount(Integer.MAX_VALUE);
             throw new AssertionError("resource reward overflow must be rejected");
