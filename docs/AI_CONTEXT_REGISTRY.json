@@ -290,6 +290,13 @@
       "implementation": "android/app/src/main/java/dev/nxnative/android/LocalProgressionBenefits.java",
       "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
       "what_is_proven": "Every combination of six global profession values, local global level 1-100, zero/one boss wins, and every LocalIdleEconomy job is compared to the documented unlock matrix. The resulting unlocked-job count, blueprint tier cap, and no-world-asset guarantees are checked for every combination."
+    },
+    {
+      "id": "every-local-dispatch-job-rewards-its-own-material",
+      "source": "docs/NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md#per-job-resource-yield-contract",
+      "implementation": "android/app/src/main/java/dev/nxnative/android/LocalIdleEconomy.java",
+      "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
+      "what_is_proven": "All ten local job types are independently started and claimed. Each result is checked against the documented material ID and base yield plus the level-80 +4 bonus, while selecting Salvage Run as the next job verifies rewards are attributed to the completed activity rather than the next selection."
     }
   ],
   "human_judgement_rules": [
