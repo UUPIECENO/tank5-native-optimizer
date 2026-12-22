@@ -1,6 +1,7 @@
 extends SceneTree
 
 const GameRules = preload("res://scripts/game_rules.gd")
+const GameStateScript = preload("res://scripts/game_state.gd")
 
 
 func _initialize() -> void:
@@ -14,6 +15,7 @@ func _run() -> void:
 	_test_generator_transaction()
 	_test_soup_and_sales()
 	_test_save_migration()
+	_test_save_validation()
 	print("NEON_EDEN_RULE_PROPERTIES_PASS")
 	quit(0)
 
@@ -233,3 +235,95 @@ func _test_save_migration() -> void:
 	assert(GameRules.migrate_save(current) == current,
 		"migrating a current-schema save is idempotent")
 	print("PROPERTY_SAVE_MIGRATION_PASS")
+
+
+func _assert_invalid_save_variant(source: Dictionary, field: String, value: Variant,
+		message: String) -> void:
+	var invalid: Dictionary = source.duplicate(true)
+	invalid[field] = value
+	assert(not GameRules.validate_state(invalid), message)
+
+
+func _test_save_validation() -> void:
+	var valid: Dictionary = GameRules.create_new_state()
+	assert(GameRules.validate_state(valid), "a new game state must satisfy the save contract")
+
+	_assert_invalid_save_variant(valid, "day", 0, "day zero is invalid")
+	_assert_invalid_save_variant(valid, "minute_of_day", 1440,
+		"minute_of_day must be within one 24-hour day")
+	_assert_invalid_save_variant(valid, "level", 0, "player level must be positive")
+	_assert_invalid_save_variant(valid, "hp", 101, "HP cannot exceed its documented maximum")
+	_assert_invalid_save_variant(valid, "xp", GameRules.xp_required(1),
+		"unspent XP must remain below the current level threshold")
+	_assert_invalid_save_variant(valid, "credits", -1, "CRED cannot be negative")
+	_assert_invalid_save_variant(valid, "energy", -1, "energy cannot be negative")
+	_assert_invalid_save_variant(valid, "energy", 101, "energy cannot exceed 100")
+	_assert_invalid_save_variant(valid, "schema_version", GameRules.SAVE_SCHEMA_VERSION + 1,
+		"future unsupported save schemas must be rejected")
+
+	var duplicate_evidence: Dictionary = valid.duplicate(true)
+	duplicate_evidence["evidence"] = ["relay_log", "relay_log"]
+	assert(not GameRules.validate_state(duplicate_evidence),
+		"duplicate evidence IDs invalidate a saved case")
+	var forged_evidence: Dictionary = valid.duplicate(true)
+	forged_evidence["evidence"] = ["forged_evidence"]
+	assert(not GameRules.validate_state(forged_evidence),
+		"unknown evidence IDs invalidate a saved case")
+	var incomplete_decision: Dictionary = valid.duplicate(true)
+	incomplete_decision["case_status"] = "decision"
+	assert(not GameRules.validate_state(incomplete_decision),
+		"decision state requires all three unique evidence IDs")
+	var invalid_relationship: Dictionary = valid.duplicate(true)
+	invalid_relationship["relationships"]["kai"] = -1
+	assert(not GameRules.validate_state(invalid_relationship),
+		"NPC relationship values cannot be negative")
+	var invalid_flags: Dictionary = valid.duplicate(true)
+	invalid_flags["flags"]["generator_repaired"] = 1
+	assert(not GameRules.validate_state(invalid_flags),
+		"save flags must remain booleans")
+	var invalid_companion: Dictionary = valid.duplicate(true)
+	invalid_companion["companion"]["memory_refs"] = "not_an_array"
+	assert(not GameRules.validate_state(invalid_companion),
+		"companion memory references must remain an array")
+
+	var future_schema: Dictionary = valid.duplicate(true)
+	future_schema["schema_version"] = GameRules.SAVE_SCHEMA_VERSION + 1
+	var future_migrated: Dictionary = GameRules.migrate_save(future_schema)
+	assert(not GameRules.validate_state(future_migrated),
+		"migration must not silently downgrade a future schema")
+
+	# A real ConfigFile load must reject corrupt data without replacing the
+	# current in-memory state or emitting a successful load.
+	var config := ConfigFile.new()
+	var corrupted: Dictionary = valid.duplicate(true)
+	corrupted["minute_of_day"] = 1440
+	config.set_value("save", "state", corrupted)
+	var invalid_path := "user://neon_eden_invalid_state_property_test.cfg"
+	assert(config.save(invalid_path) == OK, "invalid-save fixture must be written")
+	var game_state = GameStateScript.new()
+	var before_load: Dictionary = game_state.get_snapshot()
+	assert(not game_state.load_game(invalid_path),
+		"GameState must reject a malformed save after migration")
+	assert(game_state.get_snapshot() == before_load,
+		"rejected save must leave live game state unchanged")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(invalid_path))
+
+	# Version-one saves keep their progress while gaining only schema defaults.
+	var legacy: Dictionary = valid.duplicate(true)
+	legacy["schema_version"] = 1
+	legacy.erase("hp")
+	legacy.erase("companion")
+	legacy.erase("flags")
+	legacy["relationships"] = {"kai": 7}
+	var migrated_legacy: Dictionary = GameRules.migrate_save(legacy)
+	assert(GameRules.validate_state(migrated_legacy),
+		"a valid legacy save must migrate to a valid current schema")
+	assert(int(migrated_legacy["relationships"]["kai"]) == 7,
+		"legacy NPC relationship progress must be preserved")
+	assert(migrated_legacy["relationships"].has("doctor_lin")
+		and migrated_legacy["relationships"].has("auntie_yu"),
+		"missing legacy NPC relationship fields must receive safe defaults")
+	assert(migrated_legacy["companion"].has("memory_refs")
+		and migrated_legacy["flags"].has("generator_repaired"),
+		"legacy nested structures must gain missing schema defaults")
+	print("PROPERTY_SAVE_VALIDATION_PASS")
