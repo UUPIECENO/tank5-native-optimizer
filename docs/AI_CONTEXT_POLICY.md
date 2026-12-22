@@ -60,6 +60,10 @@ Godot save loading must migrate only supported older schemas, validate the compl
 
 `GameState._advance_time` must calculate elapsed days and the minute remainder in constant time. Daily energy regeneration saturates at 100, so no more than two +55 day increments can affect the result. `rules_property_test.gd` compares normal intervals against the original day-by-day semantics and checks a one-trillion-minute jump. This proves the implemented arithmetic and output equivalence for the tested cases; it is not an end-to-end device performance benchmark.
 
+## NEON EDEN local progression reward bounds
+
+Global-to-local progression benefits are deterministic and capped by the four level thresholds (10, 25, 50 and 80). Material additions must use checked integer arithmetic: negative base amounts and integer overflow are rejected instead of wrapping into negative inventory. The Java JVM contract suite exercises every level from 1 through 100 and both overflow boundaries. This validates the local calculator only; it does not authenticate the upstream global profile.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
