@@ -116,3 +116,12 @@ bytes／4 是粗略估算，不是模型 tokenizer 的實際 token 數。與「�
 - NEON EDEN G1 完整可玩垂直切片、六城、職業、Boss、市場、ICP 等大系統仍以原規格及其程式成熟度為準；未因本輪單元測試而完成。
 - 不做 merge／PR，不把稽核分支提交當作原始產品分支已交付。
 
+
+### Final validation update
+
+- Godot Core Run `51201119391`: **SUCCESS**, HEAD `69d87927f3b7c0460b0df63b1c4d4c9400d7007a`. Import、原 Smoke Test、完整規則 properties、Rainport／Combat／Main Street Vulkan capture 與三份 artifact upload 全部通過。
+- Property log 包含 `PROPERTY_TIME_ADVANCE_PASS`、`PROPERTY_SAVE_VALIDATION_PASS` 與 `NEON_EDEN_RULE_PROPERTIES_PASS`；一兆分鐘跳時測試通過。
+- 最終 Godot artifacts：Rainport `17608256375`（SHA-256 `1a8130598aece25eae36e9c336c0c961a861b560921e13ea28a89ee4f2bf3c16`）；Combat `17607383983`（SHA-256 `2482da6da007a80579b72672353f2699408afd22d74bcaddcd67939a98882163`）；Main Street `17607941316`（SHA-256 `97240e4acbe71d874f3380c8b9f8e71580e08e29a4e0a09fea6fc2be30d0d300`）。
+- Android save-vault JVM + source-contract guard Run `51200882029`: **SUCCESS**, HEAD `9f3681c746f88189460d92dc2f922fb9d3f1c816`。
+- Latest context contract validation after registry/policy updates: Runs `51200950692` and `51200959914`: **SUCCESS**.
+- 交接時仍須注意：Godot 截圖是 CI 上的 Godot Vulkan renderer 證據，不等於 TANK5 Android 真機效能／畫面驗收；Android Vault 的刪除接線仍需 Android Instrumentation 或真機覆核。
