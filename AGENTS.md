@@ -9,7 +9,7 @@ upstream edit rows are needed for new changes. Leave the `PEANUTS` comments alre
 
 ## Context loading
 
-Use `docs/AI_CONTEXT_POLICY.md` and `docs/AI_CONTEXT_REGISTRY.json` to decide what to read. This file is the only repository-wide startup rulebook; `CLAUDE.md` is its alias. For a Peanuts Android task, use `peanuts-docs/agents/README.md` and open only the task-specific guide. Do not preload full handover snapshots, work logs, generated indexes or the entire `PEANUTS.md` chronology. Run `python3 peanuts/scripts/agent_context_audit.py --check` when changing agent instructions or context policy.
+Use `AGENTS.md` as the only repository-wide startup rulebook; `CLAUDE.md` is its alias. Consult `docs/AI_CONTEXT_POLICY.md` when deciding task-scoped reads. `docs/AI_CONTEXT_REGISTRY.json` is machine-readable input for `agent_context_audit.py`; do not load it wholesale during ordinary work. For a Peanuts Android task, use `peanuts-docs/agents/README.md` and open only the task-specific guide. Do not preload full handover snapshots, work logs, generated indexes or the entire `PEANUTS.md` chronology. Run `python3 peanuts/scripts/agent_context_audit.py --check` when changing agent instructions or context policy.
 
 ## Where code goes
 

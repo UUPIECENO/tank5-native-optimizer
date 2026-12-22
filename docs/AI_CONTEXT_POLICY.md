@@ -27,6 +27,23 @@ Use code, schemas and CI for deterministic requirements: path and file rules, pr
 
 Keep prose only where code cannot safely decide: product intent, rationale, trade-offs, threat models, device/driver observations, visual quality and human acceptance. Such text must identify its source and link to evidence. Do not delete a safety or legal rule merely because it is difficult to lint.
 
+## Architecture invariants and their evidence
+
+The architecture document is a decision record, not a requirement to preload the whole architecture chapter. Deterministic rules should have executable checks. Claims that depend on counterfactual gameplay or physical-device evidence remain human acceptance.
+
+| Architecture rule | Executable evidence | What it does not prove |
+|---|---|---|
+| P2: shared-engine and one-title profile changes stay separate | `pr_ready.py` and `test_pr_ready.py` | Whether the chosen fix is the correct root cause |
+| P2: profile patch code uses the frozen API | `test_patch_api.py` | Whether an individual patch produces correct gameplay |
+| P4: observation-gate numbers agree across profile, C and rewriter tables | `test_obs_gates.py` | Whether a new gate is the right semantic boundary |
+| P4: old packs remain readable as optional rows are added | `PackContract` and `test_android_pack_contract.py` | Whether every future consumer handles every new row correctly |
+| P4: retained rewriter copies remain output-equivalent | `test_rewriter_equiv.py` | Device performance or game stability after a real title update |
+| P5: shared code does not hard-code game title IDs or profile build IDs | `check_game_ids.py` and `test_game_ids.py` | Per-title behavior that does not contain literal IDs |
+
+The machine-readable registry maps these rules to their source, implementation and regression test. P3's core-gap repair target of zero is counted by `game_levels.py`, but is not currently a hard CI gate. Retiring each repair row requires a verified shared fix that replaces the workaround without game regressions.
+
+Real-device boot, driver coverage, multi-game A/B runs, visual quality, gameplay acceptance, root-cause-versus-workaround decisions and product trade-offs remain human sign-off items. Do not turn a successful compile or static test into a claim of physical-device proof.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
