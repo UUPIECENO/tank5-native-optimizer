@@ -37,6 +37,9 @@ public final class AndroidLocalSaveVault {
         if (context == null || plaintext == null) {
             throw new IllegalArgumentException("context and plaintext are required");
         }
+        if (LocalSaveCrypto.envelopeLengthForPlaintext(plaintext.length) > MAX_SAVE_BYTES) {
+            throw new IOException("Local save exceeds maximum size");
+        }
         File file = getSlotFile(context, slot);
         File directory = file.getParentFile();
         if (!directory.exists() && !directory.mkdirs()) {
@@ -100,8 +103,12 @@ public final class AndroidLocalSaveVault {
         if (context == null) throw new IllegalArgumentException("context is required");
         File file = getSlotFile(context, slot);
         AtomicFile atomicFile = new AtomicFile(file);
-        if (!file.exists()) return true;
-        return atomicFile.getBaseFile().delete();
+        File newFile = new File(file.getPath() + ".new");
+        File backupFile = new File(file.getPath() + ".bak");
+        // Delete through AtomicFile so interrupted-write sidecars cannot
+        // restore a save that the user explicitly deleted.
+        atomicFile.delete();
+        return !file.exists() && !newFile.exists() && !backupFile.exists();
     }
 
     private static File getSlotFile(Context context, String slot) {
