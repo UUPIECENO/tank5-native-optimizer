@@ -94,7 +94,7 @@ func advance_time(minutes: int) -> void:
 
 func _advance_time(minutes: int) -> void:
 	var safe_minutes := max(0, minutes)
-	var remainder := posmod(safe_minutes, 1440)
+	var remainder: int = posmod(safe_minutes, 1440)
 	var elapsed_days := int((safe_minutes - remainder) / 1440)
 	var minute_total := int(data.get("minute_of_day", 0)) + remainder
 	if minute_total >= 1440:
@@ -104,7 +104,7 @@ func _advance_time(minutes: int) -> void:
 	# Energy is capped at 100, so at most two daily +55 regeneration
 	# increments can affect the result. Time advancement is O(1), regardless
 	# of how many days are skipped.
-	var regeneration_days := min(elapsed_days, 2)
+	var regeneration_days: int = min(elapsed_days, 2)
 	data["day"] = int(data.get("day", 1)) + elapsed_days
 	data["minute_of_day"] = minute_total
 	data["energy"] = min(100, int(data.get("energy", 0)) + regeneration_days * 55)
