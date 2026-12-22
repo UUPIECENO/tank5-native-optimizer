@@ -3,6 +3,8 @@ package dev.nxnative.android;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Arrays;
 import java.security.GeneralSecurityException;
 import javax.crypto.KeyGenerator;
@@ -313,6 +315,26 @@ public final class HybridEconomyRulesJvmTest {
                 0L, atomicTestStart, atomicTestStart - 1L, 0, null, 0);
         expectIllegalArgument(() -> LocalDispatchLedger.decode(impossibleClockState),
                 "restored active cycle cannot start after the last observed clock time");
+
+        check(LocalSaveCrypto.ENVELOPE_OVERHEAD_BYTES == 48,
+                "AES-GCM envelope has the documented 48-byte fixed overhead");
+        check(LocalSaveCrypto.envelopeLengthForPlaintext(0) == 48L,
+                "empty plaintext still carries the envelope header and authentication tag");
+        check(LocalSaveCrypto.envelopeLengthForPlaintext(Integer.MAX_VALUE)
+                        == (long) Integer.MAX_VALUE + 48L,
+                "envelope length calculation must use long arithmetic");
+        expectIllegalArgument(() -> LocalSaveCrypto.envelopeLengthForPlaintext(-1),
+                "negative plaintext length must be rejected");
+
+        byte[] vaultSourceBytes = Files.readAllBytes(Paths.get(
+                "android/app/src/main/java/dev/nxnative/android/AndroidLocalSaveVault.java"));
+        String vaultSource = new String(vaultSourceBytes, StandardCharsets.UTF_8);
+        check(vaultSource.contains("LocalSaveCrypto.envelopeLengthForPlaintext(plaintext.length)"),
+                "Android save path must reject files that would exceed the readable envelope limit");
+        check(vaultSource.contains("atomicFile.delete();"),
+                "Android save deletion must call AtomicFile.delete to clean interrupted-write sidecars");
+        check(!vaultSource.contains("atomicFile.getBaseFile().delete()"),
+                "Android save deletion must not delete only the base file and leave recoverable sidecars");
 
         System.out.println("ok");
     }
