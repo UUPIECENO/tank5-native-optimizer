@@ -109,3 +109,24 @@ The Android rule calculator implements and the JVM regression suite exhaustively
 
 No profession unlocks another profession's job. This is content access only: it does not mint World CRED, transferable gear, NFTs or other canonical assets. The regression matrix covers every level from 1 through 100, every profession enum (including the unclassed starter profile), zero/one Boss wins and every job enum; it also checks the derived unlocked-job count and blueprint-tier cap.
 
+
+
+## Per-job resource yield contract (2026-12-23)
+
+Every completed 24-hour local activity awards its configured base material plus the current global-level material bonus. The resource belongs to the **completed** activity; selecting a different next activity does not change the previous reward.
+
+| Local job | Material | Base amount |
+|---|---|---:|
+| Salvage Run | Scrap | 4 |
+| Rooftop Garden | Herb | 4 |
+| Neighborhood Courier | Courier Stamp | 2 |
+| Merchant Caravan | Courier Stamp | 5 |
+| Night Relic Survey | Relic Dust | 2 |
+| Signal Calibration | Data Shard | 3 |
+| Mech Workshop | Mech Part | 5 |
+| Glasshouse Research | Bio Sample | 5 |
+| Anomaly Study | Anomaly Fragment | 1 |
+| Boss Memory Research | Memory Echo | 2 |
+
+The regression suite starts and claims every job independently, verifies its resource ID and quantity, verifies the Lv.80 +4 material bonus, and selects Salvage Run as the next activity to prove reward attribution stays with the completed job. Each cycle grants only one CRED reward; missed days are never banked.
+
