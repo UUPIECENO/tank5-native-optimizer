@@ -1,3 +1,15 @@
+# 2026-12-23｜Executable gameplay/save contracts + latest Godot capture
+
+- Isolated branch: `audit/agent-context-contract-2026-12-23`; no merge to the TANK5 development branch.
+- Godot 4.8 CI [#51201119391](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51201119391): **SUCCESS** at tested HEAD `69d87927f3b7c0460b0df63b1c4d4c9400d7007a`.
+- New deterministic tests include evidence/ending logic, 100 fishing rolls, crafting and shop boundaries, save migration/validation, and constant-time clock rollover including a 1,000,000,000,000-minute jump.
+- Rainport Runtime Artifact [#17608256375](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51201119391/artifacts/17608256375), SHA-256 `1a8130598aece25eae36e9c336c0c961a861b560921e13ea28a89ee4f2bf3c16`.
+- 2D Combat Artifact [#17607383983](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51201119391/artifacts/17607383983), SHA-256 `2482da6da007a80579b72672353f2699408afd22d74bcaddcd67939a98882163`.
+- Rainport Main Street Artifact [#17607941316](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51201119391/artifacts/17607941316), SHA-256 `97240e4acbe71d874f3380c8b9f8e71580e08e29a4e0a09fea6fc2be30d0d300`.
+- These are CI Godot Vulkan captures, not TANK5 Android device screenshots. User visual acceptance and Android device performance remain pending.
+
+---
+
 # H43.3｜CC0 素材目錄建立後的 Godot CI 重驗（2026-12-21）
 
 - CI #147 / Run 50685351812：SUCCESS；觸發 source commit `2620c531af5efd8fe82f876b116c352bc4549e4e`（新增素材目錄／文件，沒有場景程式改動）。
