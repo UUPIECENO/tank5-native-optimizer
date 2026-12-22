@@ -269,6 +269,13 @@
       "implementation": "games/neon_eden_steam/scripts/game_state.gd",
       "regression_test": "games/neon_eden_steam/tests/rules_property_test.gd",
       "what_is_proven": "Advancing game time uses quotient/remainder arithmetic instead of iterating once per elapsed day; property tests compare ordinary intervals against the prior rollover semantics and exercise a 1,000,000,000,000-minute jump with exact day/minute and capped-energy results."
+    },
+    {
+      "id": "local-progression-reward-bounds-are-checked",
+      "source": "docs/NEON_EDEN_GAMEPLAY_SYSTEMS.md#H28-Global-to-Local-progression",
+      "implementation": "android/app/src/main/java/dev/nxnative/android/LocalProgressionBenefits.java",
+      "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
+      "what_is_proven": "All global levels 1-100 obey the four documented local reward thresholds; negative material base amounts are rejected and Integer.MAX_VALUE plus a progression bonus throws rather than wrapping to a negative resource amount."
     }
   ],
   "human_judgement_rules": [
