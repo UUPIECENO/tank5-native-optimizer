@@ -52,6 +52,10 @@ NEON EDEN local dispatch is an account-level, local-only 24-hour cycle. Its dete
 
 The Godot prototype's deterministic case, fishing, crafting, shop and save-migration rules are implemented in `games/neon_eden_steam/scripts/game_rules.gd`. The property suite `games/neon_eden_steam/tests/rules_property_test.gd` checks all 100 fishing rolls, all six evidence orderings, both documented endings, action failure purity, material/currency deltas and schema migration. These tests prove only the tested local rule model; they do not establish that the broader G1 world, NPC schedules, combat AI, multiplayer systems, or human-facing visual/gameplay quality are complete.
 
+## NEON EDEN save-state contract
+
+Godot save loading must migrate only supported older schemas, validate the complete state shape and bounded values, and reject malformed or newer unsupported schemas without replacing the current in-memory state. The executable contract is `NeonEdenGameRules.validate_state`, called by `GameState.load_game`, with boundary and migration cases in `rules_property_test.gd`. A valid local ConfigFile save is still local prototype data; this validation is not encryption, server authority, anti-replay protection or proof of trusted device time.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
