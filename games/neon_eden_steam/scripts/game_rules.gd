@@ -99,7 +99,7 @@ static func validate_state(source: Dictionary) -> bool:
 		seen_evidence[evidence_id] = true
 
 	var case_status := String(source.get("case_status", ""))
-	var ending := source.get("ending", null)
+	var ending: Variant = source.get("ending", null)
 	if typeof(ending) != TYPE_STRING:
 		return false
 	match case_status:
