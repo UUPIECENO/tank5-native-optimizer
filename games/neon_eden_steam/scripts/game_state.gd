@@ -93,7 +93,7 @@ func advance_time(minutes: int) -> void:
 
 
 func _advance_time(minutes: int) -> void:
-	var safe_minutes := max(0, minutes)
+	var safe_minutes: int = max(0, minutes)
 	var remainder: int = posmod(safe_minutes, 1440)
 	var elapsed_days := int((safe_minutes - remainder) / 1440)
 	var minute_total := int(data.get("minute_of_day", 0)) + remainder
