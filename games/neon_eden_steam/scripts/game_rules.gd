@@ -3,6 +3,8 @@ class_name NeonEdenGameRules
 
 const SAVE_SCHEMA_VERSION := 3
 const EVIDENCE_IDS := ["relay_log", "cargo_manifest", "clinic_record"]
+const MAX_SAFE_SAVE_COUNTER := 9_000_000_000_000_000
+const MAX_SAFE_LEVEL := 1_000_000_000
 
 static func create_new_state() -> Dictionary:
 	return {
@@ -41,6 +43,107 @@ static func create_new_state() -> Dictionary:
 			"curiosity_queue": []
 		}
 	}
+
+
+static func _is_integer_between(value: Variant, minimum: int, maximum: int) -> bool:
+	return typeof(value) == TYPE_INT and int(value) >= minimum and int(value) <= maximum
+
+
+static func _copy_default(value: Variant) -> Variant:
+	if typeof(value) == TYPE_DICTIONARY or typeof(value) == TYPE_ARRAY:
+		return value.duplicate(true)
+	return value
+
+
+static func validate_state(source: Dictionary) -> bool:
+	if not source.has("schema_version") or not _is_integer_between(
+		source["schema_version"], SAVE_SCHEMA_VERSION, SAVE_SCHEMA_VERSION
+	):
+		return false
+
+	var integer_ranges := {
+		"day": [1, MAX_SAFE_SAVE_COUNTER],
+		"minute_of_day": [0, 1439],
+		"level": [1, MAX_SAFE_LEVEL],
+		"hp": [0, 100],
+		"credits": [0, MAX_SAFE_SAVE_COUNTER],
+		"scrap": [0, MAX_SAFE_SAVE_COUNTER],
+		"common_fish": [0, MAX_SAFE_SAVE_COUNTER],
+		"rare_fish": [0, MAX_SAFE_SAVE_COUNTER],
+		"energy": [0, 100],
+		"reputation": [0, MAX_SAFE_SAVE_COUNTER]
+	}
+	for field in integer_ranges:
+		if not source.has(field):
+			return false
+		var bounds: Array = integer_ranges[field]
+		if not _is_integer_between(source[field], int(bounds[0]), int(bounds[1])):
+			return false
+
+	if not source.has("xp") or not _is_integer_between(
+		source["xp"], 0, xp_required(int(source["level"])) - 1
+	):
+		return false
+
+	if typeof(source.get("evidence")) != TYPE_ARRAY:
+		return false
+	var evidence: Array = source["evidence"]
+	if evidence.size() > EVIDENCE_IDS.size():
+		return false
+	var seen_evidence: Dictionary = {}
+	for evidence_id in evidence:
+		if typeof(evidence_id) != TYPE_STRING or not EVIDENCE_IDS.has(evidence_id):
+			return false
+		if seen_evidence.has(evidence_id):
+			return false
+		seen_evidence[evidence_id] = true
+
+	var case_status := String(source.get("case_status", ""))
+	var ending := source.get("ending", null)
+	if typeof(ending) != TYPE_STRING:
+		return false
+	match case_status:
+		"investigating":
+			if evidence.size() >= EVIDENCE_IDS.size() or ending != "":
+				return false
+		"decision":
+			if evidence.size() != EVIDENCE_IDS.size() or ending != "":
+				return false
+		"complete":
+			if evidence.size() != EVIDENCE_IDS.size():
+				return false
+			if not ["publish_evidence", "protect_clinic"].has(ending):
+				return false
+		_:
+			return false
+
+	for container_name in ["relationships", "flags", "companion"]:
+		if typeof(source.get(container_name)) != TYPE_DICTIONARY:
+			return false
+
+	var relationships: Dictionary = source["relationships"]
+	for npc_id in relationships:
+		if typeof(npc_id) != TYPE_STRING or not _is_integer_between(
+			relationships[npc_id], 0, MAX_SAFE_SAVE_COUNTER
+		):
+			return false
+
+	var flags: Dictionary = source["flags"]
+	for flag_name in flags:
+		if typeof(flag_name) != TYPE_STRING or typeof(flags[flag_name]) != TYPE_BOOL:
+			return false
+
+	var companion: Dictionary = source["companion"]
+	if typeof(companion.get("companion_id")) != TYPE_STRING:
+		return false
+	if typeof(companion.get("name")) != TYPE_STRING:
+		return false
+	if not _is_integer_between(companion.get("affinity", null), 0, MAX_SAFE_SAVE_COUNTER):
+		return false
+	for list_name in ["memory_refs", "skill_cards", "curiosity_queue"]:
+		if typeof(companion.get(list_name)) != TYPE_ARRAY:
+			return false
+	return true
 
 
 static func xp_required(level: int) -> int:
@@ -173,22 +276,24 @@ static func sell_fish(source: Dictionary, rare: bool) -> Dictionary:
 
 static func migrate_save(source: Dictionary) -> Dictionary:
 	var state := source.duplicate(true)
-	var version := int(state.get("schema_version", 1))
-	if version < 2:
-		if not state.has("companion"):
-			state["companion"] = {
-				"companion_id": "eden-companion-001",
-				"name": "未命名夥伴",
-				"affinity": 0,
-				"memory_refs": [],
-				"skill_cards": [],
-				"curiosity_queue": []
-			}
-		if not state.has("flags"):
-			state["flags"] = {}
-		state["schema_version"] = 2
-	if int(state.get("schema_version", 1)) < 3:
-		if not state.has("hp"):
-			state["hp"] = 100
-		state["schema_version"] = 3
+	var raw_version: Variant = state.get("schema_version", 1)
+	if typeof(raw_version) != TYPE_INT:
+		return state
+	var version := int(raw_version)
+	if version < 1 or version > SAVE_SCHEMA_VERSION:
+		return state
+	if version < SAVE_SCHEMA_VERSION:
+		var defaults := create_new_state()
+		for field in defaults:
+			if not state.has(field):
+				state[field] = _copy_default(defaults[field])
+		for container_name in ["relationships", "flags", "companion"]:
+			if typeof(state.get(container_name)) == TYPE_DICTIONARY:
+				var merged: Dictionary = state[container_name].duplicate(true)
+				var default_values: Dictionary = defaults[container_name]
+				for field in default_values:
+					if not merged.has(field):
+						merged[field] = _copy_default(default_values[field])
+				state[container_name] = merged
+		state["schema_version"] = SAVE_SCHEMA_VERSION
 	return state
