@@ -80,6 +80,10 @@ Every completed dispatch must award the resource configured for the completed jo
 
 The local save trust boundary is exhaustive, not a short list of hand-picked examples. Every `HybridWorldBoundary.DataType` enum member must have exactly one declared domain; only `COSMETIC_PREFERENCE` may sync from local storage, while canonical World assets require the authoritative service and cannot be minted from a local save. The JVM suite iterates the complete enum and rejects null types. The Android vault itself is separately exercised against a JVM platform-contract test double; real Android Keystore/AtomicFile device behavior still requires platform instrumentation.
 
+## NEON EDEN save-envelope authenticity
+
+A save sequence read directly from the header is untrusted until authenticated decryption completes. The AES-GCM contract covers the sequence as associated data; the nonce, ciphertext and structural length must also reject tampering. The JVM contract suite deliberately mutates each field and verifies authentication/decode failure. This protects integrity, not freshness: replaying an older valid encrypted save remains possible and must never affect online assets.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
