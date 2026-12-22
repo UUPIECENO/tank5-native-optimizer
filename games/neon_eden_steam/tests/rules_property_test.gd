@@ -339,7 +339,7 @@ func _test_time_advance() -> void:
 		game_state.data["energy"] = minutes % 101
 
 		var expected_day := 9
-		var expected_minute := 1391 + minutes
+		var expected_minute: int = 1391 + int(minutes)
 		var expected_energy: int = int(game_state.data["energy"])
 		while expected_minute >= 1440:
 			expected_minute -= 1440
@@ -371,9 +371,9 @@ func _test_time_advance() -> void:
 	huge_state.data["day"] = 7
 	huge_state.data["minute_of_day"] = 1290
 	huge_state.data["energy"] = 0
-	var extra_minutes := posmod(huge_minutes, 1440)
+	var extra_minutes: int = posmod(huge_minutes, 1440)
 	var extra_days := int((huge_minutes - extra_minutes) / 1440)
-	var expected_minute := 1290 + extra_minutes
+	var expected_minute: int = 1290 + extra_minutes
 	if expected_minute >= 1440:
 		expected_minute -= 1440
 		extra_days += 1
