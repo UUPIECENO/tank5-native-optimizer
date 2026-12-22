@@ -72,6 +72,10 @@ Android local save writes must reject plaintext when its AES-GCM envelope would 
 
 The local job unlock table must match the global profession and level contract for every job, not just hand-picked examples. The regression test enumerates six professions, all global levels 1–100, zero or one boss win, and every local job type; it also verifies unlocked-job counts, blueprint tier caps, and that no combination grants world-asset minting rights.
 
+## NEON EDEN per-job resource attribution
+
+Every completed dispatch must award the resource configured for the completed job, not the newly selected next job. The regression suite starts and claims all ten job types, checks resource IDs and base quantities plus progression bonus, and deliberately changes the next job to catch reward-attribution regressions.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
