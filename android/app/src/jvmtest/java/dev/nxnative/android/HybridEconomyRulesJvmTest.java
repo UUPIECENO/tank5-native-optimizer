@@ -44,6 +44,71 @@ public final class HybridEconomyRulesJvmTest {
         }
     }
 
+    private static LocalProgressionBenefits benefitsForJob(LocalIdleEconomy.JobType job) {
+        LocalProgressionBenefits.GlobalProfession profession;
+        int bossWins = 0;
+        switch (job) {
+            case MERCHANT_CARAVAN:
+                profession = LocalProgressionBenefits.GlobalProfession.MERCHANT;
+                break;
+            case NIGHT_RELIC_SURVEY:
+                profession = LocalProgressionBenefits.GlobalProfession.GHOST;
+                break;
+            case SIGNAL_CALIBRATION:
+                profession = LocalProgressionBenefits.GlobalProfession.SIGNALIST;
+                break;
+            case MECH_WORKSHOP:
+                profession = LocalProgressionBenefits.GlobalProfession.BREAKER;
+                break;
+            case GLASSHOUSE_RESEARCH:
+                profession = LocalProgressionBenefits.GlobalProfession.INTERFACE;
+                break;
+            case ANOMALY_STUDY:
+                profession = LocalProgressionBenefits.GlobalProfession.GLITCHED;
+                break;
+            case BOSS_MEMORY_RESEARCH:
+                profession = LocalProgressionBenefits.GlobalProfession.NONE;
+                bossWins = 1;
+                break;
+            default:
+                profession = LocalProgressionBenefits.GlobalProfession.NONE;
+                break;
+        }
+        return LocalProgressionBenefits.fromCanonicalWorldProfile(80, profession, bossWins, 4);
+    }
+
+    private static LocalIdleEconomy.Resource expectedResource(LocalIdleEconomy.JobType job) {
+        switch (job) {
+            case SALVAGE_RUN: return LocalIdleEconomy.Resource.SCRAP;
+            case ROOFTOP_GARDEN: return LocalIdleEconomy.Resource.HERB;
+            case NEIGHBORHOOD_COURIER:
+            case MERCHANT_CARAVAN: return LocalIdleEconomy.Resource.COURIER_STAMP;
+            case NIGHT_RELIC_SURVEY: return LocalIdleEconomy.Resource.RELIC_DUST;
+            case SIGNAL_CALIBRATION: return LocalIdleEconomy.Resource.DATA_SHARD;
+            case MECH_WORKSHOP: return LocalIdleEconomy.Resource.MECH_PART;
+            case GLASSHOUSE_RESEARCH: return LocalIdleEconomy.Resource.BIO_SAMPLE;
+            case ANOMALY_STUDY: return LocalIdleEconomy.Resource.ANOMALY_FRAGMENT;
+            case BOSS_MEMORY_RESEARCH: return LocalIdleEconomy.Resource.MEMORY_ECHO;
+            default: throw new AssertionError("unknown local job " + job);
+        }
+    }
+
+    private static int expectedBaseResourceAmount(LocalIdleEconomy.JobType job) {
+        switch (job) {
+            case SALVAGE_RUN: return 4;
+            case ROOFTOP_GARDEN: return 4;
+            case NEIGHBORHOOD_COURIER: return 2;
+            case MERCHANT_CARAVAN: return 5;
+            case NIGHT_RELIC_SURVEY: return 2;
+            case SIGNAL_CALIBRATION: return 3;
+            case MECH_WORKSHOP: return 5;
+            case GLASSHOUSE_RESEARCH: return 5;
+            case ANOMALY_STUDY: return 1;
+            case BOSS_MEMORY_RESEARCH: return 2;
+            default: throw new AssertionError("unknown local job " + job);
+        }
+    }
+
     private static boolean expectedJobUnlock(
             LocalProgressionBenefits.GlobalProfession profession,
             int level,
@@ -230,6 +295,28 @@ public final class HybridEconomyRulesJvmTest {
             }
         }
         check(!merchant.isJobUnlocked(null), "null job identifiers are never unlocked");
+
+        // Every activity must grant the material belonging to the completed
+        // activity, even when the player selects a different next activity.
+        for (LocalIdleEconomy.JobType job : LocalIdleEconomy.JobType.values()) {
+            LocalProgressionBenefits jobBenefits = benefitsForJob(job);
+            LocalIdleEconomy.State jobStartState = new LocalIdleEconomy.State();
+            LocalIdleEconomy.Result jobStarted = LocalIdleEconomy.tap(
+                    jobStartState, job, 5_000L, jobBenefits);
+            check(jobStarted.isStarted() && !jobStarted.isClaimed(),
+                    "every unlocked job can start exactly one local cycle: " + job);
+            LocalIdleEconomy.Result jobClaim = LocalIdleEconomy.tap(
+                    jobStarted.getNextState(), LocalIdleEconomy.JobType.SALVAGE_RUN,
+                    5_000L + day, jobBenefits);
+            check(jobClaim.isClaimed() && jobClaim.getLocalCredGranted() == 28,
+                    "every completed job grants the capped local CRED value: " + job);
+            check(jobClaim.getResourceGranted() == expectedResource(job),
+                    "each job grants its own configured resource: " + job);
+            check(jobClaim.getResourceAmount() == expectedBaseResourceAmount(job) + 4,
+                    "each job applies the exact level-80 material bonus: " + job);
+            check(jobClaim.getNextState().getActiveJob() == LocalIdleEconomy.JobType.SALVAGE_RUN,
+                    "claim starts the newly selected next activity: " + job);
+        }
         try {
             bossVeteran.getLocalResourceAmount(Integer.MAX_VALUE);
             throw new AssertionError("resource reward overflow must be rejected");
