@@ -16,6 +16,7 @@ func _run() -> void:
 	_test_soup_and_sales()
 	_test_save_migration()
 	_test_save_validation()
+	_test_time_advance()
 	print("NEON_EDEN_RULE_PROPERTIES_PASS")
 	quit(0)
 
@@ -327,3 +328,61 @@ func _test_save_validation() -> void:
 		and migrated_legacy["flags"].has("generator_repaired"),
 		"legacy nested structures must gain missing schema defaults")
 	print("PROPERTY_SAVE_VALIDATION_PASS")
+
+
+func _test_time_advance() -> void:
+	for minutes in [0, 1, 48, 1439, 1440, 1441, 2879, 2880, 9999, 100000]:
+		var game_state = GameStateScript.new()
+		game_state.data = GameRules.create_new_state()
+		game_state.data["day"] = 9
+		game_state.data["minute_of_day"] = 1391
+		game_state.data["energy"] = minutes % 101
+
+		var expected_day := 9
+		var expected_minute := 1391 + minutes
+		var expected_energy: int = int(game_state.data["energy"])
+		while expected_minute >= 1440:
+			expected_minute -= 1440
+			expected_day += 1
+			expected_energy = min(100, expected_energy + 55)
+
+		game_state.advance_time(minutes)
+		assert(int(game_state.data["day"]) == expected_day,
+			"constant-time rollover must match repeated daily rollover")
+		assert(int(game_state.data["minute_of_day"]) == expected_minute,
+			"minute remainder must match repeated daily rollover")
+		assert(int(game_state.data["energy"]) == expected_energy,
+			"daily energy regeneration must match the original rule")
+		game_state.free()
+
+	var negative_time = GameStateScript.new()
+	negative_time.data = GameRules.create_new_state()
+	var negative_before: Dictionary = negative_time.get_snapshot()
+	negative_time.advance_time(-500)
+	assert(negative_time.get_snapshot() == negative_before,
+		"negative time cannot move the clock backwards or alter energy")
+	negative_time.free()
+
+	# 1e12 minutes is almost 695 million days. The result must still be
+	# calculated in constant time rather than iterating once per day.
+	var huge_minutes: int = 1_000_000_000_000
+	var huge_state = GameStateScript.new()
+	huge_state.data = GameRules.create_new_state()
+	huge_state.data["day"] = 7
+	huge_state.data["minute_of_day"] = 1290
+	huge_state.data["energy"] = 0
+	var extra_minutes := posmod(huge_minutes, 1440)
+	var extra_days := int((huge_minutes - extra_minutes) / 1440)
+	var expected_minute := 1290 + extra_minutes
+	if expected_minute >= 1440:
+		expected_minute -= 1440
+		extra_days += 1
+	huge_state.advance_time(huge_minutes)
+	assert(int(huge_state.data["day"]) == 7 + extra_days,
+		"huge time jumps must preserve the exact elapsed day count")
+	assert(int(huge_state.data["minute_of_day"]) == expected_minute,
+		"huge time jumps must preserve the exact minute remainder")
+	assert(int(huge_state.data["energy"]) == 100,
+		"multiple elapsed days must cap energy at 100")
+	huge_state.free()
+	print("PROPERTY_TIME_ADVANCE_PASS")
