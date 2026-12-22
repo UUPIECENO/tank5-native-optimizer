@@ -70,10 +70,10 @@ public final class AndroidLocalSaveVault {
     public static byte[] load(Context context, String slot) throws IOException, GeneralSecurityException {
         if (context == null) throw new IllegalArgumentException("context is required");
         File file = getSlotFile(context, slot);
-        if (!file.exists()) return null;
-        if (file.length() < 1L || file.length() > MAX_SAVE_BYTES) {
-            throw new IOException("Local save size is outside the allowed range");
-        }
+        // A crash during AtomicFile.startWrite() may leave the old save in
+        // .bak while the base path is temporarily absent. Do not report this
+        // as a missing save: let openRead() perform its recovery first.
+        if (!hasAnySaveFile(file)) return null;
 
         AtomicFile atomicFile = new AtomicFile(file);
         byte[] envelope;
@@ -109,6 +109,12 @@ public final class AndroidLocalSaveVault {
         // restore a save that the user explicitly deleted.
         atomicFile.delete();
         return !file.exists() && !newFile.exists() && !backupFile.exists();
+    }
+
+    private static boolean hasAnySaveFile(File file) {
+        return file.exists()
+                || new File(file.getPath() + ".bak").exists()
+                || new File(file.getPath() + ".new").exists();
     }
 
     private static File getSlotFile(Context context, String slot) {
