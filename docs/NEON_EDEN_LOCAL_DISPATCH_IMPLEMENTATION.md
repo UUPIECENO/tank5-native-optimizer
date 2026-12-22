@@ -91,3 +91,21 @@ H28 前一輪 quick validation run #317（commit `381cd9d`）成功，**它不�
 A valid claim is applied as one logical transaction. Before changing any member of the ledger, `tap` now computes the next revision and every resulting CRED/material balance. If any checked addition or revision increment overflows, the operation throws and leaves the serialized ledger byte-for-byte unchanged. A restored active cycle is rejected when its start timestamp is later than the last timestamp observed by the ledger.
 
 The JVM regression suite seeds three boundary states (CRED at its cap, the completed resource at its cap, and revision at `Long.MAX_VALUE`). For each, it attempts a completed claim and asserts that the pre-failure and post-failure encoded bytes are identical. It also verifies rejection of an impossible restored clock ordering. The dedicated `neon-eden-invariants.yml` workflow will provide the execution result; source changes alone are not evidence of a passing test.
+
+
+## Global profession → local job unlock matrix (2026-12-23)
+
+The Android rule calculator implements and the JVM regression suite exhaustively checks this matrix. Three starter activities are available to every profile: Salvage Run, Rooftop Garden and Neighborhood Courier. Profession-specific activities are gated as follows:
+
+| Global profile | Minimum global level | Local job |
+|---|---:|---|
+| Merchant | 10 | Merchant Caravan |
+| Ghost | 10 | Night Relic Survey |
+| Signalist | 10 | Signal Calibration |
+| Breaker | 20 | Mech Workshop |
+| Interface | 20 | Glasshouse Research |
+| Glitched | 20 | Anomaly Study |
+| Any profile with at least one global Boss-cycle win | — | Boss Memory Research |
+
+No profession unlocks another profession's job. This is content access only: it does not mint World CRED, transferable gear, NFTs or other canonical assets. The regression matrix covers every level from 1 through 100, every profession enum (including the unclassed starter profile), zero/one Boss wins and every job enum; it also checks the derived unlocked-job count and blueprint-tier cap.
+
