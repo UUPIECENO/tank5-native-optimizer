@@ -1,7 +1,11 @@
 package dev.nxnative.android;
 
+import android.content.Context;
+
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
+import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -31,6 +35,25 @@ public final class HybridEconomyRulesJvmTest {
             LocalSaveCrypto.decrypt(envelope, key);
             throw new AssertionError(message);
         } catch (GeneralSecurityException expected) {
+            // Expected.
+        }
+    }
+
+    private interface CheckedRunnable {
+        void run() throws Exception;
+    }
+
+    private static final class TestContext extends Context {
+        private final File noBackupDirectory;
+        TestContext(File noBackupDirectory) { this.noBackupDirectory = noBackupDirectory; }
+        @Override public File getNoBackupFilesDir() { return noBackupDirectory; }
+    }
+
+    private static void expectIOException(CheckedRunnable action, String message) throws Exception {
+        try {
+            action.run();
+            throw new AssertionError(message);
+        } catch (IOException expected) {
             // Expected.
         }
     }
@@ -173,6 +196,76 @@ public final class HybridEconomyRulesJvmTest {
                 now, LocalProgressionBenefits.starter()), message);
         check(Arrays.equals(before, ledger.encode()),
                 message + "; rejected tap changed the serialized ledger");
+    }
+
+
+    private static void testAndroidLocalSaveVault() throws Exception {
+        File root = Files.createTempDirectory("neon-eden-vault-jvm").toFile();
+        TestContext context = new TestContext(root);
+        KeyGenerator generator = KeyGenerator.getInstance("AES");
+        generator.init(256);
+        SecretKey key = generator.generateKey();
+        AndroidLocalSaveKeyStore.setKeyForTest(key);
+
+        File directory = new File(root, "neon_eden_local");
+        File save = new File(directory, "story_world.dat");
+        File backup = new File(save.getPath() + ".bak");
+        File fresh = new File(save.getPath() + ".new");
+
+        byte[] original = "persisted-story-save".getBytes(StandardCharsets.UTF_8);
+        AndroidLocalSaveVault.save(context, "story_world", original, 1L);
+        check(Arrays.equals(original, AndroidLocalSaveVault.load(context, "story_world")),
+                "AndroidLocalSaveVault saves and restores the real encrypted slot class");
+
+        // Simulate AtomicFile.startWrite() having renamed the old base to .bak
+        // before a process/device interruption.
+        byte[] recoverable = "recoverable-backup-save".getBytes(StandardCharsets.UTF_8);
+        Files.write(backup.toPath(), LocalSaveCrypto.encrypt(recoverable, key, 2L));
+        if (save.exists()) Files.delete(save.toPath());
+        check(Arrays.equals(recoverable, AndroidLocalSaveVault.load(context, "story_world")),
+                "load recovers a valid .bak file when the base path is absent");
+        check(save.isFile() && !backup.exists(),
+                "AtomicFile.openRead recovery restores the backup to the base path");
+
+        // A lone .new file is evidence of an interrupted/corrupt write, not an
+        // empty slot; loading must fail closed instead of returning null.
+        if (save.exists()) Files.delete(save.toPath());
+        Files.write(fresh.toPath(), new byte[] {1, 2, 3});
+        expectIOException(() -> AndroidLocalSaveVault.load(context, "story_world"),
+                "orphan .new must not be reported as a missing save");
+        Files.delete(fresh.toPath());
+
+        Files.write(save.toPath(), new byte[] {1});
+        Files.write(fresh.toPath(), new byte[] {2});
+        Files.write(backup.toPath(), new byte[] {3});
+        check(AndroidLocalSaveVault.deleteSave(context, "story_world"),
+                "deleteSave removes base, .new and .bak files through AtomicFile.delete");
+        check(!save.exists() && !fresh.exists() && !backup.exists(),
+                "no recoverable sidecar may remain after user deletion");
+        check(AndroidLocalSaveVault.load(context, "story_world") == null,
+                "an actually empty slot returns null");
+
+        expectIOException(() -> AndroidLocalSaveVault.save(context, "oversize", new byte[
+                (int) (64L * 1024L * 1024L - LocalSaveCrypto.ENVELOPE_OVERHEAD_BYTES + 1L)], 3L),
+                "save must reject plaintext whose encrypted envelope would exceed 64 MiB");
+        check(!new File(directory, "oversize.dat").exists(),
+                "oversized save must be rejected before a file is created");
+        try {
+            AndroidLocalSaveVault.load(context, "../escape");
+            throw new AssertionError("invalid save-slot path must be rejected");
+        } catch (IllegalArgumentException expected) {
+            // Expected.
+        }
+        AndroidLocalSaveKeyStore.setKeyForTest(null);
+        deleteRecursively(root);
+    }
+
+    private static void deleteRecursively(File file) {
+        if (file.isDirectory()) {
+            File[] children = file.listFiles();
+            if (children != null) for (File child : children) deleteRecursively(child);
+        }
+        if (file.exists()) file.delete();
     }
 
     public static void main(String[] args) throws Exception {
@@ -501,6 +594,7 @@ public final class HybridEconomyRulesJvmTest {
                         && loadMethod.indexOf("atomicFile.openRead()") > loadMethod.indexOf("hasAnySaveFile(file)"),
                 "AtomicFile recovery must run after checking for base or sidecar files");
 
+        testAndroidLocalSaveVault();
         System.out.println("ok");
     }
 }
