@@ -262,6 +262,13 @@
       "implementation": "games/neon_eden_steam/scripts/game_state.gd",
       "regression_test": "games/neon_eden_steam/tests/rules_property_test.gd",
       "what_is_proven": "A loaded Godot local save must match schema 3, bounded integer fields, valid unique evidence, a consistent investigation/decision/ending state, and typed relationship/flag/companion containers. Older supported schemas are filled with non-destructive defaults before validation; invalid or future schemas are rejected without replacing the live state."
+    },
+    {
+      "id": "neon-eden-game-clock-rollover-is-constant-time",
+      "source": "games/neon_eden_steam/scripts/game_state.gd#_advance_time",
+      "implementation": "games/neon_eden_steam/scripts/game_state.gd",
+      "regression_test": "games/neon_eden_steam/tests/rules_property_test.gd",
+      "what_is_proven": "Advancing game time uses quotient/remainder arithmetic instead of iterating once per elapsed day; property tests compare ordinary intervals against the prior rollover semantics and exercise a 1,000,000,000,000-minute jump with exact day/minute and capped-energy results."
     }
   ],
   "human_judgement_rules": [
