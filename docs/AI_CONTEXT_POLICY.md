@@ -68,6 +68,10 @@ Global-to-local progression benefits are deterministic and capped by the four le
 
 Android local save writes must reject plaintext when its AES-GCM envelope would exceed the same 64 MiB bound enforced during load. Envelope size is computed as a checked long including the fixed header and authentication tag. Save deletion must use `AtomicFile.delete()`, not delete only the base file, so interrupted-write sidecars are not left behind to be recovered later. The JVM suite verifies envelope arithmetic and guards the Android source integration textually; the latter is not a substitute for Android device/instrumentation testing.
 
+## NEON EDEN global-profession unlock matrix
+
+The local job unlock table must match the global profession and level contract for every job, not just hand-picked examples. The regression test enumerates six professions, all global levels 1–100, zero or one boss win, and every local job type; it also verifies unlocked-job counts, blueprint tier caps, and that no combination grants world-asset minting rights.
+
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
