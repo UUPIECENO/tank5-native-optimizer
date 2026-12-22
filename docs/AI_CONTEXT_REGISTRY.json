@@ -282,7 +282,7 @@
       "source": "docs/NEON_EDEN_LOCAL_SAVE_SECURITY.md#local-save-size-and-atomic-deletion",
       "implementation": "android/app/src/main/java/dev/nxnative/android/AndroidLocalSaveVault.java",
       "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
-      "what_is_proven": "The save API rejects plaintext whose AES-GCM envelope would exceed the same 64 MiB cap enforced by loading; envelope size uses exact fixed overhead and long arithmetic. A source-contract test requires AtomicFile.delete() and rejects the old base-file-only deletion path. This source guard is not an Android runtime test."
+      "what_is_proven": "The save API rejects plaintext whose AES-GCM envelope would exceed the same 64 MiB cap enforced by loading; envelope size uses exact fixed overhead and long arithmetic. Load recognizes base, .bak and .new paths before deciding that a slot is absent, allowing AtomicFile.openRead() to recover interrupted-write backups. A source-contract test requires AtomicFile.delete(), the 64 MiB write guard, and the recovery-sidecar detection; this is not an Android runtime test."
     },
     {
       "id": "global-profession-local-job-unlocks-are-exhaustive",
