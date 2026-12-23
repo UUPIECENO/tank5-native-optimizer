@@ -317,7 +317,7 @@
       "source": "games/neon_eden_steam/scripts/game_rules.gd#validate_state",
       "implementation": "games/neon_eden_steam/scripts/game_rules.gd",
       "regression_test": "games/neon_eden_steam/tests/rules_property_test.gd",
-      "what_is_proven": "All state-changing gameplay entry points reject invalid source dictionaries. Currency, reputation, relationship and inventory counters saturate at the save-schema maximum; XP cannot raise level beyond the maximum or leave XP above the current level threshold; elapsed game days saturate at the same safe counter. Boundary tests run ending, fishing outcomes, generator repair, fish sales, soup purchase and day advancement at maximum values and assert every successful result remains valid under validate_state."
+      "what_is_proven": "All state-changing GameRules actions reject invalid source dictionaries, and GameState rejects invalid conversation/time mutations and refuses to save invalid memory state. Currency, reputation, relationship and inventory counters saturate at the save-schema maximum; XP cannot exceed the maximum-level threshold; elapsed game days saturate at the same safe counter. Full target inventory blocks fishing before energy is spent; insufficient wallet headroom blocks fish sales before inventory is consumed; reward result metadata reports actual credited values. Properties cover ending, fishing outcomes, generator repair, fish sales, soup purchase, conversation affinity, invalid-state no-op/save refusal, and day advancement at numeric boundaries; every successful result is checked with validate_state."
     }
   ],
   "human_judgement_rules": [
