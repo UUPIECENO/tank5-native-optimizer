@@ -17,6 +17,7 @@ func _run() -> void:
 	_test_save_migration()
 	_test_save_validation()
 	_test_time_advance()
+	_test_economy_safety_limits()
 	print("NEON_EDEN_RULE_PROPERTIES_PASS")
 	quit(0)
 
@@ -386,3 +387,103 @@ func _test_time_advance() -> void:
 		"multiple elapsed days must cap energy at 100")
 	huge_state.free()
 	print("PROPERTY_TIME_ADVANCE_PASS")
+
+
+func _test_economy_safety_limits() -> void:
+	var ending_source: Dictionary = GameRules.create_new_state()
+	for clue_id in GameRules.EVIDENCE_IDS:
+		ending_source = GameRules.add_evidence(ending_source, clue_id)["state"]
+	ending_source["credits"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	ending_source["reputation"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	ending_source["relationships"]["kai"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	ending_source["xp"] = GameRules.xp_required(1) - 1
+	var ending_result: Dictionary = GameRules.choose_ending(ending_source, "publish_evidence")
+	assert(bool(ending_result.get("ok", false)), "valid max-counter ending must still complete")
+	var ended: Dictionary = ending_result["state"]
+	assert(int(ended["credits"]) == GameRules.MAX_SAFE_SAVE_COUNTER,
+		"ending credits must saturate at the save-safe counter cap")
+	assert(int(ended["reputation"]) == GameRules.MAX_SAFE_SAVE_COUNTER,
+		"ending reputation must saturate at the save-safe counter cap")
+	assert(int(ended["relationships"]["kai"]) == GameRules.MAX_SAFE_SAVE_COUNTER,
+		"relationship reward must saturate at the save-safe counter cap")
+	assert(GameRules.validate_state(ended),
+		"every successful ending must produce a save-valid state at numeric boundaries")
+
+	for test_case in [
+		{"roll": 0, "field": "common_fish"},
+		{"roll": 68, "field": "scrap"},
+		{"roll": 94, "field": "rare_fish"}
+	]:
+		var fishing_source: Dictionary = GameRules.create_new_state()
+		fishing_source["energy"] = 6
+		fishing_source[String(test_case["field"])] = GameRules.MAX_SAFE_SAVE_COUNTER
+		fishing_source["xp"] = GameRules.xp_required(1) - 1
+		var fishing_result: Dictionary = GameRules.fish(fishing_source, int(test_case["roll"]))
+		assert(bool(fishing_result.get("ok", false)), "valid fishing at the inventory cap succeeds")
+		assert(int(fishing_result["state"][String(test_case["field"])])
+				== GameRules.MAX_SAFE_SAVE_COUNTER,
+			"fishing inventory must saturate, never overflow or wrap negative")
+		assert(GameRules.validate_state(fishing_result["state"]),
+			"fishing at a resource/XP boundary must remain save-valid")
+
+	var repair_source: Dictionary = GameRules.create_new_state()
+	repair_source["scrap"] = 2
+	repair_source["credits"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	repair_source["reputation"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	repair_source["level"] = GameRules.MAX_SAFE_LEVEL
+	repair_source["xp"] = GameRules.xp_required(GameRules.MAX_SAFE_LEVEL) - 1
+	var repaired: Dictionary = GameRules.repair_generator(repair_source)
+	assert(bool(repaired.get("ok", false)), "generator repair at level cap remains valid")
+	assert(int(repaired["state"]["level"]) == GameRules.MAX_SAFE_LEVEL,
+		"XP must never increase level beyond the supported maximum")
+	assert(int(repaired["state"]["xp"]) < GameRules.xp_required(GameRules.MAX_SAFE_LEVEL),
+		"XP at level cap must remain under the save-schema threshold")
+	assert(GameRules.validate_state(repaired["state"]),
+		"max-level generator reward must remain loadable")
+
+	var sale_source: Dictionary = GameRules.create_new_state()
+	sale_source["credits"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	sale_source["common_fish"] = 1
+	var sale := GameRules.sell_fish(sale_source, false)
+	assert(bool(sale.get("ok", false)), "fish sale at max credits succeeds")
+	assert(int(sale["state"]["credits"]) == GameRules.MAX_SAFE_SAVE_COUNTER,
+		"fish sale proceeds must saturate at the credits cap")
+	assert(GameRules.validate_state(sale["state"]),
+		"fish sale at the credits cap must remain save-valid")
+
+	var soup_source: Dictionary = GameRules.create_new_state()
+	soup_source["energy"] = 0
+	soup_source["level"] = GameRules.MAX_SAFE_LEVEL
+	soup_source["xp"] = GameRules.xp_required(GameRules.MAX_SAFE_LEVEL) - 1
+	var soup := GameRules.buy_soup(soup_source)
+	assert(bool(soup.get("ok", false)), "soup purchase at max level remains valid")
+	assert(GameRules.validate_state(soup["state"]),
+		"XP rewards at the maximum level must not invalidate the save")
+
+	var invalid_source: Dictionary = GameRules.create_new_state()
+	invalid_source["credits"] = -1
+	var invalid_before: Dictionary = invalid_source.duplicate(true)
+	for result in [
+		GameRules.add_evidence(invalid_source, "relay_log"),
+		GameRules.choose_ending(invalid_source, "publish_evidence"),
+		GameRules.fish(invalid_source, 0),
+		GameRules.repair_generator(invalid_source),
+		GameRules.buy_soup(invalid_source),
+		GameRules.sell_fish(invalid_source, false)
+	]:
+		assert(not bool(result.get("ok", false)),
+			"every state mutation entry point must reject invalid source state")
+		assert(invalid_source == invalid_before,
+			"invalid source state must never be partially changed")
+
+	var day_state = GameStateScript.new()
+	day_state.data = GameRules.create_new_state()
+	day_state.data["day"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	day_state.data["minute_of_day"] = 1439
+	day_state.advance_time(1440)
+	assert(int(day_state.data["day"]) == GameRules.MAX_SAFE_SAVE_COUNTER,
+		"game day must saturate at the validated save counter cap")
+	assert(GameRules.validate_state(day_state.get_snapshot()),
+		"time advancement at the largest supported day must remain save-valid")
+	day_state.free()
+	print("PROPERTY_ECONOMY_SAFETY_LIMITS_PASS")
