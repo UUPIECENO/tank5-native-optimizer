@@ -408,6 +408,12 @@ func _test_economy_safety_limits() -> void:
 		"relationship reward must saturate at the save-safe counter cap")
 	assert(GameRules.validate_state(ended),
 		"every successful ending must produce a save-valid state at numeric boundaries")
+	assert(int(ending_result["credits_gained"]) == 0
+			and int(ending_result["reputation_gained"]) == 0
+			and int(ending_result["relationship_gained"]) == 0,
+		"ending result metadata must report actual capped gains, not nominal rewards")
+	assert(int(ending_result["xp_gained"]) == 100,
+		"below maximum level, all ending XP is applied across level-up conversion")
 
 	for test_case in [
 		{"roll": 0, "field": "common_fish"},
@@ -419,12 +425,15 @@ func _test_economy_safety_limits() -> void:
 		fishing_source[String(test_case["field"])] = GameRules.MAX_SAFE_SAVE_COUNTER
 		fishing_source["xp"] = GameRules.xp_required(1) - 1
 		var fishing_result: Dictionary = GameRules.fish(fishing_source, int(test_case["roll"]))
-		assert(bool(fishing_result.get("ok", false)), "valid fishing at the inventory cap succeeds")
-		assert(int(fishing_result["state"][String(test_case["field"])])
-				== GameRules.MAX_SAFE_SAVE_COUNTER,
-			"fishing inventory must saturate, never overflow or wrap negative")
-		assert(GameRules.validate_state(fishing_result["state"]),
-			"fishing at a resource/XP boundary must remain save-valid")
+		assert(not bool(fishing_result.get("ok", false))
+				and String(fishing_result.get("reason", "")) == "inventory_full",
+			"fishing must reject a full target inventory before spending energy")
+		assert(fishing_source == fishing_source.duplicate(true),
+			"fishing at inventory capacity must leave the source unchanged")
+		assert(int(fishing_source["energy"]) == 6,
+			"rejected full-inventory fishing must not consume energy")
+		assert(GameRules.validate_state(fishing_source),
+			"full-inventory rejection must preserve a save-valid source")
 
 	var repair_source: Dictionary = GameRules.create_new_state()
 	repair_source["scrap"] = 2
@@ -440,16 +449,23 @@ func _test_economy_safety_limits() -> void:
 		"XP at level cap must remain under the save-schema threshold")
 	assert(GameRules.validate_state(repaired["state"]),
 		"max-level generator reward must remain loadable")
+	assert(int(repaired["credits_gained"]) == 0
+			and int(repaired["reputation_gained"]) == 0
+			and int(repaired["xp_gained"]) == 0,
+		"generator result reports zero actual gains when all counters/XP are capped")
 
 	var sale_source: Dictionary = GameRules.create_new_state()
 	sale_source["credits"] = GameRules.MAX_SAFE_SAVE_COUNTER
 	sale_source["common_fish"] = 1
+	var sale_before: Dictionary = sale_source.duplicate(true)
 	var sale := GameRules.sell_fish(sale_source, false)
-	assert(bool(sale.get("ok", false)), "fish sale at max credits succeeds")
-	assert(int(sale["state"]["credits"]) == GameRules.MAX_SAFE_SAVE_COUNTER,
-		"fish sale proceeds must saturate at the credits cap")
-	assert(GameRules.validate_state(sale["state"]),
-		"fish sale at the credits cap must remain save-valid")
+	assert(not bool(sale.get("ok", false))
+			and String(sale.get("reason", "")) == "wallet_limit",
+		"fish sale must reject a full wallet before consuming the fish")
+	assert(sale_source == sale_before,
+		"wallet-limit rejection must preserve both credits and inventory")
+	assert(GameRules.validate_state(sale_source),
+		"wallet-limit rejection must preserve a save-valid source")
 
 	var soup_source: Dictionary = GameRules.create_new_state()
 	soup_source["energy"] = 0
@@ -459,6 +475,8 @@ func _test_economy_safety_limits() -> void:
 	assert(bool(soup.get("ok", false)), "soup purchase at max level remains valid")
 	assert(GameRules.validate_state(soup["state"]),
 		"XP rewards at the maximum level must not invalidate the save")
+	assert(int(soup["xp_gained"]) == 0,
+		"maximum-level soup purchase reports zero XP when no XP capacity remains")
 
 	var invalid_source: Dictionary = GameRules.create_new_state()
 	invalid_source["credits"] = -1
