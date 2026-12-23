@@ -424,11 +424,12 @@ func _test_economy_safety_limits() -> void:
 		fishing_source["energy"] = 6
 		fishing_source[String(test_case["field"])] = GameRules.MAX_SAFE_SAVE_COUNTER
 		fishing_source["xp"] = GameRules.xp_required(1) - 1
+		var fishing_before: Dictionary = fishing_source.duplicate(true)
 		var fishing_result: Dictionary = GameRules.fish(fishing_source, int(test_case["roll"]))
 		assert(not bool(fishing_result.get("ok", false))
 				and String(fishing_result.get("reason", "")) == "inventory_full",
 			"fishing must reject a full target inventory before spending energy")
-		assert(fishing_source == fishing_source.duplicate(true),
+		assert(fishing_source == fishing_before,
 			"fishing at inventory capacity must leave the source unchanged")
 		assert(int(fishing_source["energy"]) == 6,
 			"rejected full-inventory fishing must not consume energy")
