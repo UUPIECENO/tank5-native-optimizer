@@ -1,3 +1,14 @@
+# Latest verified capture set — Godot 4.8 Core CI #51205949244
+
+- Tested source HEAD: `49d4b970d98e9fcc454af6a9b93a2a39a71dac7f`; run result: **SUCCESS**.
+- Rainport Runtime: artifact [17610515897](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51205949244/artifacts/17610515897), SHA-256 `43d1a12ab4845df68e645aeb959cf7b76a915ac9f32a7933e12fbe38e88e1fbc`.
+- 2D Combat Lab: artifact [17609922734](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51205949244/artifacts/17609922734), SHA-256 `21f8136b5bbf000d7daf86ebd7e11801b64361e1fa0704f69ec70994e0455715`.
+- Rainport Main Street: artifact [17609818094](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51205949244/artifacts/17609818094), SHA-256 `f314fd430fb7ee517201ecdc4218d88f480ee67fe4b8183dbf4fe84f5a5b973a`.
+- Core Smoke Test and full `rules_property_test.gd` passed, including `PROPERTY_ECONOMY_SAFETY_LIMITS_PASS`, save validation, all fishing rolls, endings, economy boundaries and O(1) clock tests.
+- These are Godot headless/Vulkan CI captures. They are not TANK5 Android device screenshots or user visual acceptance.
+
+---
+
 # 2026-12-23｜Executable gameplay/save contracts + latest Godot capture
 
 - Isolated branch: `audit/agent-context-contract-2026-12-23`; no merge to the TANK5 development branch.
