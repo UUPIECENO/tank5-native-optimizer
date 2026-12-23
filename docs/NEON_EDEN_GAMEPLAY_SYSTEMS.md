@@ -377,3 +377,12 @@ G1 後續加入職業導師與行商師的第一段劇情，再加怪物刻印�
 - 新增 `CityLordExileProgression` 與 `CityLordExileProgressionJvmTest`；這是領域規則模型，線上公會、Boss AI、多人大世界、Canister、UI 尚未完成。
 
 詳見 [H30 城主返城與陣營反攻規格](NEON_EDEN_CITY_LORD_RETURN_AND_FACTION_REVOLT.md)。
+
+## 本地經濟數值上限與獎勵回報契約（2026-12-23）
+
+- 存檔可表示的貨幣、材料、聲望、NPC 關係與遊戲日計數上限為 `9,000,000,000,000,000`；達到上限後不得整數溢位或產生無法載入的狀態。
+- 玩家等級上限為 `1,000,000,000`；到達最高級後不再增加等級，XP 也不再超出該級可存檔範圍。
+- 背包已滿時，釣魚應在消耗能量前拒絕；錢包不足以完整收款時，賣魚應在扣除魚之前拒絕。
+- 結局、修理、出售、釣魚及其他獎勵結果欄位應回報實際增加的數值，不得只回報名目值。
+- 每個玩法操作與 GameState 的對話／時間入口都必須拒絕不符合目前存檔 schema 的記憶體狀態；存檔時再次驗證，不得寫出下一次無法載入的存檔。
+- 自動驗證位置：`games/neon_eden_steam/tests/rules_property_test.gd` 的 `PROPERTY_ECONOMY_SAFETY_LIMITS_PASS`；包含各資源上限、最高等級、滿背包／滿錢包拒絕、NPC 關係、錯誤狀態 no-op 與存檔拒絕。
