@@ -105,7 +105,7 @@ func _advance_time(minutes: int) -> void:
 	# increments can affect the result. Time advancement is O(1), regardless
 	# of how many days are skipped.
 	var regeneration_days: int = min(elapsed_days, 2)
-	data["day"] = int(data.get("day", 1)) + elapsed_days
+	data["day"] = min(GameRules.MAX_SAFE_SAVE_COUNTER, int(data.get("day", 1)) + elapsed_days)
 	data["minute_of_day"] = minute_total
 	data["energy"] = min(100, int(data.get("energy", 0)) + regeneration_days * 55)
 
