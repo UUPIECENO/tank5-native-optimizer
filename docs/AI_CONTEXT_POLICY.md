@@ -84,6 +84,9 @@ The local save trust boundary is exhaustive, not a short list of hand-picked exa
 
 A save sequence read directly from the header is untrusted until authenticated decryption completes. The AES-GCM contract covers the sequence as associated data; the nonce, ciphertext and structural length must also reject tampering. The JVM contract suite deliberately mutates each field and verifies authentication/decode failure. This protects integrity, not freshness: replaying an older valid encrypted save remains possible and must never affect online assets.
 
+## NEON EDEN gameplay output validity
+
+Every gameplay mutation must accept only a valid current state and must return either an unchanged rejection or a result that still satisfies `validate_state`. Persistent currency, inventory, reputation and relationship counters saturate at the defined safe maximum; XP and level remain within supported save-schema bounds; game-day progression uses the same cap. The property suite exercises action rewards at their upper boundaries and checks that every successful output remains save-valid.
 ## Context budget and evidence
 
 python3 peanuts/scripts/agent_context_audit.py --check validates this policy. --json inventories every Markdown file, its load tier, exact duplicate groups and the newest section size in rolling handovers. The byte count is exact; bytes divided by four is only a rough token estimate, not a model tokenizer measurement.
