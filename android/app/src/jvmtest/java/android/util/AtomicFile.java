@@ -63,6 +63,11 @@ public final class AtomicFile {
                 throw new IOException("cannot restore test atomic-file backup");
             }
         }
+        // Current AOSP behavior: if an incomplete .new exists alongside a
+        // valid base, discard the incomplete write and return the old base.
+        if (fresh.exists() && base.exists() && !fresh.delete()) {
+            throw new IOException("cannot remove incomplete test atomic-file write");
+        }
         return new FileInputStream(base);
     }
 
