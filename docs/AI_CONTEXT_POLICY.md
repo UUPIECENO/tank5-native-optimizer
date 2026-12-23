@@ -66,7 +66,7 @@ Global-to-local progression benefits are deterministic and capped by the four le
 
 ## Android local save-vault contract
 
-Android local save writes must reject plaintext when its AES-GCM envelope would exceed the same 64 MiB bound enforced during load. Envelope size is computed as a checked long including the fixed header and authentication tag. Save loading must recognize the base, `.bak` and `.new` paths before reporting an empty slot, then let `AtomicFile.openRead()` recover an interrupted-write backup. Save deletion must use `AtomicFile.delete()`, not delete only the base file, so interrupted-write sidecars are not left behind to be recovered later. The JVM suite verifies envelope arithmetic and guards the Android source integration textually; the latter is not a substitute for Android device/instrumentation testing.
+Android local save writes must reject plaintext when its AES-GCM envelope would exceed the same 64 MiB bound enforced during load. Envelope size is computed as a checked long including the fixed header and authentication tag. Save loading must recognize the base, `.bak` and `.new` paths before reporting an empty slot, then let `AtomicFile.openRead()` recover an interrupted-write backup. Save deletion must use `AtomicFile.delete()`, not delete only the base file, so interrupted-write sidecars are not left behind to be recovered later. The JVM suite compiles and executes the actual AndroidLocalSaveVault class against minimal Context, AtomicFile and Keystore test doubles. It covers size limits, recovery and deletion behavior; this platform simulation is not a substitute for Android device/instrumentation testing.
 
 ## NEON EDEN global-profession unlock matrix
 
@@ -78,7 +78,7 @@ Every completed dispatch must award the resource configured for the completed jo
 
 ## NEON EDEN local-to-world trust boundary
 
-The local save trust boundary is exhaustive, not a short list of hand-picked examples. Every `HybridWorldBoundary.DataType` enum member must have exactly one declared domain; only `COSMETIC_PREFERENCE` may sync from local storage, while canonical World assets require the authoritative service and cannot be minted from a local save. The JVM suite iterates the complete enum and rejects null types. The Android vault itself is separately exercised against a JVM platform-contract test double; real Android Keystore/AtomicFile device behavior still requires platform instrumentation.
+The local save trust boundary is exhaustive, not a short list of hand-picked examples. Every `HybridWorldBoundary.DataType` enum member must have exactly one declared domain; only `COSMETIC_PREFERENCE` may sync from local storage, while canonical World assets require the authoritative service and cannot be minted from a local save. The JVM suite iterates the complete enum and rejects null types. The Android vault itself is exercised against JVM platform-contract test doubles, including concurrent read/write/delete stress; its production implementation serializes IO because Android AtomicFile provides no locking. Real Android Keystore/AtomicFile device behavior still requires platform instrumentation.
 
 ## NEON EDEN save-envelope authenticity
 
