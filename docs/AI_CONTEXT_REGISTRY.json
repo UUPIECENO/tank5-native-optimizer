@@ -311,6 +311,13 @@
       "implementation": "android/app/src/main/java/dev/nxnative/android/LocalSaveCrypto.java",
       "regression_test": "android/app/src/jvmtest/java/dev/nxnative/android/HybridEconomyRulesJvmTest.java",
       "what_is_proven": "AES-GCM decrypt rejects ciphertext, sequence metadata, nonce, malformed length and wrong-key changes. The readSequence helper is explicitly documented as an untrusted header read; only a successful decrypt authenticates the envelope metadata."
+    },
+    {
+      "id": "neon-eden-gameplay-mutations-preserve-save-invariants",
+      "source": "games/neon_eden_steam/scripts/game_rules.gd#validate_state",
+      "implementation": "games/neon_eden_steam/scripts/game_rules.gd",
+      "regression_test": "games/neon_eden_steam/tests/rules_property_test.gd",
+      "what_is_proven": "All state-changing gameplay entry points reject invalid source dictionaries. Currency, reputation, relationship and inventory counters saturate at the save-schema maximum; XP cannot raise level beyond the maximum or leave XP above the current level threshold; elapsed game days saturate at the same safe counter. Boundary tests run ending, fishing outcomes, generator repair, fish sales, soup purchase and day advancement at maximum values and assert every successful result remains valid under validate_state."
     }
   ],
   "human_judgement_rules": [
