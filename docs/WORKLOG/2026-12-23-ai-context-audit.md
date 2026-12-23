@@ -125,3 +125,43 @@ bytes／4 是粗略估算，不是模型 tokenizer 的實際 token 數。與「�
 - Android save-vault JVM + source-contract guard Run `51200882029`: **SUCCESS**, HEAD `9f3681c746f88189460d92dc2f922fb9d3f1c816`。
 - Latest context contract validation after registry/policy updates: Runs `51200950692` and `51200959914`: **SUCCESS**.
 - 交接時仍須注意：Godot 截圖是 CI 上的 Godot Vulkan renderer 證據，不等於 TANK5 Android 真機效能／畫面驗收；Android Vault 的刪除接線仍需 Android Instrumentation 或真機覆核。
+
+---
+
+## Phase 2 addendum：完整職業矩陣、存檔復原與並行安全（2026-12-23）
+
+此 addendum 的結論優先於本文件前段較早的「Android Vault source guard」描述；目前 JVM workflow 已直接編譯並執行 production `AndroidLocalSaveVault.java`。
+
+### 追加程式／測試
+
+1. **Global → Local 職業與派工完整矩陣**
+   - 以 7 種 `GlobalProfession`（6 種職業＋NONE）× 全球等級 1–100 × Boss 勝場 0／1 × 全部 10 種 `JobType`，逐項驗證 **14,000 組**職業／等級／Boss／派工解鎖結果。
+   - 每個組合另驗證解鎖工作數、Blueprint tier 上限，以及不可能產生 World asset／World CRED／可交易物品。
+   - H28 文件現已寫清楚每種職業最低等級與本地工作映射，避免需求文案只有敘述而無明確門檻。
+2. **所有十種派工的材料歸屬與數量**
+   - 十種工作分別 start／claim；領獎時故意選擇 Salvage Run 作為下一輪，確認獎勵屬於剛完成的工作，不會被下一項工作覆蓋。
+   - 逐項檢查材料 enum、基礎數量及 Level 80 的 +4 材料加成；工作基礎產量已寫入 `NEON_EDEN_LOCAL_DISPATCH_IMPLEMENTATION.md`。
+   - 全矩陣及派工材料測試在 Java CI #51203194246（HEAD `a022c3948700b4a0884fa30722c752bd33477438`）及後續 run #51203890146 持續通過。
+3. **HybridWorldBoundary 全 enum 信任邊界**
+   - 遍歷每個 `DataType`，檢查資料域、同步權限、是否需要 canonical World service；唯一允許本地同步的是 `COSMETIC_PREFERENCE`；所有類型都不得由本地資料鑄造 World asset；null 必須拒絕。
+   - 此測試已包含在後續 Java CI #51203194246／#51203890146。
+4. **AES-GCM metadata／nonce 完整性**
+   - 測試竄改 ciphertext、sequence header、nonce、encrypted-length 及使用錯誤金鑰，均必須使 decrypt 失敗。
+   - `readSequence()` 已明確註記只是讀取未驗證 header；只有 `decrypt()` 成功後，sequence 才可視為通過認證。此完整性保護不防止舊版有效密文 replay。
+5. **AndroidLocalSaveVault 實際類別 JVM 整合測試**
+   - Workflow 直接 `javac` 編譯 production `AndroidLocalSaveVault.java`，搭配最小 `Context`、`AtomicFile`、Keystore test doubles，呼叫真實 Vault class。
+   - 驗證 save/load round-trip、缺 base 時以 `.bak` 復原、有效 base + 未完成 `.new` 時保留 base 並丟棄 `.new`、只有 orphan `.new` 時 fail-closed、delete 同時清除 base／`.new`／`.bak`、64 MiB 上限在寫入前拒絕、slot path traversal 拒絕。
+   - `AndroidLocalSaveVault` 新增程序內 `IO_LOCK` 將 save/load/delete 串行化；另有 writer／reader／deleter 三個執行緒對同一 slot 各 80 次並行操作，確認讀取只取得完整有效 payload。
+   - AOSP `AtomicFile` 明確聲明本身不提供 file-locking semantics，呼叫端必須自行保護並行存取；官方實作也定義 `.new`、legacy `.bak` 的復原以及刪除行為。來源：[AOSP AtomicFile.java](https://android.googlesource.com/platform/frameworks/base/+/HEAD/core/java/android/util/AtomicFile.java)。
+   - Java contract CI #51203890146 **SUCCESS**，HEAD `3efa70c2734cd23b51819b50df8ff5be0939374b`；執行日誌最後輸出 `ok`。
+
+### 最新驗證狀態與界線
+
+- Godot 4.8：Run #51201119391 **SUCCESS**，測試 HEAD `69d87927f3b7c0460b0df63b1c4d4c9400d7007a`；包含規則 properties、存檔 schema、1 兆分鐘 O(1) 時鐘跳時、Smoke Test 及 3 組 Vulkan captures。
+- Android local rules／Vault JVM contracts：Run #51203890146 **SUCCESS**，測試 HEAD `3efa70c2734cd23b51819b50df8ff5be0939374b`。
+- AI context registry／policy：Run #51204040210 **SUCCESS**，驗證 HEAD `786486e2bc528c019a1c79a80162f792051c8509`。
+- 完整 TANK5 Android ARM64 Debug APK Gradle run #51203890127 在這次 addendum 建立時仍為 `in_progress`，測試 HEAD `3efa70c2734cd23b51819b50df8ff5be0939374b`；不能宣稱 APK 建置已通過，必須查最後狀態。
+- JVM `AtomicFile` test double 只模擬 AOSP 的可觀察檔案生命週期，不是 Android Framework 原始實作；正式 Android Keystore、檔案系統斷電復原及多程序互斥仍須 Android Instrumentation／真機驗收。`IO_LOCK` 只保護同一 App process。
+- 這些修改仍只在 `audit/agent-context-contract-2026-12-23`；沒有 merge、PR 或改寫原 TANK5 開發分支。
+
+---
