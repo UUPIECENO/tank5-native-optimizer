@@ -78,16 +78,23 @@ func sell_fish(rare: bool) -> Dictionary:
 
 
 func record_conversation(npc_id: String, affinity_gain: int = 1) -> void:
+	if not GameRules.validate_state(data):
+		return
 	var relationships: Dictionary = data.get("relationships", {}).duplicate(true)
 	if not relationships.has(npc_id):
 		return
-	relationships[npc_id] = int(relationships[npc_id]) + max(0, affinity_gain)
+	relationships[npc_id] = min(
+		GameRules.MAX_SAFE_SAVE_COUNTER,
+		int(relationships[npc_id]) + max(0, affinity_gain)
+	)
 	data["relationships"] = relationships
 	_advance_time(8)
 	_emit_changed()
 
 
 func advance_time(minutes: int) -> void:
+	if not GameRules.validate_state(data):
+		return
 	_advance_time(max(0, minutes))
 	_emit_changed()
 
@@ -129,6 +136,8 @@ func get_objective_text() -> String:
 
 
 func save_game(path: String = SAVE_PATH) -> bool:
+	if not GameRules.validate_state(data):
+		return false
 	var config := ConfigFile.new()
 	config.set_value("save", "state", data.duplicate(true))
 	return config.save(path) == OK
