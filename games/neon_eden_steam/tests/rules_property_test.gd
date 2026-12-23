@@ -486,4 +486,29 @@ func _test_economy_safety_limits() -> void:
 	assert(GameRules.validate_state(day_state.get_snapshot()),
 		"time advancement at the largest supported day must remain save-valid")
 	day_state.free()
+
+	var conversation_state = GameStateScript.new()
+	conversation_state.data = GameRules.create_new_state()
+	conversation_state.data["relationships"]["kai"] = GameRules.MAX_SAFE_SAVE_COUNTER
+	conversation_state.record_conversation("kai", 100)
+	assert(int(conversation_state.data["relationships"]["kai"])
+			== GameRules.MAX_SAFE_SAVE_COUNTER,
+		"NPC conversation affinity must saturate at the save counter cap")
+	assert(GameRules.validate_state(conversation_state.get_snapshot()),
+		"conversation at the maximum affinity must remain save-valid")
+	conversation_state.free()
+
+	var corrupted_state = GameStateScript.new()
+	corrupted_state.data = GameRules.create_new_state()
+	corrupted_state.data["credits"] = -1
+	var corrupted_before: Dictionary = corrupted_state.get_snapshot()
+	corrupted_state.record_conversation("kai", 5)
+	corrupted_state.advance_time(500)
+	assert(not corrupted_state.save_game("user://neon_eden_invalid_save_guard.cfg"),
+		"GameState must refuse to save an invalid in-memory state")
+	assert(corrupted_state.get_snapshot() == corrupted_before,
+		"public GameState mutations must be no-ops on an invalid state")
+	assert(not FileAccess.file_exists("user://neon_eden_invalid_save_guard.cfg"),
+		"invalid state rejection must happen before writing a file")
+	corrupted_state.free()
 	print("PROPERTY_ECONOMY_SAFETY_LIMITS_PASS")
