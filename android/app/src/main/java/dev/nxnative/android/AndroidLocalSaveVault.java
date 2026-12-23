@@ -23,6 +23,8 @@ public final class AndroidLocalSaveVault {
     private static final String DIRECTORY = "neon_eden_local";
     private static final String DEFAULT_SLOT = "local_world_v1";
     private static final long MAX_SAVE_BYTES = 64L * 1024L * 1024L;
+    // AtomicFile provides crash safety, not inter-thread/process locking.
+    private static final Object IO_LOCK = new Object();
 
     private AndroidLocalSaveVault() {}
 
@@ -40,24 +42,26 @@ public final class AndroidLocalSaveVault {
         if (LocalSaveCrypto.envelopeLengthForPlaintext(plaintext.length) > MAX_SAVE_BYTES) {
             throw new IOException("Local save exceeds maximum size");
         }
-        File file = getSlotFile(context, slot);
-        File directory = file.getParentFile();
-        if (!directory.exists() && !directory.mkdirs()) {
-            throw new IOException("Unable to create local save directory");
-        }
-        SecretKey key = AndroidLocalSaveKeyStore.getOrCreateKey();
-        byte[] envelope = LocalSaveCrypto.encrypt(plaintext, key, sequence);
+        synchronized (IO_LOCK) {
+            File file = getSlotFile(context, slot);
+            File directory = file.getParentFile();
+            if (!directory.exists() && !directory.mkdirs()) {
+                throw new IOException("Unable to create local save directory");
+            }
+            SecretKey key = AndroidLocalSaveKeyStore.getOrCreateKey();
+            byte[] envelope = LocalSaveCrypto.encrypt(plaintext, key, sequence);
 
-        AtomicFile atomicFile = new AtomicFile(file);
-        FileOutputStream output = null;
-        try {
-            output = atomicFile.startWrite();
-            output.write(envelope);
-            output.flush();
-            atomicFile.finishWrite(output);
-        } catch (IOException | RuntimeException failure) {
-            if (output != null) atomicFile.failWrite(output);
-            throw failure;
+            AtomicFile atomicFile = new AtomicFile(file);
+            FileOutputStream output = null;
+            try {
+                output = atomicFile.startWrite();
+                output.write(envelope);
+                output.flush();
+                atomicFile.finishWrite(output);
+            } catch (IOException | RuntimeException failure) {
+                if (output != null) atomicFile.failWrite(output);
+                throw failure;
+            }
         }
     }
 
@@ -69,29 +73,31 @@ public final class AndroidLocalSaveVault {
     /** Load one independent encrypted slot. */
     public static byte[] load(Context context, String slot) throws IOException, GeneralSecurityException {
         if (context == null) throw new IllegalArgumentException("context is required");
-        File file = getSlotFile(context, slot);
-        // A crash during AtomicFile.startWrite() may leave the old save in
-        // .bak while the base path is temporarily absent. Do not report this
-        // as a missing save: let openRead() perform its recovery first.
-        if (!hasAnySaveFile(file)) return null;
+        synchronized (IO_LOCK) {
+            File file = getSlotFile(context, slot);
+            // A crash during AtomicFile.startWrite() may leave the old save in
+            // .bak while the base path is temporarily absent. Do not report this
+            // as a missing save: let openRead() perform its recovery first.
+            if (!hasAnySaveFile(file)) return null;
 
-        AtomicFile atomicFile = new AtomicFile(file);
-        byte[] envelope;
-        try (FileInputStream input = atomicFile.openRead();
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int read;
-            while ((read = input.read(buffer)) != -1) {
-                output.write(buffer, 0, read);
-                if (output.size() > MAX_SAVE_BYTES) {
-                    throw new IOException("Local save exceeds maximum size");
+            AtomicFile atomicFile = new AtomicFile(file);
+            byte[] envelope;
+            try (FileInputStream input = atomicFile.openRead();
+                 ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, read);
+                    if (output.size() > MAX_SAVE_BYTES) {
+                        throw new IOException("Local save exceeds maximum size");
+                    }
                 }
+                envelope = output.toByteArray();
             }
-            envelope = output.toByteArray();
-        }
 
-        SecretKey key = AndroidLocalSaveKeyStore.getOrCreateKey();
-        return LocalSaveCrypto.decrypt(envelope, key);
+            SecretKey key = AndroidLocalSaveKeyStore.getOrCreateKey();
+            return LocalSaveCrypto.decrypt(envelope, key);
+        }
     }
 
     /** Local save deletion does not remove the Keystore key or online account. */
@@ -101,14 +107,16 @@ public final class AndroidLocalSaveVault {
 
     public static boolean deleteSave(Context context, String slot) {
         if (context == null) throw new IllegalArgumentException("context is required");
-        File file = getSlotFile(context, slot);
-        AtomicFile atomicFile = new AtomicFile(file);
-        File newFile = new File(file.getPath() + ".new");
-        File backupFile = new File(file.getPath() + ".bak");
-        // Delete through AtomicFile so interrupted-write sidecars cannot
-        // restore a save that the user explicitly deleted.
-        atomicFile.delete();
-        return !file.exists() && !newFile.exists() && !backupFile.exists();
+        synchronized (IO_LOCK) {
+            File file = getSlotFile(context, slot);
+            AtomicFile atomicFile = new AtomicFile(file);
+            File newFile = new File(file.getPath() + ".new");
+            File backupFile = new File(file.getPath() + ".bak");
+            // Delete through AtomicFile so interrupted-write sidecars cannot
+            // restore a save that the user explicitly deleted.
+            atomicFile.delete();
+            return !file.exists() && !newFile.exists() && !backupFile.exists();
+        }
     }
 
     private static boolean hasAnySaveFile(File file) {
