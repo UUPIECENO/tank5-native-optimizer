@@ -227,6 +227,15 @@ public final class HybridEconomyRulesJvmTest {
         check(save.isFile() && !backup.exists(),
                 "AtomicFile.openRead recovery restores the backup to the base path");
 
+        // Current AOSP behavior for a valid base plus an incomplete .new:
+        // discard only the incomplete write and keep the last committed save.
+        byte[] incompleteWrite = "partial-new-save".getBytes(StandardCharsets.UTF_8);
+        Files.write(fresh.toPath(), incompleteWrite);
+        check(Arrays.equals(recoverable, AndroidLocalSaveVault.load(context, "story_world")),
+                "openRead keeps the committed base and discards an incomplete .new");
+        check(save.isFile() && !fresh.exists(),
+                "an incomplete .new is removed when a valid base exists");
+
         // A lone .new file is evidence of an interrupted/corrupt write, not an
         // empty slot; loading must fail closed instead of returning null.
         if (save.exists()) Files.delete(save.toPath());
