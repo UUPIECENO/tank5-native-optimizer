@@ -165,3 +165,37 @@ bytes／4 是粗略估算，不是模型 tokenizer 的實際 token 數。與「�
 - 這些修改仍只在 `audit/agent-context-contract-2026-12-23`；沒有 merge、PR 或改寫原 TANK5 開發分支。
 
 ---
+
+---
+
+## Phase 2 final addendum：遊戲狀態上限、精確獎勵與最終建置證據（2026-12-23）
+
+### 新增的數值邊界修正
+
+- `GameRules._add_counter()` 現在回傳實際增加量並將貨幣、材料、聲望、關係值限制在 `MAX_SAFE_SAVE_COUNTER`；`_award_xp()` 不會讓等級超過 `MAX_SAFE_LEVEL`，最高等級 XP 也不會超出 schema 可接受範圍。
+- 所有 `GameRules` 狀態修改入口先驗證輸入狀態；`GameState.record_conversation()`、`advance_time()` 也拒絕損壞記憶體狀態；`save_game()` 只有在完整 schema 驗證成功後才寫檔。
+- `GameState.record_conversation()` 將 NPC 關係值限制在相同安全上限；跨日時間推進也會 clamp 遊戲日。
+- 背包容量已達上限時，釣魚在扣能量之前拒絕；錢包無法容納完整售價時，賣魚在扣除魚之前拒絕。結局、修理、釣魚、買湯及出售的回傳欄位改為報告實際入帳／實際 XP 數量，不再回報名目數字。
+- `rules_property_test.gd` 新增 `PROPERTY_ECONOMY_SAFETY_LIMITS_PASS`：涵蓋結局獎勵上限、釣魚材料與 XP 上限、最高等級修理、滿錢包售魚拒絕、最高等級買湯、NPC 關係上限、錯誤狀態操作無副作用／禁止存檔、遊戲日最大值。
+- Godot Run #51205949244 **SUCCESS**，測試 HEAD `49d4b970d98e9fcc454af6a9b93a2a39a71dac7f`。日誌明確包含 `PROPERTY_ECONOMY_SAFETY_LIMITS_PASS`、`NEON_EDEN_RULE_PROPERTIES_PASS`、`SMOKE_TEST_PASS`；Rainport／Combat／Main Street capture/upload 步驟也全部成功。
+- 最新 Godot capture artifacts：Rainport `17610515897`（SHA-256 `43d1a12ab4845df68e645aeb959cf7b76a915ac9f32a7933e12fbe38e88e1fbc`）；Combat `17609922734`（SHA-256 `21f8136b5bbf000d7daf86ebd7e11801b64361e1fa0704f69ec70994e0455715`）；Main Street `17609818094`（SHA-256 `f314fd430fb7ee517201ecdc4218d88f480ee67fe4b8183dbf4fe84f5a5b973a`）。
+
+### Android 完整 APK build 最終狀態
+
+- TANK5 ARM64 Debug APK workflow Run #51203890127 **SUCCESS**，測試 HEAD `3efa70c2734cd23b51819b50df8ff5be0939374b`；SDK／NDK setup、native prerequisites、TANK5 hardware identity validation、Gradle build 與 APK upload 全部成功。
+- Artifact `tank5-native-optimizer-debug-apk`，ID `17610235063`，大小 `14,757,792 bytes`，SHA-256 `046d06d147e92bfe04cc4dfc2897fb3eaaabbaf9e7af1c92358828b8e139d377`，預計 2027-01-06 到期。
+- 這是 ARM64 Debug APK 成功建置，不等於已安裝到實體 TANK5 裝置或完成 UI 操作／效能／熱功耗驗收。
+
+### 最新 AI context CI
+
+- AI context contract Run #51206098410 **SUCCESS**，驗證 HEAD `ff87de9ff083c9788bf137dd6614eccb6b68cef1`，涵蓋 Phase 2 新增 registry／policy rules。後續工作紀錄、handover 與 gameplay spec 的文字更新沒有修改 registry/policy schema。
+- 本次工作分支文件 HEAD 在這個 worklog addendum 建立前為 `3697aa5496300374a0c8f478c014c20c60211777`；後續寫入 handover/worklog/screenshot log 會產生文件 commit，程式驗證仍以各 CI 明示的 tested HEAD 為準。
+
+### 最後的驗收界線
+
+- 程式層級的 Godot 4.8 headless 規則／存檔／時鐘測試、Android Java JVM contracts、Android ARM64 Debug Gradle APK build、AI context contract 現均有明確成功 run。
+- AndroidLocalSaveVault JVM test double 並行／復原測試不是 Android Framework 真機測試；IO_LOCK 是單一 App process 互斥，不保護跨程序寫入。
+- 尚未完成：Android 實機安裝操作、真正 Android AtomicFile／Keystore instrumentation、中斷電源復原、Root／hook／本地舊密文 replay 與離線時間可信度、TANK5 裝置 FPS／熱功耗、人工視覺與手感驗收、完整 G1 垂直切片。
+- 所有變更仍只在 `audit/agent-context-contract-2026-12-23`，未 merge、未 PR，原 `tank5/9400e-g720mc12-foundation` 未改動。
+
+---
