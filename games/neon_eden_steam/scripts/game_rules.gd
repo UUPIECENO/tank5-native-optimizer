@@ -150,18 +150,30 @@ static func xp_required(level: int) -> int:
 	return 80 + max(1, level) * 40
 
 
+static func _add_counter(state: Dictionary, field: String, amount: int) -> void:
+	var current: int = int(state.get(field, 0))
+	var increment: int = max(0, amount)
+	state[field] = min(MAX_SAFE_SAVE_COUNTER, current + increment)
+
+
 static func _award_xp(state: Dictionary, amount: int) -> void:
-	state["xp"] = int(state.get("xp", 0)) + max(0, amount)
-	var level := int(state.get("level", 1))
-	var needed := xp_required(level)
-	while int(state["xp"]) >= needed:
-		state["xp"] = int(state["xp"]) - needed
+	var total_xp: int = int(state.get("xp", 0)) + max(0, amount)
+	var level: int = int(state.get("level", 1))
+	while level < MAX_SAFE_LEVEL:
+		var needed: int = xp_required(level)
+		if total_xp < needed:
+			break
+		total_xp -= needed
 		level += 1
-		needed = xp_required(level)
+	# The maximum supported level is a hard cap. Keep the remaining XP
+	# representable under that level's save-schema threshold.
 	state["level"] = level
+	state["xp"] = min(total_xp, xp_required(level) - 1)
 
 
 static func add_evidence(source: Dictionary, evidence_id: String) -> Dictionary:
+	if not validate_state(source):
+		return {"ok": false, "reason": "invalid_state"}
 	if not EVIDENCE_IDS.has(evidence_id):
 		return {"ok": false, "reason": "unknown_evidence"}
 	if String(source.get("case_status", "investigating")) != "investigating":
@@ -179,6 +191,8 @@ static func add_evidence(source: Dictionary, evidence_id: String) -> Dictionary:
 
 
 static func choose_ending(source: Dictionary, choice: String) -> Dictionary:
+	if not validate_state(source):
+		return {"ok": false, "reason": "invalid_state"}
 	if String(source.get("case_status", "")) != "decision":
 		return {"ok": false, "reason": "evidence_incomplete"}
 	if not ["publish_evidence", "protect_clinic"].has(choice):
@@ -189,14 +203,14 @@ static func choose_ending(source: Dictionary, choice: String) -> Dictionary:
 	var relationships: Dictionary = state.get("relationships", {}).duplicate(true)
 	var flags: Dictionary = state.get("flags", {}).duplicate(true)
 	if choice == "publish_evidence":
-		state["credits"] = int(state.get("credits", 0)) + 150
-		state["reputation"] = int(state.get("reputation", 0)) + 3
-		relationships["kai"] = int(relationships.get("kai", 0)) + 2
+		_add_counter(state, "credits", 150)
+		_add_counter(state, "reputation", 3)
+		relationships["kai"] = min(MAX_SAFE_SAVE_COUNTER, int(relationships.get("kai", 0)) + 2)
 		flags["public_record_seen"] = true
 	else:
-		state["credits"] = int(state.get("credits", 0)) + 60
-		state["reputation"] = int(state.get("reputation", 0)) + 2
-		relationships["doctor_lin"] = int(relationships.get("doctor_lin", 0)) + 3
+		_add_counter(state, "credits", 60)
+		_add_counter(state, "reputation", 2)
+		relationships["doctor_lin"] = min(MAX_SAFE_SAVE_COUNTER, int(relationships.get("doctor_lin", 0)) + 3)
 		flags["clinic_safehouse_unlocked"] = true
 	state["relationships"] = relationships
 	state["flags"] = flags
@@ -205,6 +219,8 @@ static func choose_ending(source: Dictionary, choice: String) -> Dictionary:
 
 
 static func fish(source: Dictionary, roll: int) -> Dictionary:
+	if not validate_state(source):
+		return {"ok": false, "reason": "invalid_state"}
 	if int(source.get("energy", 0)) < 6:
 		return {"ok": false, "reason": "not_enough_energy"}
 	var state := source.duplicate(true)
@@ -213,15 +229,15 @@ static func fish(source: Dictionary, roll: int) -> Dictionary:
 	var catch_value := 0
 	var normalized_roll := posmod(roll, 100)
 	if normalized_roll < 68:
-		state["common_fish"] = int(state.get("common_fish", 0)) + 1
+		_add_counter(state, "common_fish", 1)
 		catch_name = "harbor_fish"
 		catch_value = 35
 	elif normalized_roll < 94:
-		state["scrap"] = int(state.get("scrap", 0)) + 1
+		_add_counter(state, "scrap", 1)
 		catch_name = "salvage"
 		catch_value = 0
 	else:
-		state["rare_fish"] = int(state.get("rare_fish", 0)) + 1
+		_add_counter(state, "rare_fish", 1)
 		catch_name = "moon_scale_fish"
 		catch_value = 90
 	_award_xp(state, 12)
@@ -234,14 +250,16 @@ static func fish(source: Dictionary, roll: int) -> Dictionary:
 
 
 static func repair_generator(source: Dictionary) -> Dictionary:
+	if not validate_state(source):
+		return {"ok": false, "reason": "invalid_state"}
 	if bool(source.get("flags", {}).get("generator_repaired", false)):
 		return {"ok": false, "reason": "already_repaired"}
 	if int(source.get("scrap", 0)) < 2:
 		return {"ok": false, "reason": "need_two_scrap"}
 	var state := source.duplicate(true)
 	state["scrap"] = int(state["scrap"]) - 2
-	state["credits"] = int(state.get("credits", 0)) + 80
-	state["reputation"] = int(state.get("reputation", 0)) + 1
+	_add_counter(state, "credits", 80)
+	_add_counter(state, "reputation", 1)
 	var flags: Dictionary = state.get("flags", {}).duplicate(true)
 	flags["generator_repaired"] = true
 	state["flags"] = flags
@@ -251,6 +269,8 @@ static func repair_generator(source: Dictionary) -> Dictionary:
 
 static func buy_soup(source: Dictionary) -> Dictionary:
 	const PRICE := 45
+	if not validate_state(source):
+		return {"ok": false, "reason": "invalid_state"}
 	if int(source.get("credits", 0)) < PRICE:
 		return {"ok": false, "reason": "not_enough_credits"}
 	var state := source.duplicate(true)
@@ -264,13 +284,15 @@ static func buy_soup(source: Dictionary) -> Dictionary:
 
 
 static func sell_fish(source: Dictionary, rare: bool) -> Dictionary:
+	if not validate_state(source):
+		return {"ok": false, "reason": "invalid_state"}
 	var key := "rare_fish" if rare else "common_fish"
 	if int(source.get(key, 0)) <= 0:
 		return {"ok": false, "reason": "no_fish"}
 	var price := 90 if rare else 35
 	var state := source.duplicate(true)
 	state[key] = int(state[key]) - 1
-	state["credits"] = int(state.get("credits", 0)) + price
+	_add_counter(state, "credits", price)
 	return {"ok": true, "state": state, "credits_gained": price}
 
 
