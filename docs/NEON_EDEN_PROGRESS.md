@@ -1,10 +1,12 @@
-> **2026-12-23 稽核分支進度（優先閱讀；不覆蓋下面 H43.3 產品歷史）：**
-> - 此處新增的安全／規則修正只在 `audit/agent-context-contract-2026-12-23`，**尚未合併**至 `tank5/9400e-g720mc12-foundation` 或 main；請不要將這些修正描述為正式產品分支已交付。
-> - 最新已完成 Godot 驗證：Run [#51201119391](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51201119391)，**SUCCESS**，測試 HEAD `69d87927f3b7c0460b0df63b1c4d4c9400d7007a`。包含存檔 schema 驗證、全部遊戲規則 properties、一兆分鐘 O(1) 時鐘跳時測試、原 Smoke Test、Rainport／Combat／Main Street Vulkan captures。
-> - Android Java 本地派工／Progression／Save Vault contracts：Run [#51200882029](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51200882029) **SUCCESS**；Local Dispatch 原子性 Run [#51198678307](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51198678307) **SUCCESS**。
-> - AI context policy／registry 最新驗證：Run [#51200959914](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51200959914) **SUCCESS**。
-> - 本輪具體程式與可證明界線集中記錄於 [2026-12-23 稽核工作紀錄](WORKLOG/2026-12-23-ai-context-audit.md)；AI 規則登錄於 `docs/AI_CONTEXT_REGISTRY.json`，說明在 `docs/AI_CONTEXT_POLICY.md`。
-> - 尚未證明：Android 真機／Instrumentation、Root／hook／時間回放防護、TANK5 裝置 FPS／熱功耗、美術與手感最終驗收、完整 G1 垂直切片。Godot CI 截圖不是 Android 真機截圖。
+> **2026-12-23 稽核分支最新狀態（優先閱讀；不覆蓋下面 H43.3 產品歷史）：**
+> - 所有本輪品質修正只在 `audit/agent-context-contract-2026-12-23`，**尚未合併**至 `tank5/9400e-g720mc12-foundation` 或 main；不可把稽核分支測試描述成原產品分支已交付。
+> - 最新 Java／Android Vault contract 測試：Run [#51203890146](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51203890146)，**SUCCESS**，測試 HEAD `3efa70c2734cd23b51819b50df8ff5be0939374b`。包含完整職業／等級／Boss／派工解鎖矩陣、十種派工獎勵歸屬、全部 HybridWorldBoundary enum、AES-GCM header／nonce tamper、實際 AndroidLocalSaveVault class 搭配 JVM AtomicFile test double、備份復原、超限拒絕、刪除 sidecar 與三執行緒併發讀寫刪除測試。
+> - Godot 4.8：Run [#51201119391](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51201119391)，**SUCCESS**，測試 HEAD `69d87927f3b7c0460b0df63b1c4d4c9400d7007a`。包含存檔 schema、所有遊戲規則 properties、一兆分鐘 O(1) 時鐘跳時、Smoke Test、Rainport／Combat／Main Street Vulkan captures。
+> - AI context policy／registry：Run [#51204040210](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51204040210)，**SUCCESS**，驗證 HEAD `786486e2bc528c019a1c79a80162f792051c8509`。
+> - 完整 TANK5 Android ARM64 Debug APK Gradle build：Run [#51203890127](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51203890127)，測試 HEAD `3efa70c2734cd23b51819b50df8ff5be0939374b`；SDK／NDK、原生依賴及硬體身份檢查已通過，APK build 步驟曾進入執行中。**接手時必須先查看此 run 最終狀態，不可推定已通過。**
+> - AOSP AtomicFile 明確不提供 file locking；Vault 已新增程序內 IO_LOCK。JVM 測試替身僅模擬可觀察檔案契約，不等於 Android Framework／Keystore 真機測試，也不保護跨程序存取。
+> - 工作紀錄：[2026-12-23 稽核工作紀錄](WORKLOG/2026-12-23-ai-context-audit.md)；規則登錄：`docs/AI_CONTEXT_REGISTRY.json`；說明：`docs/AI_CONTEXT_POLICY.md`；存檔安全規格：`docs/NEON_EDEN_LOCAL_SAVE_SECURITY.md`。
+> - 尚未證明：Android 真機／Instrumentation、Root／hook／舊存檔 replay 與離線時間可信度、TANK5 裝置 FPS／熱功耗、美術與手感最終驗收、完整 G1 垂直切片。Godot CI 截圖不是 Android 真機截圖。
 >
 > ---
 >
