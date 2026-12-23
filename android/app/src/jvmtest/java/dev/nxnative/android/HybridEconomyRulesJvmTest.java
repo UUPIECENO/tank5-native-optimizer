@@ -10,6 +10,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicReference;
 import java.security.GeneralSecurityException;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
@@ -253,6 +255,59 @@ public final class HybridEconomyRulesJvmTest {
                 "no recoverable sidecar may remain after user deletion");
         check(AndroidLocalSaveVault.load(context, "story_world") == null,
                 "an actually empty slot returns null");
+
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicReference<Throwable> concurrentFailure = new AtomicReference<>();
+        Runnable writer = () -> {
+            try {
+                start.await();
+                for (int i = 0; i < 80; i++) {
+                    byte[] value = ("concurrent-save-" + i).getBytes(StandardCharsets.UTF_8);
+                    AndroidLocalSaveVault.save(context, "shared", value, i);
+                }
+            } catch (Throwable failure) {
+                concurrentFailure.compareAndSet(null, failure);
+            }
+        };
+        Runnable reader = () -> {
+            try {
+                start.await();
+                for (int i = 0; i < 80; i++) {
+                    byte[] value = AndroidLocalSaveVault.load(context, "shared");
+                    if (value != null) {
+                        String restoredValue = new String(value, StandardCharsets.UTF_8);
+                        check(restoredValue.startsWith("concurrent-save-"),
+                                "concurrent reads must return a complete committed payload");
+                    }
+                }
+            } catch (Throwable failure) {
+                concurrentFailure.compareAndSet(null, failure);
+            }
+        };
+        Runnable deleter = () -> {
+            try {
+                start.await();
+                for (int i = 0; i < 80; i++) {
+                    AndroidLocalSaveVault.deleteSave(context, "shared");
+                }
+            } catch (Throwable failure) {
+                concurrentFailure.compareAndSet(null, failure);
+            }
+        };
+        Thread writerThread = new Thread(writer, "vault-writer-test");
+        Thread readerThread = new Thread(reader, "vault-reader-test");
+        Thread deleterThread = new Thread(deleter, "vault-deleter-test");
+        writerThread.start();
+        readerThread.start();
+        deleterThread.start();
+        start.countDown();
+        writerThread.join();
+        readerThread.join();
+        deleterThread.join();
+        if (concurrentFailure.get() != null) {
+            throw new AssertionError("concurrent vault IO must remain serialized",
+                    concurrentFailure.get());
+        }
 
         expectIOException(() -> AndroidLocalSaveVault.save(context, "oversize", new byte[
                 (int) (64L * 1024L * 1024L - LocalSaveCrypto.ENVELOPE_OVERHEAD_BYTES + 1L)], 3L),
