@@ -1,3 +1,14 @@
+## 2026-12-23 後續補強：AtomicFile 並行存取與實際流程測試
+
+- 目前 AOSP `android.util.AtomicFile` 原始碼指出此類別本身不提供 file-locking semantics，呼叫端必須自行確保互斥；目前實作可參考 [AOSP AtomicFile.java](https://android.googlesource.com/platform/frameworks/base/+/HEAD/core/java/android/util/AtomicFile.java)。
+- `AndroidLocalSaveVault` 新增單一 `IO_LOCK`，將 save/load/delete 串行化，避免不同執行緒同時操作相同或不同槽時造成 AtomicFile 寫入交錯。這是程序內互斥，不處理跨程序寫入；目前 Android App 應保持單一程序持有此 Vault。
+- JVM 測試替身的 `openRead()` 對照目前 AOSP 流程：先復原 legacy `.bak`；若有效 base 與未完成 `.new` 同時存在，丟棄未完成 `.new`、保留已提交 base；若只有 orphan `.new` 且沒有 base，載入失敗而不是回報空槽。
+- 直接編譯並執行 production `AndroidLocalSaveVault.java` 的 JVM 測試再增加 3 個執行緒並行壓力測試：同一 slot 以 writer／reader／deleter 各 80 次交錯操作；讀取只能取得完整已提交的有效資料。
+- 最新 Android Vault + 本地經濟 JVM CI：Run [#51203890146](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51203890146)，**SUCCESS**，HEAD `3efa70c2734cd23b51819b50df8ff5be0939374b`。
+- **驗收界線：** JVM AtomicFile 是用來測試 Vault 呼叫順序與狀態處理的最小替身；真正 Android Framework `AtomicFile`／Keystore 在 Android 裝置上的中斷恢復仍需 Instrumentation／真機測試。完整 Android Gradle APK run [#51203890127](https://github.com/UUPIECENO/tank5-native-optimizer/actions/runs/51203890127) 在記錄此節時尚未完成，不能先寫成通過。
+
+---
+
 ## 2026-12-23 稽核補強：存檔復原與信任邊界
 
 本節是獨立稽核分支的後續實作，不代表已合併至 TANK5 開發分支。
